@@ -1,0 +1,180 @@
+/*
+ * Design-file alignment layer (specs/002-design-file-alignment).
+ * The design file is the reference; where it differs from the DS bundle, the value is set here and the
+ * DS bundle should be updated to match (then this file shrinks). Hand-written: ds-tokens.css stays generated.
+ * Every token has a light and a dark value. Dark values are not in the design file; they follow the
+ * existing charcoal / violet ramps and need designer sign-off.
+ */
+:root,
+[data-theme='light'] {
+  /* Values the design file uses where the DS 0.33 differs (design file is the reference). */
+  --state-ghost-hover: rgba(76, 29, 149, 0.06);
+  --state-nav-hover-soft: rgba(76, 29, 149, 0.035);
+  --bg-glass-soft: rgba(255, 255, 255, 0.5);
+  --border-translucent: rgba(23, 23, 26, 0.08);
+  --shadow-primary-hover: 0 8px 20px rgba(139, 92, 246, 0.32), 0 2px 6px rgba(139, 92, 246, 0.2);
+  --shadow-primary-pressed: inset 0 2px 6px rgba(0, 0, 0, 0.18);
+  --fg-secondary: #55555e;
+  --fg-tertiary: #6b6b76;
+  /* Revamp :root, which wins over the DS bundle on the prototype. Not --fg-primary: links stay violet. */
+  --bg-canvas: #f4f4f6;
+  --bg-primary-subtle: #ecebf5;
+  --bg-primary-faint: #f6f5fa;
+  /* Password-rule met row. The prototype uses #17804F; --fg-success is #15803D. */
+  --fg-rule-met: #17804f;
+  --bg-neutral-subtle: #ecebf5;
+  --bg-primary-pressed-deep: #6d28d9;
+  --fill-icon-brand: rgba(139, 92, 246, 0.18);
+  --state-primary-hover: rgba(139, 92, 246, 0.06);
+  --state-primary-pressed: rgba(139, 92, 246, 0.14);
+  --border-success-subtle: #bfe5d0;
+  --border-warning-subtle: #f0dda8;
+  --border-danger-subtle: #f6cfcb;
+  --bg-warning-faint: #fffbef;
+  --bg-danger-faint: #fffbfb;
+  --bg-avatar-purple: #ede9fe;
+  --fg-avatar-purple: #6d28d9;
+  --bg-avatar-blue: #dbeafe;
+  --fg-avatar-blue: #1d4ed8;
+  --bg-avatar-green: #dcfce7;
+  --fg-avatar-green: #15803d;
+  --bg-avatar-red: #fee2e2;
+  --fg-avatar-red: #b91c1c;
+  --bg-avatar-amber: #fef3c7;
+  --fg-avatar-amber: #b45309;
+  --bg-avatar-cyan: #cffafe;
+  --fg-avatar-cyan: #0e7490;
+  --bg-avatar-pink: #fce7f3;
+  --fg-avatar-pink: #be185d;
+  --bg-avatar-indigo: #e0e7ff;
+  --fg-avatar-indigo: #4338ca;
+}
+
+:root[data-theme='dark'],
+[data-theme='dark'] {
+  --state-ghost-hover: rgba(185, 164, 251, 0.1);
+  --state-nav-hover-soft: rgba(185, 164, 251, 0.08);
+  --bg-glass-soft: rgba(255, 255, 255, 0.06);
+  --border-translucent: rgba(255, 255, 255, 0.1);
+  --shadow-primary-hover: 0 8px 20px rgba(124, 58, 237, 0.4), 0 2px 6px rgba(124, 58, 237, 0.28);
+  --shadow-primary-pressed: inset 0 2px 6px rgba(0, 0, 0, 0.3);
+  --fg-secondary: var(--gray-400);
+  --fg-tertiary: var(--gray-400);
+  /* Dark values are not in the prototype. They keep the existing charcoal and violet ramps. */
+  --bg-canvas: var(--charcoal-950);
+  --bg-primary-subtle: var(--violet-950);
+  --bg-primary-faint: rgba(139, 92, 246, 0.08);
+  --fg-rule-met: var(--green-300);
+  --bg-neutral-subtle: var(--charcoal-700);
+  --bg-primary-pressed-deep: #4c1d95;
+  --fill-icon-brand: rgba(185, 164, 251, 0.22);
+  --state-primary-hover: rgba(185, 164, 251, 0.1);
+  --state-primary-pressed: rgba(185, 164, 251, 0.18);
+  --border-success-subtle: rgba(134, 239, 172, 0.3);
+  --border-warning-subtle: rgba(252, 211, 77, 0.3);
+  --border-danger-subtle: rgba(252, 165, 165, 0.3);
+  --bg-warning-faint: rgba(252, 211, 77, 0.06);
+  --bg-danger-faint: rgba(252, 165, 165, 0.06);
+  --bg-avatar-purple: rgba(196, 181, 253, 0.16);
+  --fg-avatar-purple: #c4b5fd;
+  --bg-avatar-blue: rgba(147, 197, 253, 0.16);
+  --fg-avatar-blue: #93c5fd;
+  --bg-avatar-green: rgba(134, 239, 172, 0.16);
+  --fg-avatar-green: #86efac;
+  --bg-avatar-red: rgba(252, 165, 165, 0.16);
+  --fg-avatar-red: #fca5a5;
+  --bg-avatar-amber: rgba(252, 211, 77, 0.16);
+  --fg-avatar-amber: #fcd34d;
+  --bg-avatar-cyan: rgba(103, 232, 249, 0.16);
+  --fg-avatar-cyan: #67e8f9;
+  --bg-avatar-pink: rgba(249, 168, 212, 0.16);
+  --fg-avatar-pink: #f9a8d4;
+  --bg-avatar-indigo: rgba(165, 180, 252, 0.16);
+  --fg-avatar-indigo: #a5b4fc;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --state-ghost-hover: rgba(185, 164, 251, 0.1);
+    --state-nav-hover-soft: rgba(185, 164, 251, 0.08);
+    --bg-glass-soft: rgba(255, 255, 255, 0.06);
+    --border-translucent: rgba(255, 255, 255, 0.1);
+    --shadow-primary-hover: 0 8px 20px rgba(124, 58, 237, 0.4), 0 2px 6px rgba(124, 58, 237, 0.28);
+    --shadow-primary-pressed: inset 0 2px 6px rgba(0, 0, 0, 0.3);
+    --fg-secondary: var(--gray-400);
+    --fg-tertiary: var(--gray-400);
+    /* Dark values are not in the prototype. They keep the existing charcoal and violet ramps. */
+    --bg-canvas: var(--charcoal-950);
+    --bg-primary-subtle: var(--violet-950);
+    --bg-primary-faint: rgba(139, 92, 246, 0.08);
+    --fg-rule-met: var(--green-300);
+    --bg-neutral-subtle: var(--charcoal-700);
+    --bg-primary-pressed-deep: #4c1d95;
+    --fill-icon-brand: rgba(185, 164, 251, 0.22);
+    --state-primary-hover: rgba(185, 164, 251, 0.1);
+    --state-primary-pressed: rgba(185, 164, 251, 0.18);
+    --border-success-subtle: rgba(134, 239, 172, 0.3);
+    --border-warning-subtle: rgba(252, 211, 77, 0.3);
+    --border-danger-subtle: rgba(252, 165, 165, 0.3);
+    --bg-warning-faint: rgba(252, 211, 77, 0.06);
+    --bg-danger-faint: rgba(252, 165, 165, 0.06);
+    --bg-avatar-purple: rgba(196, 181, 253, 0.16);
+    --fg-avatar-purple: #c4b5fd;
+    --bg-avatar-blue: rgba(147, 197, 253, 0.16);
+    --fg-avatar-blue: #93c5fd;
+    --bg-avatar-green: rgba(134, 239, 172, 0.16);
+    --fg-avatar-green: #86efac;
+    --bg-avatar-red: rgba(252, 165, 165, 0.16);
+    --fg-avatar-red: #fca5a5;
+    --bg-avatar-amber: rgba(252, 211, 77, 0.16);
+    --fg-avatar-amber: #fcd34d;
+    --bg-avatar-cyan: rgba(103, 232, 249, 0.16);
+    --fg-avatar-cyan: #67e8f9;
+    --bg-avatar-pink: rgba(249, 168, 212, 0.16);
+    --fg-avatar-pink: #f9a8d4;
+    --bg-avatar-indigo: rgba(165, 180, 252, 0.16);
+    --fg-avatar-indigo: #a5b4fc;
+  }
+}
+
+@theme static {
+  --radius-row: 10px;
+  --radius-tag: 6px;
+  --radius-popup: 14px;
+  --radius-table: 14px;
+
+  --color-state-ghost-hover: var(--state-ghost-hover);
+  --color-state-nav-hover-soft: var(--state-nav-hover-soft);
+  --color-bg-glass-soft: var(--bg-glass-soft);
+  --border-color-translucent: var(--border-translucent);
+  --shadow-primary-hover: var(--shadow-primary-hover);
+  --shadow-primary-pressed: var(--shadow-primary-pressed);
+  --color-fg-tertiary: var(--fg-tertiary);
+  --color-fg-rule-met: var(--fg-rule-met);
+  --color-bg-neutral-subtle: var(--bg-neutral-subtle);
+  --color-bg-primary-pressed-deep: var(--bg-primary-pressed-deep);
+  --color-fill-icon-brand: var(--fill-icon-brand);
+  --color-state-primary-hover: var(--state-primary-hover);
+  --color-state-primary-pressed: var(--state-primary-pressed);
+  --border-color-success-subtle: var(--border-success-subtle);
+  --border-color-warning-subtle: var(--border-warning-subtle);
+  --border-color-danger-subtle: var(--border-danger-subtle);
+  --color-bg-warning-faint: var(--bg-warning-faint);
+  --color-bg-danger-faint: var(--bg-danger-faint);
+  --color-bg-avatar-purple: var(--bg-avatar-purple);
+  --color-fg-avatar-purple: var(--fg-avatar-purple);
+  --color-bg-avatar-blue: var(--bg-avatar-blue);
+  --color-fg-avatar-blue: var(--fg-avatar-blue);
+  --color-bg-avatar-green: var(--bg-avatar-green);
+  --color-fg-avatar-green: var(--fg-avatar-green);
+  --color-bg-avatar-red: var(--bg-avatar-red);
+  --color-fg-avatar-red: var(--fg-avatar-red);
+  --color-bg-avatar-amber: var(--bg-avatar-amber);
+  --color-fg-avatar-amber: var(--fg-avatar-amber);
+  --color-bg-avatar-cyan: var(--bg-avatar-cyan);
+  --color-fg-avatar-cyan: var(--fg-avatar-cyan);
+  --color-bg-avatar-pink: var(--bg-avatar-pink);
+  --color-fg-avatar-pink: var(--fg-avatar-pink);
+  --color-bg-avatar-indigo: var(--bg-avatar-indigo);
+  --color-fg-avatar-indigo: var(--fg-avatar-indigo);
+}

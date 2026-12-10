@@ -1,0 +1,35 @@
+import { expect, test } from '../../fixtures';
+
+const WIDTHS = [320, 390, 768, 1024, 1440];
+
+test.describe('home page', () => {
+  test('renders without a session', async ({ landingPage }) => {
+    await landingPage.goto();
+    await landingPage.expectLoaded();
+    await landingPage.expectTitle('Staunch | Scaling businesses with AI and domain expertise');
+  });
+
+  for (const width of WIDTHS) {
+    test(`has no horizontal overflow at ${width}px`, async ({ landingPage, page }) => {
+      await page.setViewportSize({ width, height: 900 });
+      await landingPage.goto();
+      await landingPage.expectLoaded();
+      await landingPage.expectNoHorizontalOverflow();
+    });
+  }
+
+  test('the mobile menu opens and closes', async ({ landingPage, page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await landingPage.goto();
+    await landingPage.openMenu();
+    await landingPage.expectMenuLinks(['Our work', 'HealthTech', 'PropTech', 'EdTech']);
+    await landingPage.closeMenu();
+  });
+
+  test('the desktop navigation shows the links', async ({ landingPage, page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await landingPage.goto();
+    await expect(landingPage.desktopNav).toBeVisible();
+    await expect(landingPage.menuButton).toBeHidden();
+  });
+});

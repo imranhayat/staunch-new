@@ -1,0 +1,22 @@
+/* Tokens for the Proptech and Edtech sections. Shared set lives in site-theme.css. */
+@theme static {
+  --color-site-glass-card-stroke: #6a6a6a;
+  --color-site-diagram-node: rgb(0 0 0 / 0.2);
+  --color-site-diagram-node-hover: rgb(0 0 0 / 0.34);
+  --color-site-diagram-node-stroke: rgb(255 255 255 / 0.16);
+  --color-site-diagram-node-stroke-hover: rgb(255 255 255 / 0.4);
+  --color-site-diagram-line: rgb(255 255 255 / 0.4);
+  --color-site-diagram-line-hover: rgb(255 255 255 / 0.75);
+  --color-site-card-inner-dark: #0d131e;
+  --color-site-text-muted-dark: #5d5862;
+
+  --radius-site-glass-card: 28px;
+  --radius-site-glass-inner: 24px;
+
+  --blur-site-glass-card: 12px;
+
+  --shadow-site-node: 0 16px 24px rgb(0 0 0 / 0.32);
+  --shadow-site-node-hover: 0 22px 32px rgb(0 0 0 / 0.42);
+  --shadow-site-chip: 0 8px 56px 6px rgb(0 0 0 / 0.4);
+  --shadow-site-focus-ring: 0 0 0 3px var(--ring-focus);
+}

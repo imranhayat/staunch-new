@@ -1,0 +1,147 @@
+/* Tokens for the closing sections (testimonials, CTA banner, team, FAQ, footer). */
+@theme static {
+  --color-site-text-forest: #19301e;
+  --color-site-card-teal: #e5f0f3;
+  --color-site-card-lilac: #f7e3f9;
+  --color-site-card-cream: #fdf0da;
+  --color-site-arrow: #f1f0f4;
+  --color-site-arrow-disabled: #f9f8fc;
+  --color-site-faq-card: #fbfbfb;
+  --color-site-faq-chip: #f3eeff;
+  --color-site-chip-violet: #c8b1ff;
+  --color-site-rule: #c7c7c7;
+  --color-site-play: rgb(255 255 255 / 0.18);
+  --color-site-play-stroke: rgb(255 255 255 / 0.4);
+  --shadow-site-card: inset 0 0 0 1px rgb(25 48 30 / 0.16);
+  --color-site-cta-base: #180226;
+  --color-site-danger: #ffb3ad;
+  --color-site-field: rgb(255 255 255 / 0.2);
+  --color-site-field-hover: rgb(255 255 255 / 0.24);
+  --color-site-form-card: rgb(159 159 159 / 0.11);
+  --color-site-divider: rgb(227 227 227 / 0.45);
+  --shadow-site-form: 0 0 0 1px rgb(255 255 255 / 0.3);
+  --blur-site-form: 68.3px;
+  --color-site-social: #7333d7;
+  --color-site-footer-link: rgb(255 255 255 / 0.8);
+  --color-site-placeholder: rgb(255 255 255 / 0.7);
+}
+
+/*
+ * Dark glass form surface. The DS utilities read `--color-*` / `--border-color-*` aliases that are resolved on :root,
+ * so the scope re-points those aliases (not only the underlying DS variables) for Input, Dropdown, Textarea and Label.
+ */
+[data-surface='site-form'] {
+  --color-fg-default: var(--color-site-bg-light);
+  --color-fg-secondary: var(--color-site-placeholder);
+  --color-fg-muted: var(--color-site-placeholder);
+  --color-fg-tertiary: var(--color-site-placeholder);
+  --color-bg-raised: var(--color-site-field);
+  --color-bg-muted: var(--color-site-glass-10);
+  --color-bg-primary-hover: var(--color-site-field-hover);
+  --border-color-default: transparent;
+  --border-color-strong: var(--color-site-glass-20);
+  --border-color-focus: var(--color-site-brand-lighter);
+  --color-ring-focus: color-mix(in srgb, var(--color-site-brand-lighter) 35%, transparent);
+  --shadow-sm: none;
+  --shadow-focus: 0 0 0 3px color-mix(in srgb, var(--color-site-brand-lighter) 35%, transparent);
+  --fg-default: var(--color-site-bg-light);
+  --fg-secondary: var(--color-site-placeholder);
+  --border-default: transparent;
+  --border-strong: var(--color-site-glass-20);
+  --border-focus: var(--color-site-brand-lighter);
+  --bg-raised: var(--color-site-field);
+  --bg-primary-hover: var(--color-site-field-hover);
+  --fg-danger: var(--color-site-danger);
+  --color-fg-danger: var(--color-site-danger);
+  --color-error: var(--color-site-danger);
+  --dot-danger: var(--color-site-danger);
+  --border-danger: var(--color-site-danger);
+  --border-color-danger: var(--color-site-danger);
+  --size-control-lg: 52px;
+  --spacing-control-lg: 52px;
+}
+
+[data-surface='site-form'] [data-slot='label'] {
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: 0;
+}
+
+[data-surface='site-form'] :has(> textarea) {
+  height: 162px;
+  border-radius: 8px;
+}
+
+[data-surface='site-form'] textarea {
+  min-height: 0;
+}
+
+/* Platform / timeline dropdown: trigger, open panel, hover row and selected row. */
+[data-surface='site-form'] [data-slot='dropdown-trigger'] {
+  height: 52px;
+  padding: 16px;
+  border-radius: 8px;
+  background-color: var(--color-site-field);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+}
+
+[data-surface='site-form'] [data-slot='dropdown-trigger']:hover:not(:disabled) {
+  background-color: var(--color-site-field-hover);
+}
+
+[data-surface='site-form'] [data-slot='dropdown-trigger'][data-open] {
+  background-color: var(--color-site-field);
+}
+
+[data-surface='site-form'] [data-slot='dropdown-trigger'] [data-slot='dropdown-caret'] svg {
+  width: 20px;
+  height: 20px;
+  color: var(--color-site-bg-light);
+}
+
+[data-surface='site-form'] [data-slot='dropdown-menu'] {
+  top: calc(100% + 10px);
+  right: 0;
+  left: 0;
+  z-index: 20;
+  min-width: 0;
+  max-height: none;
+  border: 1px solid var(--color-site-brand);
+  border-radius: 20px;
+  background-color: rgb(46 28 92 / 0.92);
+  box-shadow: 0 16px 40px rgb(0 0 0 / 0.35);
+  backdrop-filter: blur(24px);
+}
+
+[data-surface='site-form'] [data-slot='dropdown-menu-list'] {
+  gap: 8px;
+  padding: 8px;
+}
+
+[data-surface='site-form'] [data-slot='dropdown-item'] {
+  min-height: 40px;
+  padding: 8px;
+  border-radius: 12px;
+  background-image: none;
+  color: var(--color-site-bg-light);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+  transition: background-color var(--duration-fast, 150ms) ease;
+}
+
+[data-surface='site-form'] [data-slot='dropdown-item']:hover,
+[data-surface='site-form'] [data-slot='dropdown-item'][data-highlighted] {
+  background-color: rgb(222 208 255 / 0.1);
+}
+
+[data-surface='site-form'] [data-slot='dropdown-item'][aria-selected='true'] {
+  background-color: var(--color-site-brand);
+}
+
+[data-surface='site-form'] [data-slot='dropdown-item'] [data-check] {
+  display: none;
+}

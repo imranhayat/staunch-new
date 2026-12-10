@@ -1,0 +1,37 @@
+export interface CaseStudyLogo {
+  alt: string;
+  className?: string;
+  height: number;
+  src: string;
+  width: number;
+}
+
+export interface CaseStudy {
+  art?: 'ribbons';
+  bgClassName?: string;
+  bgHeight: number;
+  bgSrc: string;
+  bgWidth: number;
+  description: string;
+  href: string;
+  id: string;
+  industry: string;
+  /** Full CSS gradient for the diagonal colour wash; replaces `overlayClassName` when set. */
+  overlayGradient?: string;
+  overlayClassName?: string;
+  surfaceClassName?: string;
+  logo: CaseStudyLogo;
+  subtitle: string;
+  tagAccentClassName: string;
+  tagClassName: string;
+  tags: readonly string[];
+  title: string;
+  tone: 'dark' | 'light';
+}
+
+export interface IndustryHeaderContent {
+  descriptionClassName?: string;
+  glowClassName: string;
+  id: string;
+  title: string;
+}

@@ -1,0 +1,88 @@
+/* Tokens for the industry sections. Scoped use only; see site-theme.css for the shared set. */
+@theme static {
+  --color-site-surface-dark: #0c0c0c;
+  --color-site-glow-health: #768f55;
+  --color-site-glow-prop: #2473b9;
+  --color-site-glow-edu: #d45e0b;
+
+  --color-site-tag-bliv: #9fabf3;
+  --color-site-tag-sonarrx: #3f5b5b;
+  --color-site-tag-sonarrx-accent: #5e37d4;
+  --color-site-tag-saferhealth: #5b5964;
+  --color-site-tag-saferhealth-accent: #6435d5;
+  --color-site-tag-instashowing: #9c9284;
+  --color-site-tag-instashowing-accent: #7443dd;
+  --color-site-tag-homebldr: #ca996a;
+  --color-site-tag-homebldr-accent: #8d51e1;
+  --color-site-tag-stellargre: #333b60;
+  --color-site-tag-stellargre-accent: #5a2ed4;
+  --color-site-tag-scholarden: #dfd8fd;
+  --color-site-tag-scholarden-accent: #8a63f0;
+
+  --color-site-case-bliv: #647ae8;
+  --color-site-case-sonarrx: #194d46;
+  --color-site-case-saferhealth: #474556;
+  --color-site-case-instashowing: #908270;
+  --color-site-case-homebldr: #ff9b35;
+  --color-site-case-scholarden: #d8cffd;
+  --color-site-surface-stellar: #010a39;
+  --color-site-ribbon-start: #ef6a2c;
+  --color-site-ribbon-mid: #f58a2a;
+  --color-site-ribbon-end: #f9a23b;
+  --color-site-ribbon-back-start: #8a3a3f;
+  --color-site-ribbon-back-end: #4a1d3a;
+
+  --color-site-frame-fill: #e6e6e6;
+  --color-site-frame-fill-warm: #eae4e4;
+  --color-site-frame-fill-showings: #f9f7f8;
+  --color-site-node-fill: rgb(10 12 32 / 0.55);
+  --color-site-node-stroke: rgb(255 255 255 / 0.28);
+
+  --radius-site-frame: 40px;
+  --radius-site-card: 24px;
+  --radius-site-tag: 6px;
+
+  --blur-site-hover: 32px;
+  --blur-site-hover-lg: 35px;
+  --color-site-hover-scrim: rgb(0 0 0 / 0.3);
+  --color-site-hover-scrim-lg: rgb(0 0 0 / 0.32);
+  --color-site-photo-tint: rgb(0 0 0 / 0.2);
+  --color-site-scrim-bliv: rgb(16 13 42 / 0.6);
+  --color-site-play-cool: rgb(55 101 251 / 0.15);
+  --color-site-play-brand: rgb(113 55 251 / 0.15);
+  --color-site-play-warm: rgb(122 37 18 / 0.15);
+  --color-site-play-stroke: rgb(255 255 255 / 0.6);
+  --text-shadow-site-quote: 0 4px 52px rgb(0 0 0 / 0.25);
+
+  --color-site-wash-bliv: rgb(123 141 237);
+  --color-site-wash-sonarrx: rgb(18 56 56);
+  --color-site-wash-saferhealth: rgb(54 52 66 / 0.9);
+  --color-site-rim: rgb(106 106 106);
+  --color-site-rim-hover: rgb(150 150 150);
+  --color-site-rim-fill: rgb(255 255 255 / 0.2);
+  --color-site-card-dark: rgb(29 29 31);
+  --color-site-card-navy: rgb(13 19 30);
+  --blur-site-card: 25px;
+  --radius-site-rim: 28px;
+  --color-site-pill-fill: rgb(0 0 0 / 0.2);
+  --color-site-tile-fill: rgb(255 255 255 / 0.1);
+  --color-site-tile-stroke: rgb(255 255 255 / 0.3);
+  --color-site-node-core: rgb(234 204 223 / 0.04);
+  --shadow-site-pill: 0 24px 32px rgb(0 0 0 / 0.24);
+  --shadow-site-pill-lg: 0 8px 56px 6px rgb(0 0 0 / 0.4);
+  --shadow-site-tile: 0 12px 16px rgb(0 0 0 / 0.08);
+  --inset-shadow-site-glass:
+    inset 0 1px 0 rgb(255 255 255 / 0.35), inset 0 0 0 1px rgb(255 255 255 / 0.1);
+}
+
+/* Soft radial wash that fades from the top centre of an industry section into the page surface. */
+@utility bg-site-glow {
+  background-image: radial-gradient(
+    ellipse var(--site-glow-rx, 720px) var(--site-glow-ry, 760px) at 50% var(--site-glow-y, 0px),
+    color-mix(in srgb, var(--site-glow) 100%, transparent) 0%,
+    color-mix(in srgb, var(--site-glow) 91%, transparent) 25%,
+    color-mix(in srgb, var(--site-glow) 61%, transparent) 50%,
+    color-mix(in srgb, var(--site-glow) 27%, transparent) 75%,
+    transparent 100%
+  );
+}

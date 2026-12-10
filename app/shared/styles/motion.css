@@ -1,0 +1,372 @@
+/*
+ * Motion system. Hand-written (the generated ds-motion.css is never edited by hand).
+ * Source: the design file's flows.css / revamp.css entrance animations, written once here.
+ * Spec: specs/007-motion-system. Rules: .claude/rules/motion.md.
+ *
+ * Rules of this file:
+ *  - Every entrance lives inside `@media (prefers-reduced-motion: no-preference)`, so users who reduce motion
+ *    never get a hidden start state (the global reduce rule in app.css only shrinks durations to 1ms).
+ *  - Entrances use `animation-fill-mode: backwards`, not `both`: the element returns to its own styles when done,
+ *    so no leftover transform creates a stacking context for fixed descendants (dialogs, menus).
+ *  - Pages never use these classes. Layouts and shared primitives apply them once (see shared/ui/motion).
+ */
+
+/* Pending DS: not in the SaaS Temp Design System yet (see Open-decisions 80, "Shell motion").
+   Delete this block and use the generated tokens once the DS adds them. */
+:root {
+  --ease-emphasized: cubic-bezier(0.22, 1, 0.36, 1);
+  /* flUp, flSlide, flFrame in the prototype. */
+  --ease-enter: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-pop: cubic-bezier(0.34, 1.6, 0.5, 1);
+  --duration-enter: 500ms;
+  /* flSlide is 550ms; rise stays 500ms and the frame scale stays 700ms. */
+  --duration-slide: 550ms;
+  --duration-enter-slow: 700ms;
+  --stagger-step: 70ms;
+}
+
+@property --mo-n {
+  syntax: '<integer>';
+  inherits: true;
+  initial-value: 0;
+}
+
+/* ---- Keyframes (design file name in brackets) ---- */
+
+@keyframes mo-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* [flUp, bpTextUp] */
+@keyframes mo-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+/* [flSlide, mdDetail] */
+@keyframes mo-slide-x {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+}
+
+/* [flPop, egPop, ov-pop] */
+@keyframes mo-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+
+/* [flFrame] */
+@keyframes mo-scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.985);
+  }
+}
+
+/* [saPop] dialog content */
+@keyframes mo-dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+}
+
+@keyframes mo-dialog-out {
+  to {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+}
+
+@keyframes mo-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+/* [flBar, ov-grow, pb-grow] */
+@keyframes mo-grow-x {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+/* [flOkDraw, ov-arc, svCg, bpDraw]: the path is normalised with pathLength=1 */
+@keyframes mo-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+/* [flOkPop] check badge */
+@keyframes mo-check-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.3) rotate(-20deg);
+  }
+}
+
+/* [flOkRing, hpPulse] */
+@keyframes mo-ring {
+  from {
+    opacity: 0.9;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.9);
+  }
+}
+
+/* [ov-ping, svCp] */
+@keyframes mo-ping {
+  from {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(2.4);
+  }
+}
+
+/* [skShine] */
+@keyframes mo-shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
+/* [ov-count] number counts up. --mo-to is the target; the base value is the target too. */
+@keyframes mo-count {
+  from {
+    --mo-n: 0;
+  }
+  to {
+    --mo-n: var(--mo-to);
+  }
+}
+
+/* ---- Entrance utilities. Optional per-element delay through --mo-delay. ---- */
+
+@utility enter-fade {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: mo-fade var(--duration-enter) var(--ease-emphasized) var(--mo-delay, 0ms) backwards;
+  }
+}
+
+@utility enter-rise {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: mo-rise var(--duration-enter) var(--ease-enter) var(--mo-delay, 0ms) backwards;
+  }
+}
+
+@utility enter-slide {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: mo-slide-x var(--duration-slide) var(--ease-enter) var(--mo-delay, 0ms) backwards;
+  }
+}
+
+@utility enter-pop {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: mo-pop var(--duration-enter) var(--ease-pop) var(--mo-delay, 0ms) backwards;
+  }
+}
+
+@utility enter-scale {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: mo-scale-in var(--duration-enter-slow) var(--ease-enter) var(--mo-delay, 0ms)
+      backwards;
+  }
+}
+
+/* ---- Attribute hooks, for shared layout components that want CSS-level targeting. ---- */
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-motion='rise'] {
+    animation: mo-rise var(--duration-enter) var(--ease-enter) var(--mo-delay, 0ms) backwards;
+  }
+
+  [data-motion='pop'] {
+    animation: mo-pop var(--duration-enter) var(--ease-pop) var(--mo-delay, 0ms) backwards;
+  }
+
+  /* Stagger: direct children rise one after another. Capped at 8 so a list never waits longer than ~0.6s. */
+  [data-stagger] > * {
+    animation: mo-rise var(--duration-enter) var(--ease-enter)
+      calc(var(--mo-delay, 0ms) + var(--i, 0) * var(--stagger-step)) backwards;
+  }
+
+  [data-stagger] > :nth-child(1) {
+    --i: 0;
+  }
+  [data-stagger] > :nth-child(2) {
+    --i: 1;
+  }
+  [data-stagger] > :nth-child(3) {
+    --i: 2;
+  }
+  [data-stagger] > :nth-child(4) {
+    --i: 3;
+  }
+  [data-stagger] > :nth-child(5) {
+    --i: 4;
+  }
+  [data-stagger] > :nth-child(6) {
+    --i: 5;
+  }
+  [data-stagger] > :nth-child(7) {
+    --i: 6;
+  }
+  [data-stagger] > :nth-child(n + 8) {
+    --i: 7;
+  }
+
+  /* Auth and onboarding screens: the header block, then each form row, rise in sequence. This is the single
+     place that styles the stagger for every auth page, so the pages carry no animation code. */
+  [data-page-enter='auth'] form > * {
+    animation: mo-rise var(--duration-enter) var(--ease-enter)
+      calc(150ms + var(--i, 0) * var(--stagger-step)) backwards;
+  }
+  [data-page-enter='auth'] form > :nth-child(1) {
+    --i: 0;
+  }
+  [data-page-enter='auth'] form > :nth-child(2) {
+    --i: 1;
+  }
+  [data-page-enter='auth'] form > :nth-child(3) {
+    --i: 2;
+  }
+  [data-page-enter='auth'] form > :nth-child(4) {
+    --i: 3;
+  }
+  [data-page-enter='auth'] form > :nth-child(5) {
+    --i: 4;
+  }
+  [data-page-enter='auth'] form > :nth-child(6) {
+    --i: 5;
+  }
+  [data-page-enter='auth'] form > :nth-child(n + 7) {
+    --i: 6;
+  }
+  [data-page-enter='auth'] [data-motion='rise'] {
+    --mo-delay: 100ms;
+  }
+}
+
+/* ---- Overlays ---- */
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-slot='dialog-portal'][data-state='open'] {
+    animation: mo-fade var(--duration-slow) ease-out backwards;
+  }
+  [data-slot='dialog-portal'][data-state='closed'] {
+    animation: mo-fade-out var(--duration-base) ease-in forwards;
+  }
+  [data-slot='dialog-content'][data-state='open'] {
+    animation: mo-dialog-in 260ms var(--ease-emphasized) backwards;
+  }
+  [data-slot='dialog-content'][data-state='closed'] {
+    animation: mo-dialog-out var(--duration-base) ease-in forwards;
+  }
+
+  /* Bottom sheet and every dialog on small screens slide up like the DS sheet. */
+  [data-slot='dialog-content'][data-variant='bottom-sheet'][data-state='open'] {
+    animation: _sheetUp var(--duration-slow) var(--ease-emphasized) backwards;
+  }
+  [data-slot='dialog-content'][data-variant='bottom-sheet'][data-state='closed'] {
+    animation: _sheetDown var(--duration-base) ease-in forwards;
+  }
+  @media (max-width: 639.98px) {
+    [data-slot='dialog-content'][data-state='open'] {
+      animation: _sheetUp var(--duration-slow) var(--ease-emphasized) backwards;
+    }
+    [data-slot='dialog-content'][data-state='closed'] {
+      animation: _sheetDown var(--duration-base) ease-in forwards;
+    }
+  }
+}
+
+/* ---- Data visuals ---- */
+
+.mo-grow-x {
+  transform-origin: left;
+}
+
+.mo-count {
+  --mo-n: var(--mo-to, 0);
+  counter-reset: mo-count var(--mo-n);
+}
+
+.mo-count::after {
+  content: counter(mo-count);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mo-grow-x {
+    animation: mo-grow-x 1s var(--ease-emphasized) var(--mo-delay, 0ms) backwards;
+  }
+
+  .mo-draw {
+    animation: mo-draw 900ms var(--ease-emphasized) var(--mo-delay, 0ms) backwards;
+  }
+
+  .mo-count {
+    animation: mo-count 1100ms var(--ease-emphasized) var(--mo-delay, 250ms) backwards;
+  }
+
+  .mo-check-pop {
+    animation: mo-check-pop var(--duration-enter-slow) cubic-bezier(0.34, 1.7, 0.5, 1) 200ms
+      backwards;
+  }
+
+  .mo-ring {
+    animation: mo-ring 1200ms var(--ease-emphasized) 700ms backwards;
+  }
+
+  .mo-ping {
+    animation: mo-ping 2400ms ease-out infinite;
+  }
+}
+
+.mo-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+
+/* Skeleton shimmer, in place of the DS pulse. Selected through the primitive's data-slot. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-slot='skeleton'][data-shimmer] {
+    animation: mo-shimmer 1.6s ease-in-out infinite;
+    background-image: linear-gradient(
+      90deg,
+      var(--bg-muted) 0%,
+      color-mix(in srgb, var(--bg-muted) 40%, var(--bg-surface)) 50%,
+      var(--bg-muted) 100%
+    );
+    background-size: 200% 100%;
+  }
+}
+
+/* ---- Empty states: the key object floats slowly (DS rule: only the key object moves), the block rises in. ---- */
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-slot='empty-state'] {
+    animation: mo-rise var(--duration-enter) var(--ease-enter) backwards;
+  }
+
+  [data-slot='empty-state-icon'] {
+    animation: _emptyFloat 7s ease-in-out infinite;
+  }
+}

@@ -1,0 +1,55 @@
+import { SITE_NAV_LINKS } from '@/shared/site';
+
+export const FOOTER_COPY = {
+  address: ['5900 Balcones Drive,', 'Suite 100, Austin, TX 78731, USA'],
+  addressLabel: 'Address',
+  followLabel: 'Follow us',
+  linksLabel: 'Links',
+  titleAccent: '[Healthtech]',
+  titleLead: 'Building the Next',
+  titleTail: 'Product?',
+} as const;
+
+export const FOOTER_LINKS = [
+  { href: '#featured', label: 'Portfolio' },
+  ...SITE_NAV_LINKS.filter((link) => link.href !== '#featured').map((link) => ({
+    href: link.href,
+    label: link.label.replace(/tech$/i, ' Tech'),
+  })),
+] as const;
+
+export const SOCIAL_LINKS = [
+  { href: 'https://www.facebook.com/', label: 'Facebook', name: 'facebook' },
+  { href: 'https://www.instagram.com/', label: 'Instagram', name: 'instagram' },
+  { href: 'https://www.youtube.com/', label: 'YouTube', name: 'youtube' },
+  { href: 'https://www.linkedin.com/', label: 'LinkedIn', name: 'linkedin' },
+] as const;
+
+export const FORM_COPY = {
+  action: 'Book Discovery Call',
+  detailsPlaceholder: 'Briefly describe your project goals, workflows, or compliance needs here...',
+  followUp: "We'll reach out within 24 hours to schedule your call.",
+  intro: "No pitch decks, no pressure. Tell us where you are and we'll share how we can help.",
+  success: {
+    action: 'Send another message',
+    description: "We'll reach out within 24 hours to schedule your call.",
+    title: 'Thanks, we got your message.',
+  },
+  terms: 'By submitting, you agree to our terms of service.',
+} as const;
+
+export const PLATFORM_OPTIONS = [
+  { label: 'Telehealth / GLP-1', value: 'telehealth' },
+  { label: 'HRT / TRT / Peptides', value: 'hrt' },
+  { label: 'CCM / RPM / Care Mgmt', value: 'care-management' },
+  { label: 'EHR Interoperability (FHIR/HL7)', value: 'ehr-interoperability' },
+  { label: 'Healthcare Marketplace', value: 'marketplace' },
+  { label: 'Custom Architecture', value: 'custom' },
+] as const;
+
+export const TIMELINE_OPTIONS = [
+  { label: 'ASAP (< 60 Days MVP)', value: 'asap' },
+  { label: '2 to 3 months', value: 'two-three-months' },
+  { label: '3 to 6 months', value: 'three-six-months' },
+  { label: 'Just exploring', value: 'exploring' },
+] as const;

@@ -1,0 +1,21 @@
+.DS_Store
+.env
+/node_modules/
+
+# React Router
+/.react-router/
+/build/
+.playwright-mcp/
+/playwright-report/
+/test-results/
+.env.e2e
+/e2e/.auth/
+
+# AI agent tooling
+/.claude/
+/.cursor/
+/.agents/
+/.cursorignore
+/CLAUDE.md
+/AGENTS.md
+/skills-lock.json

@@ -1,0 +1,43 @@
+import { cn } from '@/shared/lib/utils';
+
+import type { Testimonial, TestimonialTone } from '../../closing-types';
+import { TestimonialVideo } from './TestimonialVideo';
+
+const toneClass: Record<TestimonialTone, string> = {
+  cream: 'bg-site-card-cream',
+  lilac: 'bg-site-card-lilac',
+  teal: 'bg-site-card-teal',
+};
+
+export function TestimonialCard({ item }: { item: Testimonial }) {
+  if (item.kind === 'video') {
+    return <TestimonialVideo item={item} />;
+  }
+
+  return (
+    <figure
+      className={cn(
+        'flex h-[400px] flex-col rounded-2xl p-6 text-site-text-dark transition-shadow duration-base ease-standard hover:shadow-site-card motion-reduce:transition-none',
+        toneClass[item.tone],
+      )}
+    >
+      <img
+        alt=""
+        className="size-10 rounded-full object-cover"
+        height={40}
+        loading="lazy"
+        src={item.avatar}
+        width={40}
+      />
+      <blockquote className="mt-6 flex flex-col text-site-body font-medium tracking-[-0.25px]">
+        {item.quote.map((line) => (
+          <p key={line}>{line}</p>
+        ))}
+      </blockquote>
+      <figcaption className="mt-auto flex flex-col gap-1">
+        <p className="text-sm leading-5 font-medium tracking-[-0.25px]">{item.name}</p>
+        <p className="text-xs leading-4 tracking-[-0.25px]">{item.role}</p>
+      </figcaption>
+    </figure>
+  );
+}

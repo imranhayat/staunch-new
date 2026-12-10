@@ -1,0 +1,129 @@
+/*
+ * Staunch marketing site tokens. Scoped to `[data-site='staunch']` so the generated DS files and the
+ * dashboard keep their look. Fonts here are open-source (OFL) and self-hosted from /public/fonts.
+ */
+@font-face {
+  font-family: 'Inter Tight';
+  src: url('/fonts/inter-tight-latin-wght-normal.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'DM Mono';
+  src: url('/fonts/dm-mono-latin-500-normal.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Archivo';
+  src: url('/fonts/archivo-latin-500-normal.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Archivo Narrow';
+  src: url('/fonts/archivo-narrow-latin-700-normal.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Manrope';
+  src: url('/fonts/manrope-latin-wght-normal.woff2') format('woff2');
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme static {
+  --font-site-heading: 'Inter Tight', var(--font-sans);
+  --font-site-mono: 'DM Mono', var(--font-mono);
+  --font-site-stat: 'Archivo', var(--font-sans);
+  --font-site-stat-narrow: 'Archivo Narrow', var(--font-sans);
+  --font-site-cta: 'Manrope', var(--font-sans);
+
+  --color-site-brand: #7137fb;
+  --color-site-brand-pressed: color-mix(in srgb, var(--color-site-brand) 82%, black);
+  --color-site-brand-light: #f5f0ff;
+  --color-site-brand-lighter: #b78eff;
+  --color-site-text-dark: #040404;
+  --color-site-text-medium: #5d5862;
+  --color-site-text-light: #cccbcf;
+  --color-site-bg-dark: #000000;
+  --color-site-bg-light: #ffffff;
+  --color-site-hero-tint: #170035;
+  --color-site-accent-gold: #ffe09f;
+  --color-site-accent-green: #abfe74;
+  --color-site-accent-teal: #74fee0;
+  --color-site-glass-4: rgb(255 255 255 / 0.04);
+  --color-site-glass-10: rgb(255 255 255 / 0.1);
+  --color-site-glass-14: rgb(255 255 255 / 0.14);
+  --color-site-glass-20: rgb(255 255 255 / 0.2);
+  --color-site-glass-stroke: rgb(255 255 255 / 0.1);
+  --color-site-button-stroke: #4a4a4a;
+  --color-site-overlay-hover: rgb(255 255 255 / 0.08);
+  --color-site-overlay-pressed: rgb(0 0 0 / 0.16);
+  --color-site-overlay-brand-hover: color-mix(in srgb, var(--color-site-brand) 8%, transparent);
+  --color-site-overlay-brand-pressed: color-mix(in srgb, var(--color-site-brand) 16%, transparent);
+
+  --blur-site-sm: 14px;
+  --blur-site-md: 20px;
+  --blur-site-lg: 40px;
+  --blur-site-xl: 200px;
+
+  --shadow-site-primary-hover: 0 8px 24px
+    color-mix(in srgb, var(--color-site-brand) 40%, transparent);
+
+  --spacing-site-control-lg: 52px;
+  --container-site: 1246px;
+  --container-site-nav: 1400px;
+
+  --text-site-hero: 68px;
+  --text-site-hero--line-height: 80px;
+  --text-site-hero--letter-spacing: -2px;
+  --text-site-hero-sm: 40px;
+  --text-site-hero-sm--line-height: 48px;
+  --text-site-hero-sm--letter-spacing: -1px;
+  --text-site-display: 56px;
+  --text-site-display--line-height: 60px;
+  --text-site-display-sm: 48px;
+  --text-site-display-sm--line-height: 56px;
+  --text-site-heading-lg: 36px;
+  --text-site-heading-lg--line-height: 44px;
+  --text-site-heading-md: 24px;
+  --text-site-heading-md--line-height: 30px;
+  --text-site-heading-sm: 20px;
+  --text-site-heading-sm--line-height: 26px;
+  --text-site-body-lg: 18px;
+  --text-site-body-lg--line-height: 26px;
+  --text-site-body: 16px;
+  --text-site-body--line-height: 24px;
+  --text-site-lead: 20px;
+  --text-site-lead--line-height: 28px;
+  --text-site-lead--letter-spacing: -0.25px;
+  --text-site-label: 16px;
+  --text-site-label--line-height: 24px;
+  --text-site-label--letter-spacing: -0.25px;
+  --text-site-label-sm: 14px;
+  --text-site-label-sm--line-height: 20px;
+  --text-site-label-sm--letter-spacing: -0.25px;
+  --text-site-stat: 24px;
+  --text-site-stat--line-height: 32px;
+}
+
+[data-site='staunch'] {
+  --bg-primary: var(--color-site-brand);
+  --bg-primary-pressed: var(--color-site-brand-pressed);
+  --bg-primary-subtle: var(--color-site-brand-light);
+  --fg-primary: var(--color-site-brand);
+  --border-focus: var(--color-site-brand);
+  --ring-focus: color-mix(in srgb, var(--color-site-brand) 30%, transparent);
+  --font-heading: var(--font-site-heading);
+}

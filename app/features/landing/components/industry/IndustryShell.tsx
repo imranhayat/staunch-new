@@ -1,0 +1,88 @@
+import type { ReactNode } from 'react';
+
+import { cn } from '@/shared/lib/utils';
+import { Button } from '@/shared/ui/button';
+
+import { INDUSTRY_CTAS } from '../../industry-content';
+
+interface IndustryShellProps {
+  art: ReactNode;
+  artClassName: string;
+  cards: ReactNode;
+  cases: ReactNode;
+  casesClassName?: string;
+  description: ReactNode;
+  descriptionClassName?: string;
+  glowClassName: string;
+  id: string;
+  title: string;
+}
+
+const ctaSizeClass = 'text-site-label [--_h:48px] [--_px:24px]';
+
+export function IndustryShell({
+  art,
+  artClassName,
+  cards,
+  cases,
+  casesClassName,
+  description,
+  descriptionClassName,
+  glowClassName,
+  id,
+  title,
+}: IndustryShellProps) {
+  return (
+    <section
+      aria-labelledby={`${id}-title`}
+      className="relative isolate overflow-hidden bg-site-surface-dark pb-16 text-fg-inverse md:pb-[100px]"
+      id={id}
+    >
+      <div
+        aria-hidden
+        className={cn('absolute inset-x-0 top-0 -z-10 h-[700px] bg-site-glow', glowClassName)}
+      />
+      <div className="px-4 pt-16 text-center md:pt-[100px]">
+        <h2
+          className="font-site-heading text-site-display-sm font-medium tracking-[-1px] md:text-site-display md:leading-16"
+          id={`${id}-title`}
+        >
+          {title}
+        </h2>
+        <p
+          className={cn(
+            'mx-auto mt-6 max-w-[1140px] text-site-body-lg md:text-site-lead',
+            descriptionClassName,
+          )}
+        >
+          {description}
+        </p>
+        <div className="mt-10 flex flex-wrap justify-center gap-4">
+          <Button asChild className={ctaSizeClass} size="md" variant="site-white">
+            <a href={INDUSTRY_CTAS.book.href}>{INDUSTRY_CTAS.book.label}</a>
+          </Button>
+          <Button
+            asChild
+            className={cn(ctaSizeClass, 'border-transparent [--_bg:var(--color-site-glass-20)]')}
+            size="md"
+            variant="site-glass"
+          >
+            <a href={INDUSTRY_CTAS.learn.href}>{INDUSTRY_CTAS.learn.label}</a>
+          </Button>
+        </div>
+      </div>
+      <div aria-hidden className={cn('relative mx-auto w-full max-w-[1440px]', artClassName)}>
+        {art}
+      </div>
+      <div className="relative z-10 mx-auto w-full max-w-[1193px] px-4">{cards}</div>
+      <div
+        className={cn(
+          'relative z-10 mx-auto mt-16 flex w-full max-w-[1350px] flex-col gap-10 px-4',
+          casesClassName ?? 'md:mt-[212px]',
+        )}
+      >
+        {cases}
+      </div>
+    </section>
+  );
+}
