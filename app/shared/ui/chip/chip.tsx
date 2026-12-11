@@ -32,7 +32,7 @@ function chipButton(element: Element | null) {
 }
 
 /**
- * SaaS Temp chip: a filter toggle (`aria-pressed`), a form choice (`variant="choice"`) or, with
+ * Staunch chip: a filter toggle (`aria-pressed`), a form choice (`variant="choice"`) or, with
  * `onRemove`, a removable value. `size` sm is 28px and md 32px.
  */
 export function Chip({

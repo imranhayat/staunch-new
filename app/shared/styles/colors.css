@@ -1,5 +1,5 @@
 /*
- * Legacy aliases only. The design tokens live in ds-tokens.css (generated from the SaaS Temp
+ * Legacy aliases only. The design tokens live in ds-tokens.css (generated from the Staunch
  * Design System) and are exposed to Tailwind by ds-theme.css. Everything here points at a DS token so
  * code that has not been ported yet keeps rendering in the new palette. Do not use these names in new
  * code and delete one as soon as nothing references it (grep the name first).

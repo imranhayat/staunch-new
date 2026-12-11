@@ -40,7 +40,7 @@ export function TypographySection() {
     <ComponentSection
       id="typography"
       title="Typography"
-      description="SaaS Temp type styles. Pick one per job and never override size or weight. Display is 32/40 and shrinks to 28/36 under 640px."
+      description="Staunch type styles. Pick one per job and never override size or weight. Display is 32/40 and shrinks to 28/36 under 640px."
     >
       <Example
         title="Type styles"

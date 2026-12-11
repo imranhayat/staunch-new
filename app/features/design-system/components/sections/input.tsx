@@ -116,7 +116,7 @@ export function InputSection() {
             aria-label="Subdomain"
             defaultValue="northside"
             size="md"
-            suffixText=".saastemp.com"
+            suffixText=".staunch.com"
           />
         </Stage>
       </Example>

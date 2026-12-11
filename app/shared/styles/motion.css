@@ -11,7 +11,7 @@
  *  - Pages never use these classes. Layouts and shared primitives apply them once (see shared/ui/motion).
  */
 
-/* Pending DS: not in the SaaS Temp Design System yet (see Open-decisions 80, "Shell motion").
+/* Pending DS: not in the Staunch Design System yet (see Open-decisions 80, "Shell motion").
    Delete this block and use the generated tokens once the DS adds them. */
 :root {
   --ease-emphasized: cubic-bezier(0.22, 1, 0.36, 1);

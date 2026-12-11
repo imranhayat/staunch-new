@@ -178,7 +178,7 @@ export function PopoverSection() {
               <SearchField defaultValue="Bayou Wellness" />
               <EmptyState
                 size="md"
-                subheading="They are not in your providers or the directories. Invite them to SaaS Temp."
+                subheading="They are not in your providers or the directories. Invite them to Staunch."
                 title="No provider named “Bayou Wellness”"
               >
                 <Button onClick={() => context.onOpenChange(false)} size="sm">

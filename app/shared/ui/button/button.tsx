@@ -21,7 +21,7 @@ type ChildProps = {
 };
 
 /**
- * SaaS Temp button. `leftIcon`, `rightIcon` and icon-only content always render, whatever the variant:
+ * Staunch button. `leftIcon`, `rightIcon` and icon-only content always render, whatever the variant:
  * the Design System's "primary icon only in a page header" is a usage rule, not enforced here.
  * Defaults stay `variant="default"` and `size="xl"` (56px) for existing callers.
  */

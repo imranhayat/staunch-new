@@ -291,11 +291,11 @@ function StaticSidebar({ collapsed }: { collapsed?: boolean }) {
       <div
         className={`flex items-center gap-[8px] p-[8px] ${collapsed ? 'justify-center px-0' : ''}`}
       >
-        <Avatar alt="SaaS Temp" size="40" src="/images/avatar/female.png" />
+        <Avatar alt="Staunch" size="40" src="/images/avatar/female.png" />
         {collapsed ? null : (
           <div className="min-w-0">
             <Typography as="p" className="truncate" fontWeight="semibold" variant="body2">
-              SaaS Temp
+              Staunch
             </Typography>
             <Typography as="p" className="truncate text-fg-secondary" variant="caption">
               Super Admin

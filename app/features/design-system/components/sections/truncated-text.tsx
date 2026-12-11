@@ -2,8 +2,8 @@ import { DsCase } from '@/features/design-system/components/DsCase';
 import { ComponentSection, Example } from '@/features/design-system/components/Showcase';
 import { TruncatedText } from '@/shared/ui/truncated-text';
 
-const SHORT = 'aarav.mehta@saastemp.example';
-const LONG = 'aarav.mehta.with.a.very.long.address@regional-medical-group.saastemp.example';
+const SHORT = 'aarav.mehta@staunch.example';
+const LONG = 'aarav.mehta.with.a.very.long.address@regional-medical-group.staunch.example';
 
 export function TruncatedTextSection() {
   return (

@@ -14,7 +14,7 @@ export function HoverCardSection() {
       <Example title="Basic">
         <HoverCard>
           <HoverCardTrigger asChild>
-            <Button variant="link">@saastemp</Button>
+            <Button variant="link">@staunch</Button>
           </HoverCardTrigger>
           <HoverCardContent className="flex gap-[12px]">
             <Avatar size="40">SH</Avatar>
