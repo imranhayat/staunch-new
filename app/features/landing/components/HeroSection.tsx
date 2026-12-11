@@ -10,7 +10,7 @@ export function HeroSection() {
   return (
     <section
       aria-labelledby="hero-title"
-      className="relative isolate flex min-h-[914px] items-center overflow-hidden px-6 py-32 min-[1296px]:px-0 lg:py-0"
+      className="relative isolate flex min-h-screen items-center overflow-hidden px-6 py-32 min-[1296px]:px-0 lg:py-0"
       id="top"
     >
       <HeroBackground media={HERO_MEDIA} />

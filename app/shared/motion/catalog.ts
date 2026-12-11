@@ -123,6 +123,13 @@ export const MOTION_CATALOG = {
       'Decorative layer that grows and fades in when scrolled into view (glow, colour wash).',
     title: 'Grow in',
   },
+  'count-up': {
+    exports: ['CountUp'],
+    group: 'reveal',
+    summary:
+      'Number that counts up from 0 to its value when it scrolls into view, optionally repeating every N seconds; final value without motion.',
+    title: 'Count up',
+  },
   lightbox: {
     exports: ['Lightbox'],
     group: 'reveal',

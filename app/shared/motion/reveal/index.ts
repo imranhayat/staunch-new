@@ -2,6 +2,8 @@ export type { AppearPreset, AppearProps, AppearTag, AppearTrigger } from './appe
 export { Appear } from './appear';
 export type { BurgerMorphProps } from './burger-morph';
 export { BurgerMorph } from './burger-morph';
+export type { CountUpProps } from './count-up';
+export { CountUp } from './count-up';
 export type { EntranceKind, EntranceProps } from './entrance';
 export { Entrance } from './entrance';
 export type { GrowInProps, GrowInState } from './grow-in';

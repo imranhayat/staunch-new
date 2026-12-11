@@ -32,17 +32,18 @@ Rules every item follows:
 
 ## Reveal and disclosure
 
-| Name              | Exports                           | What it does                                                                                                         |
-| ----------------- | --------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
-| `appear`          | `Appear`                          | Entrance wrapper with presets 'fade', 'slide-left', 'slide-right', 'lift', 'rise', 'scale' on mount or in view.      |
-| `height-collapse` | `HeightCollapse`, `PlusMinusIcon` | Animated height 0 to auto panel for accordions and disclosures, plus a plus/minus icon.                              |
-| `burger-morph`    | `BurgerMorph`                     | Three-bar hamburger that morphs into an X.                                                                           |
-| `menu-drop`       | `MenuDrop`                        | Mobile menu panel that drops in with staggered items, scrim, Escape, scroll lock and focus handling.                 |
-| `entrance`        | `Entrance`                        | First-paint hero entrances: 'rise', 'drop', 'fade' (opacity only) and 'settle' (zoom-out fade for background media). |
-| `blur-sweep`      | `BlurSweep`                       | Blur layer that wipes down over a card on hover or focus, with a soft mask edge.                                     |
-| `hover-slide`     | `HoverSlide`                      | Content that slides in from above or below and fades in while its group is hovered or focused.                       |
-| `grow-in`         | `GrowIn`                          | Decorative layer that grows and fades in when scrolled into view (glow, colour wash).                                |
-| `lightbox`        | `Lightbox`                        | Full-screen media viewer in a portal: Escape, backdrop or close button closes; scroll lock, Tab trap, focus return.  |
+| Name              | Exports                           | What it does                                                                                                                           |
+| ----------------- | --------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| `appear`          | `Appear`                          | Entrance wrapper with presets 'fade', 'slide-left', 'slide-right', 'lift', 'rise', 'scale' on mount or in view.                        |
+| `height-collapse` | `HeightCollapse`, `PlusMinusIcon` | Animated height 0 to auto panel for accordions and disclosures, plus a plus/minus icon.                                                |
+| `burger-morph`    | `BurgerMorph`                     | Three-bar hamburger that morphs into an X.                                                                                             |
+| `menu-drop`       | `MenuDrop`                        | Mobile menu panel that drops in with staggered items, scrim, Escape, scroll lock and focus handling.                                   |
+| `entrance`        | `Entrance`                        | First-paint hero entrances: 'rise', 'drop', 'fade' (opacity only) and 'settle' (zoom-out fade for background media).                   |
+| `blur-sweep`      | `BlurSweep`                       | Blur layer that wipes down over a card on hover or focus, with a soft mask edge.                                                       |
+| `hover-slide`     | `HoverSlide`                      | Content that slides in from above or below and fades in while its group is hovered or focused.                                         |
+| `grow-in`         | `GrowIn`                          | Decorative layer that grows and fades in when scrolled into view (glow, colour wash).                                                  |
+| `count-up`        | `CountUp`                         | Number that counts up from 0 to its value when it scrolls into view, optionally repeating every N seconds; final value without motion. |
+| `lightbox`        | `Lightbox`                        | Full-screen media viewer in a portal: Escape, backdrop or close button closes; scroll lock, Tab trap, focus return.                    |
 
 ## Loops
 

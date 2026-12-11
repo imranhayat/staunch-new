@@ -6,6 +6,7 @@ import { EdtechSection } from './components/industry/EdtechSection';
 import { HealthtechSection } from './components/industry/HealthtechSection';
 import { ProptechSection } from './components/industry/ProptechSection';
 import { LogoWall } from './components/LogoWall';
+import { WhyStaunchSection } from './components/stats/WhyStaunchSection';
 import { TeamCarousel } from './components/team/TeamCarousel';
 import { TestimonialsSection } from './components/testimonials/TestimonialsSection';
 
@@ -14,6 +15,7 @@ export function LandingPage() {
     <>
       <HeroSection />
       <LogoWall />
+      <WhyStaunchSection />
       <FeaturedGrid />
       <HealthtechSection />
       <ProptechSection />

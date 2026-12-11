@@ -9,6 +9,7 @@ export class LandingPage extends BasePage {
   readonly menuButton = this.page.getByRole('button', { name: /menu/i });
   readonly menuDialog = this.page.getByRole('dialog');
   readonly desktopNav = this.page.getByRole('navigation', { name: 'Primary' });
+  readonly whyStaunch = this.page.getByRole('region', { name: /why staunch/i });
   readonly testimonials = this.page.getByRole('region', { name: 'Testimonials' });
   readonly nextTestimonialButton = this.page.getByRole('button', { name: 'Next testimonial' });
   readonly videoLightbox = this.page.getByRole('dialog', { name: /testimonial/i });
@@ -79,5 +80,12 @@ export class LandingPage extends BasePage {
   async closeVideoTestimonial() {
     await this.page.keyboard.press('Escape');
     await expect(this.videoLightbox).toBeHidden();
+  }
+
+  async expectWhyStaunchFigures(figures: string[]) {
+    await expect(this.whyStaunch).toBeVisible();
+    for (const figure of figures) {
+      await expect(this.whyStaunch.getByLabel(figure, { exact: true })).toBeAttached();
+    }
   }
 }

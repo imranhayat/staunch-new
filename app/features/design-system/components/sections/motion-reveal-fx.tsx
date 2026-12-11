@@ -4,6 +4,7 @@ import { useRef, useState } from 'react';
 import { Example } from '@/features/design-system/components/Showcase';
 import {
   BlurSweep,
+  CountUp,
   Entrance,
   type EntranceKind,
   GrowIn,
@@ -126,6 +127,25 @@ function GrowInDemo() {
   );
 }
 
+function CountUpDemo() {
+  const [run, setRun] = useState(0);
+
+  return (
+    <Example
+      description="Counts from 0 to its value whenever it scrolls into view, and again every repeatEvery seconds (last one here); shows the final value under reduced motion. Prefix and suffix wrap the number. Replay remounts it."
+      title="count-up"
+      contentClassName="flex-col items-start"
+    >
+      <ReplayButton onClick={() => setRun((value) => value + 1)} />
+      <div className="flex flex-wrap gap-10 font-mono text-5xl font-medium" key={run}>
+        <CountUp to={15} />
+        <CountUp prefix="$" suffix="M" to={50} />
+        <CountUp repeatEvery={7} suffix="K" to={100} />
+      </div>
+    </Example>
+  );
+}
+
 function LightboxDemo() {
   const [open, setOpen] = useState(false);
 
@@ -156,6 +176,7 @@ export function MotionRevealFx() {
       <BlurSweepDemo />
       <HoverSlideDemo />
       <GrowInDemo />
+      <CountUpDemo />
       <LightboxDemo />
     </div>
   );

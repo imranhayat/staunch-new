@@ -45,4 +45,9 @@ test.describe('home page', () => {
     await landingPage.openVideoTestimonial();
     await landingPage.closeVideoTestimonial();
   });
+
+  test('the Why Staunch section lists the four figures', async ({ landingPage }) => {
+    await landingPage.goto();
+    await landingPage.expectWhyStaunchFigures(['15+', '5+', '100K+', '$50M+']);
+  });
 });
