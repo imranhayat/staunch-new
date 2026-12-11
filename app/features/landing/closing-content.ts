@@ -42,7 +42,7 @@ export const TESTIMONIALS: readonly Testimonial[] = [
   {
     avatar: `${IMAGES}/avatar-amrita.webp`,
     kind: 'quote',
-    name: 'Amrita Gosh',
+    name: 'Amrita Ghosh',
     quote: [
       'Working with Staunch Studio has been an amazing experience. Beyond their technical knowledge and skills, they genuinely care about the product, demonstrate true ownership, and act as partners bringing the vision to life.',
     ],
