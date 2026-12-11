@@ -1,9 +1,6 @@
 export type FeaturedLogo = 'payoneer' | 'yahoo';
 
 export interface FeaturedHover {
-  /** Logo shown only while the card is hovered or focused. */
-  logo?: FeaturedLogo;
-  logoClassName?: string;
   play: 'brand' | 'cool' | 'warm';
   quote: string;
   size: 'lg' | 'sm';
@@ -39,6 +36,23 @@ export const FEATURED_FORBES: FeaturedItem = {
   width: 2240,
 };
 
+export const FEATURED_YAHOO: FeaturedItem = {
+  alt: 'A smiling woman wearing earbuds on a train',
+  height: 528,
+  hover: {
+    play: 'brand',
+    quote:
+      'Explore Staunch’s perspective on how adaptable platforms help GLP-1 providers respond to market shifts and support sustainable growth.',
+    size: 'sm',
+  },
+  id: 'yahoo',
+  logo: 'yahoo',
+  logoClassName: 'left-[18.42%] top-[42.05%] w-[63.16%]',
+  rest: 'tint',
+  src: '/images/landing/featured-yahoo-woman.webp',
+  width: 912,
+};
+
 export const FEATURED_PAYONEER: FeaturedItem = {
   alt: 'Payoneer',
   height: 411,
@@ -50,54 +64,10 @@ export const FEATURED_PAYONEER: FeaturedItem = {
   },
   id: 'payoneer',
   logo: 'payoneer',
-  logoClassName: 'left-[21.93%] top-[42.03%] w-[56.14%]',
+  logoClassName: 'left-[21.93%] top-[40.91%] w-[56.14%]',
   rest: 'tint',
   src: '/images/landing/featured-payoneer-person.webp',
   width: 735,
-};
-
-export const FEATURED_BLIV: FeaturedItem = {
-  alt: 'The Staunch team with the Bliv founders in front of the Bliv wall',
-  height: 749,
-  hover: {
-    logo: 'yahoo',
-    logoClassName: 'left-[18.42%] top-[43.05%] w-[63.16%]',
-    play: 'brand',
-    quote:
-      'Explore Staunch’s perspective on how adaptable platforms help GLP-1 providers respond to market shifts and support sustainable growth.',
-    size: 'sm',
-  },
-  id: 'bliv',
-  rest: 'scrim',
-  src: '/images/landing/featured-bliv-team.webp',
-  width: 1157,
-};
-
-const PAYONEER_HOVER = {
-  logo: 'payoneer',
-  logoClassName: 'left-[26.81%] top-[43.6%] w-[46.38%]',
-  play: 'warm',
-  quote:
-    'Our founder shares the journey behind Staunch and how Payoneer helped us grow across borders.',
-  size: 'sm',
-} satisfies FeaturedHover;
-
-export const FEATURED_STAGE: FeaturedItem = {
-  alt: 'A Staunch speaker on stage at a Payoneer event',
-  height: 798,
-  hover: PAYONEER_HOVER,
-  id: 'stage',
-  src: '/images/landing/featured-stage.webp',
-  width: 1200,
-};
-
-export const FEATURED_THEATER: FeaturedItem = {
-  alt: 'A full theatre watching a talk by the Staunch team',
-  height: 858,
-  hover: PAYONEER_HOVER,
-  id: 'theater',
-  src: '/images/landing/featured-theater.webp',
-  width: 1290,
 };
 
 export const PAYONEER_RING = {

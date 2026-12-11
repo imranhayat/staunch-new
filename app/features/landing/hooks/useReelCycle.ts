@@ -20,8 +20,3 @@ export function useReelCycle(periodMs: number, steps: number, paused: boolean) {
 
   return step;
 }
-
-/** Slot `index` shows its second logo from step index+1 through index+5 (a wave moving left to right). */
-export function isReelSlotFlipped(index: number, step: number) {
-  return step >= index + 1 && step <= index + 5;
-}

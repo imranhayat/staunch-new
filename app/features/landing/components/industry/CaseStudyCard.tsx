@@ -1,5 +1,5 @@
 import { cn } from '@/shared/lib/utils';
-import { Button } from '@/shared/ui/button';
+import { RollButton } from '@/shared/motion/button';
 
 import { CASE_STUDY_CTA_LABEL } from '../../industry-content';
 import type { CaseStudy } from '../../industry-types';
@@ -17,7 +17,7 @@ export function CaseStudyCard({ study }: CaseStudyCardProps) {
     <article
       aria-labelledby={`case-${study.id}`}
       className={cn(
-        'group relative isolate flex min-h-[760px] flex-col justify-between overflow-hidden rounded-site-frame px-6 pt-8 pb-10 md:min-h-[825px] md:px-16 md:pt-[64px] md:pb-20 transition-shadow duration-300 focus-within:shadow-site-focus-ring motion-reduce:transition-none',
+        'group relative isolate flex h-full min-h-[760px] flex-col justify-between overflow-hidden rounded-site-frame px-6 pt-8 pb-10 md:min-h-[825px] md:px-16 md:pt-[64px] md:pb-20 transition-shadow duration-300 focus-within:shadow-site-focus-ring motion-reduce:transition-none',
         study.surfaceClassName ?? 'bg-site-surface-dark',
       )}
     >
@@ -46,7 +46,7 @@ export function CaseStudyCard({ study }: CaseStudyCardProps) {
       <span
         aria-hidden
         className={cn(
-          'absolute inset-0 -z-10 bg-linear-to-t via-[55%] to-transparent to-[85%] md:hidden',
+          'absolute inset-0 -z-10 bg-linear-to-t via-[55%] to-transparent to-[85%] lg:hidden',
           dark
             ? 'from-site-bg-light/95 via-site-bg-light/85'
             : 'from-site-surface-dark/95 via-site-surface-dark/85',
@@ -93,16 +93,19 @@ export function CaseStudyCard({ study }: CaseStudyCardProps) {
         </p>
         <p className="mt-6 text-site-lead">{study.description}</p>
         <div className="mt-10">
-          <Button
-            asChild
-            className="text-site-label [--_h:48px] [--_px:24px]"
+          <RollButton
+            aria-label={`${CASE_STUDY_CTA_LABEL}: ${study.title}`}
+            className={cn(
+              'text-site-label [--_h:48px] [--_px:24px]',
+              dark && '[--_bd:color-mix(in_srgb,var(--color-site-text-dark)_15%,transparent)]',
+            )}
+            href={study.href}
+            pill={false}
             size="md"
             variant="site-white"
           >
-            <a aria-label={`${CASE_STUDY_CTA_LABEL}: ${study.title}`} href={study.href}>
-              {CASE_STUDY_CTA_LABEL}
-            </a>
-          </Button>
+            {CASE_STUDY_CTA_LABEL}
+          </RollButton>
         </div>
       </div>
     </article>

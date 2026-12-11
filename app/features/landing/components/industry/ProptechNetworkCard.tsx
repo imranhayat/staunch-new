@@ -9,11 +9,11 @@ const LINE =
 
 export function ProptechNetworkCard() {
   return (
-    <GlassCard className="h-[749px]" innerClassName="bg-site-card-inner-dark">
+    <GlassCard className="h-[640px] lg:h-[749px]" innerClassName="bg-site-card-inner-dark">
       <img
         alt=""
         aria-hidden
-        className="absolute top-[-54px] left-[-34px] -z-20 h-[886px] w-[499px] max-w-none"
+        className="absolute inset-0 -z-20 size-full max-w-none object-cover lg:inset-auto lg:top-[-54px] lg:left-[-34px] lg:h-[886px] lg:w-[499px]"
         height={1308}
         loading="lazy"
         src="/images/landing/prop-network-bg.webp"
@@ -22,7 +22,7 @@ export function ProptechNetworkCard() {
       <img
         alt=""
         aria-hidden
-        className="absolute inset-0 -z-10 size-full opacity-70"
+        className="absolute inset-0 -z-10 size-full object-cover opacity-70"
         height={1478}
         loading="lazy"
         src="/images/landing/prop-lattice.webp"

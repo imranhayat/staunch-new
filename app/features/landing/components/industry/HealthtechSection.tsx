@@ -1,5 +1,5 @@
 import { HEALTHTECH_CARDS, HEALTHTECH_CASES, HEALTHTECH_COPY } from '../../industry-content';
-import { CaseStudyCard } from './CaseStudyCard';
+import { CaseStudyStack } from './CaseStudyStack';
 import { IndustryShell } from './IndustryShell';
 import { NetworkCard } from './NetworkCard';
 import { PhotoCard } from './PhotoCard';
@@ -25,12 +25,13 @@ export function HealthtechSection() {
             <SafeguardsCard />
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <PhotoCard
-                imageClassName="top-[-168px] left-[6px] h-[574px] w-[323px]"
+                box={{ height: 574, left: 6, top: -168, width: 323 }}
                 src="/images/landing/health-tablet.webp"
                 title={HEALTHTECH_CARDS.tablet}
               />
               <PhotoCard
-                imageClassName="top-[-42px] left-0 h-[422px] w-[317px] object-fill"
+                box={{ height: 422, left: 0, top: -42, width: 317 }}
+                objectFill
                 src="/images/landing/health-stethoscope.webp"
                 title={HEALTHTECH_CARDS.stethoscope}
                 titleClassName="left-[25px] max-w-[263px]"
@@ -40,9 +41,7 @@ export function HealthtechSection() {
           <NetworkCard />
         </div>
       }
-      cases={HEALTHTECH_CASES.map((study) => (
-        <CaseStudyCard key={study.id} study={study} />
-      ))}
+      cases={<CaseStudyStack studies={HEALTHTECH_CASES} />}
       casesClassName="md:mt-[212px]"
       description={HEALTHTECH_COPY.description}
       glowClassName="[--site-glow-ry:600px] [--site-glow-rx:780px] [--site-glow-y:170px] [--site-glow:var(--color-site-glow-health)]"

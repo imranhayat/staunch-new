@@ -1,4 +1,4 @@
-import { Button } from '@/shared/ui/button';
+import { RollButton } from '@/shared/motion/button';
 
 import { HERO_COPY, HERO_MEDIA } from '../constants';
 import { HeroLoopCard } from './hero-loop/HeroLoopCard';
@@ -23,17 +23,23 @@ export function HeroSection() {
           <div className="mt-3 flex max-w-[601px] flex-col gap-6">
             <p className="text-site-lead text-fg-inverse">{HERO_COPY.description}</p>
             <div className="flex flex-wrap items-stretch gap-4">
-              <Button asChild size="lg" variant="site-primary">
-                <a href={HERO_COPY.primaryCta.href}>{HERO_COPY.primaryCta.label}</a>
-              </Button>
-              <Button
-                asChild
+              <RollButton
+                href={HERO_COPY.primaryCta.href}
+                pill={false}
+                size="lg"
+                variant="site-primary"
+              >
+                {HERO_COPY.primaryCta.label}
+              </RollButton>
+              <RollButton
                 className="h-auto min-h-site-control-lg"
+                href={HERO_COPY.secondaryCta.href}
+                pill={false}
                 size="md"
                 variant="site-glass"
               >
-                <a href={HERO_COPY.secondaryCta.href}>{HERO_COPY.secondaryCta.label}</a>
-              </Button>
+                {HERO_COPY.secondaryCta.label}
+              </RollButton>
             </div>
           </div>
           <HeroLoopCard className="mt-12 lg:absolute lg:top-[215px] lg:left-[619px] lg:mt-0" />

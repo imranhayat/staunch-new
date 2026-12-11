@@ -1,4 +1,4 @@
-import { motion, useReducedMotion } from 'motion/react';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 
 import { REEL } from '../constants';
 import type { LogoItem, LogoSlot } from '../types';
@@ -23,23 +23,38 @@ function LogoMark({ logo }: { logo: LogoItem }) {
 }
 
 interface LogoReelSlotProps {
-  showSecond: boolean;
+  /** Position of the slot in the wall; later slots move a beat after earlier ones. */
+  index: number;
   slot: LogoSlot;
+  step: number;
 }
 
-export function LogoReelSlot({ showSecond, slot }: LogoReelSlotProps) {
+export function LogoReelSlot({ index, slot, step }: LogoReelSlotProps) {
   const reduced = useReducedMotion();
+  const position = step % slot.length;
+  const logo = slot[position];
+  const offset = reduced ? 0 : REEL.stepPx;
+  const transition = {
+    delay: reduced ? 0 : index * REEL.staggerSeconds,
+    duration: reduced ? 0 : REEL.durationSeconds,
+    ease: REEL.ease,
+  };
 
   return (
-    <li className="h-[60px] w-[182px] shrink-0 overflow-hidden">
-      <motion.div
-        animate={{ y: showSecond && !reduced ? -REEL.stepPx : 0 }}
-        initial={false}
-        transition={{ duration: REEL.durationSeconds, ease: REEL.ease }}
-      >
-        <LogoMark logo={slot[0]} />
-        <LogoMark logo={slot[1]} />
-      </motion.div>
+    <li className="relative h-[60px] w-[182px] shrink-0 overflow-hidden">
+      <AnimatePresence initial={false} mode="popLayout">
+        {logo ? (
+          <motion.div
+            animate={{ y: 0 }}
+            exit={{ y: -offset, transition }}
+            initial={{ y: offset }}
+            key={position}
+            transition={transition}
+          >
+            <LogoMark logo={logo} />
+          </motion.div>
+        ) : null}
+      </AnimatePresence>
     </li>
   );
 }

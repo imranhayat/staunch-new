@@ -21,14 +21,16 @@ export function TestimonialCard({ item }: { item: Testimonial }) {
         toneClass[item.tone],
       )}
     >
-      <img
-        alt=""
-        className="size-10 rounded-full object-cover"
-        height={40}
-        loading="lazy"
-        src={item.avatar}
-        width={40}
-      />
+      <span className="block size-10 shrink-0 overflow-hidden rounded-full bg-white">
+        <img
+          alt=""
+          className="size-full object-contain object-bottom"
+          height={40}
+          loading="lazy"
+          src={item.avatar}
+          width={40}
+        />
+      </span>
       <blockquote className="mt-6 flex flex-col text-site-body font-medium tracking-[-0.25px]">
         {item.quote.map((line) => (
           <p key={line}>{line}</p>

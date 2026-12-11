@@ -8,6 +8,8 @@
   --color-site-tag-bliv: #9fabf3;
   --color-site-tag-sonarrx: #3f5b5b;
   --color-site-tag-sonarrx-accent: #5e37d4;
+  --color-site-tag-karpa: #a6b2ca;
+  --color-site-tag-karpa-accent: #875bfc;
   --color-site-tag-saferhealth: #5b5964;
   --color-site-tag-saferhealth-accent: #6435d5;
   --color-site-tag-instashowing: #9c9284;
@@ -42,8 +44,8 @@
   --radius-site-card: 24px;
   --radius-site-tag: 6px;
 
-  --blur-site-hover: 32px;
-  --blur-site-hover-lg: 35px;
+  --blur-site-hover: 16px;
+  --blur-site-hover-lg: 17.5px;
   --color-site-hover-scrim: rgb(0 0 0 / 0.3);
   --color-site-hover-scrim-lg: rgb(0 0 0 / 0.32);
   --color-site-photo-tint: rgb(0 0 0 / 0.2);

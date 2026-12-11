@@ -6,7 +6,8 @@ export interface LogoItem {
   width?: number;
 }
 
-export type LogoSlot = readonly [LogoItem, LogoItem];
+/** The logos one reel cell cycles through. */
+export type LogoSlot = readonly LogoItem[];
 
 export interface HeroMedia {
   poster?: string;

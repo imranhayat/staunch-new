@@ -5,11 +5,14 @@ export function EdtechInstitutionCard() {
   const { description, title } = EDTECH_CARDS.institution;
 
   return (
-    <GlassCard className="min-h-[447px] min-[1200px]:h-[447px]" innerClassName="bg-site-frame-fill">
+    <GlassCard
+      className="min-h-[580px] min-[1200px]:h-[447px] min-[1200px]:min-h-0"
+      innerClassName="bg-site-frame-fill"
+    >
       <img
         alt=""
         aria-hidden
-        className="absolute inset-x-0 bottom-0 -z-10 h-full w-full object-cover object-bottom min-[1200px]:top-[-85px] min-[1200px]:bottom-auto min-[1200px]:h-[628px]"
+        className="absolute inset-x-0 bottom-0 -z-10 h-[300px] w-full object-cover object-bottom [mask-image:linear-gradient(to_bottom,transparent,black_28%)] min-[1200px]:top-[-85px] min-[1200px]:bottom-auto min-[1200px]:h-[628px] min-[1200px]:[mask-image:none]"
         height={1536}
         loading="lazy"
         src="/images/landing/edu-laptop.webp"

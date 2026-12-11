@@ -30,7 +30,7 @@ export function FaqSection() {
           aria-label="Frequently asked questions"
           className="w-full"
           collapsible
-          defaultValue="ownership"
+          defaultValue={FAQ_ITEMS[0]?.value}
           type="single"
           variant="site-faq"
         >

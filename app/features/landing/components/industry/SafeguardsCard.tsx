@@ -27,8 +27,8 @@ export function SafeguardsCard() {
       <img
         alt=""
         aria-hidden
-        className="absolute top-[-330px] left-0 max-w-none"
-        height={1030}
+        className="absolute inset-0 size-full object-cover lg:inset-auto lg:top-[-200px] lg:left-0 lg:size-auto lg:max-w-none"
+        height={770}
         loading="lazy"
         src="/images/landing/health-safeguards-bg.webp"
         width={736}

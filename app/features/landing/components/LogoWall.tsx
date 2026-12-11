@@ -2,7 +2,7 @@ import { useInView, useReducedMotion } from 'motion/react';
 import { useRef } from 'react';
 
 import { LOGO_WALL_SLOTS, REEL } from '../constants';
-import { isReelSlotFlipped, useReelCycle } from '../hooks/useReelCycle';
+import { useReelCycle } from '../hooks/useReelCycle';
 import { LogoReelSlot } from './LogoReelSlot';
 
 export function LogoWall() {
@@ -23,9 +23,10 @@ export function LogoWall() {
       >
         {LOGO_WALL_SLOTS.map((slot, index) => (
           <LogoReelSlot
-            key={`${slot[0].name}-${slot[1].name}`}
-            showSecond={isReelSlotFlipped(index, step)}
+            index={index}
+            key={slot.map((logo) => logo.name).join('|')}
             slot={slot}
+            step={step}
           />
         ))}
       </ul>

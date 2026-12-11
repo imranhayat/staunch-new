@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { FormInput } from '@/shared/lib/FormInput';
 import { FormTextarea } from '@/shared/lib/FormTextarea';
 import { emailSchema, fullNameSchema, requiredText } from '@/shared/lib/schemas';
-import { Button } from '@/shared/ui/button';
+import { RollButton } from '@/shared/motion/button';
 
 import { FORM_COPY, PLATFORM_OPTIONS, TIMELINE_OPTIONS } from './footer-content';
 import { FooterContactSuccess } from './FooterContactSuccess';
@@ -102,16 +102,17 @@ export function FooterContactForm() {
             <p className="flex-1 text-site-body font-medium">{FORM_COPY.followUp}</p>
             <form.Subscribe selector={(state) => state.isSubmitting}>
               {(isSubmitting) => (
-                <Button
+                <RollButton
                   busy={isSubmitting}
                   className="px-6 [--_h:48px]"
                   disabled={isSubmitting}
+                  pill={false}
                   size="lg"
                   type="submit"
                   variant="site-primary"
                 >
                   {FORM_COPY.action}
-                </Button>
+                </RollButton>
               )}
             </form.Subscribe>
           </div>

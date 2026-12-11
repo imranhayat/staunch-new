@@ -1,4 +1,4 @@
-import { Button } from '@/shared/ui/button';
+import { RollButton } from '@/shared/motion/button';
 
 import { CTA_COPY } from '../../closing-content';
 
@@ -41,9 +41,15 @@ export function CtaBanner() {
           </h2>
           <p className="mt-1 text-lg leading-[25px]">{CTA_COPY.description}</p>
         </div>
-        <Button asChild className="mt-8 [--_h:48px] [--_px:24px]" size="md" variant="site-white">
-          <a href={CTA_COPY.action.href}>{CTA_COPY.action.label}</a>
-        </Button>
+        <RollButton
+          className="mt-8 [--_h:48px] [--_px:24px]"
+          href={CTA_COPY.action.href}
+          pill={false}
+          size="md"
+          variant="site-white"
+        >
+          {CTA_COPY.action.label}
+        </RollButton>
       </div>
     </section>
   );

@@ -1,7 +1,7 @@
 import { CheckCircleIcon } from '@phosphor-icons/react/CheckCircle';
 import { useEffect, useRef } from 'react';
 
-import { Button } from '@/shared/ui/button';
+import { RollButton } from '@/shared/motion/button';
 
 import { FORM_COPY } from './footer-content';
 
@@ -29,9 +29,9 @@ export function FooterContactSuccess({ name, onReset }: FooterContactSuccessProp
         {name ? `Thanks, ${name}. We got your message.` : FORM_COPY.success.title}
       </p>
       <p className="text-site-body text-site-footer-link">{FORM_COPY.success.description}</p>
-      <Button onClick={onReset} size="md" type="button" variant="site-glass">
+      <RollButton onClick={onReset} pill={false} size="md" type="button" variant="site-glass">
         {FORM_COPY.success.action}
-      </Button>
+      </RollButton>
     </div>
   );
 }

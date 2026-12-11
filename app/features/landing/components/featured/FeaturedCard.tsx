@@ -25,7 +25,7 @@ function HoverLayer({ hover }: { hover: FeaturedHover }) {
   return (
     <div
       className={cn(
-        'absolute inset-0 opacity-0 transition-opacity duration-300 ease-out motion-reduce:transition-none',
+        'absolute inset-0 opacity-0 transition-opacity duration-500 ease-in-out motion-reduce:transition-none',
         'group-focus-within:opacity-100 group-hover:opacity-100 group-focus-visible:opacity-100',
       )}
     >
@@ -38,10 +38,11 @@ function HoverLayer({ hover }: { hover: FeaturedHover }) {
             : 'bg-site-hover-scrim backdrop-blur-site-hover',
         )}
       />
-      {hover.logo ? <Logo className={hover.logoClassName} logo={hover.logo} /> : null}
       <p
         className={cn(
-          'relative font-site-heading text-fg-inverse text-shadow-site-quote',
+          'relative translate-y-2 font-site-heading text-fg-inverse opacity-0 text-shadow-site-quote',
+          'transition-[opacity,translate] delay-100 duration-500 ease-out motion-reduce:translate-y-0 motion-reduce:opacity-100 motion-reduce:transition-none',
+          'group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:translate-y-0 group-hover:opacity-100',
           large
             ? 'max-w-[547px] p-6 text-site-heading-md font-semibold md:p-10'
             : 'max-w-[414px] p-5 text-site-heading-sm font-medium md:p-6',
@@ -95,16 +96,27 @@ export function FeaturedCard({ className, item }: FeaturedCardProps) {
         width={item.width}
       />
       {item.rest === 'tint' ? (
-        <span aria-hidden className="absolute inset-0 bg-site-photo-tint" />
+        <span
+          aria-hidden
+          className="absolute inset-0 bg-site-photo-tint transition-opacity duration-500 ease-in-out group-focus-within:opacity-0 group-hover:opacity-0 motion-reduce:transition-none"
+        />
       ) : null}
       {item.rest === 'scrim' ? (
         <span
           aria-hidden
-          className="absolute inset-0 bg-linear-to-b from-transparent to-site-scrim-bliv transition-opacity duration-300 ease-out group-focus-within:opacity-0 group-hover:opacity-0 motion-reduce:transition-none"
+          className="absolute inset-0 bg-linear-to-b from-transparent to-site-scrim-bliv transition-opacity duration-500 ease-in-out group-focus-within:opacity-0 group-hover:opacity-0 motion-reduce:transition-none"
         />
       ) : null}
       <HoverLayer hover={item.hover} />
-      {item.logo ? <Logo className={item.logoClassName} logo={item.logo} /> : null}
+      {item.logo ? (
+        <Logo
+          className={cn(
+            item.logoClassName,
+            'transition-opacity duration-500 ease-in-out group-focus-within:opacity-0 group-hover:opacity-0 motion-reduce:transition-none',
+          )}
+          logo={item.logo}
+        />
+      ) : null}
     </li>
   );
 }

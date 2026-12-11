@@ -1,5 +1,5 @@
 import { PROPTECH_CASES, PROPTECH_COPY } from '../../industry-content';
-import { CaseStudyCard } from './CaseStudyCard';
+import { CaseStudyStack } from './CaseStudyStack';
 import { IndustryShell } from './IndustryShell';
 import { ProptechKeysCard } from './ProptechKeysCard';
 import { ProptechNetworkCard } from './ProptechNetworkCard';
@@ -22,17 +22,15 @@ export function ProptechSection() {
       }
       artClassName="h-[200px] md:h-[437px]"
       cards={
-        <div className="grid w-full gap-4 min-[1200px]:w-[1161px] lg:grid-cols-[475fr_670fr]">
+        <div className="grid w-full grid-cols-[minmax(0,1fr)] gap-4 min-[1200px]:w-[1161px] lg:grid-cols-[475fr_670fr]">
           <ProptechNetworkCard />
-          <div className="grid content-start gap-4">
+          <div className="grid grid-cols-[minmax(0,1fr)] content-start gap-4">
             <ProptechKeysCard />
             <ProptechShowingsCard />
           </div>
         </div>
       }
-      cases={PROPTECH_CASES.map((study) => (
-        <CaseStudyCard key={study.id} study={study} />
-      ))}
+      cases={<CaseStudyStack studies={PROPTECH_CASES} />}
       casesClassName="md:mt-[221px]"
       description={
         <>

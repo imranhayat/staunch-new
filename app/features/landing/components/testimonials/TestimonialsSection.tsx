@@ -23,7 +23,7 @@ export function TestimonialsSection() {
       <Carousel
         aria-label="Testimonials"
         className="ps-[max(24px,calc((100%-1128px)/2))] [&_[data-slot=carousel-content]]:relative"
-        opts={{ align: 'start', containScroll: false, duration: 30 }}
+        opts={{ align: 'start', containScroll: 'trimSnaps', duration: 30 }}
         setApi={setApi}
       >
         <div className="flex flex-wrap items-start justify-between gap-x-3 gap-y-6 pe-6 min-[1440px]:pe-[156px]">

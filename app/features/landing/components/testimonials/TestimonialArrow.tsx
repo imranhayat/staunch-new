@@ -1,7 +1,7 @@
 import { CarouselNext, CarouselPrevious } from '@/shared/ui/carousel';
 
 const arrowClass =
-  'relative m-0 inset-auto size-16 rounded-full border-0 bg-site-arrow text-site-text-dark shadow-none hover:bg-site-brand-light active:bg-site-overlay-brand-pressed focus-visible:[box-shadow:var(--shadow-focus)] aria-disabled:bg-site-arrow-disabled aria-disabled:text-site-text-dark [&_svg]:hidden before:inline-block before:bg-current before:content-[""]';
+  'relative m-0 inset-auto size-16 rounded-full border-0 bg-site-arrow text-site-text-dark shadow-none hover:bg-site-brand-light active:bg-site-overlay-brand-pressed focus-visible:[box-shadow:var(--shadow-focus)] aria-disabled:bg-site-arrow-disabled aria-disabled:text-site-text-dark [&_svg]:hidden [&>[data-slot=button-icon]]:absolute before:inline-block before:bg-current before:content-[""]';
 
 const CARET = {
   next: {

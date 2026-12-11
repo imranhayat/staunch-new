@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 
 import { cn } from '@/shared/lib/utils';
-import { Button } from '@/shared/ui/button';
+import { RollButton } from '@/shared/motion/button';
 
 import { INDUSTRY_CTAS } from '../../industry-content';
 
@@ -35,7 +35,7 @@ export function IndustryShell({
   return (
     <section
       aria-labelledby={`${id}-title`}
-      className="relative isolate overflow-hidden bg-site-surface-dark pb-16 text-fg-inverse md:pb-[100px]"
+      className="relative isolate overflow-clip bg-site-surface-dark pb-16 text-fg-inverse md:pb-[100px]"
       id={id}
     >
       <div
@@ -58,17 +58,24 @@ export function IndustryShell({
           {description}
         </p>
         <div className="mt-10 flex flex-wrap justify-center gap-4">
-          <Button asChild className={ctaSizeClass} size="md" variant="site-white">
-            <a href={INDUSTRY_CTAS.book.href}>{INDUSTRY_CTAS.book.label}</a>
-          </Button>
-          <Button
-            asChild
+          <RollButton
+            className={ctaSizeClass}
+            href={INDUSTRY_CTAS.book.href}
+            pill={false}
+            size="md"
+            variant="site-white"
+          >
+            {INDUSTRY_CTAS.book.label}
+          </RollButton>
+          <RollButton
             className={cn(ctaSizeClass, 'border-transparent [--_bg:var(--color-site-glass-20)]')}
+            href={INDUSTRY_CTAS.learn.href}
+            pill={false}
             size="md"
             variant="site-glass"
           >
-            <a href={INDUSTRY_CTAS.learn.href}>{INDUSTRY_CTAS.learn.label}</a>
-          </Button>
+            {INDUSTRY_CTAS.learn.label}
+          </RollButton>
         </div>
       </div>
       <div aria-hidden className={cn('relative mx-auto w-full max-w-[1440px]', artClassName)}>
