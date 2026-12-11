@@ -76,6 +76,13 @@ html {
   color-scheme: light;
 }
 
+/* In-page links (nav, footer) glide to their section. Off for reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
 html[data-theme='dark'] {
   color-scheme: dark;
 }

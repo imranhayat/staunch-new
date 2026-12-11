@@ -1,4 +1,4 @@
-import { BOOK_CALL_URL } from '@/shared/site';
+import { BOOK_CALL_URL, CLIENT_LOGOS } from '@/shared/site';
 
 import type { HeroMedia, LogoItem, LogoSlot } from './types';
 
@@ -10,20 +10,42 @@ export const HERO_COPY = {
   title: 'Scaling Businesses with AI and Domain Expertise',
 } as const;
 
-export const HERO_MEDIA: HeroMedia = { poster: '/images/landing/hero-poster.webp' };
+export const HERO_MEDIA: HeroMedia = {
+  poster: '/images/landing/hero-poster.webp',
+  videoMp4: '/videos/landing/hero.mp4',
+  videoWebm: '/videos/landing/hero.webm',
+};
 
-const logo = (name: string, file: string, width: number): LogoItem => ({
+export const NETWORK_GLOW_MEDIA: HeroMedia = {
+  poster: '/images/landing/health-network-glow.webp',
+  videoMp4: '/videos/landing/network-glow.mp4',
+  videoWebm: '/videos/landing/network-glow.webm',
+};
+
+const svgLogo = (name: string, asset: { src: string }, width: number): LogoItem => ({
   name,
-  src: `/images/landing/logo-${file}.webp`,
+  src: asset.src,
   width,
 });
 
 export const LOGO_WALL_SLOTS: readonly LogoSlot[] = [
-  [logo('Bliv', 'bliv', 78), { name: 'SaferHealth' }],
-  [logo('Fiverr', 'fiverr', 130), logo('FunctionRx', 'functionrx', 110)],
-  [logo('Karpa Health', 'karpa', 140), logo('Wizard Bid', 'wizardbid', 150)],
-  [logo('BackOps AI', 'backops', 115), logo('Sparrowwell', 'sparrowwell', 167)],
-  [logo('Sparrowwell', 'sparrowwell', 167), logo('LearnerPass', 'learnerpass', 140)],
+  [svgLogo('Bliv', CLIENT_LOGOS.bliv, 72), svgLogo('SaferHealth', CLIENT_LOGOS.saferhealth, 140)],
+  [
+    svgLogo('Fiverr', CLIENT_LOGOS.fiverr, 133),
+    svgLogo('FunctionRx', CLIENT_LOGOS.functionrx, 110),
+  ],
+  [
+    svgLogo('Karpa Health', CLIENT_LOGOS.karpa, 128),
+    svgLogo('Wizard Bid', CLIENT_LOGOS.wizardbid, 150),
+  ],
+  [
+    svgLogo('BackOps AI', CLIENT_LOGOS.backops, 115),
+    svgLogo('Cliniloop', CLIENT_LOGOS.cliniloop, 150),
+  ],
+  [
+    svgLogo('Cliniloop', CLIENT_LOGOS.cliniloop, 150),
+    svgLogo('LearnerPass', CLIENT_LOGOS.learnerpass, 150),
+  ],
 ];
 
 export const REEL = {

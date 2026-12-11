@@ -1,7 +1,4 @@
-import { BuildingsIcon } from '@phosphor-icons/react/Buildings';
-import { CardholderIcon } from '@phosphor-icons/react/Cardholder';
-import { HouseSimpleIcon } from '@phosphor-icons/react/HouseSimple';
-import { ShootingStarIcon } from '@phosphor-icons/react/ShootingStar';
+import { SiteIcon, UI_ICONS } from '@/shared/site';
 
 import { PROPTECH_CARDS } from '../../industry-content';
 import { DiagramNode } from './DiagramNode';
@@ -50,23 +47,23 @@ export function ProptechNetworkCard() {
         </svg>
         <DiagramNode
           className="absolute top-0 left-[84px]"
-          icon={<ShootingStarIcon weight="duotone" />}
+          icon={<SiteIcon icon={UI_ICONS.starFallMinimalistic2} />}
           label="Feature"
           variant="chip"
         />
         <DiagramNode
           className="absolute top-[228px] left-0"
-          icon={<HouseSimpleIcon weight="duotone" />}
+          icon={<SiteIcon icon={UI_ICONS.homeSmile} />}
           label="Tenant"
         />
         <DiagramNode
           className="absolute top-[228px] left-[107px]"
-          icon={<BuildingsIcon weight="duotone" />}
+          icon={<SiteIcon icon={UI_ICONS.buildings} />}
           label="Agent"
         />
         <DiagramNode
           className="absolute top-[228px] left-[208px]"
-          icon={<CardholderIcon weight="duotone" />}
+          icon={<SiteIcon icon={UI_ICONS.cardholder} />}
           label="Owner"
         />
       </div>

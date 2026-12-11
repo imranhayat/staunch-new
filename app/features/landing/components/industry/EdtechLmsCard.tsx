@@ -1,7 +1,4 @@
-import { BuildingsIcon } from '@phosphor-icons/react/Buildings';
-import { CardholderIcon } from '@phosphor-icons/react/Cardholder';
-import { HouseSimpleIcon } from '@phosphor-icons/react/HouseSimple';
-import { ShootingStarIcon } from '@phosphor-icons/react/ShootingStar';
+import { SiteIcon, UI_ICONS } from '@/shared/site';
 
 import { EDTECH_CARDS } from '../../industry-content';
 import { DiagramNode } from './DiagramNode';
@@ -45,23 +42,23 @@ export function EdtechLmsCard() {
           </svg>
           <DiagramNode
             className="absolute top-[74px] left-[56px]"
-            icon={<ShootingStarIcon weight="duotone" />}
+            icon={<SiteIcon icon={UI_ICONS.starFallMinimalistic2} />}
             label="LMS System"
             variant="rail"
           />
           <DiagramNode
             className="absolute top-[3px] left-[226px]"
-            icon={<CardholderIcon weight="duotone" />}
+            icon={<SiteIcon icon={UI_ICONS.cardholder} />}
             label="LTI"
           />
           <DiagramNode
             className="absolute top-[117px] left-[227px]"
-            icon={<BuildingsIcon weight="duotone" />}
+            icon={<SiteIcon icon={UI_ICONS.buildings} />}
             label="Roster"
           />
           <DiagramNode
             className="absolute top-[239px] left-[223px]"
-            icon={<HouseSimpleIcon weight="duotone" />}
+            icon={<SiteIcon icon={UI_ICONS.homeSmile} />}
             label="Grade"
           />
         </div>

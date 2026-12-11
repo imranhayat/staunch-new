@@ -19,10 +19,10 @@ export const FOOTER_LINKS = [
 ] as const;
 
 export const SOCIAL_LINKS = [
-  { href: 'https://www.facebook.com/', label: 'Facebook', name: 'facebook' },
-  { href: 'https://www.instagram.com/', label: 'Instagram', name: 'instagram' },
-  { href: 'https://www.youtube.com/', label: 'YouTube', name: 'youtube' },
-  { href: 'https://www.linkedin.com/', label: 'LinkedIn', name: 'linkedin' },
+  { href: 'https://www.facebook.com/staunchllc', label: 'Facebook', name: 'facebook' },
+  { href: 'https://www.instagram.com/_staunchglobal/', label: 'Instagram', name: 'instagram' },
+  { href: 'https://www.youtube.com/@staunchglobal', label: 'YouTube', name: 'youtube' },
+  { href: 'https://www.linkedin.com/company/staunchglobal/', label: 'LinkedIn', name: 'linkedin' },
 ] as const;
 
 export const FORM_COPY = {

@@ -1,8 +1,21 @@
-import { BOOK_CALL_URL } from '@/shared/site';
+import { BOOK_CALL_URL, CLIENT_LOGOS } from '@/shared/site';
 
 import type { CaseStudy } from './industry-types';
 
 const CASE_STUDY_HREF = BOOK_CALL_URL;
+
+function svgLogo(
+  alt: string,
+  asset: { height: number; src: string; width: number },
+  width: number,
+) {
+  return {
+    alt,
+    height: Math.round(((width * asset.height) / asset.width) * 10) / 10,
+    src: asset.src,
+    width,
+  };
+}
 
 export const INDUSTRY_CTAS = {
   book: { href: BOOK_CALL_URL, label: 'Book a call' },
@@ -85,13 +98,7 @@ export const HEALTHTECH_CASES: readonly CaseStudy[] = [
     industry: 'Healthtech',
     overlayGradient:
       'linear-gradient(63.4deg, var(--color-site-wash-bliv) 192px, transparent 944px)',
-    logo: {
-      alt: 'Bliv',
-      className: '-mt-[0.7px]',
-      height: 62,
-      src: '/images/landing/logo-bliv.webp',
-      width: 98,
-    },
+    logo: { ...svgLogo('Bliv', CLIENT_LOGOS.bliv, 90), className: 'mt-[6px] ml-1' },
     subtitle: 'GLP-1 & obesity care platform',
     tagAccentClassName: 'bg-site-brand',
     tagClassName: 'bg-site-tag-bliv text-site-brand',
@@ -113,11 +120,8 @@ export const HEALTHTECH_CASES: readonly CaseStudy[] = [
     overlayGradient:
       'linear-gradient(63.4deg, var(--color-site-wash-sonarrx) 295px, transparent 855px)',
     logo: {
-      alt: 'SonarRx',
-      className: 'md:mt-3 md:ml-3',
-      height: 38,
-      src: '/images/landing/logo-sonarrx.png',
-      width: 163,
+      ...svgLogo('SonarRx', CLIENT_LOGOS.sonarrxReverse, 168),
+      className: 'md:mt-[9.5px] md:ml-[9.5px]',
     },
     subtitle: 'Specialty Pharmacy & Financial Visibility',
     tagAccentClassName: 'bg-site-tag-sonarrx-accent',
@@ -138,12 +142,7 @@ export const HEALTHTECH_CASES: readonly CaseStudy[] = [
     industry: 'Healthtech',
     overlayGradient:
       'linear-gradient(64.9deg, var(--color-site-wash-saferhealth) 382px, transparent 739px)',
-    logo: {
-      alt: 'Safer Health',
-      height: 37,
-      src: '/images/landing/logo-saferhealth.png',
-      width: 202,
-    },
+    logo: svgLogo('Safer Health', CLIENT_LOGOS.saferhealthReverse, 206),
     subtitle: 'Pharmacy partner',
     tagAccentClassName: 'bg-site-tag-saferhealth-accent',
     tagClassName: 'bg-site-tag-saferhealth text-fg-inverse',
@@ -167,12 +166,7 @@ export const PROPTECH_CASES: readonly CaseStudy[] = [
     industry: 'Proptech',
     overlayGradient:
       'linear-gradient(66.5deg, color-mix(in srgb, var(--color-site-case-instashowing) 90%, transparent) 418px, transparent 916px)',
-    logo: {
-      alt: 'Instashowing',
-      height: 36,
-      src: '/images/landing/logo-instashowing.webp',
-      width: 139,
-    },
+    logo: svgLogo('Instashowing', CLIENT_LOGOS.instashowing, 139),
     subtitle: 'From Showing Chaos to Seamless Scheduling',
     tagAccentClassName: 'bg-site-tag-instashowing-accent',
     tagClassName: 'bg-site-tag-instashowing text-fg-inverse',
@@ -216,7 +210,7 @@ export const EDTECH_CASES: readonly CaseStudy[] = [
       'linear-gradient(63.4deg, var(--color-site-surface-stellar) 530px, transparent 987px)',
     surfaceClassName: 'bg-site-surface-stellar',
     industry: 'Edtech',
-    logo: { alt: 'StellarGRE', height: 33, src: '/images/landing/logo-stellargre.png', width: 303 },
+    logo: svgLogo('StellarGRE', CLIENT_LOGOS.stellargreWordmarkWhite, 303),
     subtitle: 'Rethinking How Students Prepare for the GRE',
     tagAccentClassName: 'bg-site-tag-stellargre-accent',
     tagClassName: 'bg-site-tag-stellargre text-fg-inverse',
@@ -235,12 +229,7 @@ export const EDTECH_CASES: readonly CaseStudy[] = [
     industry: 'Edtech',
     overlayGradient:
       'linear-gradient(63.4deg, var(--color-site-case-scholarden) 500px, transparent 1075px)',
-    logo: {
-      alt: 'ScholarDen',
-      height: 36,
-      src: '/images/landing/logo-scholarden.webp',
-      width: 203,
-    },
+    logo: svgLogo('ScholarDen', CLIENT_LOGOS.scholarden, 203),
     subtitle: 'Simplifying the Path to International Education',
     tagAccentClassName: 'bg-site-tag-scholarden-accent',
     tagClassName: 'bg-site-tag-scholarden text-site-text-dark',

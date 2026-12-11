@@ -1,15 +1,12 @@
-import { FacebookLogoIcon } from '@phosphor-icons/react/FacebookLogo';
-import { InstagramLogoIcon } from '@phosphor-icons/react/InstagramLogo';
-import { LinkedinLogoIcon } from '@phosphor-icons/react/LinkedinLogo';
-import { YoutubeLogoIcon } from '@phosphor-icons/react/YoutubeLogo';
+import { SiteIcon, UI_ICONS } from '@/shared/site';
 
 import { FOOTER_COPY, FOOTER_LINKS, SOCIAL_LINKS } from './footer-content';
 
 const socialIcons = {
-  facebook: FacebookLogoIcon,
-  instagram: InstagramLogoIcon,
-  linkedin: LinkedinLogoIcon,
-  youtube: YoutubeLogoIcon,
+  facebook: UI_ICONS.facebook,
+  instagram: UI_ICONS.instagram,
+  linkedin: UI_ICONS.linkedin,
+  youtube: UI_ICONS.youtube,
 } as const;
 
 const labelClass = 'text-site-body-lg font-medium';
@@ -21,7 +18,7 @@ export function FooterInfo() {
         <p className={labelClass}>{FOOTER_COPY.followLabel}</p>
         <ul className="flex gap-3">
           {SOCIAL_LINKS.map((social) => {
-            const Icon = socialIcons[social.name];
+            const icon = socialIcons[social.name];
 
             return (
               <li key={social.name}>
@@ -32,7 +29,7 @@ export function FooterInfo() {
                   rel="noreferrer"
                   target="_blank"
                 >
-                  <Icon aria-hidden size={24} weight="regular" />
+                  <SiteIcon icon={icon} />
                 </a>
               </li>
             );

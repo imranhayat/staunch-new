@@ -145,3 +145,28 @@ Not available: hero and Healthtech videos (the PDF holds posters only), testimon
 - Inferred: testimonial hover ring, footer link hover colour, timeline options, 900 ms submit delay (no backend), tablet/mobile layouts, bento hover quote copy (placeholder in design).
 - Not available: hero, healthtech and testimonial video sources (posters only), SVG logos (raster crops), FAQ answers for 6 of 7 questions.
 - Verified: typecheck clean, eslint 0 errors, prettier clean, build succeeds, landing e2e 9/9, no horizontal overflow at 320/390/768/1024/1440, 52 Tab stops all show a focus ring.
+
+## 2026-12-11 — Logo and SVG library from the old site
+
+- Source: the old Next.js site (`public/logo`, `public/images`, `public/icons`, `src/assets/icons`). Its logos were React components in `public/logo/svg/*.tsx`, sized by a JS resize hook, with global `<style>` classes inside each SVG.
+- Here they are static, SVGO-optimised `.svg` files (ids prefixed per file, bytes about -25%), cropped to their ink bounds, and used through `<img>` (cached, no JS, no hydration). Embedded rasters were removed (`sketch`) or moved to WebP (`services-hero`, 517 KB to 12 KB).
+- Layout: `public/logos/{clients,tech,tools,brand,badges,social}`, `public/icons` (service and industry icons) and `public/images/illustrations`. Typed registry in `app/shared/site/logos/` (`CLIENT_LOGOS`, `TECH_LOGOS`, `TOOL_LOGOS`, `BRAND_LOGOS`, `BADGE_LOGOS`, `SOCIAL_LOGOS`, `SERVICE_ICONS`), exported from `@/shared/site`.
+- Derived variants: `sonarrx-reverse` (teal mark, white wordmark) and `stellargre-wordmark` (+ `-white`), cropped to the wordmark the design uses.
+- Used on the page: navbar logo, Bliv and Fiverr in the logo wall, Bliv, SonarRx, Instashowing, StellarGRE and ScholarDen on the case cards. Section diffs against the design export are unchanged within about 0.25%.
+- Logo wall now uses real brand files: SaferHealth, LearnerPass (light and `-dark` variants), FunctionRx (embedded icon shrunk from 1104px to 192px WebP, 1 MB to 18 KB), Karpa (lockup built from the site header, plus `karpa-glyph-white`), BackOps AI and Wizard Bid (transparent WebP) and Cliniloop in place of Sparrowwell. The Healthtech SaferHealth card uses `saferhealth-reverse`.
+- Still raster (no vector source): Homebldr, Yahoo Finance, Payoneer.
+
+## 2026-12-11 — Hero and Healthtech videos
+
+- Hero: `0_Woman_Phone_1920x1080.mp4` (5.3 MB, 8.4 Mbps) re-encoded without audio to `public/videos/landing/hero.mp4` (371 KB) and `hero.webm` (180 KB), 1920×1080 at 24 fps, SSIM 0.99 against the source. The existing poster is the first paint.
+- Healthtech "Simplify HRT care" card: the 720×900 glow clip replaces the still glow image, `network-glow.mp4` (358 KB) and `.webm` (282 KB). Same 4:5 ratio as the card slot, so no crop change.
+- Both play only while in view and stay on the poster under reduced motion (`BackgroundVideo`, now with a `className` prop).
+
+## 2026-12-11 — Icons from the design file
+
+- Source: the current "Home Page 3" frame (`6690:4829`), exported as SVG through the Figma MCP (the REST API is still rate-limited until about 2026-12-15). Layer names in the export identified each icon: 15 Solar bold-duotone glyphs, the shield-check HIPAA glyph, 4 social glyphs, the play triangle and the carousel and select carets.
+- Stored as optimised single-colour SVGs in `public/icons/ui/` and listed in `UI_ICONS` (`@/shared/site`). `SiteIcon` paints them in `currentColor` through a CSS mask, so they stay cached files and follow hover and disabled colours.
+- Replaced Phosphor icons in the Healthtech tiles and safeguard pills, the Proptech and Edtech diagram nodes, the footer social links, the testimonial play button and the testimonial carousel arrows. The HIPAA pill now shows the shield-check from the current design instead of the older caduceus.
+- Also fixed the Healthtech tile radius (rounded square, 16px, was a circle).
+- Second pass: FAQ plus and minus, the footer select caret (a CSS mask over the shared Dropdown caret inside the site-form surface) and the featured-card hover arrow (`move-up-right`, found in the ON_HOVER variant nodes through the prototype interactions) now come from the file too. The Figma file has no pause, mobile-menu or form-success glyphs, so those stay Phosphor.
+- Smooth scroll: `scroll-behavior: smooth` on `html` for in-page links, only when reduced motion is not requested.

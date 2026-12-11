@@ -1,25 +1,17 @@
-import { FileMagnifyingGlassIcon } from '@phosphor-icons/react/FileMagnifyingGlass';
-import { HandHeartIcon } from '@phosphor-icons/react/HandHeart';
-import type { Icon } from '@phosphor-icons/react/lib';
-import { LockIcon } from '@phosphor-icons/react/Lock';
-import { NotePencilIcon } from '@phosphor-icons/react/NotePencil';
-import { ShieldCheckIcon } from '@phosphor-icons/react/ShieldCheck';
-import { StethoscopeIcon } from '@phosphor-icons/react/Stethoscope';
-import { UserCheckIcon } from '@phosphor-icons/react/UserCheck';
-
 import { cn } from '@/shared/lib/utils';
+import { type SiteAsset, SiteIcon, UI_ICONS } from '@/shared/site';
 
 import { SAFEGUARDS } from '../../industry-content';
 import { RimCard } from './RimCard';
 
-const PILL_ICONS: Record<(typeof SAFEGUARDS.pills)[number]['icon'], Icon> = {
-  audit: FileMagnifyingGlassIcon,
-  baas: HandHeartIcon,
-  hipaa: StethoscopeIcon,
-  lock: LockIcon,
-  role: UserCheckIcon,
-  shield: ShieldCheckIcon,
-  sign: NotePencilIcon,
+const PILL_ICONS: Record<(typeof SAFEGUARDS.pills)[number]['icon'], SiteAsset> = {
+  audit: UI_ICONS.fileSearch,
+  baas: UI_ICONS.handStars,
+  hipaa: UI_ICONS.shieldCheck,
+  lock: UI_ICONS.lockKeyhole,
+  role: UI_ICONS.userCheck,
+  shield: UI_ICONS.shield,
+  sign: UI_ICONS.documentAdd,
 };
 
 const PILL_SIZE_CLASS = {
@@ -54,7 +46,7 @@ export function SafeguardsCard() {
           className="flex w-[210px] max-w-full flex-col items-center gap-1.5"
         >
           {SAFEGUARDS.pills.map((pill) => {
-            const PillIcon = PILL_ICONS[pill.icon];
+            const pillIcon = PILL_ICONS[pill.icon];
 
             return (
               <li
@@ -64,7 +56,7 @@ export function SafeguardsCard() {
                 )}
                 key={pill.label}
               >
-                <PillIcon aria-hidden className="shrink-0 text-fg-inverse" weight="fill" />
+                <SiteIcon icon={pillIcon} />
                 <span>{pill.label}</span>
               </li>
             );

@@ -96,10 +96,21 @@
   background-color: var(--color-site-field);
 }
 
-[data-surface='site-form'] [data-slot='dropdown-trigger'] [data-slot='dropdown-caret'] svg {
-  width: 20px;
-  height: 20px;
+[data-surface='site-form'] [data-slot='dropdown-trigger'] [data-slot='dropdown-caret'] {
   color: var(--color-site-bg-light);
+}
+
+[data-surface='site-form'] [data-slot='dropdown-trigger'] [data-slot='dropdown-caret'] svg {
+  display: none;
+}
+
+[data-surface='site-form'] [data-slot='dropdown-trigger'] [data-slot='dropdown-caret']::before {
+  display: block;
+  width: 14.42px;
+  height: 8.19px;
+  background-color: currentcolor;
+  content: '';
+  mask: url('/icons/ui/caret-down.svg') center / contain no-repeat;
 }
 
 [data-surface='site-form'] [data-slot='dropdown-menu'] {

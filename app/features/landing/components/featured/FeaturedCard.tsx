@@ -1,6 +1,5 @@
-import { ArrowUpRightIcon } from '@phosphor-icons/react/ArrowUpRight';
-
 import { cn } from '@/shared/lib/utils';
+import { SiteIcon, UI_ICONS } from '@/shared/site';
 
 import type { FeaturedHover, FeaturedItem } from '../../featured-content';
 import { PayoneerMark } from './PayoneerMark';
@@ -53,14 +52,17 @@ function HoverLayer({ hover }: { hover: FeaturedHover }) {
       <span
         aria-hidden
         className={cn(
-          'absolute flex items-center justify-center rounded-full border border-site-play-stroke text-fg-inverse/60',
+          'absolute flex items-center justify-center rounded-full border border-site-play-stroke text-fg-inverse',
           PLAY_TINT_CLASS[hover.play],
           large
             ? 'right-4 bottom-4 size-14 backdrop-blur-site-md md:right-8 md:bottom-8 md:size-[84px]'
             : 'right-4 bottom-4 size-12 backdrop-blur-site-sm md:right-6 md:bottom-6 md:size-[60px]',
         )}
       >
-        <ArrowUpRightIcon className={large ? 'size-5 md:size-[26px]' : 'size-4 md:size-[19px]'} />
+        <SiteIcon
+          className={large ? 'size-5 md:size-[26px]' : 'size-4 md:size-[19px]'}
+          icon={UI_ICONS.moveUpRight}
+        />
       </span>
     </div>
   );

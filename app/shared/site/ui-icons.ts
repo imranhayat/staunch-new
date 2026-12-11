@@ -1,0 +1,36 @@
+import type { SiteAsset } from './logos';
+
+/** Single-colour glyphs from the design file. Draw them with `SiteIcon` so they take the text colour. */
+export const UI_ICONS = {
+  buildings: { height: 24.24, src: '/icons/ui/buildings.svg', width: 25.13 },
+  cardholder: { height: 23.35, src: '/icons/ui/cardholder.svg', width: 23.37 },
+  caretDown: { height: 8.19, src: '/icons/ui/caret-down.svg', width: 14.42 },
+  caretLeft: { height: 15.51, src: '/icons/ui/caret-left.svg', width: 8.54 },
+  caretRight: { height: 15.55, src: '/icons/ui/caret-right.svg', width: 8.54 },
+  chatRoundDots: { height: 29.38, src: '/icons/ui/chat-round-dots.svg', width: 29.38 },
+  chatSquareCall: { height: 26.71, src: '/icons/ui/chat-square-call.svg', width: 26.71 },
+  documentAdd: { height: 23.38, src: '/icons/ui/document-add.svg', width: 23.37 },
+  facebook: { height: 21.53, src: '/icons/ui/facebook.svg', width: 15.54 },
+  fileSearch: { height: 18.37, src: '/icons/ui/file-search.svg', width: 18.38 },
+  handStars: { height: 21.71, src: '/icons/ui/hand-stars.svg', width: 21.71 },
+  homeSmile: { height: 23.35, src: '/icons/ui/home-smile.svg', width: 23.38 },
+  instagram: { height: 19.55, src: '/icons/ui/instagram.svg', width: 19.54 },
+  letter: { height: 24.04, src: '/icons/ui/letter.svg', width: 29.37 },
+  linkedin: { height: 21.53, src: '/icons/ui/linkedin.svg', width: 21.54 },
+  lockKeyhole: { height: 24.25, src: '/icons/ui/lock-keyhole.svg', width: 23.38 },
+  monitorSmartphone: { height: 27.37, src: '/icons/ui/monitor-smartphone.svg', width: 26.71 },
+  minus: { height: 2.02, src: '/icons/ui/minus.svg', width: 12.04 },
+  moveUpRight: { height: 26, src: '/icons/ui/move-up-right.svg', width: 26 },
+  play: { height: 16.28, src: '/icons/ui/play.svg', width: 13.46 },
+  plus: { height: 12.03, src: '/icons/ui/plus.svg', width: 12.04 },
+  settings: { height: 26.71, src: '/icons/ui/settings.svg', width: 25.38 },
+  shield: { height: 18.37, src: '/icons/ui/shield.svg', width: 16.54 },
+  shieldCheck: { height: 25.02, src: '/icons/ui/shield-check.svg', width: 23.04 },
+  starFallMinimalistic2: {
+    height: 19.38,
+    src: '/icons/ui/star-fall-minimalistic-2.svg',
+    width: 24.35,
+  },
+  userCheck: { height: 21.71, src: '/icons/ui/user-check.svg', width: 17.38 },
+  youtube: { height: 18.54, src: '/icons/ui/youtube.svg', width: 21.54 },
+} as const satisfies Record<string, SiteAsset>;

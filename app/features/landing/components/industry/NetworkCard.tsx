@@ -1,20 +1,16 @@
-import { ChatCircleDotsIcon } from '@phosphor-icons/react/ChatCircleDots';
-import { DevicesIcon } from '@phosphor-icons/react/Devices';
-import { EnvelopeIcon } from '@phosphor-icons/react/Envelope';
-import { GearSixIcon } from '@phosphor-icons/react/GearSix';
-import type { Icon } from '@phosphor-icons/react/lib';
-import { WaveformIcon } from '@phosphor-icons/react/Waveform';
+import { BRAND_LOGOS, type SiteAsset, SiteIcon, UI_ICONS } from '@/shared/site';
 
+import { NETWORK_GLOW_MEDIA } from '../../constants';
 import { HEALTHTECH_CARDS } from '../../industry-content';
-import { LotusMark } from './LotusMark';
+import { BackgroundVideo } from '../BackgroundVideo';
 import { RimCard } from './RimCard';
 
-const TILES: { icon: Icon; left: number; top: number }[] = [
-  { icon: ChatCircleDotsIcon, left: 0, top: 48 },
-  { icon: EnvelopeIcon, left: 60, top: 24 },
-  { icon: GearSixIcon, left: 120, top: 0 },
-  { icon: DevicesIcon, left: 180, top: 24 },
-  { icon: WaveformIcon, left: 240, top: 48 },
+const TILES: { icon: SiteAsset; left: number; top: number }[] = [
+  { icon: UI_ICONS.chatRoundDots, left: 0, top: 48 },
+  { icon: UI_ICONS.letter, left: 60, top: 24 },
+  { icon: UI_ICONS.settings, left: 120, top: 0 },
+  { icon: UI_ICONS.monitorSmartphone, left: 180, top: 24 },
+  { icon: UI_ICONS.chatSquareCall, left: 240, top: 48 },
 ];
 
 const LINES = [
@@ -29,15 +25,9 @@ const LINES = [
 export function NetworkCard() {
   return (
     <RimCard className="min-h-[560px] lg:h-[749px]" innerClassName="bg-site-bg-dark">
-      <img
-        alt=""
-        aria-hidden
-        className="absolute top-0 left-[-17px] h-[621px] w-[497px] max-w-none"
-        height={900}
-        loading="lazy"
-        src="/images/landing/health-network-glow.webp"
-        width={720}
-      />
+      <div aria-hidden className="absolute top-0 left-[-17px] h-[621px] w-[497px]">
+        <BackgroundVideo media={NETWORK_GLOW_MEDIA} />
+      </div>
       <img
         alt=""
         aria-hidden
@@ -58,18 +48,22 @@ export function NetworkCard() {
             ))}
           </g>
         </svg>
-        {TILES.map(({ icon: TileIcon, left, top }) => (
+        {TILES.map(({ icon: tileIcon, left, top }) => (
           <span
-            className="absolute flex size-12 items-center justify-center rounded-2xl bg-site-tile-fill text-fg-inverse shadow-site-tile inset-shadow-site-glass backdrop-blur-site-sm"
+            className="absolute flex size-12 items-center justify-center rounded-lg bg-site-tile-fill text-fg-inverse shadow-site-tile inset-shadow-site-glass backdrop-blur-site-sm"
             key={left}
             style={{ left, top }}
           >
-            <TileIcon className="size-8" weight="fill" />
+            <SiteIcon icon={tileIcon} />
           </span>
         ))}
-        <span className="absolute top-[153px] left-[96px] flex size-24 items-center justify-center rounded-[32px] bg-site-node-fill text-fg-inverse shadow-site-pill inset-shadow-site-glass backdrop-blur-site-md">
-          <LotusMark className="h-[46px] w-[62px]" />
-        </span>
+        <img
+          alt=""
+          className="absolute top-[153px] left-[96px] size-24 max-w-none rounded-3xl shadow-site-pill"
+          height={96}
+          src={BRAND_LOGOS.staunchIconDark.src}
+          width={96}
+        />
       </div>
       <h3 className="absolute bottom-10 left-10 max-w-[402px] font-site-heading text-site-heading-md font-semibold text-fg-inverse">
         {HEALTHTECH_CARDS.network}

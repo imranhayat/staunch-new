@@ -1,9 +1,16 @@
 import { useInView, useReducedMotion } from 'motion/react';
 import { useEffect, useRef } from 'react';
 
+import { cn } from '@/shared/lib/utils';
+
 import type { HeroMedia } from '../types';
 
-export function BackgroundVideo({ media }: { media: HeroMedia }) {
+interface BackgroundVideoProps {
+  className?: string;
+  media: HeroMedia;
+}
+
+export function BackgroundVideo({ className, media }: BackgroundVideoProps) {
   const ref = useRef<HTMLVideoElement>(null);
   const inView = useInView(ref);
   const reduced = useReducedMotion();
@@ -21,7 +28,7 @@ export function BackgroundVideo({ media }: { media: HeroMedia }) {
   return (
     <video
       aria-hidden
-      className="absolute inset-0 size-full object-cover"
+      className={cn('absolute inset-0 size-full object-cover', className)}
       loop
       muted
       playsInline
