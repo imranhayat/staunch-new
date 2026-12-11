@@ -1,3 +1,4 @@
+import { PathLight } from '@/shared/motion/loop';
 import { SiteIcon, UI_ICONS } from '@/shared/site';
 
 import { PROPTECH_CARDS } from '../../industry-content';
@@ -6,6 +7,13 @@ import { GlassCard } from './GlassCard';
 
 const LINE =
   'fill-none stroke-site-diagram-line stroke-2 transition-colors duration-300 ease-out group-hover/diagram:stroke-site-diagram-line-hover';
+
+/** Light routes: each starts under the Feature chip and ends at one node. */
+const FLOWS = [
+  'M151.5 60V164H57.5Q47.5 164 47.5 174V228',
+  'M151.5 60V228',
+  'M151.5 60V164H244.5Q254.5 164 254.5 174V228',
+];
 
 export function ProptechNetworkCard() {
   return (
@@ -44,6 +52,9 @@ export function ProptechNetworkCard() {
             strokeLinecap="round"
           />
           <path className={LINE} d="M151.5 164H244.5Q254.5 164 254.5 174V228" />
+          {FLOWS.map((flow, index) => (
+            <PathLight d={flow} delay={index * 0.8} key={flow} />
+          ))}
         </svg>
         <DiagramNode
           className="absolute top-0 left-[84px]"

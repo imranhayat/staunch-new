@@ -3,7 +3,7 @@ import { type ReactNode, useRef } from 'react';
 
 import { useReducedMotion } from '@/shared/ui/motion';
 
-export type AppearPreset = 'fade' | 'slide-left' | 'slide-right' | 'rise' | 'scale';
+export type AppearPreset = 'fade' | 'slide-left' | 'slide-right' | 'lift' | 'rise' | 'scale';
 export type AppearTrigger = 'mount' | 'in-view';
 export type AppearTag =
   | 'article'
@@ -28,7 +28,7 @@ export type AppearProps = Omit<
   as?: AppearTag;
   /**
    * `slide-left` travels leftwards (enters from the right, x 80); `slide-right` enters from the left.
-   * `rise` is y 140 on a stiff spring.
+   * `rise` is y 140 on a stiff spring; `lift` is a gentle 48px rise and fade over 0.8s (cards).
    */
   preset?: AppearPreset;
   /** `mount` plays on first render; `in-view` waits until the element is on screen. */
@@ -54,12 +54,14 @@ const HEADLINE: Transition = {
   ease: [0.22, 1, 0.36, 1],
   delay: 0.12,
 };
+const LIFT: Transition = { type: 'tween', duration: 0.8, ease: [0.22, 1, 0.36, 1] };
 const SOFT: Transition = { type: 'spring', bounce: 0.1, duration: 0.8 };
 
 const PRESETS: Record<AppearPreset, PresetConfig> = {
   fade: { from: { opacity: 0.001 }, transition: SOFT },
   'slide-left': { from: { opacity: 1, x: 80 }, transition: HEADLINE },
   'slide-right': { from: { opacity: 1, x: -80 }, transition: HEADLINE },
+  lift: { from: { opacity: 0, y: 48 }, transition: LIFT },
   rise: {
     from: { opacity: 0, y: 140 },
     transition: { type: 'spring', damping: 80, stiffness: 400, mass: 1 },

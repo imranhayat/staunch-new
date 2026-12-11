@@ -1,4 +1,12 @@
+export type { BorderLightProps } from './ambient-fx';
+export { BorderLight, Drift, Sheen } from './ambient-fx';
 export type { CircleTickerArm, CircleTickerImage, CircleTickerProps } from './circle-ticker';
 export { CircleTicker } from './circle-ticker';
 export type { MarqueeProps } from './marquee';
 export { Marquee } from './marquee';
+export type { PathLightProps } from './path-light';
+export { PathLight } from './path-light';
+export type { SlotCycleProps, SlotCycleSlot } from './slot-cycle';
+export { SlotCycle } from './slot-cycle';
+export type { DragMarqueeOptions } from './use-drag-marquee';
+export { useDragMarquee } from './use-drag-marquee';

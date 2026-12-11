@@ -1,5 +1,6 @@
+import { useDragMarquee } from '@/shared/motion/loop';
+
 import { TEAM_COPY, TEAM_SLOTS } from '../../closing-content';
-import { useMarquee } from '../../hooks/useMarquee';
 import { TeamPhotoLayer } from './TeamPhotoLayer';
 
 const MARQUEE_SPEED = 40;
@@ -28,12 +29,15 @@ function TeamSet({ decorative }: { decorative: boolean }) {
 }
 
 export function TeamCarousel() {
-  const { trackRef, viewportRef } = useMarquee({ speed: MARQUEE_SPEED, startOffset: START_OFFSET });
+  const { trackRef, viewportRef } = useDragMarquee({
+    speed: MARQUEE_SPEED,
+    startOffset: START_OFFSET,
+  });
 
   return (
     <section
       aria-labelledby="team-title"
-      className="overflow-hidden bg-site-bg-light pt-16 lg:pt-[119px]"
+      className="overflow-hidden border-b border-site-rule bg-site-bg-light pt-16 lg:pt-[119px]"
       id="team"
     >
       <h2

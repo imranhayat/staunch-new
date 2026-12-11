@@ -1,0 +1,140 @@
+/*
+ * Motion library entrances and the rotating word (CSS-driven so they start with the first paint).
+ * Wrapped by the `entrance`, `letters-in` and `rotating-word` catalog items.
+ */
+
+/*
+ * Hero entrance. Heading letters roll up out of a mask word by word (the same motion as the button
+ * text roll), then the copy, buttons and stat card rise in. Pure CSS so it starts with the first paint.
+ */
+.fx-hero-word {
+  display: inline-flex;
+  overflow: hidden;
+  padding-bottom: 0.1em;
+  margin-bottom: -0.1em;
+  vertical-align: top;
+}
+
+.fx-hero-char {
+  display: inline-block;
+  white-space: pre;
+  transform: translateY(110%);
+  animation: fx-hero-char 900ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation-delay: calc(150ms + var(--i, 0) * 22ms);
+}
+
+@keyframes fx-hero-char {
+  to {
+    transform: none;
+  }
+}
+
+.fx-hero-rise {
+  opacity: 0;
+  transform: translateY(24px);
+  animation: fx-hero-rise 900ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation-delay: var(--d, 0ms);
+}
+
+@keyframes fx-hero-rise {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Hero background: fades in from a slight zoom. Navbar: drops in from above. */
+.fx-hero-bg {
+  opacity: 0;
+  transform: scale(1.08);
+  animation: fx-hero-bg 1.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes fx-hero-bg {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.fx-hero-drop {
+  opacity: 0;
+  transform: translateY(-16px);
+  animation: fx-hero-rise 800ms cubic-bezier(0.22, 1, 0.36, 1) 100ms forwards;
+}
+
+/* Opacity only: a transform here would re-anchor the absolutely placed stat card while it plays. */
+.fx-hero-fade {
+  opacity: 0;
+  animation: fx-hero-fade 900ms ease-out forwards;
+  animation-delay: var(--d, 0ms);
+}
+
+@keyframes fx-hero-fade {
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-hero-bg,
+  .fx-hero-drop,
+  .fx-hero-fade,
+  .fx-hero-char,
+  .fx-hero-rise {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/*
+ * Footer rotating word: the CTA text roll applied to whole words. Each slot is a one-line window with
+ * the current letter on top and the next word's letter beneath; while rolling they slide up in a stagger.
+ */
+.fx-swap-slot {
+  display: inline-flex;
+  flex-direction: column;
+  height: 1lh;
+  /* Clip both ways: a letter wider than its slot never spills over its neighbours mid-roll. */
+  overflow: clip;
+  transition: width 520ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(var(--i, 0) * 30ms);
+}
+
+.fx-swap-slot > span {
+  display: block;
+  height: 1lh;
+  white-space: pre;
+}
+
+.fx-swap[data-rolling] .fx-swap-slot > span {
+  transform: translateY(-100%);
+  transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(var(--i, 0) * 30ms);
+}
+
+/* When the roll ends the next word takes over in place: no width or position animation. */
+.fx-swap:not([data-rolling]) .fx-swap-slot {
+  transition: none;
+}
+
+.fx-swap-measure {
+  position: absolute;
+  display: inline-flex;
+  gap: 1em;
+  visibility: hidden;
+  pointer-events: none;
+  white-space: pre;
+}
+
+.fx-swap-measure > span {
+  display: inline-flex;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-swap-slot,
+  .fx-swap[data-rolling] .fx-swap-slot > span {
+    transition: none;
+  }
+}

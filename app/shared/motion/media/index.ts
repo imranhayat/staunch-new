@@ -5,5 +5,7 @@ export type { FloatTileProps } from './float-tile';
 export { FloatTile } from './float-tile';
 export type { ScaleSlideshowProps, ScaleSlideshowSlide } from './scale-slideshow';
 export { ScaleSlideshow } from './scale-slideshow';
+export type { VideoLoopProps } from './video-loop';
+export { VideoLoop } from './video-loop';
 export type { UseAutoplayIntervalOptions } from '@/shared/motion/hooks';
 export { useAutoplayInterval } from '@/shared/motion/hooks';

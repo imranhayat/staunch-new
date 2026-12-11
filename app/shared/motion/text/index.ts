@@ -1,8 +1,11 @@
 export type { BlurInWordsProps } from './blur-in-words';
 export { BlurInWords } from './blur-in-words';
+export type { LettersInProps } from './letters-in';
+export { LettersIn } from './letters-in';
 export type { RollLettersProps } from './roll-letters';
 export { RollLetters } from './roll-letters';
 export type { RollLinkProps } from './roll-link';
 export { RollLink } from './roll-link';
+export { RotatingWord } from './rotating-word';
 export type { ScrollFillTextProps } from './scroll-fill-text';
 export { ScrollFillText } from './scroll-fill-text';

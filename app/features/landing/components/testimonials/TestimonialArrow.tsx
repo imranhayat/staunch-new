@@ -1,23 +1,22 @@
-import { CarouselNext, CarouselPrevious } from '@/shared/ui/carousel';
+import { SiteIcon, UI_ICONS } from '@/shared/site';
 
-const arrowClass =
-  'relative m-0 inset-auto size-16 rounded-full border-0 bg-site-arrow text-site-text-dark shadow-none hover:bg-site-brand-light active:bg-site-overlay-brand-pressed focus-visible:[box-shadow:var(--shadow-focus)] aria-disabled:bg-site-arrow-disabled aria-disabled:text-site-text-dark [&_svg]:hidden [&>[data-slot=button-icon]]:absolute before:inline-block before:bg-current before:content-[""]';
+interface TestimonialArrowProps {
+  direction: 'next' | 'previous';
+  onClick: () => void;
+}
 
-const CARET = {
-  next: {
-    className:
-      'before:h-[15.55px] before:w-[8.54px] before:[mask:url(/icons/ui/caret-right.svg)_center/contain_no-repeat]',
-    Control: CarouselNext,
-  },
-  previous: {
-    className:
-      'before:h-[15.51px] before:w-[8.54px] before:[mask:url(/icons/ui/caret-left.svg)_center/contain_no-repeat]',
-    Control: CarouselPrevious,
-  },
-} as const;
+/** Round arrow that glides the testimonial marquee by one card. The caret sits dead centre. */
+export function TestimonialArrow({ direction, onClick }: TestimonialArrowProps) {
+  const next = direction === 'next';
 
-export function TestimonialArrow({ direction }: { direction: 'next' | 'previous' }) {
-  const { className, Control } = CARET[direction];
-
-  return <Control className={`${arrowClass} ${className}`} />;
+  return (
+    <button
+      aria-label={next ? 'Next testimonial' : 'Previous testimonial'}
+      className="grid size-16 cursor-pointer place-items-center rounded-full bg-site-arrow text-site-text-dark outline-none transition-[background-color,color,transform] duration-200 ease-out hover:bg-site-brand hover:text-fg-inverse focus-visible:[box-shadow:var(--shadow-focus)] active:scale-95 active:bg-site-brand-pressed active:text-fg-inverse motion-reduce:transition-none"
+      onClick={onClick}
+      type="button"
+    >
+      <SiteIcon icon={next ? UI_ICONS.caretRight : UI_ICONS.caretLeft} />
+    </button>
+  );
 }

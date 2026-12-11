@@ -4,7 +4,8 @@ import { useState } from 'react';
 import { FormInput } from '@/shared/lib/FormInput';
 import { FormTextarea } from '@/shared/lib/FormTextarea';
 import { emailSchema, fullNameSchema, requiredText } from '@/shared/lib/schemas';
-import { RollButton } from '@/shared/motion/button';
+import { CtaButton } from '@/shared/motion/button';
+import { BorderLight } from '@/shared/motion/loop';
 
 import { FORM_COPY, PLATFORM_OPTIONS, TIMELINE_OPTIONS } from './footer-content';
 import { FooterContactSuccess } from './FooterContactSuccess';
@@ -40,7 +41,7 @@ export function FooterContactForm() {
   });
 
   return (
-    <div
+    <BorderLight
       className="rounded-[24px] bg-site-form-card shadow-site-form backdrop-blur-site-form"
       data-surface="site-form"
     >
@@ -102,17 +103,16 @@ export function FooterContactForm() {
             <p className="flex-1 text-site-body font-medium">{FORM_COPY.followUp}</p>
             <form.Subscribe selector={(state) => state.isSubmitting}>
               {(isSubmitting) => (
-                <RollButton
+                <CtaButton
                   busy={isSubmitting}
                   className="px-6 [--_h:48px]"
                   disabled={isSubmitting}
-                  pill={false}
                   size="lg"
                   type="submit"
                   variant="site-primary"
                 >
                   {FORM_COPY.action}
-                </RollButton>
+                </CtaButton>
               )}
             </form.Subscribe>
           </div>
@@ -126,6 +126,6 @@ export function FooterContactForm() {
           }}
         />
       )}
-    </div>
+    </BorderLight>
   );
 }

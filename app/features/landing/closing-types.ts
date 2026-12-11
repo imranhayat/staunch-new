@@ -14,6 +14,8 @@ export interface VideoTestimonial {
   name: string;
   poster: string;
   role: string;
+  /** Video file shown in the lightbox (under `public/videos`). The poster alone shows until it is set. */
+  video?: string;
 }
 
 export type Testimonial = QuoteTestimonial | VideoTestimonial;

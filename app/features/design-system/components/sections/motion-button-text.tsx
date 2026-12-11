@@ -6,6 +6,8 @@ import { RollButton } from '@/shared/motion/button';
 import { BlurInWords, RollLetters, RollLink, ScrollFillText } from '@/shared/motion/text';
 import { Button } from '@/shared/ui/button';
 
+import { MotionButtonTextFx } from './motion-button-text-fx';
+
 const NAV_LINKS = [
   { href: '#work', label: 'Our work' },
   { href: '#services', label: 'Services' },
@@ -116,6 +118,8 @@ export function MotionButtonTextSection() {
             Replay
           </Button>
         </Example>
+
+        <MotionButtonTextFx />
       </div>
     </ComponentSection>
   );

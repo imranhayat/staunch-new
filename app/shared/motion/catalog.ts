@@ -22,6 +22,20 @@ export const MOTION_CATALOG = {
       'Pill button: the label rolls up and the icon swaps diagonally on hover or focus. Site variants.',
     title: 'Rolling button',
   },
+  'cta-button': {
+    exports: ['CtaButton'],
+    group: 'button',
+    summary:
+      'Site CTA: a light runs around the border, the label letters roll up and the button lifts; pressing darkens it. Never changes size.',
+    title: 'CTA button',
+  },
+  'icon-pop': {
+    exports: ['IconPop'],
+    group: 'button',
+    summary:
+      'Round icon link that lifts and fills white on hover; the glyph turns violet, pops and tilts.',
+    title: 'Icon pop',
+  },
   'roll-letters': {
     exports: ['RollLetters', 'RollLink'],
     group: 'text',
@@ -41,11 +55,25 @@ export const MOTION_CATALOG = {
     summary: 'Words spring in from a blur with a stagger when the heading enters the viewport.',
     title: 'Blur-in words',
   },
+  'letters-in': {
+    exports: ['LettersIn'],
+    group: 'text',
+    summary:
+      'Heading entrance: each letter rolls up out of a word mask with a stagger, from the first paint.',
+    title: 'Letters in',
+  },
+  'rotating-word': {
+    exports: ['RotatingWord'],
+    group: 'text',
+    summary:
+      'Cycles through words with the button text roll; slot widths ease so the word keeps its spacing.',
+    title: 'Rotating word',
+  },
   appear: {
     exports: ['Appear'],
     group: 'reveal',
     summary:
-      "Entrance wrapper with presets 'fade', 'slide-left', 'slide-right', 'rise', 'scale' on mount or in view.",
+      "Entrance wrapper with presets 'fade', 'slide-left', 'slide-right', 'lift', 'rise', 'scale' on mount or in view.",
     title: 'Appear',
   },
   'height-collapse': {
@@ -68,6 +96,40 @@ export const MOTION_CATALOG = {
       'Mobile menu panel that drops in with staggered items, scrim, Escape, scroll lock and focus handling.',
     title: 'Menu drop',
   },
+  entrance: {
+    exports: ['Entrance'],
+    group: 'reveal',
+    summary:
+      "First-paint hero entrances: 'rise', 'drop', 'fade' (opacity only) and 'settle' (zoom-out fade for background media).",
+    title: 'Entrance',
+  },
+  'blur-sweep': {
+    exports: ['BlurSweep'],
+    group: 'reveal',
+    summary: 'Blur layer that wipes down over a card on hover or focus, with a soft mask edge.',
+    title: 'Blur sweep',
+  },
+  'hover-slide': {
+    exports: ['HoverSlide'],
+    group: 'reveal',
+    summary:
+      'Content that slides in from above or below and fades in while its group is hovered or focused.',
+    title: 'Hover slide',
+  },
+  'grow-in': {
+    exports: ['GrowIn'],
+    group: 'reveal',
+    summary:
+      'Decorative layer that grows and fades in when scrolled into view (glow, colour wash).',
+    title: 'Grow in',
+  },
+  lightbox: {
+    exports: ['Lightbox'],
+    group: 'reveal',
+    summary:
+      'Full-screen media viewer in a portal: Escape, backdrop or close button closes; scroll lock, Tab trap, focus return.',
+    title: 'Lightbox',
+  },
   marquee: {
     exports: ['Marquee'],
     group: 'loop',
@@ -79,6 +141,45 @@ export const MOTION_CATALOG = {
     group: 'loop',
     summary: 'Large slowly rotating wheel of image tiles.',
     title: 'Circle ticker',
+  },
+  'border-light': {
+    exports: ['BorderLight'],
+    group: 'loop',
+    summary:
+      'Container with a light that keeps running around its border, one lap every 5 seconds.',
+    title: 'Border light',
+  },
+  drift: {
+    exports: ['Drift'],
+    group: 'loop',
+    summary: 'Slow zoom-and-pan on a background image, alternating every 18 seconds.',
+    title: 'Drift',
+  },
+  sheen: {
+    exports: ['Sheen'],
+    group: 'loop',
+    summary: 'Soft light that passes over the layer beneath it every 7 seconds.',
+    title: 'Sheen',
+  },
+  'path-light': {
+    exports: ['PathLight'],
+    group: 'loop',
+    summary: 'Comet of light travelling along an SVG path (tail, glow, head), staggered per line.',
+    title: 'Path light',
+  },
+  'slot-cycle': {
+    exports: ['SlotCycle'],
+    group: 'loop',
+    summary:
+      'Items step through fixed slots with their own size and opacity; the top one wraps to the bottom.',
+    title: 'Slot cycle',
+  },
+  'drag-marquee': {
+    exports: ['useDragMarquee'],
+    group: 'loop',
+    summary:
+      'Hook: seamless auto-drifting track you can drag, swipe or nudge with arrows; pauses on hover and focus.',
+    title: 'Drag marquee hook',
   },
   'scale-slideshow': {
     exports: ['ScaleSlideshow'],
@@ -106,6 +207,13 @@ export const MOTION_CATALOG = {
       'Hook: interval that waits for load, pauses off-screen and on hidden tabs, never runs under reduced motion.',
     title: 'Autoplay interval hook',
   },
+  'video-loop': {
+    exports: ['VideoLoop'],
+    group: 'media',
+    summary:
+      'Muted looping background video that plays only on screen; poster under reduced motion.',
+    title: 'Video loop',
+  },
   'stack-cards': {
     exports: ['StackCards', 'StackCard'],
     group: 'scroll',
@@ -131,6 +239,13 @@ export const MOTION_CATALOG = {
     summary:
       'Lenis smooth scrolling provider with eased hash links. Opt-in: mount once at the layout root.',
     title: 'Smooth scroll',
+  },
+  'recede-stack': {
+    exports: ['RecedeStack'],
+    group: 'scroll',
+    summary:
+      'Sticky stack where the card underneath shrinks, rises and darkens as the next one slides over it.',
+    title: 'Recede stack',
   },
   'dual-cursor': {
     exports: ['DualCursor'],

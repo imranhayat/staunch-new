@@ -1,4 +1,5 @@
-import { RollButton } from '@/shared/motion/button';
+import { CtaButton } from '@/shared/motion/button';
+import { Drift, Sheen } from '@/shared/motion/loop';
 
 import { CTA_COPY } from '../../closing-content';
 
@@ -6,14 +7,17 @@ export function CtaBanner() {
   return (
     <section aria-labelledby="cta-title" className="bg-site-bg-light px-6" id="cta">
       <div className="relative isolate mx-auto flex min-h-[367px] max-w-[1150px] flex-col items-start justify-center overflow-hidden rounded-[30px] bg-site-cta-base p-8 text-fg-inverse md:p-16">
-        <img
-          alt=""
-          aria-hidden
-          className="absolute inset-x-0 -top-[22px] -z-10 h-[409px] w-full object-cover"
-          height={748}
-          src="/images/landing/cta-bg.webp"
-          width={2103}
-        />
+        <Drift className="absolute inset-x-0 -top-[22px] -z-10 h-[409px] w-full">
+          <img
+            alt=""
+            aria-hidden
+            className="size-full object-cover"
+            height={748}
+            src="/images/landing/cta-bg.webp"
+            width={2103}
+          />
+        </Drift>
+        <Sheen className="absolute inset-0 -z-10" />
         <div aria-hidden className="absolute inset-0 -z-10 bg-site-brand/75 lg:hidden" />
         <ul aria-label="Clients" className="flex h-16 items-center">
           {CTA_COPY.avatars.map((avatar, index) => (
@@ -41,15 +45,14 @@ export function CtaBanner() {
           </h2>
           <p className="mt-1 text-lg leading-[25px]">{CTA_COPY.description}</p>
         </div>
-        <RollButton
+        <CtaButton
           className="mt-8 [--_h:48px] [--_px:24px]"
           href={CTA_COPY.action.href}
-          pill={false}
           size="md"
           variant="site-white"
         >
           {CTA_COPY.action.label}
-        </RollButton>
+        </CtaButton>
       </div>
     </section>
   );

@@ -1,0 +1,287 @@
+/*
+ * Motion library effects (CSS-driven items of app/shared/motion). Pages never use these classes:
+ * each one is wrapped by a named export (cta-button, blur-sweep, hover-slide, border-light, drift,
+ * sheen, path-light, icon-pop). Unlayered on purpose: the button rules must beat its utility classes.
+ */
+
+@property --fx-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes fx-spin {
+  to {
+    --fx-angle: 360deg;
+  }
+}
+
+.fx-cta {
+  --fx-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --fx-ring: rgb(255 255 255 / 0.95);
+  isolation: isolate;
+  gap: 0;
+  transition:
+    transform 260ms var(--fx-ease),
+    box-shadow 200ms var(--fx-ease),
+    --_ov 160ms var(--fx-ease);
+}
+
+/*
+ * On the white buttons a white light on the edge would vanish into the fill, so it runs just outside
+ * the button instead, as a bright white light with a soft glow against the dark section behind.
+ */
+.fx-cta[data-variant='site-white']::before {
+  inset: -3px;
+  padding: 2px;
+  border-radius: calc(var(--radius-sm, 6px) + 3px);
+  filter: drop-shadow(0 0 4px rgb(255 255 255 / 0.7));
+}
+
+.fx-cta::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  padding: 1px;
+  border-radius: inherit;
+  background: conic-gradient(
+    from var(--fx-angle),
+    transparent 0 70%,
+    var(--fx-ring) 82%,
+    transparent 94%
+  );
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 200ms var(--fx-ease);
+}
+
+.fx-cta:hover::before,
+.fx-cta:focus-visible::before {
+  opacity: 1;
+  animation: fx-spin 1.6s linear infinite;
+}
+
+.fx-cta:hover,
+.fx-cta:focus-visible {
+  transform: translateY(-1px);
+}
+
+.fx-cta:active,
+.fx-cta[data-force='active'] {
+  --_ov: rgb(0 0 0 / 0.16);
+  transform: none;
+  box-shadow: inset 0 2px 6px rgb(0 0 0 / 0.3);
+  transition-duration: 80ms;
+}
+
+.fx-cta:active::before {
+  opacity: 0.5;
+}
+
+/* Rolling text: each glyph carries a copy of itself one line below and slides up. */
+.fx-rollbox {
+  display: inline-flex;
+  overflow: hidden;
+  line-height: 1.5em;
+  height: 1.5em;
+}
+
+.fx-rollbox > span {
+  display: inline-block;
+  white-space: pre;
+  text-shadow: 0 1.5em currentColor;
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(var(--i, 0) * 18ms);
+}
+
+.fx-cta:hover .fx-rollbox > span,
+.fx-cta:focus-visible .fx-rollbox > span {
+  transform: translateY(-1.5em);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-cta,
+  .fx-cta *,
+  .fx-cta::before {
+    transition-duration: 0ms !important;
+    animation: none !important;
+  }
+  .fx-cta:hover {
+    transform: none;
+  }
+}
+
+/*
+ * Featured cards: the hover blur is revealed by a mask that sweeps from top to bottom.
+ * The mask is 250% tall: solid for its first 40%, clear after 60%. At position 100% the element sees
+ * only the clear part; at 0% only the solid part, so the soft edge travels down the card.
+ */
+.fx-blur-sweep {
+  --fx-mask: linear-gradient(to bottom, #000 40%, transparent 60%);
+  mask-image: var(--fx-mask);
+  mask-size: 100% 250%;
+  mask-repeat: no-repeat;
+  mask-position: 0 100%;
+  transition: mask-position 550ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.group:hover > .fx-blur-sweep,
+.group:focus-visible > .fx-blur-sweep,
+.group:focus-within > .fx-blur-sweep {
+  mask-position: 0 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-blur-sweep {
+    transition: none;
+  }
+}
+
+/* Featured cards: the quote drops in from above and the play button rises from below. */
+.fx-from-top,
+.fx-from-bottom {
+  transition:
+    transform 600ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 400ms ease-out;
+  opacity: 0;
+}
+
+.fx-from-top {
+  transform: translateY(-28px);
+}
+
+.fx-from-bottom {
+  transform: translateY(28px);
+}
+
+.group:hover .fx-from-top,
+.group:hover .fx-from-bottom,
+.group:focus-within .fx-from-top,
+.group:focus-within .fx-from-bottom {
+  opacity: 1;
+  transform: none;
+}
+
+/* A light that keeps running around a container's border (footer form). */
+.fx-border-run {
+  position: relative;
+  isolation: isolate;
+}
+
+.fx-border-run::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  padding: 1px;
+  border-radius: inherit;
+  pointer-events: none;
+  background: conic-gradient(
+    from var(--fx-angle),
+    transparent 0 70%,
+    rgb(255 255 255 / 0.9) 82%,
+    transparent 94%
+  );
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  animation: fx-spin 5s linear infinite;
+}
+
+/* CTA banner: the wave drifts slowly and a soft light passes over it. */
+.fx-drift {
+  animation: fx-drift 18s ease-in-out infinite alternate;
+  transform-origin: 60% 50%;
+}
+
+@keyframes fx-drift {
+  from {
+    transform: scale(1.04) translate3d(-1.5%, 0, 0);
+  }
+  to {
+    transform: scale(1.14) translate3d(2%, -3%, 0);
+  }
+}
+
+.fx-sheen {
+  background: linear-gradient(
+    110deg,
+    transparent 35%,
+    rgb(255 255 255 / 0.16) 50%,
+    transparent 65%
+  );
+  background-size: 250% 100%;
+  mix-blend-mode: soft-light;
+  animation: fx-sheen 7s ease-in-out infinite;
+}
+
+@keyframes fx-sheen {
+  0% {
+    background-position: 130% 0;
+  }
+  60%,
+  100% {
+    background-position: -30% 0;
+  }
+}
+
+/*
+ * Proptech diagram: the same soft light as the CTA border, travelling each line. Three stacked dashes
+ * (faint tail, glow, bright head) share one moving front, so it reads as a comet with a fading tail.
+ * Each layer sets --len; its offset runs from --len to --len - 1.3, which keeps all fronts aligned.
+ */
+.fx-flow {
+  fill: none;
+  stroke-linecap: round;
+  stroke-dasharray: var(--len) 2;
+  stroke-dashoffset: var(--len);
+  animation: fx-flow 2.4s linear infinite;
+}
+
+.fx-flow-tail {
+  --len: 0.32;
+  stroke: rgb(255 255 255 / 0.14);
+  stroke-width: 2;
+}
+
+.fx-flow-glow {
+  --len: 0.14;
+  stroke: rgb(200 190 255 / 0.5);
+  stroke-width: 3;
+  filter: blur(1.5px);
+}
+
+.fx-flow-head {
+  --len: 0.035;
+  stroke: rgb(255 255 255 / 0.95);
+  stroke-width: 2;
+  filter: drop-shadow(0 0 3px rgb(255 255 255 / 0.9)) drop-shadow(0 0 8px rgb(150 140 255 / 0.8));
+}
+
+@keyframes fx-flow {
+  to {
+    stroke-dashoffset: calc(var(--len) - 1.3);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-from-top,
+  .fx-from-bottom {
+    transition: opacity 0ms;
+  }
+  .fx-border-run::before,
+  .fx-drift,
+  .fx-sheen,
+  .fx-flow {
+    animation: none;
+  }
+  .fx-flow {
+    display: none;
+  }
+}

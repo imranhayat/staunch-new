@@ -1,6 +1,9 @@
 import { ComponentSection, Example } from '@/features/design-system/components/Showcase';
 import { CircleTicker, Marquee } from '@/shared/motion/loop';
 
+import { MotionLoopCycle } from './motion-loop-cycle';
+import { MotionLoopFx } from './motion-loop-fx';
+
 const MARQUEE_ITEMS = [
   { src: '/images/landing/logo-homebldr.png', alt: 'HomeBldr' },
   { src: '/images/landing/avatar-man.webp', alt: 'Portrait of a client' },
@@ -72,6 +75,9 @@ export function MotionLoopSection() {
           wheelSize={820}
         />
       </Example>
+
+      <MotionLoopFx />
+      <MotionLoopCycle />
     </ComponentSection>
   );
 }

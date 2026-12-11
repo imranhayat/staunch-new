@@ -1,6 +1,8 @@
 export type { HorizontalScrollPadding, HorizontalScrollProps } from './horizontal-scroll';
 export { HorizontalScroll } from './horizontal-scroll';
 export { useLenis } from './lenis-context';
+export type { RecedeBehind, RecedeStackProps } from './recede-stack';
+export { RecedeStack } from './recede-stack';
 export type { ScrollStage3DProps } from './scroll-stage-3d';
 export { ScrollStage3D } from './scroll-stage-3d';
 export type { SmoothScrollProps } from './smooth-scroll';

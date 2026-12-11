@@ -5,7 +5,8 @@ export const FOOTER_COPY = {
   addressLabel: 'Address',
   followLabel: 'Follow us',
   linksLabel: 'Links',
-  titleAccent: '[Healthtech]',
+  /** Cycled in the heading, one at a time. */
+  titleAccent: ['Healthtech', 'Proptech', 'Edtech'],
   titleLead: 'Building the Next',
   titleTail: 'Product?',
 } as const;

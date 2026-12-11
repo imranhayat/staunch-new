@@ -32,4 +32,17 @@ test.describe('home page', () => {
     await expect(landingPage.desktopNav).toBeVisible();
     await expect(landingPage.menuButton).toBeHidden();
   });
+
+  test('the testimonial arrows move the row', async ({ landingPage }) => {
+    await landingPage.goto();
+    await landingPage.expectNextTestimonialMovesRow();
+  });
+
+  test('a video testimonial opens in a lightbox and closes with Escape', async ({
+    landingPage,
+  }) => {
+    await landingPage.goto();
+    await landingPage.openVideoTestimonial();
+    await landingPage.closeVideoTestimonial();
+  });
 });

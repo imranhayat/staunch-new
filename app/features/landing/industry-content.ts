@@ -101,7 +101,7 @@ export const HEALTHTECH_CASES: readonly CaseStudy[] = [
     logo: { ...svgLogo('Bliv', CLIENT_LOGOS.bliv, 90), className: 'mt-[6px] ml-1' },
     subtitle: 'GLP-1 & obesity care platform',
     tagAccentClassName: 'bg-site-brand',
-    tagClassName: 'bg-site-tag-bliv text-site-brand',
+    tagClassName: 'bg-site-glass-20 text-fg-inverse backdrop-blur-site-sm',
     tags: ['7-Figure Monthly Sales', '50+ Care Providers'],
     title: 'Bliv',
     tone: 'light',

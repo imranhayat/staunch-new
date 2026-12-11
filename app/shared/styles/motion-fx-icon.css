@@ -1,0 +1,45 @@
+/*
+ * Motion library: icon-pop (social icon hover). See motion-fx.css.
+ */
+
+/* Footer social icons: the button lifts and fills white, the glyph turns violet, pops and tilts. */
+.fx-social {
+  transition:
+    transform 320ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    background-color 220ms ease-out,
+    color 220ms ease-out,
+    box-shadow 220ms ease-out;
+}
+
+.fx-social > span {
+  transition: transform 380ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.fx-social:hover,
+.fx-social:focus-visible {
+  background-color: rgb(255 255 255);
+  color: var(--color-site-social);
+  transform: translateY(-4px);
+  box-shadow: 0 10px 24px -6px rgb(255 255 255 / 0.35);
+}
+
+.fx-social:hover > span,
+.fx-social:focus-visible > span {
+  transform: scale(1.15) rotate(-8deg);
+}
+
+.fx-social:active {
+  transform: translateY(-1px) scale(0.94);
+  transition-duration: 90ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-social,
+  .fx-social > span {
+    transition: background-color 0ms;
+  }
+  .fx-social:hover,
+  .fx-social:hover > span {
+    transform: none;
+  }
+}

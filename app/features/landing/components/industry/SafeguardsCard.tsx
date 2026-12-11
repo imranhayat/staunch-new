@@ -1,4 +1,4 @@
-import { cn } from '@/shared/lib/utils';
+import { SlotCycle, type SlotCycleSlot } from '@/shared/motion/loop';
 import { type SiteAsset, SiteIcon, UI_ICONS } from '@/shared/site';
 
 import { SAFEGUARDS } from '../../industry-content';
@@ -21,6 +21,17 @@ const PILL_SIZE_CLASS = {
   xs: 'h-[33.2px] w-[147px] gap-[8.4px] px-[11.2px] text-xs/[14px] [&_svg]:size-[22px]',
 } as const;
 
+/** Slots top to bottom: the middle one is the prominent pill, the rest fade and shrink away from it. */
+const SLOT_SIZES = ['xs', 'sm', 'md', 'lg', 'md', 'sm', 'xs'] as const;
+const SLOT_HEIGHT = { lg: 44, md: 42.4, sm: 38.8, xs: 33.2 } as const;
+const SLOT_OPACITY = { lg: 1, md: 0.85, sm: 0.65, xs: 0.45 } as const;
+const SLOTS: SlotCycleSlot[] = SLOT_SIZES.map((size) => ({
+  className: PILL_SIZE_CLASS[size],
+  height: SLOT_HEIGHT[size],
+  opacity: SLOT_OPACITY[size],
+}));
+const PROMINENT_SLOT = SLOT_SIZES.indexOf('lg');
+
 export function SafeguardsCard() {
   return (
     <RimCard className="lg:h-[380px]" innerClassName="bg-site-card-dark">
@@ -41,27 +52,21 @@ export function SafeguardsCard() {
             </span>
           ))}
         </h3>
-        <ul
-          aria-label="Safeguards"
-          className="flex w-[210px] max-w-full flex-col items-center gap-1.5"
-        >
-          {SAFEGUARDS.pills.map((pill) => {
-            const pillIcon = PILL_ICONS[pill.icon];
-
-            return (
-              <li
-                className={cn(
-                  'flex max-w-full items-center rounded-full bg-site-pill-fill font-medium whitespace-nowrap text-fg-inverse shadow-site-pill inset-shadow-site-glass backdrop-blur-site-sm',
-                  PILL_SIZE_CLASS[pill.size],
-                )}
-                key={pill.label}
-              >
-                <SiteIcon icon={pillIcon} />
-                <span>{pill.label}</span>
-              </li>
-            );
-          })}
-        </ul>
+        <SlotCycle
+          className="w-[210px] max-w-full shrink-0"
+          currentSlot={PROMINENT_SLOT}
+          getKey={(pill) => pill.label}
+          itemClassName="flex max-w-full items-center rounded-full bg-site-pill-fill font-medium whitespace-nowrap text-fg-inverse shadow-site-pill inset-shadow-site-glass backdrop-blur-site-sm"
+          items={SAFEGUARDS.pills}
+          label="Safeguards"
+          renderItem={(pill) => (
+            <>
+              <SiteIcon icon={PILL_ICONS[pill.icon]} />
+              <span>{pill.label}</span>
+            </>
+          )}
+          slots={SLOTS}
+        />
       </div>
     </RimCard>
   );

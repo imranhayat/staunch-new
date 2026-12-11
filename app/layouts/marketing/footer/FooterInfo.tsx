@@ -1,3 +1,4 @@
+import { IconPop } from '@/shared/motion/button';
 import { SiteIcon, UI_ICONS } from '@/shared/site';
 
 import { FOOTER_COPY, FOOTER_LINKS, SOCIAL_LINKS } from './footer-content';
@@ -22,15 +23,15 @@ export function FooterInfo() {
 
             return (
               <li key={social.name}>
-                <a
+                <IconPop
                   aria-label={social.label}
-                  className="flex size-12 items-center justify-center rounded-full bg-site-glass-20 text-fg-inverse outline-none transition-colors duration-base ease-standard hover:bg-site-social focus-visible:[box-shadow:var(--shadow-focus)] motion-reduce:transition-none"
+                  className="flex size-12 items-center justify-center rounded-full bg-site-glass-20 text-fg-inverse outline-none focus-visible:[box-shadow:var(--shadow-focus)]"
                   href={social.href}
                   rel="noreferrer"
                   target="_blank"
                 >
                   <SiteIcon icon={icon} />
-                </a>
+                </IconPop>
               </li>
             );
           })}

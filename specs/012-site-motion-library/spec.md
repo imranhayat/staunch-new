@@ -32,6 +32,21 @@ branch: main
 4. WHEN `/design-system` loads THE SYSTEM SHALL show every catalog item with its name, props summary and a live demo.
 5. THE SYSTEM SHALL keep typecheck, eslint, prettier, build and Playwright green, and no file over 300 lines.
 
+## Reopened scope (2026-12-11): designer changes
+
+The designers changed the site after commit `bed09e4` (animations, hover effects, a footer video, a testimonials marquee with video lightbox). Their versions were one-off CSS classes and per-feature components. This scope rebuilds every change except the logo wall as named catalog items in `app/shared/motion/` (README, catalog, barrels, `/design-system` demos), then uses those items on the page so the result looks and behaves like the designers' folder.
+
+1. WHEN a CTA is hovered or focused THE SYSTEM SHALL run a light around its border and roll its label letters, without changing its size (`cta-button`).
+2. WHEN the home page first paints THE SYSTEM SHALL roll the hero heading in letter by letter and rise or fade the copy, buttons, stat card and background, and drop the navbar in (`letters-in`, `entrance`).
+3. WHEN a Featured card is hovered or focused THE SYSTEM SHALL sweep the blur down over it and slide the quote and arrow in (`blur-sweep`, `hover-slide`).
+4. WHEN an industry section, feature card or case study scrolls into view THE SYSTEM SHALL grow the glow, lift the cards 48px and grow the colour wash (`grow-in`, `appear` preset `lift`); covered case studies SHALL recede and darken (`recede-stack`).
+5. WHILE the safeguards card is on screen THE SYSTEM SHALL step its pills through the slots every 2.2 seconds (`slot-cycle`); the Proptech diagram SHALL carry a travelling light (`path-light`).
+6. THE testimonials SHALL drift as a draggable seamless marquee that arrows nudge by one card, and a video card SHALL open its video in a lightbox (`drag-marquee`, `lightbox`).
+7. THE CTA banner SHALL drift and carry a sheen; the footer SHALL play its sphere video in view, rotate its heading word, run a light around the form border and pop its social icons (`drift`, `sheen`, `video-loop`, `rotating-word`, `border-light`, `icon-pop`).
+8. WHEN `prefers-reduced-motion: reduce` is set THE SYSTEM SHALL show the static end state of every new item.
+
+Not in this scope: the designers' logo wall (the 28-logo reel stays), their five-card Featured layout.
+
 ## Out of scope
 
 Applying animations to landing sections (done per request later, by catalog name); the Unicorn Studio hero background.

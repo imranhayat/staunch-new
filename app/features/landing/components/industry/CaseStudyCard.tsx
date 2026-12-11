@@ -1,5 +1,8 @@
+import { useRef } from 'react';
+
 import { cn } from '@/shared/lib/utils';
-import { RollButton } from '@/shared/motion/button';
+import { CtaButton } from '@/shared/motion/button';
+import { GrowIn } from '@/shared/motion/reveal';
 
 import { CASE_STUDY_CTA_LABEL } from '../../industry-content';
 import type { CaseStudy } from '../../industry-types';
@@ -12,9 +15,11 @@ interface CaseStudyCardProps {
 
 export function CaseStudyCard({ study }: CaseStudyCardProps) {
   const dark = study.tone === 'dark';
+  const ref = useRef<HTMLElement>(null);
 
   return (
     <article
+      ref={ref}
       aria-labelledby={`case-${study.id}`}
       className={cn(
         'group relative isolate flex h-full min-h-[760px] flex-col justify-between overflow-hidden rounded-site-frame px-6 pt-8 pb-10 md:min-h-[825px] md:px-16 md:pt-[64px] md:pb-20 transition-shadow duration-300 focus-within:shadow-site-focus-ring motion-reduce:transition-none',
@@ -34,14 +39,20 @@ export function CaseStudyCard({ study }: CaseStudyCardProps) {
         src={study.bgSrc}
         width={study.bgWidth}
       />
-      <span
+      <GrowIn
         aria-hidden
+        amount={0.55}
         className={cn(
-          'absolute inset-0 -z-10',
+          'absolute inset-0 -z-10 origin-bottom-left',
           !study.overlayGradient && 'bg-linear-to-r to-transparent to-[58%]',
           study.overlayClassName,
         )}
+        duration={1.4}
+        from={{ opacity: 0.2, scale: 0.75 }}
+        once={false}
         style={study.overlayGradient ? { backgroundImage: study.overlayGradient } : undefined}
+        to={{ opacity: 1, scale: 1.45 }}
+        watch={ref}
       />
       <span
         aria-hidden
@@ -93,19 +104,18 @@ export function CaseStudyCard({ study }: CaseStudyCardProps) {
         </p>
         <p className="mt-6 text-site-lead">{study.description}</p>
         <div className="mt-10">
-          <RollButton
+          <CtaButton
             aria-label={`${CASE_STUDY_CTA_LABEL}: ${study.title}`}
             className={cn(
               'text-site-label [--_h:48px] [--_px:24px]',
               dark && '[--_bd:color-mix(in_srgb,var(--color-site-text-dark)_15%,transparent)]',
             )}
             href={study.href}
-            pill={false}
             size="md"
             variant="site-white"
           >
             {CASE_STUDY_CTA_LABEL}
-          </RollButton>
+          </CtaButton>
         </div>
       </div>
     </article>

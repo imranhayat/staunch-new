@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 
-import { RollButton } from '@/shared/motion/button';
+import { CtaButton } from '@/shared/motion/button';
 import { BurgerMorph, MenuDrop } from '@/shared/motion/reveal';
 import { RollLink } from '@/shared/motion/text';
 import { BOOK_CALL_URL, SITE_NAME, SITE_NAV_LINKS } from '@/shared/site';
@@ -56,16 +56,9 @@ export function SiteMobileMenu({ onClose, open }: SiteMobileMenuProps) {
       className="inset-x-5 top-[104px] mx-auto max-w-site-nav lg:hidden"
       closeLabel="Close menu"
       footer={
-        <RollButton
-          block
-          href={BOOK_CALL_URL}
-          onClick={onClose}
-          pill={false}
-          size="md"
-          variant="site-primary"
-        >
+        <CtaButton block href={BOOK_CALL_URL} onClick={onClose} size="md" variant="site-primary">
           Book a call
-        </RollButton>
+        </CtaButton>
       }
       id={MOBILE_MENU_ID}
       items={SITE_NAV_LINKS.map((link) => (

@@ -10,6 +10,7 @@
   --color-site-tag-sonarrx-accent: #5e37d4;
   --color-site-tag-karpa: #a6b2ca;
   --color-site-tag-karpa-accent: #875bfc;
+  --color-site-recede-dim: rgb(0 0 0);
   --color-site-tag-saferhealth: #5b5964;
   --color-site-tag-saferhealth-accent: #6435d5;
   --color-site-tag-instashowing: #9c9284;
@@ -50,9 +51,6 @@
   --color-site-hover-scrim-lg: rgb(0 0 0 / 0.32);
   --color-site-photo-tint: rgb(0 0 0 / 0.2);
   --color-site-scrim-bliv: rgb(16 13 42 / 0.6);
-  --color-site-play-cool: rgb(55 101 251 / 0.15);
-  --color-site-play-brand: rgb(113 55 251 / 0.15);
-  --color-site-play-warm: rgb(122 37 18 / 0.15);
   --color-site-play-stroke: rgb(255 255 255 / 0.6);
   --text-shadow-site-quote: 0 4px 52px rgb(0 0 0 / 0.25);
 

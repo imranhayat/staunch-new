@@ -1,7 +1,6 @@
 export type FeaturedLogo = 'payoneer' | 'yahoo';
 
 export interface FeaturedHover {
-  play: 'brand' | 'cool' | 'warm';
   quote: string;
   size: 'lg' | 'sm';
 }
@@ -26,7 +25,6 @@ export const FEATURED_FORBES: FeaturedItem = {
   alt: 'Forbes',
   height: 1920,
   hover: {
-    play: 'cool',
     quote:
       'Our CEO, Sohail Aslam, shares why scalable technology and compliant workflows matter as GLP-1 providers navigate regulatory change.',
     size: 'lg',
@@ -40,7 +38,6 @@ export const FEATURED_YAHOO: FeaturedItem = {
   alt: 'A smiling woman wearing earbuds on a train',
   height: 528,
   hover: {
-    play: 'brand',
     quote:
       'Explore Staunch’s perspective on how adaptable platforms help GLP-1 providers respond to market shifts and support sustainable growth.',
     size: 'sm',
@@ -57,7 +54,6 @@ export const FEATURED_PAYONEER: FeaturedItem = {
   alt: 'Payoneer',
   height: 411,
   hover: {
-    play: 'warm',
     quote:
       'Our founder shares the journey behind Staunch and how Payoneer helped us grow across borders.',
     size: 'sm',

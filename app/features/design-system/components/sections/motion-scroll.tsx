@@ -3,6 +3,7 @@ import { useRef, useState } from 'react';
 import { ComponentSection, Example } from '@/features/design-system/components/Showcase';
 import {
   HorizontalScroll,
+  RecedeStack,
   ScrollStage3D,
   SmoothScroll,
   StackCards,
@@ -30,6 +31,21 @@ const STACK_ITEMS = CARD_IMAGES.map((image) => ({
       src={image.src}
       width={640}
     />
+  ),
+}));
+
+const RECEDE_CARDS = [
+  { id: 'brand', surface: 'bg-site-brand text-fg-inverse', title: 'Discover' },
+  { id: 'dark', surface: 'bg-site-bg-dark text-site-text-light', title: 'Design' },
+  { id: 'light', surface: 'bg-site-bg-light text-site-text-dark', title: 'Deliver' },
+];
+
+const RECEDE_ITEMS = RECEDE_CARDS.map(({ id, surface, title }) => ({
+  id,
+  content: (
+    <div className={`flex h-[320px] items-center justify-center rounded-xl p-8 ${surface}`}>
+      <h4 className="font-site-heading text-site-heading-md">{title}</h4>
+    </div>
   ),
 }));
 
@@ -107,6 +123,19 @@ export function MotionScrollSection() {
           items={STACK_ITEMS}
           spacingClassName="mb-[60px]"
           stickyTop={(index) => 24 + index * 20}
+        />
+      </Example>
+
+      <Example
+        description="Props: items, stickyTop, behind, veilClassName, className. The covered card shrinks, rises and darkens as the next slides over it. Needs the window to scroll, like stack-cards."
+        title="recede-stack"
+        contentClassName={OPEN_FRAME}
+      >
+        <RecedeStack
+          className="mx-auto max-w-2xl space-y-[60px]"
+          items={RECEDE_ITEMS}
+          stickyTop={(index) => 16 + index * 20}
+          veilClassName="rounded-xl"
         />
       </Example>
 

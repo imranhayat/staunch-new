@@ -1,7 +1,8 @@
 import { useCallback, useState } from 'react';
 
 import { cn } from '@/shared/lib/utils';
-import { RollButton } from '@/shared/motion/button';
+import { CtaButton } from '@/shared/motion/button';
+import { Entrance } from '@/shared/motion/reveal';
 import { BOOK_CALL_URL, SITE_NAV_LINKS } from '@/shared/site';
 
 import { SiteLogo } from './SiteLogo';
@@ -14,11 +15,12 @@ export function SiteNavbar() {
 
   return (
     <header className="absolute inset-x-5 top-5 z-(--z-sticky) mx-auto max-w-site-nav">
-      <div
+      <Entrance
         className={cn(
           'relative flex h-[72px] items-center justify-between rounded-2xl border border-site-glass-stroke bg-site-glass-4 py-4 pr-4 pl-5 backdrop-blur-site-xl',
           menuOpen && 'z-60',
         )}
+        kind="drop"
       >
         <SiteLogo />
         <nav aria-label="Primary" className="hidden items-center gap-8 lg:flex">
@@ -33,18 +35,17 @@ export function SiteNavbar() {
           ))}
         </nav>
         <div className="flex items-center gap-2">
-          <RollButton
+          <CtaButton
             className="hidden [--_bd:transparent] [--_bg:var(--color-site-glass-20)] lg:inline-flex"
             href={BOOK_CALL_URL}
-            pill={false}
             size="md"
             variant="site-glass"
           >
             Book a call
-          </RollButton>
+          </CtaButton>
           <SiteMobileMenuToggle onToggle={() => setMenuOpen((value) => !value)} open={menuOpen} />
         </div>
-      </div>
+      </Entrance>
       <SiteMobileMenu onClose={closeMenu} open={menuOpen} />
     </header>
   );

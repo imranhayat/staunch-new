@@ -1,7 +1,13 @@
 import { useCallback, useRef, useState } from 'react';
 
 import { ComponentSection, Example } from '@/features/design-system/components/Showcase';
-import { FanCarousel, FloatTile, ScaleSlideshow, useAutoplayInterval } from '@/shared/motion/media';
+import {
+  FanCarousel,
+  FloatTile,
+  ScaleSlideshow,
+  useAutoplayInterval,
+  VideoLoop,
+} from '@/shared/motion/media';
 
 const BASE = '/images/landing';
 
@@ -134,6 +140,19 @@ export function MotionMediaSection() {
         description="Counter driven by the hook: waits 500ms after load, then ticks every second only while visible."
       >
         <AutoplayTicker />
+      </Example>
+
+      <Example
+        title="video-loop"
+        description="Muted looping background video that plays only while on screen; the poster shows while it loads and under reduced motion. Fills its positioned parent."
+      >
+        <div className="relative h-64 w-full overflow-hidden rounded-xl">
+          <VideoLoop
+            className="object-cover"
+            poster="/images/landing/footer-bg.webp"
+            src="/videos/landing/footer-sphere.mp4"
+          />
+        </div>
       </Example>
     </ComponentSection>
   );

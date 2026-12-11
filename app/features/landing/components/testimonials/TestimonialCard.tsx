@@ -1,6 +1,6 @@
 import { cn } from '@/shared/lib/utils';
 
-import type { Testimonial, TestimonialTone } from '../../closing-types';
+import type { Testimonial, TestimonialTone, VideoTestimonial } from '../../closing-types';
 import { TestimonialVideo } from './TestimonialVideo';
 
 const toneClass: Record<TestimonialTone, string> = {
@@ -9,9 +9,15 @@ const toneClass: Record<TestimonialTone, string> = {
   teal: 'bg-site-card-teal',
 };
 
-export function TestimonialCard({ item }: { item: Testimonial }) {
+interface TestimonialCardProps {
+  item: Testimonial;
+  onPlay: (item: VideoTestimonial) => void;
+  tabbable?: boolean;
+}
+
+export function TestimonialCard({ item, onPlay, tabbable = true }: TestimonialCardProps) {
   if (item.kind === 'video') {
-    return <TestimonialVideo item={item} />;
+    return <TestimonialVideo item={item} onPlay={() => onPlay(item)} tabbable={tabbable} />;
   }
 
   return (

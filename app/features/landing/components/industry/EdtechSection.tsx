@@ -1,8 +1,8 @@
 import { EDTECH_CASES, EDTECH_COPY } from '../../industry-content';
-import { CaseStudyStack } from './CaseStudyStack';
 import { EdtechInstitutionCard } from './EdtechInstitutionCard';
 import { EdtechLmsCard } from './EdtechLmsCard';
 import { IndustryShell } from './IndustryShell';
+import { Reveal } from './Reveal';
 
 export function EdtechSection() {
   return (
@@ -20,11 +20,15 @@ export function EdtechSection() {
       artClassName="h-[180px] md:h-[300px]"
       cards={
         <div className="grid w-full grid-cols-[minmax(0,1fr)] gap-4 min-[1200px]:w-[1161px] min-[1200px]:grid-cols-[428fr_717fr]">
-          <EdtechInstitutionCard />
-          <EdtechLmsCard />
+          <Reveal>
+            <EdtechInstitutionCard />
+          </Reveal>
+          <Reveal delay={0.12}>
+            <EdtechLmsCard />
+          </Reveal>
         </div>
       }
-      cases={<CaseStudyStack studies={EDTECH_CASES} />}
+      cases={EDTECH_CASES}
       casesClassName="md:mt-[201px]"
       description={EDTECH_COPY.description}
       glowClassName="[--site-glow-ry:760px] [--site-glow-rx:1100px] [--site-glow-y:0px] [--site-glow:var(--color-site-glow-edu)]"

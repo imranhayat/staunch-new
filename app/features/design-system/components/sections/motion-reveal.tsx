@@ -12,7 +12,9 @@ import {
 import { RollLink } from '@/shared/motion/text';
 import { Button } from '@/shared/ui/button';
 
-const PRESETS: AppearPreset[] = ['fade', 'slide-left', 'slide-right', 'rise', 'scale'];
+import { MotionRevealFx } from './motion-reveal-fx';
+
+const PRESETS: AppearPreset[] = ['fade', 'slide-left', 'slide-right', 'lift', 'rise', 'scale'];
 
 const FAQ = [
   {
@@ -38,14 +40,14 @@ function AppearDemo() {
 
   return (
     <Example
-      description="Presets: fade, slide-left, slide-right, rise (y 140 spring), scale. Trigger is mount or in-view."
+      description="Presets: fade, slide-left, slide-right, lift, rise (y 140 spring), scale. Trigger is mount or in-view."
       title="appear"
       contentClassName="flex-col items-start"
     >
       <Button onClick={() => setRun((value) => value + 1)} size="sm" variant="secondary">
         Replay
       </Button>
-      <div className="grid w-full grid-cols-2 gap-4 overflow-hidden md:grid-cols-5" key={run}>
+      <div className="grid w-full grid-cols-2 gap-4 overflow-hidden md:grid-cols-6" key={run}>
         {PRESETS.map((preset) => (
           <Appear
             className="space-y-2 rounded-lg border border-subtle bg-bg-surface p-3"
@@ -196,6 +198,7 @@ export function MotionRevealSection() {
       <CollapseDemo />
       <BurgerDemo />
       <MenuDemo />
+      <MotionRevealFx />
     </ComponentSection>
   );
 }

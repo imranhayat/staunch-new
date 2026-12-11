@@ -11,6 +11,9 @@
 @import './site-theme-closing.css';
 @import './site-theme-industry.css';
 @import './site-theme-industry-b.css';
+@import './motion-fx.css';
+@import './motion-fx-icon.css';
+@import './motion-entrance.css';
 
 @custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
 

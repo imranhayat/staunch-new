@@ -9,6 +9,9 @@ export class LandingPage extends BasePage {
   readonly menuButton = this.page.getByRole('button', { name: /menu/i });
   readonly menuDialog = this.page.getByRole('dialog');
   readonly desktopNav = this.page.getByRole('navigation', { name: 'Primary' });
+  readonly testimonials = this.page.getByRole('region', { name: 'Testimonials' });
+  readonly nextTestimonialButton = this.page.getByRole('button', { name: 'Next testimonial' });
+  readonly videoLightbox = this.page.getByRole('dialog', { name: /testimonial/i });
 
   constructor(page: Page) {
     super(page);
@@ -47,5 +50,34 @@ export class LandingPage extends BasePage {
     for (const name of names) {
       await expect(this.menuDialog.getByRole('link', { name })).toBeVisible();
     }
+  }
+
+  private trackTransform() {
+    return this.testimonials
+      .locator('> div')
+      .evaluate((track) => (track as HTMLElement).style.transform);
+  }
+
+  async expectNextTestimonialMovesRow() {
+    await this.testimonials.scrollIntoViewIfNeeded();
+    const before = await this.trackTransform();
+    // The page is server-rendered, so a click before hydration is lost; retry until the row moves.
+    await expect(async () => {
+      await this.nextTestimonialButton.click();
+      expect(await this.trackTransform()).not.toBe(before);
+    }).toPass();
+  }
+
+  async openVideoTestimonial() {
+    await this.testimonials.scrollIntoViewIfNeeded();
+    await expect(async () => {
+      await this.testimonials.getByRole('button', { name: /^Play .*testimonial/ }).click();
+      await expect(this.videoLightbox).toBeVisible({ timeout: 1000 });
+    }).toPass();
+  }
+
+  async closeVideoTestimonial() {
+    await this.page.keyboard.press('Escape');
+    await expect(this.videoLightbox).toBeHidden();
   }
 }

@@ -2,8 +2,16 @@ export type { AppearPreset, AppearProps, AppearTag, AppearTrigger } from './appe
 export { Appear } from './appear';
 export type { BurgerMorphProps } from './burger-morph';
 export { BurgerMorph } from './burger-morph';
+export type { EntranceKind, EntranceProps } from './entrance';
+export { Entrance } from './entrance';
+export type { GrowInProps, GrowInState } from './grow-in';
+export { GrowIn } from './grow-in';
 export type { HeightCollapseProps } from './height-collapse';
 export { HeightCollapse } from './height-collapse';
+export type { HoverSlideProps } from './hover-layers';
+export { BlurSweep, HoverSlide } from './hover-layers';
+export type { LightboxProps } from './lightbox';
+export { Lightbox } from './lightbox';
 export type { MenuDropProps } from './menu-drop';
 export { MenuDrop } from './menu-drop';
 export type { PlusMinusIconProps } from './plus-minus-icon';
