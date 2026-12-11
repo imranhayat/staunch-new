@@ -1,4 +1,4 @@
-import { SiteIcon, UI_ICONS } from '@/shared/site';
+import { PlusMinusIcon } from '@/shared/motion/reveal';
 import { ChevronDownIcon } from '@/shared/ui/icons';
 
 import { useAccordionContext, useAccordionItemContext } from './accordion-context';
@@ -41,7 +41,7 @@ export function AccordionTrigger({
         <span className={site ? siteFaqLabelClass : 'min-w-px flex-1 text-start'}>{children}</span>
         {site ? (
           <span className={siteFaqChipClass} data-slot="accordion-trigger-icon">
-            <SiteIcon icon={item.open ? UI_ICONS.minus : UI_ICONS.plus} />
+            <PlusMinusIcon open={item.open} thickness={4} />
           </span>
         ) : (
           <span className={iconClass} data-slot="accordion-trigger-icon">

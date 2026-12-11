@@ -1,4 +1,5 @@
 import { cn } from '@/shared/lib/utils';
+import { HeightCollapse } from '@/shared/motion/reveal';
 
 import { useAccordionContext, useAccordionItemContext } from './accordion-context';
 import { panelInnerClass } from './constants';
@@ -8,6 +9,19 @@ import { getContentClassName, getPanelClassName } from './utils';
 export function AccordionContent({ children, className, ...props }: AccordionContentProps) {
   const item = useAccordionItemContext();
   const { variant } = useAccordionContext();
+
+  if (variant === 'site-faq') {
+    return (
+      <HeightCollapse
+        aria-labelledby={item.triggerId}
+        id={item.contentId}
+        open={item.open}
+        role="region"
+      >
+        <div className={cn(getContentClassName(className, variant), 'w-full')}>{children}</div>
+      </HeightCollapse>
+    );
+  }
 
   return (
     <div

@@ -25,12 +25,12 @@ export default defineConfig({
   projects: [
     {
       name: 'chromium',
-      testIgnore: [/design-system\/motion\.spec\.ts/],
+      testIgnore: [/design-system\/motion(-library)?\.spec\.ts/],
       use: { ...devices['Desktop Chrome'] },
     },
     {
       name: 'chromium-motion',
-      testMatch: /design-system\/motion\.spec\.ts/,
+      testMatch: /design-system\/motion(-library)?\.spec\.ts/,
       use: {
         ...devices['Desktop Chrome'],
         contextOptions: { reducedMotion: 'no-preference' },

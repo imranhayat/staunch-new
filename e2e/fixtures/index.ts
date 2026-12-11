@@ -1,8 +1,10 @@
 import { expect, test as base } from '@playwright/test';
 
+import { DesignSystemPage } from '../page-object/DesignSystemPage';
 import { LandingPage } from '../page-object/LandingPage';
 
 type Pages = {
+  designSystemPage: DesignSystemPage;
   landingPage: LandingPage;
 };
 
@@ -15,6 +17,9 @@ export const test = base.extend<Pages>({
     await use(page);
 
     expect(errors, 'uncaught errors in the page').toEqual([]);
+  },
+  designSystemPage: async ({ page }, use) => {
+    await use(new DesignSystemPage(page));
   },
   landingPage: async ({ page }, use) => {
     await use(new LandingPage(page));

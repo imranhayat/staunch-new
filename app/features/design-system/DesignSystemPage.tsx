@@ -57,6 +57,13 @@ import { KeyValueListSection } from './components/sections/key-value-list';
 import { LabelSection } from './components/sections/label';
 import { ListSection } from './components/sections/list';
 import { MotionSection } from './components/sections/motion';
+import { MotionButtonTextSection } from './components/sections/motion-button-text';
+import { MotionGlSection } from './components/sections/motion-gl';
+import { MotionLoopSection } from './components/sections/motion-loop';
+import { MotionMediaSection } from './components/sections/motion-media';
+import { MotionPointerSection } from './components/sections/motion-pointer';
+import { MotionRevealSection } from './components/sections/motion-reveal';
+import { MotionScrollSection } from './components/sections/motion-scroll';
 import { MultiSelectDemo } from './components/sections/multi-select';
 import { OtpSection } from './components/sections/otp';
 import { PaginationSection } from './components/sections/pagination';
@@ -161,6 +168,13 @@ function DesignSystemSections() {
           <EmptyStateSection />
           <SkeletonSection />
           <MotionSection />
+          <MotionButtonTextSection />
+          <MotionRevealSection />
+          <MotionLoopSection />
+          <MotionMediaSection />
+          <MotionScrollSection />
+          <MotionPointerSection />
+          <MotionGlSection />
           <AccordionSection />
           <CollapsibleSection />
           <AlertSection />
