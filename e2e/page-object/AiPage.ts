@@ -6,7 +6,7 @@ export class AiPage extends BasePage {
   readonly heading = this.page.getByRole('heading', { level: 1 });
   readonly desktopNav = this.page.getByRole('navigation', { name: 'Primary' });
   readonly robot = this.page.locator('#ai-hero canvas');
-  readonly faq = this.page.getByRole('region', { name: /straight answers/i });
+  readonly faq = this.page.getByRole('region', { name: /everything you.re wondering/i });
 
   constructor(page: Page) {
     super(page);
@@ -32,6 +32,13 @@ export class AiPage extends BasePage {
     for (const name of names) {
       await expect(this.page.getByRole('heading', { level: 2, name })).toBeAttached();
     }
+  }
+
+  async expectFaqOpenOnLoad(question: string) {
+    await expect(this.faq.getByRole('button', { name: question })).toHaveAttribute(
+      'aria-expanded',
+      'true',
+    );
   }
 
   async expectFaqAnswerOpens(question: string) {
@@ -77,5 +84,15 @@ export class AiPage extends BasePage {
     await this.movePointer(100, 200);
     await this.movePointer(1300, 600);
     expect((await this.robotPixels()).equals(before)).toBe(true);
+  }
+
+  async expectCaseStudyLink(title: string, href: string | RegExp, opensInNewTab: boolean) {
+    const link = this.page.getByRole('link', { name: `View case study: ${title}` });
+    await expect(link).toHaveAttribute('href', href);
+    if (opensInNewTab) {
+      await expect(link).toHaveAttribute('target', '_blank');
+    } else {
+      await expect(link).not.toHaveAttribute('target', '_blank');
+    }
   }
 }

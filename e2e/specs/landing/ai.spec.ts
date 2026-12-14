@@ -18,7 +18,7 @@ test.describe('AI services page', () => {
       'Our AI Capabilities',
       'AI in Your Industry',
       'What our partners say about us',
-      'Straight Answers',
+      'Everything You’re Wondering',
     ]);
   });
 
@@ -49,10 +49,13 @@ test.describe('AI services page', () => {
     });
   }
 
-  test('a FAQ question opens its answer', async ({ aiPage }) => {
+  test('the first FAQ question is open on load and another opens on click', async ({ aiPage }) => {
     await aiPage.goto();
-    await aiPage.expectFaqAnswerOpens(
+    await aiPage.expectFaqOpenOnLoad(
       'How do you identify the right AI opportunities for our business?',
+    );
+    await aiPage.expectFaqAnswerOpens(
+      'How quickly can you validate an AI use case before full-scale development?',
     );
   });
 
@@ -60,5 +63,16 @@ test.describe('AI services page', () => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await aiPage.goto();
     await aiPage.expectNavLink('Company', '/company');
+  });
+
+  test('Repair Pricer and Fiverr link to Behance, the rest to the contact form', async ({
+    aiPage,
+  }) => {
+    await aiPage.goto();
+    const behance = /^https:\/\/www\.behance\.net\/gallery\/\d+\//;
+    await aiPage.expectCaseStudyLink('Resolve by Repair Pricer', behance, true);
+    await aiPage.expectCaseStudyLink('Fiverr AI Tool', behance, true);
+    await aiPage.expectCaseStudyLink('BackOps', '#contact', false);
+    await aiPage.expectCaseStudyLink('Write Now AI', '#contact', false);
   });
 });

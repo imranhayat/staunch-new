@@ -50,4 +50,28 @@ test.describe('home page', () => {
     await landingPage.goto();
     await landingPage.expectWhyStaunchFigures(['15+', '5+', '100K+', '$50M+']);
   });
+
+  test('case studies link to Behance in a new tab, and the rest to the contact form', async ({
+    landingPage,
+  }) => {
+    await landingPage.goto();
+    const behance = /^https:\/\/www\.behance\.net\/gallery\/\d+\//;
+    for (const title of ['Bliv', 'Instashowing', 'Homebldr', 'Resolve by Repair Pricer']) {
+      await landingPage.expectCaseStudyLink(title, behance, true);
+    }
+    await landingPage.expectCaseStudyLink('StellarGRE', behance, true);
+    await landingPage.expectCaseStudyLink('ScholarDen', behance, true);
+    await landingPage.expectCaseStudyLink('Karpa Health', '#contact', false);
+    await landingPage.expectCaseStudyLink('Safer Health', '#contact', false);
+  });
+
+  test('the safeguards card spells HIPAA correctly', async ({ landingPage }) => {
+    await landingPage.goto();
+    await landingPage.expectSafeguardPill('HIPAA Compliance');
+  });
+
+  test('the team carousel shows the nine photos', async ({ landingPage }) => {
+    await landingPage.goto();
+    await landingPage.expectTeamPhotos(9);
+  });
 });

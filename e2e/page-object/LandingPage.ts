@@ -12,6 +12,7 @@ export class LandingPage extends BasePage {
   readonly whyStaunch = this.page.getByRole('region', { name: /why staunch/i });
   readonly testimonials = this.page.getByRole('region', { name: 'Testimonials' });
   readonly nextTestimonialButton = this.page.getByRole('button', { name: 'Next testimonial' });
+  readonly teamSection = this.page.getByRole('region', { name: /real team/i });
   readonly videoLightbox = this.page.getByRole('dialog', { name: /testimonial/i });
 
   constructor(page: Page) {
@@ -87,5 +88,24 @@ export class LandingPage extends BasePage {
     for (const figure of figures) {
       await expect(this.whyStaunch.getByLabel(figure, { exact: true })).toBeAttached();
     }
+  }
+
+  async expectCaseStudyLink(title: string, href: string | RegExp, opensInNewTab: boolean) {
+    const link = this.page.getByRole('link', { name: `View case study: ${title}` });
+    await expect(link).toHaveAttribute('href', href);
+    if (opensInNewTab) {
+      await expect(link).toHaveAttribute('target', '_blank');
+      await expect(link).toHaveAttribute('rel', /noopener/);
+    } else {
+      await expect(link).not.toHaveAttribute('target', '_blank');
+    }
+  }
+
+  async expectSafeguardPill(label: string) {
+    await expect(this.page.getByText(label, { exact: true })).toBeAttached();
+  }
+
+  async expectTeamPhotos(count: number) {
+    await expect(this.teamSection.getByRole('img')).toHaveCount(count);
   }
 }
