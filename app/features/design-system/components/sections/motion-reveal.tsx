@@ -33,7 +33,7 @@ const MENU_LINKS = [
   { href: '#about', label: 'About us' },
 ];
 
-const CARD_IMAGE = '/images/landing/team-group.webp';
+const CARD_IMAGE = '/images/landing/team-partner-event.webp';
 
 function AppearDemo() {
   const [run, setRun] = useState(0);

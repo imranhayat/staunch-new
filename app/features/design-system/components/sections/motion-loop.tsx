@@ -19,10 +19,10 @@ const TICKER_ITEMS = [
   { src: '/images/landing/case-saferhealth-bg.webp', alt: 'SaferHealth case study' },
   { src: '/images/landing/case-scholarden-bg.webp', alt: 'Scholarden case study' },
   { src: '/images/landing/case-sonarrx-bg.webp', alt: 'SonarRx case study' },
-  { src: '/images/landing/team-bliv.webp', alt: 'Bliv team' },
-  { src: '/images/landing/team-booth.webp', alt: 'Team at a booth' },
-  { src: '/images/landing/team-classroom.webp', alt: 'Team in a classroom' },
-  { src: '/images/landing/team-expo.webp', alt: 'Team at an expo' },
+  { src: '/images/landing/team-bliv-wall.webp', alt: 'Bliv team' },
+  { src: '/images/landing/team-career-fair-booth.webp', alt: 'Team at a booth' },
+  { src: '/images/landing/team-lecture-hall.webp', alt: 'Team in a lecture hall' },
+  { src: '/images/landing/team-payoneer-stage.webp', alt: 'Team at an event stage' },
 ];
 
 function MarqueeItems() {

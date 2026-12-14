@@ -159,18 +159,21 @@ export const TEAM_COPY = {
   ],
 } as const;
 
-const bliv = {
-  alt: 'Staunch and Bliv team in front of the Bliv wall',
-  src: `${IMAGES}/team-bliv.webp`,
-};
-
 export const TEAM_SLOTS: readonly TeamSlot[] = [
-  { photos: [bliv], width: 936 },
+  {
+    photos: [
+      {
+        alt: 'Staunch and Bliv team in front of the Bliv wall',
+        src: `${IMAGES}/team-bliv-wall.webp`,
+      },
+    ],
+    width: 936,
+  },
   {
     photos: [
       {
         alt: 'Team with a clinic partner next to a skeleton model',
-        src: `${IMAGES}/team-skeleton.webp`,
+        src: `${IMAGES}/team-clinic-skeleton.webp`,
       },
     ],
     width: 585,
@@ -178,9 +181,17 @@ export const TEAM_SLOTS: readonly TeamSlot[] = [
   {
     photos: [
       {
-        alt: 'Two partners at a Repair Price event',
-        crop: { h: 0.953, w: 0.972, x: 0.0187, y: 0.0006 },
-        src: `${IMAGES}/team-repair-price.webp`,
+        alt: 'Staunch founder speaking on stage at a Payoneer event',
+        src: `${IMAGES}/team-payoneer-stage.webp`,
+      },
+    ],
+    width: 936,
+  },
+  {
+    photos: [
+      {
+        alt: 'Two partners at a Repair Pricer event',
+        src: `${IMAGES}/team-repair-pricer-event.webp`,
       },
     ],
     width: 446,
@@ -188,58 +199,30 @@ export const TEAM_SLOTS: readonly TeamSlot[] = [
   {
     photos: [
       {
-        alt: 'Staunch booth at a healthcare expo',
-        crop: { h: 1, w: 0.6333, x: 0.3663, y: -0.0012 },
-        src: `${IMAGES}/team-booth.webp`,
-      },
-    ],
-    width: 607,
-  },
-  {
-    photos: [
-      { alt: 'Team meeting a partner at Fareground', src: `${IMAGES}/team-fareground.webp` },
-    ],
-    width: 446,
-  },
-  {
-    photos: [
-      {
-        alt: 'Three partners at an office',
-        crop: { h: 0.9571, w: 0.9568, x: 0.0229, y: 0.024 },
-        src: `${IMAGES}/team-trio.webp`,
-      },
-    ],
-    width: 907.6,
-  },
-  {
-    photos: [
-      {
-        alt: 'Team group photo with partners',
+        alt: 'Staunch team speaking in a lecture hall',
         height: 323,
-        src: `${IMAGES}/team-group.webp`,
+        src: `${IMAGES}/team-lecture-hall.webp`,
       },
-      { ...bliv, crop: { h: 0.478, w: 0.9336, x: 0.0664, y: 0.3283 }, height: 284 },
+      {
+        alt: 'Staunch booth at a career fair',
+        height: 284,
+        src: `${IMAGES}/team-career-fair-booth.webp`,
+      },
     ],
     width: 416,
   },
   {
     photos: [
-      {
-        alt: 'Staunch team at a tech expo',
-        crop: { h: 0.7524, w: 0.8015, x: 0, y: 0.1084 },
-        src: `${IMAGES}/team-expo.webp`,
-      },
+      { alt: 'Team talking with partners at an event', src: `${IMAGES}/team-partner-event.webp` },
     ],
+    width: 607,
+  },
+  {
+    photos: [{ alt: 'Three partners at an office', src: `${IMAGES}/team-partner-trio.webp` }],
     width: 907.6,
   },
   {
-    photos: [
-      {
-        alt: 'Team workshop in a classroom',
-        crop: { h: 1, w: 0.4694, x: 0.3692, y: -0.0006 },
-        src: `${IMAGES}/team-classroom.webp`,
-      },
-    ],
-    width: 446,
+    photos: [{ alt: 'Team meeting in a conference room', src: `${IMAGES}/team-meeting-room.webp` }],
+    width: 607,
   },
 ];

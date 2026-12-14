@@ -13,7 +13,7 @@ import {
 } from '@/shared/motion/reveal';
 import { Button } from '@/shared/ui/button';
 
-const PHOTO = '/images/landing/team-group.webp';
+const PHOTO = '/images/landing/team-partner-event.webp';
 const KINDS: { delayMs: number; kind: EntranceKind }[] = [
   { delayMs: 0, kind: 'rise' },
   { delayMs: 150, kind: 'drop' },

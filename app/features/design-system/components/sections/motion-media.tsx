@@ -37,24 +37,24 @@ const HERO_SLIDES = [
 ];
 
 const INLINE_SLIDES = [
-  { src: `${BASE}/team-bliv.webp`, alt: 'Team portrait' },
-  { src: `${BASE}/team-group.webp`, alt: 'Team group photo' },
-  { src: `${BASE}/team-fareground.webp`, alt: 'Team at the fareground' },
-  { src: `${BASE}/team-skeleton.webp`, alt: 'Team with a skeleton model' },
+  { src: `${BASE}/team-bliv-wall.webp`, alt: 'Team portrait' },
+  { src: `${BASE}/team-partner-event.webp`, alt: 'Team group photo' },
+  { src: `${BASE}/team-partner-trio.webp`, alt: 'Team with partners' },
+  { src: `${BASE}/team-clinic-skeleton.webp`, alt: 'Team with a skeleton model' },
 ];
 
 const FAN_IMAGES = [
-  { src: `${BASE}/team-bliv.webp`, alt: 'Team portrait one' },
-  { src: `${BASE}/team-fareground.webp`, alt: 'Team portrait two' },
-  { src: `${BASE}/team-group.webp`, alt: 'Team portrait three' },
-  { src: `${BASE}/team-repair-price.webp`, alt: 'Team portrait four' },
-  { src: `${BASE}/team-skeleton.webp`, alt: 'Team portrait five' },
+  { src: `${BASE}/team-bliv-wall.webp`, alt: 'Team portrait one' },
+  { src: `${BASE}/team-partner-trio.webp`, alt: 'Team portrait two' },
+  { src: `${BASE}/team-partner-event.webp`, alt: 'Team portrait three' },
+  { src: `${BASE}/team-repair-pricer-event.webp`, alt: 'Team portrait four' },
+  { src: `${BASE}/team-clinic-skeleton.webp`, alt: 'Team portrait five' },
 ];
 
 const TILE_IMAGES = [
-  { src: `${BASE}/team-booth.webp`, alt: 'Booth' },
-  { src: `${BASE}/team-classroom.webp`, alt: 'Classroom' },
-  { src: `${BASE}/team-expo.webp`, alt: 'Expo' },
+  { src: `${BASE}/team-career-fair-booth.webp`, alt: 'Booth' },
+  { src: `${BASE}/team-lecture-hall.webp`, alt: 'Lecture hall' },
+  { src: `${BASE}/team-payoneer-stage.webp`, alt: 'Event stage' },
 ];
 
 function AutoplayTicker() {
