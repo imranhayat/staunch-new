@@ -3,11 +3,13 @@ import { expect, test as base } from '@playwright/test';
 import { AiPage } from '../page-object/AiPage';
 import { DesignSystemPage } from '../page-object/DesignSystemPage';
 import { LandingPage } from '../page-object/LandingPage';
+import { SeoPage } from '../page-object/SeoPage';
 
 type Pages = {
   aiPage: AiPage;
   designSystemPage: DesignSystemPage;
   landingPage: LandingPage;
+  seoPage: SeoPage;
 };
 
 export const test = base.extend<Pages>({
@@ -28,6 +30,9 @@ export const test = base.extend<Pages>({
   },
   landingPage: async ({ page }, use) => {
     await use(new LandingPage(page));
+  },
+  seoPage: async ({ page }, use) => {
+    await use(new SeoPage(page));
   },
 });
 

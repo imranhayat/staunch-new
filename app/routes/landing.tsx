@@ -1,17 +1,12 @@
-import { LandingPage } from '@/features/landing';
-import { SITE_NAME } from '@/shared/site';
+import { getFaqCategory, LandingPage } from '@/features/landing';
+import { buildMeta, faqSchema, organizationSchema, SEO_PAGES, websiteSchema } from '@/shared/seo';
 
 import type { Route } from './+types/landing';
 
 export function meta({}: Route.MetaArgs) {
-  return [
-    { title: `${SITE_NAME} | Scaling businesses with AI and domain expertise` },
-    {
-      name: 'description',
-      content:
-        'Building healthcare platforms, AI-powered applications, and custom software solutions for businesses across industries to scale.',
-    },
-  ];
+  return buildMeta(SEO_PAGES.home, {
+    jsonLd: [organizationSchema, websiteSchema, faqSchema(getFaqCategory('home').items)],
+  });
 }
 
 export function links() {

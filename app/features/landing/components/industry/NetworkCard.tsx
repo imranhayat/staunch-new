@@ -29,7 +29,7 @@ export function NetworkCard() {
         aria-hidden
         className="absolute inset-0 lg:inset-auto lg:top-0 lg:left-[-17px] lg:h-[621px] lg:w-[497px]"
       >
-        <BackgroundVideo media={NETWORK_GLOW_MEDIA} />
+        <BackgroundVideo media={NETWORK_GLOW_MEDIA} preload="none" />
       </div>
       <img
         alt=""

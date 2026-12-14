@@ -97,7 +97,7 @@ export const AI_CASES: readonly CaseStudy[] = [
     tone: 'light',
   },
   {
-    bgClassName: 'md:object-fill',
+    bgClassName: 'md:max-[1299px]:object-cover min-[1300px]:object-fill',
     bgHeight: 716,
     bgSrc: '/images/ai/case-fiverr-bg.webp',
     bgWidth: 1190,

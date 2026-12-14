@@ -1,4 +1,6 @@
 export interface LogoItem {
+  /** Rendered height in px at desktop, so the image reserves its space before it loads. */
+  height?: number;
   name: string;
   /** Local path under `/images/landing`. Without it the name is drawn as text. */
   src?: string;

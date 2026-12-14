@@ -1,12 +1,19 @@
 import { index, layout, route, type RouteConfig } from '@react-router/dev/routes';
 
+import { PLACEHOLDER_PAGES } from './shared/seo/placeholder-pages';
+
 export default [
   route('design-system', 'routes/design-system.tsx'),
 
   layout('layouts/marketing/MarketingLayout.tsx', { id: 'marketing' }, [
     index('routes/landing.tsx'),
-    route('ai', 'routes/ai.tsx'),
+    route('services/ai-development-services', 'routes/ai.tsx'),
+    route('privacy-policy', 'routes/privacy-policy.tsx'),
+    ...PLACEHOLDER_PAGES.map((page) =>
+      route(page.path.slice(1), 'routes/coming-soon.tsx', { id: `coming-soon${page.path}` }),
+    ),
+    route('*', 'routes/not-found.tsx'),
   ]),
 
-  route('*', 'routes/not-found.tsx'),
+  route('sitemap.xml', 'routes/sitemap.tsx'),
 ] satisfies RouteConfig;

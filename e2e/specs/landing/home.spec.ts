@@ -6,7 +6,7 @@ test.describe('home page', () => {
   test('renders without a session', async ({ landingPage }) => {
     await landingPage.goto();
     await landingPage.expectLoaded();
-    await landingPage.expectTitle('Staunch | Scaling businesses with AI and domain expertise');
+    await landingPage.expectTitle('Custom Software Development Company - Staunch');
   });
 
   for (const width of WIDTHS) {

@@ -12,7 +12,7 @@ export class AiPage extends BasePage {
   }
 
   goto() {
-    return super.goto('/ai');
+    return super.goto('/services/ai-development-services');
   }
 
   async expectLoaded() {

@@ -15,6 +15,7 @@ export function SiteFooter() {
       <div aria-hidden className="absolute inset-0 -z-10 overflow-hidden">
         <VideoLoop
           poster="/images/landing/footer-bg.webp"
+          preload="none"
           src="/videos/landing/footer-sphere.mp4"
         />
       </div>

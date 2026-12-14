@@ -1,0 +1,91 @@
+import { expect, test } from '../../fixtures';
+
+test.describe('search tags', () => {
+  test('home page carries the full tag set', async ({ seoPage }) => {
+    await seoPage.goto('/');
+    await seoPage.expectIndexable('/', /Custom Software Development Company/);
+    await seoPage.expectSocialTags('/');
+    await seoPage.expectJsonLdTypes(['FAQPage', 'Organization', 'WebSite']);
+  });
+
+  test('ai page carries the full tag set', async ({ seoPage }) => {
+    await seoPage.goto('/services/ai-development-services');
+    await seoPage.expectIndexable(
+      '/services/ai-development-services',
+      /Artificial Intelligence & Machine Learning Services/,
+    );
+    await seoPage.expectSocialTags('/services/ai-development-services');
+    await seoPage.expectJsonLdTypes(['BreadcrumbList', 'FAQPage', 'Organization', 'Service']);
+  });
+
+  test('design system stays out of search results', async ({ seoPage }) => {
+    await seoPage.goto('/design-system');
+    await seoPage.expectNoIndex();
+  });
+});
+
+test.describe('crawler files', () => {
+  test('robots.txt blocks the design system and names the sitemap', async ({ seoPage }) => {
+    const { body, status } = await seoPage.fetchText('/robots.txt');
+    expect(status).toBe(200);
+    expect(body).toContain('Disallow: /design-system');
+    expect(body).toContain('Sitemap: https://staunch.co/sitemap.xml');
+  });
+
+  test('sitemap lists the public pages only', async ({ seoPage }) => {
+    const { body, contentType, status } = await seoPage.fetchText('/sitemap.xml');
+    expect(status).toBe(200);
+    expect(contentType).toContain('xml');
+    expect(body).toContain('<loc>https://staunch.co/</loc>');
+    expect(body).toContain('<loc>https://staunch.co/services/ai-development-services</loc>');
+    expect(body).toContain('<loc>https://staunch.co/privacy-policy</loc>');
+    expect(body).toContain('<loc>https://staunch.co/industries/healthtech</loc>');
+    expect(body).not.toContain('design-system');
+    expect(body).not.toContain('/faqs');
+  });
+});
+
+test.describe('unknown and old urls', () => {
+  test('an unknown url answers 404 and is noindex', async ({ seoPage }) => {
+    const { status } = await seoPage.fetchText('/no-such-page');
+    expect(status).toBe(404);
+    await seoPage.goto('/no-such-page');
+    await seoPage.expectNoIndex();
+    await seoPage.expectSiteNotFound();
+  });
+
+  test('the removed /ai address answers 404', async ({ seoPage }) => {
+    const { status } = await seoPage.fetchText('/ai');
+    expect(status).toBe(404);
+  });
+});
+
+test.describe('pages kept from the old site', () => {
+  for (const [path, title] of [
+    ['/company', /A Team of Reliable Software Developers - Staunch/],
+    ['/contact-us', /Get in Touch with our Technology Experts - Staunch/],
+    ['/services', /Software Development Services Company - Staunch/],
+    ['/services/web-app-development', /Web App Development Services \| Staunch/],
+    ['/industries/healthtech', /Custom Healthcare Software Development Services - Staunch/],
+    ['/our-work/', /Our Portfolio & Case Studies \| Staunch/],
+  ] as const) {
+    test(`${path} keeps its old title and shows the coming soon page`, async ({ seoPage }) => {
+      await seoPage.goto(path);
+      await seoPage.expectIndexable(path.replace(/\/$/, ''), title);
+      await seoPage.expectComingSoon();
+    });
+  }
+
+  test('privacy policy shows the old policy text', async ({ seoPage }) => {
+    await seoPage.goto('/privacy-policy');
+    await seoPage.expectIndexable('/privacy-policy', /Privacy Policy \| Staunch/);
+    await seoPage.expectPrivacyPolicy();
+  });
+});
+
+test('the footer terms of service link opens the privacy policy', async ({ seoPage }) => {
+  await seoPage.goto('/');
+  await seoPage.openTermsOfService();
+  await seoPage.expectPath('/privacy-policy');
+  await seoPage.expectPrivacyPolicy();
+});

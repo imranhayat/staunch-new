@@ -1,5 +1,6 @@
 import { useForm } from '@tanstack/react-form';
 import { useState } from 'react';
+import { Link } from 'react-router';
 
 import { FormInput } from '@/shared/lib/FormInput';
 import { FormTextarea } from '@/shared/lib/FormTextarea';
@@ -96,7 +97,16 @@ export function FooterContactForm() {
               placeholder={FORM_COPY.detailsPlaceholder}
               validate={detailsValidator}
             />
-            <p className="text-site-body text-site-text-light">{FORM_COPY.terms}</p>
+            <p className="text-site-body text-site-text-light">
+              {FORM_COPY.terms.lead}{' '}
+              <Link
+                className="rounded-xs text-fg-inverse underline underline-offset-4 outline-none focus-visible:[box-shadow:var(--shadow-focus)]"
+                to={FORM_COPY.terms.href}
+              >
+                {FORM_COPY.terms.link}
+              </Link>
+              .
+            </p>
           </div>
           <div className="mt-[30px] h-px bg-site-divider" />
           <div className="flex flex-col gap-4 px-6 pt-[30px] pb-8 sm:flex-row sm:items-center sm:gap-8 sm:px-[30px]">

@@ -1,16 +1,8 @@
-import { isValidPhoneNumber } from 'react-phone-number-input';
 import { z } from 'zod';
 
 export function requiredText(message: string) {
   return z.string().trim().min(1, message);
 }
-
-export const phoneSchema = z
-  .string()
-  .refine(
-    (value) => Boolean(value) && isValidPhoneNumber(value),
-    'Please enter a valid phone number',
-  );
 
 export const FULL_NAME_MAX_LENGTH = 100;
 

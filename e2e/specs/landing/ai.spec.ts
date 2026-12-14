@@ -6,7 +6,7 @@ test.describe('AI services page', () => {
   test('renders without a session', async ({ aiPage }) => {
     await aiPage.goto();
     await aiPage.expectLoaded();
-    await aiPage.expectTitle('Staunch | AI development services');
+    await aiPage.expectTitle('Artificial Intelligence & Machine Learning Services | Staunch');
   });
 
   test('lists every section', async ({ aiPage }) => {

@@ -62,6 +62,8 @@ export function HeroRobot({ className }: { className?: string }) {
                 <img
                   alt=""
                   className="size-full"
+                  decoding="async"
+                  fetchPriority="high"
                   height={robot.height}
                   src={robot.src}
                   width={robot.width}

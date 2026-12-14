@@ -68,7 +68,7 @@ export function CaseStudyCard({ study }: CaseStudyCardProps) {
       />
       <img
         alt={study.logo.alt}
-        className={cn('max-w-[60%]', study.logo.className)}
+        className={cn('max-w-[60%] object-contain object-left', study.logo.className)}
         height={study.logo.height}
         loading="lazy"
         src={study.logo.src}

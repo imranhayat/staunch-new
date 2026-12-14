@@ -10,8 +10,10 @@ function LogoMark({ logo }: { logo: LogoItem }) {
         <img
           alt={logo.name}
           className="h-auto max-h-full max-w-full object-contain"
+          height={logo.height}
           src={logo.src}
           style={{ width: logo.width }}
+          width={logo.width}
         />
       ) : (
         <span className="truncate font-site-heading text-site-heading-sm font-medium text-site-text-dark">

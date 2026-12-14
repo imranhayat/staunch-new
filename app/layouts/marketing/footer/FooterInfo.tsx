@@ -27,7 +27,7 @@ export function FooterInfo() {
                   aria-label={social.label}
                   className="flex size-12 items-center justify-center rounded-full bg-site-glass-20 text-fg-inverse outline-none focus-visible:[box-shadow:var(--shadow-focus)]"
                   href={social.href}
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   target="_blank"
                 >
                   <SiteIcon icon={icon} />

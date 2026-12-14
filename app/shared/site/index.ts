@@ -10,4 +10,5 @@ export {
   TOOL_LOGOS,
 } from './logos';
 export { SiteIcon } from './SiteIcon';
+export { SubpageHeader } from './SubpageHeader';
 export { UI_ICONS } from './ui-icons';

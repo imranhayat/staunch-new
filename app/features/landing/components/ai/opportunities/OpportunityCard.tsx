@@ -1,4 +1,4 @@
-import { type FocusEvent, type PointerEvent, type ReactNode, useId, useState } from 'react';
+import { type FocusEvent, type PointerEvent, type ReactNode, useId, useRef, useState } from 'react';
 
 import { cn } from '@/shared/lib/utils';
 import { Appear } from '@/shared/motion/reveal';
@@ -63,8 +63,14 @@ export function OpportunityCard({
   const onPointerLeave = (event: PointerEvent) => {
     if (event.pointerType !== 'touch') setHovered(false);
   };
+  // A tap, not a press: scrolling the page with a finger that started on a card must not open it. The browser
+  // only sends `click` for a tap, so the pointer type is remembered from `pointerdown` and acted on at `click`.
+  const pointerType = useRef('mouse');
   const onPointerDown = (event: PointerEvent) => {
-    if (event.pointerType === 'touch') setTapped((value) => !value);
+    pointerType.current = event.pointerType;
+  };
+  const onClick = () => {
+    if (pointerType.current === 'touch') setTapped((value) => !value);
   };
   const onFocus = (event: FocusEvent<HTMLElement>) => {
     if (event.currentTarget.matches(':focus-visible')) setFocused(true);
@@ -81,6 +87,7 @@ export function OpportunityCard({
       preset="lift"
       trigger="in-view"
     >
+      {/* eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-noninteractive-element-interactions -- touch-only toggle; keyboard users open the card by focusing it */}
       <article
         aria-describedby={`${id}-description`}
         aria-labelledby={`${id}-title`}
@@ -93,6 +100,7 @@ export function OpportunityCard({
         )}
         data-open={open}
         onBlur={onBlur}
+        onClick={onClick}
         onFocus={onFocus}
         onPointerDown={onPointerDown}
         onPointerEnter={onPointerEnter}

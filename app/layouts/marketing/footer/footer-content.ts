@@ -36,7 +36,11 @@ export const FORM_COPY = {
     description: "We'll reach out within 24 hours to schedule your call.",
     title: 'Thanks, we got your message.',
   },
-  terms: 'By submitting, you agree to our terms of service.',
+  terms: {
+    href: '/privacy-policy',
+    lead: 'By submitting, you agree to our',
+    link: 'terms of service',
+  },
 } as const;
 
 export const PLATFORM_OPTIONS = [

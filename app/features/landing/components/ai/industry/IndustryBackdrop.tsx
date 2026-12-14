@@ -2,6 +2,11 @@ import { cn } from '@/shared/lib/utils';
 
 import { AI_INDUSTRIES } from '../../../ai-industry-content';
 
+/** Every photo ships a 960px copy next to the full one (`name-960.webp`) for phones. */
+function smallVariant(src: string) {
+  return src.replace(/\.webp$/, '-960.webp');
+}
+
 interface IndustryBackdropProps {
   activeId: string;
   /** Mounts every photo; before that only the first one is requested. */
@@ -30,7 +35,9 @@ export function IndustryBackdrop({ activeId, armed }: IndustryBackdropProps) {
               height={photo.height}
               key={id}
               loading="lazy"
+              sizes="100vw"
               src={photo.src}
+              srcSet={`${smallVariant(photo.src)} 960w, ${photo.src} ${photo.width}w`}
               width={photo.width}
             />
           ) : null,

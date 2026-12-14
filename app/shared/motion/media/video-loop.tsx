@@ -10,13 +10,15 @@ export type VideoLoopProps = {
   /** One source, or several `{ src, type }` entries in order of preference. */
   src: string | readonly { src: string; type: string }[];
   className?: string;
+  /** `none` for a video below the fold: nothing is fetched until it scrolls into view. */
+  preload?: 'metadata' | 'none';
 };
 
 /**
  * Decorative muted looping video that plays only while on screen (catalog name: video-loop). It shows the poster
  * under reduced motion. Fills its positioned parent; stack it behind content.
  */
-export function VideoLoop({ className, poster, src }: VideoLoopProps) {
+export function VideoLoop({ className, poster, preload = 'metadata', src }: VideoLoopProps) {
   const ref = useRef<HTMLVideoElement>(null);
   const inView = useInView(ref);
   const reduced = useReducedMotion();
@@ -39,7 +41,7 @@ export function VideoLoop({ className, poster, src }: VideoLoopProps) {
       muted
       playsInline
       poster={poster}
-      preload="metadata"
+      preload={preload}
       ref={ref}
       src={typeof src === 'string' ? src : undefined}
       tabIndex={-1}

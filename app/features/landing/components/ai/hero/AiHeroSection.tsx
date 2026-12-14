@@ -13,7 +13,7 @@ export function AiHeroSection() {
   return (
     <section
       aria-labelledby="ai-hero-title"
-      className="relative isolate flex flex-col overflow-hidden bg-site-ai-hero-bg pt-24 lg:min-h-[max(720px,calc(100svh-118px))] lg:pb-[84px]"
+      className="relative isolate flex flex-col overflow-hidden bg-site-ai-hero-bg min-h-screen pt-24 lg:min-h-[max(720px,100vh)] lg:pb-[84px]"
       id="ai-hero"
     >
       <HeroGuides />

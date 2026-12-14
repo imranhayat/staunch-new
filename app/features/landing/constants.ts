@@ -33,7 +33,9 @@ function wallLogo(name: string, asset: SiteAsset): LogoItem {
   const aspect = asset.width / asset.height;
   const height = aspect < 1.5 ? LOGO_TALL_HEIGHT : LOGO_HEIGHT;
 
-  return { name, src: asset.src, width: Math.round(Math.min(LOGO_MAX_WIDTH, height * aspect)) };
+  const width = Math.round(Math.min(LOGO_MAX_WIDTH, height * aspect));
+
+  return { height: Math.round(width / aspect), name, src: asset.src, width };
 }
 
 /** Every client logo in colour, once. The first five are what the wall shows before it starts cycling. */
@@ -63,7 +65,7 @@ const LOGO_WALL_LOGOS: readonly LogoItem[] = [
   wallLogo('Oneproof', CLIENT_LOGOS.oneproof),
   wallLogo('PathSync', CLIENT_LOGOS.pathsync),
   wallLogo('PsycHacks', CLIENT_LOGOS.psychacks),
-  wallLogo('Repair Pricer', CLIENT_LOGOS.repairpricerBlack),
+  wallLogo('Repair Pricer', CLIENT_LOGOS.repairpricerYellow),
   wallLogo('Service Raider', CLIENT_LOGOS.serviceraider),
   wallLogo('Whirpul', CLIENT_LOGOS.whirpul),
 ];

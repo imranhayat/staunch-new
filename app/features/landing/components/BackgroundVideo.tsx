@@ -8,9 +8,11 @@ import type { HeroMedia } from '../types';
 interface BackgroundVideoProps {
   className?: string;
   media: HeroMedia;
+  /** Use `none` below the fold so the file is only fetched when the video scrolls into view. */
+  preload?: 'metadata' | 'none';
 }
 
-export function BackgroundVideo({ className, media }: BackgroundVideoProps) {
+export function BackgroundVideo({ className, media, preload = 'metadata' }: BackgroundVideoProps) {
   const ref = useRef<HTMLVideoElement>(null);
   const inView = useInView(ref);
   const reduced = useReducedMotion();
@@ -33,7 +35,7 @@ export function BackgroundVideo({ className, media }: BackgroundVideoProps) {
       muted
       playsInline
       poster={media.poster}
-      preload="metadata"
+      preload={preload}
       ref={ref}
       tabIndex={-1}
     >

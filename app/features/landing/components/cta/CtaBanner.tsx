@@ -12,7 +12,9 @@ export function CtaBanner() {
             alt=""
             aria-hidden
             className="size-full object-cover"
+            decoding="async"
             height={748}
+            loading="lazy"
             src="/images/landing/cta-bg.webp"
             width={2103}
           />
@@ -28,8 +30,14 @@ export function CtaBanner() {
             >
               <img
                 alt={avatar.alt}
-                className={index === 1 ? 'size-16 rounded-full' : 'size-[54px] rounded-full'}
+                className={
+                  index === 1
+                    ? 'size-16 rounded-full object-cover'
+                    : 'size-[54px] rounded-full object-cover'
+                }
+                decoding="async"
                 height={index === 1 ? 64 : 54}
+                loading="lazy"
                 src={avatar.src}
                 width={index === 1 ? 64 : 54}
               />
