@@ -2,7 +2,7 @@ export const OPPORTUNITIES_COPY = {
   description:
     'Four business-value areas where we implement AI — from the data you already have to the work your teams do every day.',
   id: 'ai-opportunities',
-  title: 'AI Opportunities in Your Business',
+  title: 'AI Opportunities in Your Business.',
 } as const;
 
 export const OPPORTUNITY_TITLES = {
@@ -11,9 +11,10 @@ export const OPPORTUNITY_TITLES = {
   provider: 'Intelligent Provider Matching',
   repair: 'Predictive Repair Cost Estimation',
   soap: 'Autonomous SOAP Notes Generation',
+  supplyChain: 'Supply Chain Operations',
 } as const;
 
-/** Shown on the violet hover face of each card. */
+/** Shown over the frosted scrim of each card. */
 export const OPPORTUNITY_DESCRIPTIONS = {
   buyBox:
     'Evaluate properties against your criteria; price, location, yield; surfacing high-potential deals before competitors do',
@@ -24,6 +25,8 @@ export const OPPORTUNITY_DESCRIPTIONS = {
   repair:
     'Turn a home inspection report into an itemized, priced repair estimate within 24 hours, giving buyers real numbers to negotiate with instead of guesses.',
   soap: 'Convert patient-provider conversations into structured SOAP notes, helping clinicians reduce documentation time and focus more on patient care',
+  supplyChain:
+    'Help manufacturers, distributors, and 3PL providers manage bulk orders and claims while reducing errors, delays, and costly exceptions across the order lifecycle.',
 } as const;
 
 export interface SoapRow {
@@ -37,6 +40,11 @@ export const SOAP_NOTE = {
   doneCount: 3,
   openCount: 1,
   percent: 75,
+  actions: {
+    aiReport: { label: 'AI Report', value: 'Coding suggestions: 3' },
+    recording: { label: 'Recording', value: '12:04' },
+    signAndSend: 'Sign & send to EHR',
+  },
   rows: [
     { done: true, label: 'Subjective', value: 'Chest tightness' },
     { done: true, label: 'Objective', value: 'BP 128/82' },
@@ -129,4 +137,14 @@ export const REPAIR_ESTIMATE = {
   progress: { percent: 100, title: 'Estimate progress', turnaround: 'Within 24 hours' },
   report: { label: 'Home inspection report', status: 'Ready', title: 'Repair cost estimate' },
   total: 3850,
+} as const;
+
+export const SUPPLY_CHAIN = {
+  barCount: 80,
+  claims: { delta: '+3.2%', value: '45 claims' },
+  details: 'Details',
+  filledBars: 46,
+  label: 'Exception recovery',
+  stat: { delta: '+2.1%', note: 'vs last week', value: '58%' },
+  stepper: 'Short-ships',
 } as const;

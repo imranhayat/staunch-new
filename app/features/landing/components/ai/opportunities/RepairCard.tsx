@@ -30,7 +30,7 @@ export function RepairCard({ delay }: { delay?: number }) {
       backdrop={<RepairBackdrop />}
       delay={delay}
       description={OPPORTUNITY_DESCRIPTIONS.repair}
-      shape="wide"
+      shape="half"
       title={OPPORTUNITY_TITLES.repair}
     />
   );

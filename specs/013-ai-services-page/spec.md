@@ -32,18 +32,18 @@ The home page (`/`, spec 011) is done. Design added an "AI Services" inner page 
 
 ## Section inventory (Figma px, 1440 wide)
 
-| #   | Section                               | y / h        | Source                                                           |
-| --- | ------------------------------------- | ------------ | ---------------------------------------------------------------- |
-| 1   | Navbar + hero (robot, headline, CTAs) | 0 / 917      | Navbar reused; hero new (raster has baked text, rebuilt in HTML) |
-| 2   | Logo wall                             | 799 / 118    | Reuse `LogoWall`                                                 |
-| 3   | Engineered AI, Measurable Outcomes    | 918 / 921    | New: four chart stat cards with `count-up` and chart reveals     |
-| 4   | AI Opportunities in Your Business     | 1839 / 1403  | New: five dark cards with mini UIs                               |
-| 5   | Engineering AI for Real-World Impact  | 3242 / 3796  | Reuse `CaseStudyCard` + `RecedeStack` (4 cases)                  |
-| 6   | Eight capabilities, one team          | 7038 / 979   | New: tick dial, card carousel, arrows                            |
-| 7   | AI in Your Industry                   | 8017 / 861   | New: four tab panels over a photo, arrows                        |
-| 8   | Testimonials                          | 8878 / 753   | Reuse `TestimonialsSection`                                      |
-| 9   | Straight Answers (FAQ)                | 9631 / 1164  | Reuse `FaqSection` shell with new content                        |
-| 10  | Footer contact form                   | 10796 / 1143 | Reuse `SiteFooter`                                               |
+| #   | Section                               | y / h        | Source                                                                                                   |
+| --- | ------------------------------------- | ------------ | -------------------------------------------------------------------------------------------------------- |
+| 1   | Navbar + hero (robot, headline, CTAs) | 0 / 917      | Navbar reused; hero new (raster has baked text, rebuilt in HTML)                                         |
+| 2   | Logo wall                             | 799 / 118    | Reuse `LogoWall`                                                                                         |
+| 3   | Engineered AI, Measurable Outcomes    | 918 / 921    | New: four chart stat cards with `count-up` and chart reveals                                             |
+| 4   | AI Opportunities in Your Business     | 1839 / 1403  | New: five dark cards with mini UIs                                                                       |
+| 5   | Engineering AI for Real-World Impact  | 3242 / 3796  | Reuse `CaseStudyCard` + `RecedeStack` (4 cases)                                                          |
+| 6   | Eight capabilities, one team          | 7038 / 979   | New: tick dial, card carousel, arrows                                                                    |
+| 7   | AI in Your Industry                   | 8017 / 861   | New: all seven industries as one row; the active one is wide, the rest fold to 86px with vertical labels |
+| 8   | Testimonials                          | 8878 / 753   | Reuse `TestimonialsSection`                                                                              |
+| 9   | Straight Answers (FAQ)                | 9631 / 1164  | Reuse `FaqSection` shell with new content                                                                |
+| 10  | Footer contact form                   | 10796 / 1143 | Reuse `SiteFooter`                                                                                       |
 
 ## Acceptance Criteria
 

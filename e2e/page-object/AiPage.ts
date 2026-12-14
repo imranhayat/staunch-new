@@ -6,6 +6,8 @@ export class AiPage extends BasePage {
   readonly heading = this.page.getByRole('heading', { level: 1 });
   readonly desktopNav = this.page.getByRole('navigation', { name: 'Primary' });
   readonly robot = this.page.locator('#ai-hero canvas');
+  readonly industries = this.page.locator('#ai-industries');
+  readonly opportunities = this.page.locator('#ai-opportunities');
   readonly faq = this.page.getByRole('region', { name: /everything you.re wondering/i });
 
   constructor(page: Page) {
@@ -94,5 +96,55 @@ export class AiPage extends BasePage {
     } else {
       await expect(link).not.toHaveAttribute('target', '_blank');
     }
+  }
+
+  industryButton(name: string) {
+    return this.industries.getByRole('button', { name, exact: true });
+  }
+
+  async expectIndustryOpen(name: string) {
+    await expect(this.industryButton(name)).toHaveAttribute('aria-expanded', 'true');
+  }
+
+  async expectIndustriesAllVisible(names: string[]) {
+    await this.industries.scrollIntoViewIfNeeded();
+    for (const name of names) {
+      await expect(this.industryButton(name)).toBeVisible();
+    }
+  }
+
+  async openIndustry(name: string) {
+    // The page is server-rendered, so a click before hydration is lost; retry until the tab opens.
+    await expect(async () => {
+      await this.industryButton(name).click();
+      await expect(this.industryButton(name)).toHaveAttribute('aria-expanded', 'true', {
+        timeout: 1000,
+      });
+    }).toPass();
+  }
+
+  opportunityCard(title: string) {
+    return this.opportunities.getByRole('article', { name: title });
+  }
+
+  async expectOpportunityCards(titles: string[]) {
+    await this.opportunities.scrollIntoViewIfNeeded();
+    for (const title of titles) {
+      await expect(this.opportunityCard(title)).toBeAttached();
+    }
+  }
+
+  async hoverOpportunity(title: string, description: string) {
+    const card = this.opportunityCard(title);
+    await card.scrollIntoViewIfNeeded();
+    await card.hover();
+    await expect(card).toHaveAttribute('data-open', 'true');
+    await expect(card.getByText(description)).toHaveCSS('opacity', '1');
+  }
+
+  async expectOpportunityClosedAfterLeaving(title: string, description: string) {
+    await this.page.mouse.move(0, 0);
+    await expect(this.opportunityCard(title)).toHaveAttribute('data-open', 'false');
+    await expect(this.opportunityCard(title).getByText(description)).toHaveCSS('opacity', '0');
   }
 }

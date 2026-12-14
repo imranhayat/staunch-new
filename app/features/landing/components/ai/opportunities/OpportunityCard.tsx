@@ -5,44 +5,82 @@ import { Appear } from '@/shared/motion/reveal';
 
 import { CardOpenContext } from './card-open-context';
 
+export type OpportunityShape = 'banner' | 'full' | 'half' | 'soap';
+
 interface OpportunityCardProps {
+  /** Extra classes for the card itself, e.g. a taller shape on small screens. */
+  articleClassName?: string;
   /** Layers that fill the whole card behind the content (photo, gradient). */
   backdrop?: ReactNode;
   className?: string;
   delay?: number;
-  /** Shown pinned to the bottom of the violet hover face. */
+  /** Shown over the frosted scrim while the card is open. */
   description: string;
-  /** `tall` is the 424x540 card, `wide` the 646x447 one. */
-  shape: 'tall' | 'wide';
+  /** `soap` is 540x700, `banner` 752x340, `half` 646x447 and `full` 1312x300 at the design width. */
+  shape: OpportunityShape;
   title: string;
-  /** The mini product UI; it fades out while the hover face is shown. */
+  /** The mini product UI; it stays visible, blurred, under the scrim while the card is open. */
   visual?: ReactNode;
 }
 
-const PADDING_CLASS = { tall: 'p-[6.6cqw]', wide: 'p-[4.33cqw]' } as const;
-const DESCRIPTION_CLASS = {
-  tall: 'inset-x-[6.6cqw] bottom-[6.6cqw]',
-  wide: 'inset-x-[4.33cqw] bottom-[4.33cqw]',
+const PADDING_CLASS = {
+  banner: 'p-[3.72cqw]',
+  full: 'p-5 md:p-7',
+  half: 'p-[4.33cqw]',
+  soap: 'p-[5.19cqw]',
 } as const;
-const VISUAL_CLASS = { tall: 'mt-auto', wide: 'mt-[3.72cqw]' } as const;
+
+const DESCRIPTION_CLASS = {
+  banner:
+    'inset-x-[3.72cqw] bottom-[3.72cqw] text-[length:clamp(0.875rem,2.39cqw,1.125rem)]/[1.44]',
+  full: 'inset-x-5 bottom-5 max-w-[760px] text-sm/[1.42] md:inset-x-7 md:bottom-7 md:text-[1.1875rem]/[1.42]',
+  half: 'inset-x-[4.33cqw] bottom-[4.33cqw] text-[length:clamp(0.875rem,2.79cqw,1.125rem)]/[1.44]',
+  soap: 'inset-x-[5.19cqw] bottom-[5.19cqw] text-[length:clamp(0.9375rem,3.7cqw,1.25rem)]/[1.4]',
+} as const;
+
+const TITLE_CLASS = {
+  banner: 'text-[length:clamp(1.125rem,3.19cqw,1.5rem)]',
+  full: 'text-lg md:text-2xl',
+  half: 'text-[length:clamp(1.125rem,3.72cqw,1.5rem)]',
+  soap: 'text-[length:clamp(1.125rem,4.44cqw,1.5rem)]',
+} as const;
+
+const VISUAL_CLASS = {
+  banner: 'mt-[3.19cqw]',
+  full: 'mt-5 md:mt-6',
+  half: 'mt-[3.72cqw]',
+  soap: 'mt-[4.81cqw]',
+} as const;
+
+const WIDTH_CLASS = {
+  banner: 'max-w-[752px] min-[1100px]:max-w-none',
+  full: 'max-w-[1312px]',
+  half: 'max-w-[646px] min-[1100px]:max-w-none',
+  soap: 'max-w-[540px] min-[1100px]:max-w-none',
+} as const;
 
 const GRID_CLASS = {
-  tall: 'sm:max-[1099px]:col-span-6 min-[1100px]:col-span-4',
-  wide: 'sm:max-[1099px]:col-span-12 min-[1100px]:col-span-6',
+  banner: '',
+  full: 'min-[1100px]:col-span-2',
+  half: '',
+  soap: 'min-[1100px]:row-span-2 min-[1100px]:h-full',
 } as const;
 
 const SHAPE_CLASS = {
-  tall: 'aspect-[424/540] max-w-[424px] min-[1100px]:max-w-none',
-  wide: 'aspect-[646/447] max-w-[646px] min-[1100px]:max-w-none',
+  banner: 'aspect-[752/340]',
+  full: 'md:min-h-[300px]',
+  half: 'aspect-[4/3] sm:aspect-[646/447]',
+  soap: 'aspect-[540/700] max-[400px]:aspect-[540/800] min-[1100px]:aspect-auto min-[1100px]:h-full',
 } as const;
 
 const FADE = 'transition-opacity duration-300 ease-out motion-reduce:transition-none';
 
 /**
- * Rounded glass card. Hovering it, focusing it with the keyboard or tapping it swaps the mini UI for a
- * solid violet face with a short description; the description stays in the DOM for assistive tech.
+ * Dark rounded card. Hovering it, focusing it with the keyboard or tapping it lays a frosted scrim over the
+ * blurred mini UI and shows a short description; the description stays in the DOM for assistive tech.
  */
 export function OpportunityCard({
+  articleClassName,
   backdrop,
   className,
   delay = 0,
@@ -92,11 +130,11 @@ export function OpportunityCard({
         aria-describedby={`${id}-description`}
         aria-labelledby={`${id}-title`}
         className={cn(
-          'group @container relative isolate mx-auto w-full overflow-hidden rounded-site-rim border border-site-glass-stroke bg-site-glass-10 text-fg-inverse outline-none',
-          'transition-[border-color,box-shadow] duration-300 ease-out motion-reduce:transition-none',
-          'data-[open=true]:border-transparent data-[open=true]:shadow-site-ai-opp-hover-glow',
+          'group @container relative isolate ml-auto mr-auto w-full overflow-hidden rounded-site-rim border border-site-glass-stroke bg-site-ai-opp-card text-fg-inverse outline-none',
           'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-site-brand-lighter',
+          WIDTH_CLASS[shape],
           SHAPE_CLASS[shape],
+          articleClassName,
         )}
         data-open={open}
         onBlur={onBlur}
@@ -105,41 +143,40 @@ export function OpportunityCard({
         onPointerDown={onPointerDown}
         onPointerEnter={onPointerEnter}
         onPointerLeave={onPointerLeave}
-        // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- keyboard users need focus to open the hover face
+        // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- keyboard users need focus to open the scrim
         tabIndex={0}
       >
         <CardOpenContext.Provider value={open}>
           {backdrop}
           <div
-            aria-hidden
             className={cn(
-              'pointer-events-none absolute inset-0 z-10 bg-site-brand-lighter opacity-0',
-              FADE,
-              'group-data-[open=true]:opacity-100',
+              'z-10 flex flex-col',
+              shape === 'full' ? 'relative' : 'absolute inset-0',
+              PADDING_CLASS[shape],
             )}
-          />
-          <div className={cn('absolute inset-0 z-20 flex flex-col', PADDING_CLASS[shape])}>
+          >
+            {visual ? <div className={cn('order-2', VISUAL_CLASS[shape])}>{visual}</div> : null}
+            <div
+              aria-hidden
+              className={cn(
+                'pointer-events-none absolute inset-0 z-10 bg-site-ai-opp-scrim opacity-0 backdrop-blur-popup',
+                FADE,
+                'group-data-[open=true]:opacity-100',
+              )}
+            />
             <h3
               className={cn(
-                'font-site-heading font-semibold text-fg-inverse transition-colors duration-300 ease-out motion-reduce:transition-none',
-                'group-data-[open=true]:text-site-text-dark',
-                shape === 'wide'
-                  ? 'text-[length:clamp(1.125rem,3.72cqw,1.5rem)]'
-                  : 'text-[length:clamp(1.125rem,5.66cqw,1.5rem)]',
+                'relative z-20 order-1 font-site-heading font-semibold text-fg-inverse',
+                TITLE_CLASS[shape],
                 'leading-[1.25]',
               )}
               id={`${id}-title`}
             >
               {title}
             </h3>
-            {visual ? (
-              <div className={cn(VISUAL_CLASS[shape], FADE, 'group-data-[open=true]:opacity-0')}>
-                {visual}
-              </div>
-            ) : null}
             <p
               className={cn(
-                'absolute text-site-ai-opp-desc font-medium text-site-text-dark opacity-0',
+                'absolute z-20 font-medium text-fg-inverse opacity-0',
                 DESCRIPTION_CLASS[shape],
                 FADE,
                 'group-data-[open=true]:opacity-100',

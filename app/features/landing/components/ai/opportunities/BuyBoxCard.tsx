@@ -68,7 +68,7 @@ export function BuyBoxCard({ delay }: { delay?: number }) {
     <OpportunityCard
       delay={delay}
       description={OPPORTUNITY_DESCRIPTIONS.buyBox}
-      shape="wide"
+      shape="half"
       title={OPPORTUNITY_TITLES.buyBox}
       visual={
         <ScaledStage height={335} width={588}>

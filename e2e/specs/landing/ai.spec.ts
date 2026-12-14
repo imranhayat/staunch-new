@@ -22,6 +22,26 @@ test.describe('AI services page', () => {
     ]);
   });
 
+  test('the opportunities bento shows six cards and reveals a description on hover', async ({
+    aiPage,
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await aiPage.goto();
+    await aiPage.expectOpportunityCards([
+      'Autonomous SOAP Notes Generation',
+      'Intelligent Provider Matching',
+      'Smart Medication Reorder',
+      'Predictive Repair Cost Estimation',
+      'AI-Powered Buy-Box Analysis',
+      'Supply Chain Operations',
+    ]);
+    const supply =
+      'Help manufacturers, distributors, and 3PL providers manage bulk orders and claims';
+    await aiPage.hoverOpportunity('Supply Chain Operations', supply);
+    await aiPage.expectOpportunityClosedAfterLeaving('Supply Chain Operations', supply);
+  });
+
   test('the hero robot is drawn and stays still under reduced motion', async ({ aiPage, page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await aiPage.goto();
@@ -74,5 +94,25 @@ test.describe('AI services page', () => {
     await aiPage.expectCaseStudyLink('Fiverr AI Tool', behance, true);
     await aiPage.expectCaseStudyLink('BackOps', '#contact', false);
     await aiPage.expectCaseStudyLink('Write Now AI', '#contact', false);
+  });
+
+  test('the industry strip shows every industry and opens one at a time', async ({
+    aiPage,
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await aiPage.goto();
+    await aiPage.expectIndustriesAllVisible([
+      'Healthcare',
+      'Education',
+      'Real Estate',
+      'Supply Chain',
+      'Insurance',
+      'Logistics & Transportation',
+      'E-commerce',
+    ]);
+    await aiPage.expectIndustryOpen('Healthcare');
+    await aiPage.openIndustry('Real Estate');
+    await aiPage.expectIndustryOpen('Real Estate');
   });
 });

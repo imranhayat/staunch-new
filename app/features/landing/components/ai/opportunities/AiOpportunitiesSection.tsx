@@ -6,6 +6,7 @@ import { MedicationCard } from './MedicationCard';
 import { ProviderCard } from './ProviderCard';
 import { RepairCard } from './RepairCard';
 import { SoapCard } from './SoapCard';
+import { SupplyChainCard } from './SupplyChainCard';
 
 const TITLE_ID = `${OPPORTUNITIES_COPY.id}-title`;
 
@@ -32,12 +33,15 @@ export function AiOpportunitiesSection() {
             {OPPORTUNITIES_COPY.description}
           </p>
         </Appear>
-        <div className="grid w-full grid-cols-1 gap-5 sm:grid-cols-12">
+        <div className="grid w-full grid-cols-1 gap-5 min-[1100px]:grid-cols-[540fr_752fr]">
           <SoapCard delay={0} />
           <ProviderCard delay={0.1} />
           <MedicationCard delay={0.2} />
-          <BuyBoxCard delay={0.1} />
-          <RepairCard delay={0.2} />
+          <div className="grid grid-cols-1 gap-5 min-[1100px]:col-span-2 min-[1100px]:grid-cols-2">
+            <RepairCard delay={0.1} />
+            <BuyBoxCard delay={0.2} />
+          </div>
+          <SupplyChainCard delay={0.1} />
         </div>
       </div>
     </section>

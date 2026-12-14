@@ -5,9 +5,6 @@ import {
 } from '../../../ai-opportunities-content';
 import { OpportunityCard } from './OpportunityCard';
 
-/** Photo box in container widths: the phone bleeds out past the left edge and the bottom. */
-const PHOTO_BOX = { height: '132.8cqw', left: '-6.13cqw', top: '0', width: '106.1cqw' } as const;
-
 function PhotoBackdrop() {
   return (
     <>
@@ -17,11 +14,10 @@ function PhotoBackdrop() {
       />
       <img
         alt={PROVIDER_MATCHING.imageAlt}
-        className="absolute max-w-none"
+        className="absolute inset-x-0 top-0 h-full w-full max-w-none object-cover sm:top-[-15.2cqw] sm:h-[75.5cqw]"
         height={920}
         loading="lazy"
         src={PROVIDER_MATCHING.imageSrc}
-        style={PHOTO_BOX}
         width={736}
       />
       <div
@@ -35,10 +31,11 @@ function PhotoBackdrop() {
 export function ProviderCard({ delay }: { delay?: number }) {
   return (
     <OpportunityCard
+      articleClassName="max-sm:aspect-[3/2]"
       backdrop={<PhotoBackdrop />}
       delay={delay}
       description={OPPORTUNITY_DESCRIPTIONS.provider}
-      shape="tall"
+      shape="banner"
       title={OPPORTUNITY_TITLES.provider}
     />
   );

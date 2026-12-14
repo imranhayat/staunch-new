@@ -1,6 +1,7 @@
 /* Tokens for the AI Services page (opps). */
 @theme static {
-  --shadow-site-ai-opp-hover-glow: 0 0 40px rgb(183 142 255 / 0.45);
+  --color-site-ai-opp-card: #181818;
+  --color-site-ai-opp-scrim: rgb(22 20 28 / 0.55);
 
   --color-site-ai-opp-panel: rgb(255 255 255 / 0.07);
   --color-site-ai-opp-panel-stroke: rgb(255 255 255 / 0.14);
@@ -29,6 +30,12 @@
   --color-site-ai-opp-reorder-bg: #f6f4fa;
   --color-site-ai-opp-reorder-stroke: rgb(255 255 255 / 0.6);
   --shadow-site-ai-opp-reorder: 0 12px 28px rgb(0 0 0 / 0.55);
+
+  --color-site-ai-opp-supply-meter: #f97316;
+  --color-site-ai-opp-supply-up: #4ade80;
+  --color-site-ai-opp-supply-empty: rgb(255 255 255 / 0.12);
+  --color-site-ai-opp-pill: rgb(255 255 255 / 0.08);
+  --color-site-ai-opp-pill-stroke: rgb(255 255 255 / 0.18);
 
   --color-site-ai-opp-photo-from: #333342;
   --color-site-ai-opp-photo-to: #12121a;
