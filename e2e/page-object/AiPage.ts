@@ -5,6 +5,7 @@ import { BasePage } from './BasePage';
 export class AiPage extends BasePage {
   readonly heading = this.page.getByRole('heading', { level: 1 });
   readonly desktopNav = this.page.getByRole('navigation', { name: 'Primary' });
+  readonly robot = this.page.locator('#ai-hero canvas');
   readonly faq = this.page.getByRole('region', { name: /straight answers/i });
 
   constructor(page: Page) {
@@ -47,5 +48,34 @@ export class AiPage extends BasePage {
 
   async expectNavLink(name: string, href: string) {
     await expect(this.desktopNav.getByRole('link', { name })).toHaveAttribute('href', href);
+  }
+
+  /** The suite runs with reduced motion on; call this before `goto` to let the robot move. */
+  allowMotion() {
+    return this.page.emulateMedia({ reducedMotion: 'no-preference' });
+  }
+
+  async expectRobotDrawn() {
+    await expect(this.robot).toBeVisible();
+    await expect(this.robot).toHaveCSS('opacity', '1');
+  }
+
+  robotPixels() {
+    return this.robot.screenshot();
+  }
+
+  async movePointer(x: number, y: number) {
+    await this.page.mouse.move(x, y, { steps: 4 });
+  }
+
+  /** Breathing and blinking also change the picture, so this only proves the robot is animating. */
+  async expectRobotAnimating(before: Buffer) {
+    await expect.poll(async () => !(await this.robotPixels()).equals(before)).toBe(true);
+  }
+
+  async expectRobotStill(before: Buffer) {
+    await this.movePointer(100, 200);
+    await this.movePointer(1300, 600);
+    expect((await this.robotPixels()).equals(before)).toBe(true);
   }
 }

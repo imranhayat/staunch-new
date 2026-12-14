@@ -4,6 +4,7 @@ import { LettersIn } from '@/shared/motion/text';
 
 import { AI_HERO_COPY } from '../../../ai-hero-content';
 import { GradientBorder } from './GradientBorder';
+import { HeroGlow } from './HeroGlow';
 import { HeroGuides } from './HeroGuides';
 import { HeroRobot } from './HeroRobot';
 
@@ -16,6 +17,7 @@ export function AiHeroSection() {
       className="relative isolate flex flex-col overflow-hidden bg-site-ai-hero-bg min-h-screen pt-24 lg:min-h-[max(720px,100vh)] lg:pb-[84px]"
       id="ai-hero"
     >
+      <HeroGlow />
       <HeroGuides />
       <div className="relative mx-auto flex w-full max-w-[1238px] flex-1 flex-col lg:flex-row lg:items-center min-[1024px]:px-6 min-[1286px]:px-0">
         <div className="relative z-10 px-6 pt-12 pb-10 lg:pt-0 lg:pb-1 lg:pl-[30.5px]">
@@ -65,7 +67,7 @@ export function AiHeroSection() {
           </div>
         </div>
       </div>
-      <HeroRobot className="relative left-1/2 -mt-32 w-[640px] max-w-none -translate-x-[46%] sm:w-[800px] lg:absolute lg:right-[calc(50%-720px)] lg:bottom-0 lg:left-auto lg:mt-0 lg:translate-x-0" />
+      <HeroRobot className="relative z-[2] mt-7 h-[min(70vw,440px)] min-h-[300px] w-full lg:absolute lg:w-auto lg:top-24 lg:bottom-[84px] lg:mt-0 lg:h-auto lg:min-h-0 lg:max-[1285px]:inset-x-6 min-[1286px]:inset-x-[calc(50%-619px)]" />
     </section>
   );
 }

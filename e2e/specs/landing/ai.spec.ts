@@ -22,6 +22,24 @@ test.describe('AI services page', () => {
     ]);
   });
 
+  test('the hero robot is drawn and stays still under reduced motion', async ({ aiPage, page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await aiPage.goto();
+    await aiPage.expectRobotDrawn();
+    const still = await aiPage.robotPixels();
+    await aiPage.expectRobotStill(still);
+  });
+
+  test('the hero robot animates when motion is allowed', async ({ aiPage, page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await aiPage.allowMotion();
+    await aiPage.goto();
+    await aiPage.expectRobotDrawn();
+    const before = await aiPage.robotPixels();
+    await aiPage.movePointer(120, 200);
+    await aiPage.expectRobotAnimating(before);
+  });
+
   for (const width of WIDTHS) {
     test(`has no horizontal overflow at ${width}px`, async ({ aiPage, page }) => {
       await page.setViewportSize({ width, height: 900 });
