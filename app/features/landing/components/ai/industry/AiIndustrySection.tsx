@@ -1,40 +1,39 @@
-import { CaretLeftIcon } from '@phosphor-icons/react/CaretLeft';
-import { CaretRightIcon } from '@phosphor-icons/react/CaretRight';
 import { useInView } from 'motion/react';
-import { type KeyboardEvent, useEffect, useRef, useState } from 'react';
+import { type CSSProperties, type KeyboardEvent, useEffect, useRef, useState } from 'react';
 
 import { Appear } from '@/shared/motion/reveal';
 
-import { AI_INDUSTRIES, AI_INDUSTRY_COPY, AI_INDUSTRY_WINDOW } from '../../../ai-industry-content';
+import { AI_INDUSTRIES, AI_INDUSTRY_COPY } from '../../../ai-industry-content';
 import { IndustryBackdrop } from './IndustryBackdrop';
-import { IndustryPanel, IndustryTab } from './IndustryTab';
+import { IndustryItem } from './IndustryItem';
 
 const TITLE_ID = 'ai-industries-title';
 const COUNT = AI_INDUSTRIES.length;
-const LAST_WINDOW_START = COUNT - AI_INDUSTRY_WINDOW;
-const arrowClass =
-  'absolute top-[233px] z-20 hidden size-9 cursor-pointer place-items-center rounded-full bg-site-glass-10 text-fg-inverse outline-none transition-colors duration-200 hover:bg-site-glass-20 focus-visible:shadow-site-focus-ring motion-reduce:transition-none md:grid';
+/** Width of a folded industry on desktop; the active one takes the rest of the row. */
+const FOLDED_WIDTH = 86;
+const ACTIVE_WIDTH = `calc(100% - ${FOLDED_WIDTH * (COUNT - 1)}px)`;
 
-const tabId = (id: string) => `ai-industry-tab-${id}`;
+const buttonId = (id: string) => `ai-industry-${id}`;
 const panelId = (id: string) => `ai-industry-panel-${id}`;
 const wrap = (next: number) => (next + COUNT) % COUNT;
 
-/** The strip shows four industries: the first four, or the last four once one of the later ones is active. */
-const windowStart = (active: number) => (active < AI_INDUSTRY_WINDOW ? 0 : LAST_WINDOW_START);
+const columnsFor = (active: number) =>
+  AI_INDUSTRIES.map((_, position) =>
+    position === active ? ACTIVE_WIDTH : `${FOLDED_WIDTH}px`,
+  ).join(' ');
 
 export function AiIndustrySection() {
   const [index, setIndex] = useState(0);
   const [armed, setArmed] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
-  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const buttonRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const focusAfterRender = useRef(false);
   const nearViewport = useInView(sectionRef, { amount: 0, margin: '600px 0px', once: true });
-  const start = windowStart(index);
 
   useEffect(() => {
     if (!focusAfterRender.current) return;
     focusAfterRender.current = false;
-    tabRefs.current[index]?.focus();
+    buttonRefs.current[index]?.focus();
   }, [index]);
 
   const select = (next: number) => {
@@ -77,73 +76,26 @@ export function AiIndustrySection() {
           {AI_INDUSTRY_COPY.title}
         </Appear>
       </div>
-      <div className="relative mt-auto flex flex-col md:h-[650px]">
-        <div aria-hidden className="absolute inset-0 z-10 hidden grid-cols-4 md:grid">
-          {AI_INDUSTRIES.slice(start, start + AI_INDUSTRY_WINDOW).map((industry, slot) => (
-            <div
-              className="cursor-pointer border-l border-site-ai-industry-divider first:border-l-0"
-              key={industry.id}
-              onClick={() => select(start + slot)}
-              role="presentation"
-              onPointerEnter={(event) => {
-                if (event.pointerType === 'mouse') select(start + slot);
-              }}
-            />
-          ))}
-        </div>
-        <button
-          aria-label={AI_INDUSTRY_COPY.arrowLabels.previous}
-          className={`${arrowClass} left-3`}
-          onClick={() => select(wrap(index - 1))}
-          type="button"
-        >
-          <CaretLeftIcon aria-hidden size={16} />
-        </button>
-        <button
-          aria-label={AI_INDUSTRY_COPY.arrowLabels.next}
-          className={`${arrowClass} right-3`}
-          onClick={() => select(wrap(index + 1))}
-          type="button"
-        >
-          <CaretRightIcon aria-hidden size={16} />
-        </button>
-        <div className="relative grid grid-cols-1 md:h-full md:grid-cols-4 md:content-end md:pb-8">
-          <div aria-label={AI_INDUSTRY_COPY.listLabel} className="contents" role="tablist">
-            {AI_INDUSTRIES.map((industry, position) => (
-              <IndustryTab
-                active={position === index}
-                industry={industry}
-                key={industry.id}
-                onKeyDown={(event) => handleKeyDown(event, position)}
-                onSelect={() => select(position)}
-                panelId={panelId(industry.id)}
-                position={position}
-                slot={
-                  position >= start && position < start + AI_INDUSTRY_WINDOW
-                    ? position - start
-                    : null
-                }
-                tabButtonRef={(node) => {
-                  tabRefs.current[position] = node;
-                }}
-                tabId={tabId(industry.id)}
-              />
-            ))}
-          </div>
-          {AI_INDUSTRIES.map((industry, position) => (
-            <IndustryPanel
-              active={position === index}
-              description={industry.description}
-              key={industry.id}
-              panelId={panelId(industry.id)}
-              position={position}
-              slot={
-                position >= start && position < start + AI_INDUSTRY_WINDOW ? position - start : null
-              }
-              tabId={tabId(industry.id)}
-            />
-          ))}
-        </div>
+      <div
+        aria-label={AI_INDUSTRY_COPY.listLabel}
+        className="relative mt-auto flex flex-col md:grid md:h-[650px] md:[grid-template-columns:var(--industry-columns)] md:transition-[grid-template-columns] md:duration-500 md:ease-out motion-reduce:md:transition-none"
+        role="group"
+        style={{ '--industry-columns': columnsFor(index) } as CSSProperties}
+      >
+        {AI_INDUSTRIES.map((industry, position) => (
+          <IndustryItem
+            active={position === index}
+            buttonId={buttonId(industry.id)}
+            buttonRef={(node) => {
+              buttonRefs.current[position] = node;
+            }}
+            industry={industry}
+            key={industry.id}
+            onKeyDown={(event) => handleKeyDown(event, position)}
+            onSelect={() => select(position)}
+            panelId={panelId(industry.id)}
+          />
+        ))}
       </div>
     </section>
   );

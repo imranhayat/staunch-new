@@ -13,13 +13,9 @@ export interface AiIndustry {
 }
 
 export const AI_INDUSTRY_COPY = {
-  arrowLabels: { next: 'Next industry', previous: 'Previous industry' },
   listLabel: 'Industries',
   title: 'AI in Your Industry',
 } as const;
-
-/** Number of industries visible as columns at once; the strip shows a window over the full list. */
-export const AI_INDUSTRY_WINDOW = 4;
 
 export const AI_INDUSTRIES: readonly AiIndustry[] = [
   {
