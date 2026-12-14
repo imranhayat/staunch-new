@@ -1,21 +1,6 @@
-import { BOOK_CALL_URL, CLIENT_LOGOS } from '@/shared/site';
+import { BOOK_CALL_URL } from '@/shared/site';
 
-import type { CaseStudy } from './industry-types';
-
-const CASE_STUDY_HREF = BOOK_CALL_URL;
-
-function svgLogo(
-  alt: string,
-  asset: { height: number; src: string; width: number },
-  width: number,
-) {
-  return {
-    alt,
-    height: Math.round(((width * asset.height) / asset.width) * 10) / 10,
-    src: asset.src,
-    width,
-  };
-}
+import { pickCaseStudies } from './case-studies';
 
 export const INDUSTRY_CTAS = {
   book: { href: BOOK_CALL_URL, label: 'Book a call' },
@@ -48,7 +33,7 @@ export const SAFEGUARDS = {
   pills: [
     { icon: 'audit', label: 'Audit logging', size: 'xs' },
     { icon: 'baas', label: 'BAAs', size: 'sm' },
-    { icon: 'hipaa', label: 'HIPPA Compliance', size: 'md' },
+    { icon: 'hipaa', label: 'HIPAA Compliance', size: 'md' },
     { icon: 'lock', label: 'Encryption', size: 'lg' },
     { icon: 'sign', label: 'Countersigned', size: 'md' },
     { icon: 'role', label: 'Role-based access', size: 'sm' },
@@ -86,150 +71,8 @@ export const EDTECH_CARDS = {
   },
 } as const;
 
-export const HEALTHTECH_CASES: readonly CaseStudy[] = [
-  {
-    bgHeight: 941,
-    bgSrc: '/images/landing/case-bliv-bg.webp',
-    bgWidth: 1671,
-    description:
-      'Automated clinical intake, intelligent provider matching, multistate pharmacy fulfillment, and a seamless patient portal.',
-    href: CASE_STUDY_HREF,
-    id: 'bliv',
-    industry: 'Healthtech',
-    overlayGradient:
-      'linear-gradient(63.4deg, var(--color-site-wash-bliv) 192px, transparent 944px)',
-    logo: { ...svgLogo('Bliv', CLIENT_LOGOS.bliv, 90), className: 'mt-[6px] ml-1' },
-    subtitle: 'GLP-1 & obesity care platform',
-    tagAccentClassName: 'bg-site-brand',
-    tagClassName: 'bg-site-glass-20 text-fg-inverse backdrop-blur-site-sm',
-    tags: ['7-Figure Monthly Sales', '50+ Care Providers'],
-    title: 'Bliv',
-    tone: 'light',
-  },
-  {
-    bgClassName:
-      'md:inset-auto md:top-[-19px] md:left-[-82px] md:h-[875px] md:w-[1457px] md:max-w-none',
-    bgHeight: 961,
-    bgSrc: '/images/landing/case-karpa-bg.webp',
-    bgWidth: 1600,
-    description:
-      'A customizable healthcare platform empowering businesses to launch their own telehealth brands with connected patient, provider, prescription, and pharmacy workflows.',
-    href: CASE_STUDY_HREF,
-    id: 'karpa',
-    industry: 'White-Label Telehealth Solution',
-    logo: svgLogo('Karpa', CLIENT_LOGOS.karpa, 180),
-    subtitle: 'Branded Telehealth Infrastructure',
-    tagAccentClassName: 'bg-site-tag-karpa-accent',
-    tagClassName: 'bg-site-tag-karpa text-fg-inverse',
-    tags: ['End-to-End Operations'],
-    title: 'Karpa Health',
-    tone: 'dark',
-  },
-  {
-    bgClassName: 'md:inset-auto md:top-[-83px] md:left-0 md:h-[992px] md:w-[1763px] md:max-w-none',
-    bgHeight: 1350,
-    bgSrc: '/images/landing/case-saferhealth-bg.webp',
-    bgWidth: 2400,
-    description:
-      'A multi-tenant pharmacy platform covering patient onboarding, prescriptions, treatment plans, and order fulfillment.',
-    href: CASE_STUDY_HREF,
-    id: 'saferhealth',
-    industry: 'Healthtech',
-    overlayGradient:
-      'linear-gradient(64.9deg, var(--color-site-wash-saferhealth) 382px, transparent 739px)',
-    logo: svgLogo('Safer Health', CLIENT_LOGOS.saferhealthReverse, 206),
-    subtitle: 'Pharmacy partner',
-    tagAccentClassName: 'bg-site-tag-saferhealth-accent',
-    tagClassName: 'bg-site-tag-saferhealth text-fg-inverse',
-    tags: ['Increased Pharmacy Sales'],
-    title: 'Safer Health',
-    tone: 'light',
-  },
-];
+export const HEALTHTECH_CASES = pickCaseStudies(['bliv', 'karpa', 'saferhealth']);
 
-export const PROPTECH_CASES: readonly CaseStudy[] = [
-  {
-    bgClassName:
-      'md:inset-auto md:top-[-175px] md:left-[-292px] md:h-[1002px] md:w-[1780px] md:max-w-none',
-    bgHeight: 941,
-    bgSrc: '/images/landing/case-instashowing-bg.webp',
-    bgWidth: 1672,
-    description:
-      'We built a centralized platform for booking property showings, coordinating appointments, and managing offers, all in one place.',
-    href: CASE_STUDY_HREF,
-    id: 'instashowing',
-    industry: 'Proptech',
-    overlayGradient:
-      'linear-gradient(66.5deg, color-mix(in srgb, var(--color-site-case-instashowing) 90%, transparent) 418px, transparent 916px)',
-    logo: svgLogo('Instashowing', CLIENT_LOGOS.instashowing, 139),
-    subtitle: 'From Showing Chaos to Seamless Scheduling',
-    tagAccentClassName: 'bg-site-tag-instashowing-accent',
-    tagClassName: 'bg-site-tag-instashowing text-fg-inverse',
-    tags: ['Real-Time Market Visibility'],
-    title: 'Instashowing',
-    tone: 'light',
-  },
-  {
-    bgHeight: 992,
-    bgSrc: '/images/landing/case-homebldr-bg.webp',
-    bgWidth: 1586,
-    description:
-      'Helping real estate investors uncover renovation potential, evaluate rental returns, and compare opportunities with AI-powered property analysis.',
-    href: CASE_STUDY_HREF,
-    id: 'homebldr',
-    industry: 'Proptech',
-    overlayClassName: 'from-site-case-homebldr/50 to-[45%]',
-    logo: { alt: 'Homebldr', height: 36, src: '/images/landing/logo-homebldr.png', width: 129 },
-    subtitle: 'From Property Data to Smarter Investments',
-    tagAccentClassName: 'bg-site-tag-homebldr-accent',
-    tagClassName: 'bg-site-tag-homebldr text-fg-inverse',
-    tags: ['30,000+ Active Users', '1M+ Listings'],
-    title: 'Homebldr',
-    tone: 'dark',
-  },
-];
+export const PROPTECH_CASES = pickCaseStudies(['instashowing', 'homebldr', 'repairpricer']);
 
-export const EDTECH_CASES: readonly CaseStudy[] = [
-  {
-    art: 'ribbons',
-    bgClassName:
-      'md:inset-auto md:top-[96px] md:left-[383px] md:h-[765px] md:w-[981px] md:max-w-none',
-    bgHeight: 1107,
-    bgSrc: '/images/landing/case-stellargre-phone.webp',
-    bgWidth: 1421,
-    description:
-      'Engineered a digital learning experience that brings structured preparation, realistic practice, and performance insights together to help students prepare more effectively.',
-    href: CASE_STUDY_HREF,
-    id: 'stellargre',
-    overlayGradient:
-      'linear-gradient(63.4deg, var(--color-site-surface-stellar) 530px, transparent 987px)',
-    surfaceClassName: 'bg-site-surface-stellar',
-    industry: 'Edtech',
-    logo: svgLogo('StellarGRE', CLIENT_LOGOS.stellargreWordmarkWhite, 303),
-    subtitle: 'Rethinking How Students Prepare for the GRE',
-    tagAccentClassName: 'bg-site-tag-stellargre-accent',
-    tagClassName: 'bg-site-tag-stellargre text-fg-inverse',
-    tags: ['GRE Preparation', 'Personalized Learning'],
-    title: 'StellarGRE',
-    tone: 'light',
-  },
-  {
-    bgHeight: 992,
-    bgSrc: '/images/landing/case-scholarden-bg.webp',
-    bgWidth: 1586,
-    description:
-      'Built a digital experience that makes academic preparation, university applications, and scholarship guidance more accessible and manageable for students.',
-    href: CASE_STUDY_HREF,
-    id: 'scholarden',
-    industry: 'Edtech',
-    overlayGradient:
-      'linear-gradient(63.4deg, var(--color-site-case-scholarden) 500px, transparent 1075px)',
-    logo: svgLogo('ScholarDen', CLIENT_LOGOS.scholarden, 203),
-    subtitle: 'Simplifying the Path to International Education',
-    tagAccentClassName: 'bg-site-tag-scholarden-accent',
-    tagClassName: 'bg-site-tag-scholarden text-site-text-dark',
-    tags: ['Test Preparation', 'Higher Education Consultancy'],
-    title: 'ScholarDen',
-    tone: 'dark',
-  },
-];
+export const EDTECH_CASES = pickCaseStudies(['stellargre', 'scholarden']);

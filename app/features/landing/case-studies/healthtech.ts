@@ -1,0 +1,65 @@
+import { CLIENT_LOGOS } from '@/shared/site/logos';
+
+import type { CaseStudy } from '../industry-types';
+import { BEHANCE_CASE_STUDY_URLS, CASE_STUDY_HREF, svgLogo } from './helpers';
+
+export const HEALTHTECH_CASE_STUDIES = [
+  {
+    bgHeight: 941,
+    bgSrc: '/images/landing/case-bliv-bg.webp',
+    bgWidth: 1671,
+    description:
+      'Automated clinical intake, intelligent provider matching, multistate pharmacy fulfillment, and a seamless patient portal.',
+    href: BEHANCE_CASE_STUDY_URLS.bliv,
+    id: 'bliv',
+    industry: 'Healthtech',
+    overlayGradient:
+      'linear-gradient(63.4deg, var(--color-site-wash-bliv) 192px, transparent 944px)',
+    logo: { ...svgLogo('Bliv', CLIENT_LOGOS.bliv, 90), className: 'mt-[6px] ml-1' },
+    subtitle: 'GLP-1 & obesity care platform',
+    tagAccentClassName: 'bg-site-brand',
+    tagClassName: 'bg-site-glass-20 text-fg-inverse backdrop-blur-site-sm',
+    tags: ['7-Figure Monthly Sales', '50+ Care Providers'],
+    title: 'Bliv',
+    tone: 'light',
+  },
+  {
+    bgClassName:
+      'md:inset-auto md:top-[-19px] md:left-[-82px] md:h-[875px] md:w-[1457px] md:max-w-none',
+    bgHeight: 961,
+    bgSrc: '/images/landing/case-karpa-bg.webp',
+    bgWidth: 1600,
+    description:
+      'A customizable healthcare platform empowering businesses to launch their own telehealth brands with connected patient, provider, prescription, and pharmacy workflows.',
+    href: CASE_STUDY_HREF,
+    id: 'karpa',
+    industry: 'White-Label Telehealth Solution',
+    logo: svgLogo('Karpa', CLIENT_LOGOS.karpa, 180),
+    subtitle: 'Branded Telehealth Infrastructure',
+    tagAccentClassName: 'bg-site-tag-karpa-accent',
+    tagClassName: 'bg-site-tag-karpa text-fg-inverse',
+    tags: ['End-to-End Operations'],
+    title: 'Karpa Health',
+    tone: 'dark',
+  },
+  {
+    bgClassName: 'md:inset-auto md:top-[-83px] md:left-0 md:h-[992px] md:w-[1763px] md:max-w-none',
+    bgHeight: 1350,
+    bgSrc: '/images/landing/case-saferhealth-bg.webp',
+    bgWidth: 2400,
+    description:
+      'A multi-tenant pharmacy platform covering patient onboarding, prescriptions, treatment plans, and order fulfillment.',
+    href: CASE_STUDY_HREF,
+    id: 'saferhealth',
+    industry: 'Healthtech',
+    overlayGradient:
+      'linear-gradient(64.9deg, var(--color-site-wash-saferhealth) 382px, transparent 739px)',
+    logo: svgLogo('Safer Health', CLIENT_LOGOS.saferhealthReverse, 206),
+    subtitle: 'Pharmacy partner',
+    tagAccentClassName: 'bg-site-tag-saferhealth-accent',
+    tagClassName: 'bg-site-tag-saferhealth text-fg-inverse',
+    tags: ['Increased Pharmacy Sales'],
+    title: 'Safer Health',
+    tone: 'light',
+  },
+] as const satisfies readonly CaseStudy[];
