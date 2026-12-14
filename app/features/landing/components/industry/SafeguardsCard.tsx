@@ -7,7 +7,7 @@ import { RimCard } from './RimCard';
 const PILL_ICONS: Record<(typeof SAFEGUARDS.pills)[number]['icon'], SiteAsset> = {
   audit: UI_ICONS.fileSearch,
   baas: UI_ICONS.handStars,
-  hipaa: UI_ICONS.shieldCheck,
+  hipaa: UI_ICONS.hipaa,
   lock: UI_ICONS.lockKeyhole,
   role: UI_ICONS.userCheck,
   shield: UI_ICONS.shield,

@@ -13,6 +13,7 @@ export const UI_ICONS = {
   facebook: { height: 21.53, src: '/icons/ui/facebook.svg', width: 15.54 },
   fileSearch: { height: 18.37, src: '/icons/ui/file-search.svg', width: 18.38 },
   handStars: { height: 21.71, src: '/icons/ui/hand-stars.svg', width: 21.71 },
+  hipaa: { height: 28, src: '/icons/ui/hipaa.svg', width: 28 },
   homeSmile: { height: 23.35, src: '/icons/ui/home-smile.svg', width: 23.38 },
   instagram: { height: 19.55, src: '/icons/ui/instagram.svg', width: 19.54 },
   letter: { height: 24.04, src: '/icons/ui/letter.svg', width: 29.37 },
