@@ -47,6 +47,10 @@ The designers changed the site after commit `bed09e4` (animations, hover effects
 
 Not in this scope: the designers' logo wall (the 28-logo reel stays), their five-card Featured layout.
 
+## Reopened scope (2026-12-14): AI page items
+
+Added `tick-dial` (media), `use-card-carousel` (pointer), `use-replay-counter` (loop) and a `grouping` prop on `CountUp`, all used by the `/ai` page (spec 013). Each has a catalog entry, README row and design-system demo.
+
 ## Out of scope
 
 Applying animations to landing sections (done per request later, by catalog name); the Unicorn Studio hero background.

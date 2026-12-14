@@ -12,6 +12,10 @@ export interface CaseStudy {
   bgHeight: number;
   bgSrc: string;
   bgWidth: number;
+  /** Frosted-glass layer over the photo (backdrop blur plus a mask that fades it out). */
+  blurClassName?: string;
+  /** Extra classes for the text column (e.g. a width that matches the design's text frame). */
+  contentClassName?: string;
   description: string;
   href: string;
   id: string;

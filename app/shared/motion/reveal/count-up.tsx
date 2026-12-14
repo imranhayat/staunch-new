@@ -10,6 +10,8 @@ export type CountUpProps = {
   prefix?: string;
   /** Text after the number, e.g. "K" or "M". */
   suffix?: string;
+  /** Group thousands with commas (en-US), e.g. 3,850. */
+  grouping?: boolean;
   /** Seconds the count takes. */
   duration?: number;
   /** Seconds to wait once in view. */
@@ -35,6 +37,7 @@ export function CountUp({
   className,
   delay = 0,
   duration = 1.6,
+  grouping = false,
   prefix = '',
   repeatEvery,
   suffix = '',
@@ -43,11 +46,17 @@ export function CountUp({
   const ref = useRef<HTMLSpanElement>(null);
   const reduced = useReducedMotion();
   const inView = useInView(ref, { amount });
-  const format = (value: number) => `${prefix}${Math.round(value)}${suffix}`;
+  const format = (value: number) => {
+    const rounded = Math.round(value);
+    return `${prefix}${grouping ? rounded.toLocaleString('en-US') : rounded}${suffix}`;
+  };
 
   useBrowserLayoutEffect(() => {
-    if (!reduced && ref.current && !inView) ref.current.textContent = format(0);
-  }, [reduced, inView]);
+    if (!ref.current) return;
+    // Reduced motion can switch on after the first commit, so restore the final value then.
+    if (reduced) ref.current.textContent = format(to);
+    else if (!inView) ref.current.textContent = format(0);
+  }, [reduced, inView, to, grouping, prefix, suffix]);
 
   useEffect(() => {
     if (!inView || reduced) return;
@@ -69,8 +78,8 @@ export function CountUp({
       controls?.stop();
       window.clearInterval(timer);
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- format only reads prefix and suffix
-  }, [inView, reduced, to, delay, duration, prefix, suffix, repeatEvery]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- format only reads grouping, prefix and suffix
+  }, [inView, reduced, to, delay, duration, grouping, prefix, suffix, repeatEvery]);
 
   return (
     <span className={className} ref={ref}>

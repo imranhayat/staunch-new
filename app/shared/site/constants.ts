@@ -4,8 +4,8 @@ export const SITE_NAME = 'Staunch';
 export const BOOK_CALL_URL = '#contact';
 
 export const SITE_NAV_LINKS = [
-  { label: 'Our work', href: '#featured' },
-  { label: 'HealthTech', href: '#healthtech' },
-  { label: 'PropTech', href: '#proptech' },
-  { label: 'EdTech', href: '#edtech' },
+  { label: 'Our work', href: '/#featured' },
+  { label: 'HealthTech', href: '/#healthtech' },
+  { label: 'PropTech', href: '/#proptech' },
+  { label: 'EdTech', href: '/#edtech' },
 ] as const;

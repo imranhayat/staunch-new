@@ -5,6 +5,7 @@ export default [
 
   layout('layouts/marketing/MarketingLayout.tsx', { id: 'marketing' }, [
     index('routes/landing.tsx'),
+    route('ai', 'routes/ai.tsx'),
   ]),
 
   route('*', 'routes/not-found.tsx'),

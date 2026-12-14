@@ -1,0 +1,99 @@
+/* Tokens for the AI Services page (opps). */
+@theme static {
+  --shadow-site-ai-opp-hover-glow: 0 0 40px rgb(183 142 255 / 0.45);
+
+  --color-site-ai-opp-panel: rgb(255 255 255 / 0.07);
+  --color-site-ai-opp-panel-stroke: rgb(255 255 255 / 0.14);
+  --color-site-ai-opp-row: rgb(255 255 255 / 0.08);
+  --color-site-ai-opp-chip: rgb(255 255 255 / 0.06);
+  --color-site-ai-opp-icon-tile: rgb(255 255 255 / 0.08);
+  --color-site-ai-opp-text-dim: rgb(255 255 255 / 0.7);
+  --color-site-ai-opp-text-soft: rgb(255 255 255 / 0.6);
+  --color-site-ai-opp-text-muted: rgb(255 255 255 / 0.55);
+  --color-site-ai-opp-text-faint: rgb(255 255 255 / 0.5);
+  --color-site-ai-opp-text-strong: rgb(255 255 255 / 0.85);
+  --color-site-ai-opp-empty-ring: rgb(255 255 255 / 0.5);
+  --color-site-ai-opp-progress-fill: rgb(255 255 255 / 0.95);
+  --shadow-site-ai-opp-check-glow: 0 0 10px rgb(183 142 255 / 0.45);
+
+  --color-site-ai-opp-med-row: rgb(255 255 255 / 0.07);
+  --color-site-ai-opp-med-row-stroke: rgb(255 255 255 / 0.09);
+  --color-site-ai-opp-med-row-active: rgb(255 255 255 / 0.1);
+  --color-site-ai-opp-med-row-active-stroke: rgb(255 255 255 / 0.28);
+  --color-site-ai-opp-med-tile: rgb(255 255 255 / 0.09);
+  --color-site-ai-opp-med-tile-active: rgb(255 255 255 / 0.12);
+  --color-site-ai-opp-day-selected: rgb(255 255 255 / 0.95);
+  --color-site-ai-opp-ink: #16141c;
+  --color-site-ai-opp-amber: #f5b95f;
+  --color-site-ai-opp-green: #7ee0a1;
+  --color-site-ai-opp-reorder-bg: #f6f4fa;
+  --color-site-ai-opp-reorder-stroke: rgb(255 255 255 / 0.6);
+  --shadow-site-ai-opp-reorder: 0 12px 28px rgb(0 0 0 / 0.55);
+
+  --color-site-ai-opp-photo-from: #333342;
+  --color-site-ai-opp-photo-to: #12121a;
+
+  --color-site-ai-opp-tile-return: #d6409f;
+  --color-site-ai-opp-tile-shipping: #0ea5a5;
+  --color-site-ai-opp-tile-eligibility: #e08a1e;
+  --color-site-ai-opp-tile-stock: #8e8e93;
+  --color-site-ai-opp-tile-fulfilment: #22a06b;
+  --color-site-ai-opp-tile-seller: #3b82f6;
+  --blur-site-ai-opp-far: 4px;
+  --blur-site-ai-opp-near: 1.5px;
+
+  --color-site-ai-opp-repair-bg: #dde8e2;
+  --color-site-ai-opp-repair-card: #fefffe;
+  --color-site-ai-opp-repair-card-stroke: #e7ede8;
+  --color-site-ai-opp-repair-icon-bg: #edf1ee;
+  --color-site-ai-opp-repair-icon-stroke: #e3e9e4;
+  --color-site-ai-opp-repair-doc-fill: #d6e7db;
+  --color-site-ai-opp-repair-doc-stroke: #4a7260;
+  --color-site-ai-opp-repair-ink: #14241f;
+  --color-site-ai-opp-repair-muted: #50625a;
+  --color-site-ai-opp-repair-divider: #e6ede8;
+  --color-site-ai-opp-repair-ready-bg: #dbeee2;
+  --color-site-ai-opp-repair-ready-dot: #438366;
+  --color-site-ai-opp-repair-ready-text: #226049;
+  --color-site-ai-opp-repair-progress-card: #f4f7f4;
+  --color-site-ai-opp-repair-progress-stroke: #dfe7e1;
+  --color-site-ai-opp-repair-milestone: #b7d8c6;
+  --color-site-ai-opp-repair-milestone-idle: #e6eee9;
+  --color-site-ai-opp-repair-complete: #b2d5c1;
+  --color-site-ai-opp-repair-complete-check: #225742;
+  --shadow-site-ai-opp-repair-card: 0 3px 12px rgb(26 51 38 / 0.04);
+  --shadow-site-ai-opp-repair-progress: 0 7px 16px rgb(26 51 38 / 0.11);
+
+  --text-site-ai-opp-desc: 14px;
+  --text-site-ai-opp-desc--line-height: 20px;
+  --text-site-ai-opp-10p5: 10.5px;
+  --text-site-ai-opp-10p5--line-height: 12.7px;
+  --text-site-ai-opp-11p7: 11.7px;
+  --text-site-ai-opp-11p7--line-height: 14.2px;
+  --text-site-ai-opp-12: 12px;
+  --text-site-ai-opp-12--line-height: 14.5px;
+  --text-site-ai-opp-12p5: 12.5px;
+  --text-site-ai-opp-12p5--line-height: 15.1px;
+  --text-site-ai-opp-mono: 12.5px;
+  --text-site-ai-opp-mono--line-height: 16.2px;
+  --text-site-ai-opp-13: 13px;
+  --text-site-ai-opp-13--line-height: 15.7px;
+  --text-site-ai-opp-13p7: 13.7px;
+  --text-site-ai-opp-13p7--line-height: 16.6px;
+  --text-site-ai-opp-14: 14px;
+  --text-site-ai-opp-14--line-height: 16.9px;
+  --text-site-ai-opp-14p5: 14.5px;
+  --text-site-ai-opp-14p5--line-height: 17.5px;
+  --text-site-ai-opp-15: 15px;
+  --text-site-ai-opp-15--line-height: 18.1px;
+  --text-site-ai-opp-17: 17px;
+  --text-site-ai-opp-17--line-height: 20.6px;
+  --text-site-ai-opp-18p5: 18.5px;
+  --text-site-ai-opp-18p5--line-height: 22.4px;
+  --text-site-ai-opp-19: 19px;
+  --text-site-ai-opp-19--line-height: 23px;
+  --text-site-ai-opp-21: 21px;
+  --text-site-ai-opp-21--line-height: 25.4px;
+  --text-site-ai-opp-25: 25px;
+  --text-site-ai-opp-25--line-height: 30.3px;
+}

@@ -1,6 +1,6 @@
 import { BOOK_CALL_URL } from '@/shared/site';
 
-import type { FaqEntry, TeamSlot, Testimonial } from './closing-types';
+import type { TeamSlot, Testimonial } from './closing-types';
 
 const IMAGES = '/images/landing';
 
@@ -241,56 +241,5 @@ export const TEAM_SLOTS: readonly TeamSlot[] = [
       },
     ],
     width: 446,
-  },
-];
-
-export const FAQ_COPY = {
-  description: 'Answers to common questions about setup, pricing, and how everything works.',
-  titleAccent: 'Wondering',
-  titleLead: 'Everything You’re',
-} as const;
-
-export const FAQ_ITEMS: readonly FaqEntry[] = [
-  {
-    answer:
-      'Every project is scoped to its goals, so cost depends on the platform, integrations and timeline. After a short discovery call we send a fixed estimate with milestones before any work begins.',
-    question: 'What does a project cost?',
-    value: 'cost',
-  },
-  {
-    answer:
-      'The team works across the US and Pakistan, with a standing overlap of several hours each US workday so standups, reviews and releases happen live.',
-    question: 'Where is the team, and what hours do you overlap?',
-    value: 'team',
-  },
-  {
-    answer:
-      'You do, from day one. The repository is yours, and handover is documentation and a walkthrough rather than a negotiation.',
-    question: 'Who owns the code and the IP?',
-    value: 'ownership',
-  },
-  {
-    answer:
-      'Yes. We regularly join existing teams, follow your conventions and review process, and can take over a workstream or add capacity beside your engineers.',
-    question: 'Can you work with our existing engineers?',
-    value: 'engineers',
-  },
-  {
-    answer:
-      'No. Healthtech is where our compliance experience is deepest, but we also build proptech and edtech products and bring the same standards to each.',
-    question: 'Do you only do healthtech?',
-    value: 'industries',
-  },
-  {
-    answer:
-      'A first working MVP typically takes around 60 days. Timelines vary with scope, and we confirm a delivery plan after discovery.',
-    question: 'How long does the build take?',
-    value: 'timeline',
-  },
-  {
-    answer:
-      'Both. We can build end to end, or step in for architecture reviews, technical due diligence and guidance for your in-house team.',
-    question: 'Do you build only, or do you offer consultation and guidance too?',
-    value: 'consultation',
   },
 ];

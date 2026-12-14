@@ -10,3 +10,5 @@ export type { SlotCycleProps, SlotCycleSlot } from './slot-cycle';
 export { SlotCycle } from './slot-cycle';
 export type { DragMarqueeOptions } from './use-drag-marquee';
 export { useDragMarquee } from './use-drag-marquee';
+export type { ReplayCounterOptions } from './use-replay-counter';
+export { useReplayCounter } from './use-replay-counter';

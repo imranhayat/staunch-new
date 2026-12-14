@@ -23,7 +23,8 @@ interface IndustryShellProps {
 }
 
 /** Each case pins a little lower than the one before, centred in the viewport. */
-const caseStickyTop = (index: number) => `calc(max(24px, (100vh - 825px) / 2) + ${index * 20}px)`;
+export const caseStickyTop = (index: number) =>
+  `calc(max(24px, (100vh - 825px) / 2) + ${index * 20}px)`;
 
 const ctaSizeClass = 'text-site-label [--_h:48px] [--_px:24px]';
 

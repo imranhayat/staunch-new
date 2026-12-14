@@ -1,5 +1,12 @@
+import { useRef } from 'react';
+
 import { Example } from '@/features/design-system/components/Showcase';
-import { SlotCycle, type SlotCycleSlot, useDragMarquee } from '@/shared/motion/loop';
+import {
+  SlotCycle,
+  type SlotCycleSlot,
+  useDragMarquee,
+  useReplayCounter,
+} from '@/shared/motion/loop';
 import { Button } from '@/shared/ui/button';
 
 const STEPS = ['Discovery', 'Design', 'Prototype', 'Build', 'Launch'] as const;
@@ -85,11 +92,31 @@ function DragMarqueeDemo() {
   );
 }
 
+function ReplayCounterDemo() {
+  const ref = useRef<HTMLDivElement>(null);
+  const count = useReplayCounter(ref, { every: 3 });
+
+  return (
+    <Example
+      description="Hook: options every (seconds), amount. Returns 0 until the element is on screen, then 1, plus one every few seconds while it stays visible. Use it as a React key to restart children."
+      title="use-replay-counter"
+    >
+      <div
+        className="rounded-xl border border-subtle px-6 py-4 text-body-sm text-fg-default"
+        ref={ref}
+      >
+        Plays so far: <span key={count}>{count}</span>
+      </div>
+    </Example>
+  );
+}
+
 export function MotionLoopCycle() {
   return (
     <>
       <SlotCycleDemo />
       <DragMarqueeDemo />
+      <ReplayCounterDemo />
     </>
   );
 }

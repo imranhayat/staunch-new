@@ -12,8 +12,8 @@ export const FOOTER_COPY = {
 } as const;
 
 export const FOOTER_LINKS = [
-  { href: '#featured', label: 'Portfolio' },
-  ...SITE_NAV_LINKS.filter((link) => link.href !== '#featured').map((link) => ({
+  { href: '/#featured', label: 'Portfolio' },
+  ...SITE_NAV_LINKS.filter((link) => link.href !== '/#featured').map((link) => ({
     href: link.href,
     label: link.label.replace(/tech$/i, ' Tech'),
   })),

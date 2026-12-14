@@ -47,6 +47,7 @@ export const CLIENT_LOGOS = {
   },
   psychacks: { height: 240.5, src: '/logos/clients/psychacks.svg', width: 1771.9 },
   repairpricerBlack: { height: 28.3, src: '/logos/clients/repairpricer-black.svg', width: 103.7 },
+  repairpricerLockup: { height: 40, src: '/logos/clients/repairpricer-lockup.svg', width: 154 },
   repairpricerWhite: { height: 63.1, src: '/logos/clients/repairpricer-white.svg', width: 234.4 },
   saferhealth: { height: 30, src: '/logos/clients/saferhealth.svg', width: 160 },
   saferhealthReverse: { height: 30, src: '/logos/clients/saferhealth-reverse.svg', width: 160 },
@@ -66,4 +67,5 @@ export const CLIENT_LOGOS = {
   },
   whirpul: { height: 32.2, src: '/logos/clients/whirpul.svg', width: 125.2 },
   wizardbid: { height: 141, src: '/logos/clients/wizardbid.webp', width: 600 },
+  writenow: { height: 36, src: '/logos/clients/writenow.svg', width: 74 },
 } as const satisfies Record<string, SiteAsset>;

@@ -39,6 +39,9 @@ export function CaseStudyCard({ study }: CaseStudyCardProps) {
         src={study.bgSrc}
         width={study.bgWidth}
       />
+      {study.blurClassName ? (
+        <span aria-hidden className={cn('absolute inset-0 -z-10', study.blurClassName)} />
+      ) : null}
       <GrowIn
         aria-hidden
         amount={0.55}
@@ -76,14 +79,15 @@ export function CaseStudyCard({ study }: CaseStudyCardProps) {
         className={cn(
           'flex max-w-[502px] flex-col',
           dark ? 'text-site-text-dark' : 'text-fg-inverse',
+          study.contentClassName,
         )}
       >
         <div className="flex flex-wrap gap-2 md:w-max md:max-w-[640px]">
           <TagPill className={cn(study.tagAccentClassName, 'text-fg-inverse')}>
             {study.industry}
           </TagPill>
-          {study.tags.map((tag) => (
-            <TagPill className={study.tagClassName} key={tag}>
+          {study.tags.map((tag, position) => (
+            <TagPill className={study.tagClassName} key={`${tag}-${position}`}>
               {tag}
             </TagPill>
           ))}

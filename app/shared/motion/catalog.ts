@@ -188,6 +188,20 @@ export const MOTION_CATALOG = {
       'Hook: seamless auto-drifting track you can drag, swipe or nudge with arrows; pauses on hover and focus.',
     title: 'Drag marquee hook',
   },
+  'use-replay-counter': {
+    exports: ['useReplayCounter'],
+    group: 'loop',
+    summary:
+      'Hook: play counter that ticks when its element is first on screen and every N seconds after; use it as a key so charts and count-ups restart together.',
+    title: 'Replay counter hook',
+  },
+  'tick-dial': {
+    exports: ['TickDial'],
+    group: 'media',
+    summary:
+      'Decorative arc of thin ticks with one long highlight tick that glides to a fractional position on a spring.',
+    title: 'Tick dial',
+  },
   'scale-slideshow': {
     exports: ['ScaleSlideshow'],
     group: 'media',
@@ -253,6 +267,13 @@ export const MOTION_CATALOG = {
     summary:
       'Sticky stack where the card underneath shrinks, rises and darkens as the next one slides over it.',
     title: 'Recede stack',
+  },
+  'use-card-carousel': {
+    exports: ['useCardCarousel'],
+    group: 'pointer',
+    summary:
+      'Hook: paged card carousel with an eased glide per card, drag or swipe with flick-to-nearest and arrow-key paging.',
+    title: 'Card carousel hook',
   },
   'dual-cursor': {
     exports: ['DualCursor'],

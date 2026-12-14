@@ -5,9 +5,11 @@ import {
   FanCarousel,
   FloatTile,
   ScaleSlideshow,
+  TickDial,
   useAutoplayInterval,
   VideoLoop,
 } from '@/shared/motion/media';
+import { Button } from '@/shared/ui/button';
 
 const BASE = '/images/landing';
 
@@ -72,6 +74,30 @@ function AutoplayTicker() {
   );
 }
 
+function TickDialDemo() {
+  const [position, setPosition] = useState(8);
+
+  return (
+    <>
+      <div className="w-full max-w-md text-fg-default [--tick-dial-active:var(--color-site-brand)]">
+        <TickDial className="block h-auto w-full" position={position} />
+      </div>
+      <div className="flex gap-2">
+        <Button
+          onClick={() => setPosition((value) => Math.max(0, value - 4))}
+          size="sm"
+          variant="secondary"
+        >
+          Back
+        </Button>
+        <Button onClick={() => setPosition((value) => value + 4)} size="sm" variant="secondary">
+          Forward
+        </Button>
+      </div>
+    </>
+  );
+}
+
 export function MotionMediaSection() {
   const [slide, setSlide] = useState(0);
 
@@ -133,6 +159,14 @@ export function MotionMediaSection() {
             </FloatTile>
           ))}
         </div>
+      </Example>
+
+      <Example
+        title="tick-dial"
+        description="Props: position, count, startAngle, stepAngle, radius, length, activeLength, spring. The highlighted tick glides to a new position on a spring; reduced motion jumps. Colour comes from currentColor, the highlight from --tick-dial-active."
+        contentClassName="flex-col items-center"
+      >
+        <TickDialDemo />
       </Example>
 
       <Example

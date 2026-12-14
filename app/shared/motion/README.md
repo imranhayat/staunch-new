@@ -47,26 +47,28 @@ Rules every item follows:
 
 ## Loops
 
-| Name            | Exports          | What it does                                                                                            |
-| --------------- | ---------------- | ------------------------------------------------------------------------------------------------------- |
-| `marquee`       | `Marquee`        | Infinite horizontal ticker with edge fade, reverse and pause on hover.                                  |
-| `circle-ticker` | `CircleTicker`   | Large slowly rotating wheel of image tiles.                                                             |
-| `border-light`  | `BorderLight`    | Container with a light that keeps running around its border, one lap every 5 seconds.                   |
-| `drift`         | `Drift`          | Slow zoom-and-pan on a background image, alternating every 18 seconds.                                  |
-| `sheen`         | `Sheen`          | Soft light that passes over the layer beneath it every 7 seconds.                                       |
-| `path-light`    | `PathLight`      | Comet of light travelling along an SVG path (tail, glow, head), staggered per line.                     |
-| `slot-cycle`    | `SlotCycle`      | Items step through fixed slots with their own size and opacity; the top one wraps to the bottom.        |
-| `drag-marquee`  | `useDragMarquee` | Hook: seamless auto-drifting track you can drag, swipe or nudge with arrows; pauses on hover and focus. |
+| Name                 | Exports            | What it does                                                                                                                                    |
+| -------------------- | ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| `marquee`            | `Marquee`          | Infinite horizontal ticker with edge fade, reverse and pause on hover.                                                                          |
+| `circle-ticker`      | `CircleTicker`     | Large slowly rotating wheel of image tiles.                                                                                                     |
+| `border-light`       | `BorderLight`      | Container with a light that keeps running around its border, one lap every 5 seconds.                                                           |
+| `drift`              | `Drift`            | Slow zoom-and-pan on a background image, alternating every 18 seconds.                                                                          |
+| `sheen`              | `Sheen`            | Soft light that passes over the layer beneath it every 7 seconds.                                                                               |
+| `path-light`         | `PathLight`        | Comet of light travelling along an SVG path (tail, glow, head), staggered per line.                                                             |
+| `slot-cycle`         | `SlotCycle`        | Items step through fixed slots with their own size and opacity; the top one wraps to the bottom.                                                |
+| `drag-marquee`       | `useDragMarquee`   | Hook: seamless auto-drifting track you can drag, swipe or nudge with arrows; pauses on hover and focus.                                         |
+| `use-replay-counter` | `useReplayCounter` | Hook: play counter that ticks when its element is first on screen and every N seconds after; use it as a key to restart charts with a count-up. |
 
 ## Media
 
-| Name                    | Exports               | What it does                                                                                               |
-| ----------------------- | --------------------- | ---------------------------------------------------------------------------------------------------------- |
-| `scale-slideshow`       | `ScaleSlideshow`      | Auto-advancing slideshow where slides scale 0.5 to 1; works inline in a headline or as a hero carousel.    |
-| `fan-carousel`          | `FanCarousel`         | Five cards fanned out; hovering one lifts it and reflows the rest.                                         |
-| `float-tile`            | `FloatTile`           | Tile that springs from 0.9 to 1 in view and lifts on hover.                                                |
-| `use-autoplay-interval` | `useAutoplayInterval` | Hook: interval that waits for load, pauses off-screen and on hidden tabs, never runs under reduced motion. |
-| `video-loop`            | `VideoLoop`           | Muted looping background video that plays only on screen; poster under reduced motion.                     |
+| Name                    | Exports               | What it does                                                                                                |
+| ----------------------- | --------------------- | ----------------------------------------------------------------------------------------------------------- |
+| `scale-slideshow`       | `ScaleSlideshow`      | Auto-advancing slideshow where slides scale 0.5 to 1; works inline in a headline or as a hero carousel.     |
+| `fan-carousel`          | `FanCarousel`         | Five cards fanned out; hovering one lifts it and reflows the rest.                                          |
+| `float-tile`            | `FloatTile`           | Tile that springs from 0.9 to 1 in view and lifts on hover.                                                 |
+| `use-autoplay-interval` | `useAutoplayInterval` | Hook: interval that waits for load, pauses off-screen and on hidden tabs, never runs under reduced motion.  |
+| `video-loop`            | `VideoLoop`           | Muted looping background video that plays only on screen; poster under reduced motion.                      |
+| `tick-dial`             | `TickDial`            | Decorative arc of thin ticks with one long highlight tick that glides to a fractional position on a spring. |
 
 ## Scroll
 
@@ -80,9 +82,10 @@ Rules every item follows:
 
 ## Pointer
 
-| Name          | Exports      | What it does                                                                      |
-| ------------- | ------------ | --------------------------------------------------------------------------------- |
-| `dual-cursor` | `DualCursor` | Desktop dot plus trailing ring cursor with magnetic pull on interactive elements. |
+| Name                | Exports           | What it does                                                                                                      |
+| ------------------- | ----------------- | ----------------------------------------------------------------------------------------------------------------- |
+| `dual-cursor`       | `DualCursor`      | Desktop dot plus trailing ring cursor with magnetic pull on interactive elements.                                 |
+| `use-card-carousel` | `useCardCarousel` | Hook: paged card carousel with an eased glide per card, drag or swipe with flick-to-nearest and arrow-key paging. |
 
 ## WebGL
 

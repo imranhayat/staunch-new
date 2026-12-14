@@ -1,0 +1,61 @@
+/* Tokens for the AI Services page (capabilities). */
+@theme static {
+  --color-site-ai-caps-navy: #0c1a2f;
+  --color-site-ai-caps-text: #3f464d;
+  --color-site-ai-caps-chip: #d1c3fb;
+  --color-site-ai-caps-next: #8856ff;
+  --color-site-ai-caps-wash-blue: rgb(152 192 249 / 0.32);
+  --color-site-ai-caps-wash-lilac: rgb(209 195 251 / 0.5);
+  --color-site-ai-caps-card: rgb(255 255 255 / 0.72);
+  --color-site-ai-caps-card-edge: rgb(255 255 255 / 0.9);
+  --color-site-ai-caps-card-hover-edge: #6600ff;
+  --color-site-ai-caps-meter: rgb(12 26 47 / 0.05);
+  --color-site-ai-caps-meter-off: rgb(12 26 47 / 0.25);
+  --color-site-ai-caps-meter-on: #7d2cf6;
+
+  --blur-site-ai-caps-wash: 120px;
+  --blur-site-ai-caps-card: 32px;
+
+  --radius-site-ai-caps-card: 32px;
+  --radius-site-ai-caps-meter: 14px;
+
+  --shadow-site-ai-caps-card: 0 16px 40px -12px rgb(12 26 47 / 0.08);
+  --shadow-site-ai-caps-card-hover: 0 20px 48px -12px rgb(102 0 255 / 0.18);
+  --shadow-site-ai-caps-arrow: 0 6px 20px -6px rgb(12 26 47 / 0.22);
+
+  --text-site-ai-caps-index: 15px;
+  --text-site-ai-caps-index--line-height: 18px;
+  --text-site-ai-caps-index--letter-spacing: 0.6px;
+  --text-site-ai-caps-title-sm: 23px;
+  --text-site-ai-caps-title-sm--line-height: 27.8px;
+  --text-site-ai-caps-body: 16px;
+  --text-site-ai-caps-body--line-height: 25.6px;
+
+  --gradient-site-ai-caps-orange: radial-gradient(
+    closest-side,
+    rgb(235 164 81) 0%,
+    rgb(239 182 114 / 0.88) 20%,
+    rgb(243 199 146 / 0.75) 40%,
+    rgb(243 199 146 / 0) 100%
+  );
+  --gradient-site-ai-caps-sage: radial-gradient(
+    closest-side,
+    rgb(220 235 150) 0%,
+    rgb(226 238 166 / 0.85) 22%,
+    rgb(234 243 188 / 0.7) 45%,
+    rgb(234 243 188 / 0) 100%
+  );
+  --gradient-site-ai-caps-veil: linear-gradient(
+    to bottom,
+    rgb(255 255 255) 0%,
+    rgb(255 255 255 / 0.85) 35%,
+    rgb(255 255 255 / 0) 70%
+  );
+  --gradient-site-ai-caps-card-hover: linear-gradient(
+    to bottom,
+    rgb(185 141 255 / 0.4) 0%,
+    rgb(255 255 255 / 0.5) 35%,
+    rgb(255 255 255 / 0.5) 57%,
+    rgb(187 173 196 / 0.5) 100%
+  );
+}

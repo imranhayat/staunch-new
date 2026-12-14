@@ -1,0 +1,25 @@
+import { TickDial } from '@/shared/motion/media';
+import { Appear } from '@/shared/motion/reveal';
+
+import { DIAL_START_TICK, DIAL_TICKS_PER_CARD } from '../../../ai-capabilities-content';
+
+interface CapabilitiesDialProps {
+  active: number;
+}
+
+/** Ticks arc behind the header; the violet one steps along as the active card changes. */
+export function CapabilitiesDial({ active }: CapabilitiesDialProps) {
+  return (
+    <div
+      aria-hidden
+      className="pointer-events-none absolute top-[calc(var(--dial-w)*-0.0541)] left-1/2 -z-10 w-(--dial-w) -translate-x-1/2 text-site-ai-caps-navy [--dial-w:665px] md:[--dial-w:clamp(700px,64.2vw,924px)] [--tick-dial-active:var(--color-site-brand)] md:left-[52.5%]"
+    >
+      <Appear amount={0.05} preset="fade" trigger="in-view">
+        <TickDial
+          className="block h-auto w-full"
+          position={DIAL_START_TICK - active * DIAL_TICKS_PER_CARD}
+        />
+      </Appear>
+    </div>
+  );
+}
