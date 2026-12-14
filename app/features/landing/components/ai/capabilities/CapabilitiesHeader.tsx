@@ -25,9 +25,7 @@ export function CapabilitiesHeader() {
           className="mt-3 font-site-heading text-site-heading-lg font-normal tracking-[-0.034em] text-site-ai-caps-navy md:text-site-display-sm lg:text-site-display"
           id={CAPABILITIES_TITLE_ID}
         >
-          {title[0]}
-          <br />
-          {title[1]}
+          {title}
         </h2>
       </Appear>
       <Appear className="mt-[26px]" delay={0.16} preset="lift">

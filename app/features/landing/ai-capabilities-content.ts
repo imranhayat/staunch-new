@@ -16,7 +16,7 @@ export const AI_CAPABILITIES_COPY = {
   eyebrow: 'Our Capabilities',
   next: 'Next capability',
   previous: 'Previous capability',
-  title: ['Our AI', 'Capabilities'],
+  title: 'Our AI Capabilities',
 } as const;
 
 /** Ticks in each card's meter. */

@@ -1,16 +1,19 @@
 import type { FaqCategory } from './closing-types';
 
+/** Heading and description shared by every FAQ section. */
+const FAQ_COPY = {
+  description: 'Answers to common questions about setup, pricing, and how everything works.',
+  titleAccent: 'Wondering',
+  titleLead: 'Everything You’re',
+} as const;
+
 /**
  * Every FAQ lives in one category. A page picks its category by id: `<FaqSection category="ai" />`.
  * To add a category, append an object here and use its id on the page that should show it.
  */
 export const FAQ_CATEGORIES = [
   {
-    copy: {
-      description: 'Answers to common questions about setup, pricing, and how everything works.',
-      titleAccent: 'Wondering',
-      titleLead: 'Everything You’re',
-    },
+    copy: FAQ_COPY,
     id: 'home',
     items: [
       {
@@ -60,12 +63,7 @@ export const FAQ_CATEGORIES = [
     sectionId: 'faq',
   },
   {
-    copy: {
-      description: 'Answers to common questions about setup, pricing, and how everything works.',
-      titleAccent: 'Answers',
-      titleLead: 'Straight',
-    },
-    // The content doc has answers for the first five questions only; the last three answers are drafts to confirm.
+    copy: FAQ_COPY,
     id: 'ai',
     items: [
       {
@@ -98,26 +96,8 @@ export const FAQ_CATEGORIES = [
         question: 'How do you handle AI accuracy, hallucinations, and unexpected outputs?',
         value: 'accuracy',
       },
-      {
-        answer:
-          'We are model-agnostic. Hosted LLM APIs, open models and custom-trained ML are chosen per task for accuracy, cost, latency and data-privacy needs.',
-        question: 'Which AI models and platforms do you work with?',
-        value: 'models',
-      },
-      {
-        answer:
-          'After discovery we send a scoped plan with milestones and a fixed estimate. Delivery runs in short iterations with working demos, so you can steer along the way.',
-        question: 'How is an AI project scoped, priced, and delivered?',
-        value: 'scope',
-      },
-      {
-        answer:
-          'We offer monitoring and ongoing improvement after launch. You own the code and the IP, the same as on every Staunch project.',
-        question: 'What happens after the AI system launches, and who owns the resulting IP?',
-        value: 'after-launch',
-      },
     ],
-    openFirst: false,
+    openFirst: true,
     sectionId: 'ai-faq',
   },
 ] as const satisfies readonly FaqCategory[];

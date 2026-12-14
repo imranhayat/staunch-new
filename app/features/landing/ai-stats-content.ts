@@ -35,10 +35,10 @@ export const AI_STATS: readonly AiStat[] = [
     accent: 'blue',
     chart: 'wave',
     chartLabel: 'Wave chart that dips, climbs to a peak in the middle, then falls away.',
-    label: 'Monthly sales across 2 client businesses',
-    suffix: 'k',
+    label: 'Annualized Client Sales',
+    suffix: 'M',
     title: 'Sales',
-    value: 500,
+    value: 6,
   },
   {
     accent: 'orange',
