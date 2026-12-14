@@ -17,6 +17,7 @@
 @import './site-theme-ai-caps.css';
 @import './motion-fx.css';
 @import './motion-fx-icon.css';
+@import './motion-fx-chart.css';
 @import './motion-entrance.css';
 
 @custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));

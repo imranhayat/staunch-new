@@ -1,13 +1,10 @@
-import { motion } from 'motion/react';
 import { useId } from 'react';
 
-import { type ChartProps, DRAW_EASE, DRAW_SECONDS, POP_ORIGIN, useChartPlay } from './chart-motion';
+import type { ChartProps } from './chart-motion';
 import { CHART_HEIGHT, CHART_WIDTH, CURVE_END, CURVE_LINE, CURVE_TOP } from './chart-paths';
 
-export function CurveChart({ cycle, delay = 0, label }: ChartProps) {
+export function CurveChart({ label }: ChartProps) {
   const id = useId();
-  const { animated, show } = useChartPlay(cycle);
-  const arrive = { delay: delay + DRAW_SECONDS * 0.85, duration: 0.5 };
 
   return (
     <svg
@@ -32,46 +29,31 @@ export function CurveChart({ cycle, delay = 0, label }: ChartProps) {
           <stop offset="1" style={{ stopColor: 'var(--color-site-ai-stat-orange)' }} />
         </linearGradient>
       </defs>
-      {show ? (
-        <g key={cycle} transform={`translate(0 ${CURVE_TOP})`}>
-          <motion.path
-            animate={{ opacity: 1, pathLength: 1 }}
-            d={CURVE_LINE}
-            fill="none"
-            initial={animated ? { opacity: 0, pathLength: 0 } : false}
-            stroke={`url(#${id})`}
-            strokeLinecap="round"
-            strokeWidth="7"
-            transition={{
-              opacity: { delay, duration: 0.1 },
-              pathLength: { delay, duration: DRAW_SECONDS, ease: DRAW_EASE },
-            }}
-          />
-          <motion.circle
-            animate={{ scale: 1 }}
-            cx={CURVE_END.x}
-            cy={CURVE_END.y}
-            fill="var(--color-site-ai-stat-orange)"
-            fillOpacity="0.22"
-            initial={animated ? { scale: 0 } : false}
-            r="20"
-            style={POP_ORIGIN}
-            transition={{ ...arrive, bounce: 0.3, type: 'spring' }}
-          />
-          <motion.circle
-            animate={{ scale: 1 }}
-            cx={CURVE_END.x}
-            cy={CURVE_END.y}
-            fill="var(--color-site-ai-stat-orange)"
-            initial={animated ? { scale: 0 } : false}
-            r="9.5"
-            stroke="var(--color-site-bg-light)"
-            strokeWidth="3"
-            style={POP_ORIGIN}
-            transition={{ ...arrive, bounce: 0.5, type: 'spring' }}
-          />
-        </g>
-      ) : null}
+      <g transform={`translate(0 ${CURVE_TOP})`}>
+        <path
+          d={CURVE_LINE}
+          fill="none"
+          stroke={`url(#${id})`}
+          strokeLinecap="round"
+          strokeWidth="7"
+        />
+        <circle
+          className="fx-chart-halo"
+          cx={CURVE_END.x}
+          cy={CURVE_END.y}
+          fill="var(--color-site-ai-stat-orange)"
+          fillOpacity="0.22"
+          r="20"
+        />
+        <circle
+          cx={CURVE_END.x}
+          cy={CURVE_END.y}
+          fill="var(--color-site-ai-stat-orange)"
+          r="9.5"
+          stroke="var(--color-site-bg-light)"
+          strokeWidth="3"
+        />
+      </g>
     </svg>
   );
 }

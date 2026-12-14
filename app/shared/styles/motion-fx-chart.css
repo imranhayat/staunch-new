@@ -1,0 +1,89 @@
+/*
+ * Breathing for the AI stat charts: a slow, soft swell on the end dots, halo, bars and line.
+ * Paused until the card is on screen (`data-breathing="true"` on an ancestor) and off under reduced motion.
+ */
+@keyframes fx-chart-pulse {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.22);
+  }
+}
+
+@keyframes fx-chart-halo {
+  from {
+    opacity: 0.55;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.18);
+  }
+}
+
+@keyframes fx-chart-bar {
+  from {
+    transform: scaleY(0.9);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes fx-chart-fade {
+  from {
+    opacity: 0.72;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.fx-chart-pulse,
+.fx-chart-halo,
+.fx-chart-bar,
+.fx-chart-fade {
+  animation-duration: 2.4s;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+  animation-timing-function: ease-in-out;
+  animation-play-state: paused;
+  transform-box: fill-box;
+}
+
+.fx-chart-pulse,
+.fx-chart-halo {
+  transform-origin: center;
+}
+
+.fx-chart-bar {
+  transform-origin: bottom;
+  animation-delay: calc(var(--i, 0) * -0.28s);
+}
+
+.fx-chart-pulse {
+  animation-name: fx-chart-pulse;
+}
+
+.fx-chart-halo {
+  animation-name: fx-chart-halo;
+}
+
+.fx-chart-bar {
+  animation-name: fx-chart-bar;
+}
+
+.fx-chart-fade {
+  animation-name: fx-chart-fade;
+}
+
+[data-breathing='true'] :is(.fx-chart-pulse, .fx-chart-halo, .fx-chart-bar, .fx-chart-fade) {
+  animation-play-state: running;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.fx-chart-pulse, .fx-chart-halo, .fx-chart-bar, .fx-chart-fade) {
+    animation: none;
+  }
+}

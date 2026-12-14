@@ -1,3 +1,4 @@
+import { useInView } from 'motion/react';
 import { type ComponentType, useRef } from 'react';
 
 import { cn } from '@/shared/lib/utils';
@@ -11,7 +12,7 @@ import type { ChartProps } from './charts/chart-motion';
 import { CurveChart } from './charts/CurveChart';
 import { WaveChart } from './charts/WaveChart';
 
-/** The figures count up again this often while the card is on screen; the charts redraw with them. */
+/** The figures count up again this often while the card is on screen. The charts only breathe. */
 const REPLAY_SECONDS = 7;
 const STAGGER_SECONDS = 0.1;
 
@@ -38,6 +39,7 @@ interface AiStatCardProps {
 export function AiStatCard({ index, stat, total }: AiStatCardProps) {
   const ref = useRef<HTMLDivElement>(null);
   const cycle = useReplayCounter(ref, { every: REPLAY_SECONDS });
+  const inView = useInView(ref);
   const delay = index * STAGGER_SECONDS;
   const Chart = CHARTS[stat.chart];
 
@@ -49,7 +51,7 @@ export function AiStatCard({ index, stat, total }: AiStatCardProps) {
       preset="lift"
       trigger="in-view"
     >
-      <div className="flex h-full flex-col" ref={ref}>
+      <div className="flex h-full flex-col" data-breathing={inView} ref={ref}>
         <div className="flex items-center justify-between">
           <h3 className="text-site-ai-stat-title font-site-heading font-medium text-site-ai-stat-ink">
             {stat.title}
@@ -77,7 +79,7 @@ export function AiStatCard({ index, stat, total }: AiStatCardProps) {
           </span>
         </p>
         <div className="mt-4">
-          <Chart cycle={cycle} delay={delay} label={stat.chartLabel} />
+          <Chart label={stat.chartLabel} />
         </div>
         <div aria-hidden className="mt-6 flex sm:mt-[34px] justify-center gap-1">
           {Array.from({ length: total }, (_, dash) => (
