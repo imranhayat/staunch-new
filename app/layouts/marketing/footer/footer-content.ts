@@ -1,5 +1,3 @@
-import { SITE_NAV_LINKS } from '@/shared/site';
-
 export const FOOTER_COPY = {
   address: ['5900 Balcones Drive,', 'Suite 100, Austin, TX 78731, USA'],
   addressLabel: 'Address',
@@ -11,13 +9,8 @@ export const FOOTER_COPY = {
   titleTail: 'Product?',
 } as const;
 
-export const FOOTER_LINKS = [
-  { href: '/#featured', label: 'Portfolio' },
-  ...SITE_NAV_LINKS.filter((link) => link.href !== '/#featured').map((link) => ({
-    href: link.href,
-    label: link.label.replace(/tech$/i, ' Tech'),
-  })),
-] as const;
+export const FOOTER_LINK_CLASS =
+  'rounded-xs font-site-mono text-site-label-sm font-medium text-site-text-light uppercase outline-none transition-colors duration-base ease-standard underline decoration-transparent underline-offset-4 hover:text-fg-inverse hover:decoration-current focus-visible:[box-shadow:var(--shadow-focus)] motion-reduce:transition-none';
 
 export const SOCIAL_LINKS = [
   { href: 'https://www.facebook.com/staunchllc', label: 'Facebook', name: 'facebook' },

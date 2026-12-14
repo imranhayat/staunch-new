@@ -15,7 +15,7 @@ test.describe('AI services page', () => {
       'Engineered AI Measurable Outcomes',
       'AI Opportunities in Your Business',
       'Engineering AI for Real-World Impact',
-      'Eight capabilities, one engineering team',
+      'Our AI Capabilities',
       'AI in Your Industry',
       'What our partners say about us',
       'Straight Answers',
@@ -56,9 +56,9 @@ test.describe('AI services page', () => {
     );
   });
 
-  test('the navbar links go to the home page sections', async ({ aiPage, page }) => {
+  test('the navbar links go to their pages', async ({ aiPage, page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await aiPage.goto();
-    await aiPage.expectNavLink('HealthTech', '/#healthtech');
+    await aiPage.expectNavLink('Company', '/company');
   });
 });

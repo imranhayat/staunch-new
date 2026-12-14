@@ -1,7 +1,8 @@
 import { IconPop } from '@/shared/motion/button';
 import { SiteIcon, UI_ICONS } from '@/shared/site';
 
-import { FOOTER_COPY, FOOTER_LINKS, SOCIAL_LINKS } from './footer-content';
+import { FOOTER_COPY, SOCIAL_LINKS } from './footer-content';
+import { FooterNavLinks } from './FooterNavLinks';
 
 const socialIcons = {
   facebook: UI_ICONS.facebook,
@@ -47,21 +48,7 @@ export function FooterInfo() {
           ))}
         </address>
       </div>
-      <nav aria-label="Footer" className="flex flex-col gap-2">
-        <p className={labelClass}>{FOOTER_COPY.linksLabel}</p>
-        <ul className="flex flex-wrap gap-x-8 gap-y-2">
-          {FOOTER_LINKS.map((link) => (
-            <li key={link.href}>
-              <a
-                className="rounded-xs font-site-mono text-site-label-sm font-medium text-site-text-light uppercase outline-none transition-colors duration-base ease-standard underline decoration-transparent underline-offset-4 hover:text-fg-inverse hover:decoration-current focus-visible:[box-shadow:var(--shadow-focus)] motion-reduce:transition-none"
-                href={link.href}
-              >
-                {link.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </nav>
+      <FooterNavLinks label={FOOTER_COPY.linksLabel} />
     </div>
   );
 }

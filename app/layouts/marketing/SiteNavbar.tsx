@@ -3,10 +3,11 @@ import { useCallback, useState } from 'react';
 import { cn } from '@/shared/lib/utils';
 import { CtaButton } from '@/shared/motion/button';
 import { Entrance } from '@/shared/motion/reveal';
-import { BOOK_CALL_URL, SITE_NAV_LINKS } from '@/shared/site';
+import { BOOK_CALL_URL } from '@/shared/site';
 
 import { SiteLogo } from './SiteLogo';
 import { SiteMobileMenu, SiteMobileMenuToggle, useCloseOnDesktop } from './SiteMobileMenu';
+import { SiteNavLinks } from './SiteNavLinks';
 
 export function SiteNavbar() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -23,17 +24,7 @@ export function SiteNavbar() {
         kind="drop"
       >
         <SiteLogo />
-        <nav aria-label="Primary" className="hidden items-center gap-8 lg:flex">
-          {SITE_NAV_LINKS.map((link) => (
-            <a
-              className="rounded-xs font-site-mono text-site-label-sm font-medium text-fg-inverse uppercase outline-none transition-colors duration-base ease-standard hover:text-site-brand-lighter focus-visible:[box-shadow:var(--shadow-focus)]"
-              href={link.href}
-              key={link.href}
-            >
-              {link.label}
-            </a>
-          ))}
-        </nav>
+        <SiteNavLinks />
         <div className="flex items-center gap-2">
           <CtaButton
             className="hidden [--_bd:transparent] [--_bg:var(--color-site-glass-20)] lg:inline-flex"

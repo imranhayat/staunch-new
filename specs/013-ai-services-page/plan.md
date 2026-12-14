@@ -31,3 +31,4 @@ Add route `ai` under `MarketingLayout`. The page lives in `features/landing` (sa
 - Gates run: `tsc`, `eslint .`, `prettier --check`, `npm run build`, Playwright (`ai.spec.ts` 8 tests plus the home and design-system specs). Browser-checked on 5174 at 1440, 1024, 768 and 390: no horizontal overflow, console clean.
 - Fixed during verification: opportunities grid used `sm:` and `min-[1100px]:` variants that both applied, giving two cards per row at 1440; the variants are now mutually exclusive.
 - Open: the `---` tags stay as designed; capabilities heading says "Eight" with seven cards, as in Figma; Geist fonts are not in the repo, so Inter Tight and DM Mono are used.
+- 2026-12-14: charts: see specs/016 delivery log (draw/replay removed, breathing added).

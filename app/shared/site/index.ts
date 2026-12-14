@@ -1,4 +1,4 @@
-export { BOOK_CALL_URL, SITE_NAME, SITE_NAV_LINKS } from './constants';
+export { BOOK_CALL_URL, SITE_NAME } from './constants';
 export type { SiteAsset } from './logos';
 export {
   BADGE_LOGOS,
@@ -9,6 +9,8 @@ export {
   TECH_LOGOS,
   TOOL_LOGOS,
 } from './logos';
+export type { SiteNavGroup, SiteNavItem, SiteNavLeaf, SiteNavLink } from './nav';
+export { isNavGroup, SITE_NAV } from './nav';
 export { SiteIcon } from './SiteIcon';
 export { SubpageHeader } from './SubpageHeader';
 export { UI_ICONS } from './ui-icons';

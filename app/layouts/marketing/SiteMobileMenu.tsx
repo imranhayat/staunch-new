@@ -1,10 +1,13 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 
+import { cn } from '@/shared/lib/utils';
 import { CtaButton } from '@/shared/motion/button';
 import { BurgerMorph, MenuDrop } from '@/shared/motion/reveal';
-import { RollLink } from '@/shared/motion/text';
-import { BOOK_CALL_URL, SITE_NAME, SITE_NAV_LINKS } from '@/shared/site';
+import { BOOK_CALL_URL, isNavGroup, SITE_NAME, SITE_NAV } from '@/shared/site';
 import { Button } from '@/shared/ui/button';
+
+import { NAV_LABEL_CLASS } from './nav-styles';
+import { SiteMobileNavGroup } from './SiteMobileNavGroup';
 
 export const MOBILE_MENU_ID = 'site-mobile-menu';
 
@@ -50,10 +53,12 @@ interface SiteMobileMenuProps {
 }
 
 export function SiteMobileMenu({ onClose, open }: SiteMobileMenuProps) {
+  const [expanded, setExpanded] = useState<string | null>(null);
+
   return (
     <MenuDrop
       ariaLabel={`${SITE_NAME} navigation`}
-      className="inset-x-5 top-[104px] mx-auto max-w-site-nav lg:hidden"
+      className="inset-x-5 top-[104px] mx-auto max-h-[calc(100dvh-124px)] max-w-site-nav overflow-y-auto lg:hidden"
       closeLabel="Close menu"
       footer={
         <CtaButton block href={BOOK_CALL_URL} onClick={onClose} size="md" variant="site-primary">
@@ -61,16 +66,27 @@ export function SiteMobileMenu({ onClose, open }: SiteMobileMenuProps) {
         </CtaButton>
       }
       id={MOBILE_MENU_ID}
-      items={SITE_NAV_LINKS.map((link) => (
-        <RollLink
-          className="w-full py-1"
-          href={link.href}
-          key={link.href}
-          label={link.label}
-          labelClassName="font-site-mono text-site-label font-medium uppercase"
-          onClick={onClose}
-        />
-      ))}
+      items={SITE_NAV.map((item) =>
+        isNavGroup(item) ? (
+          <SiteMobileNavGroup
+            group={item}
+            key={item.label}
+            onNavigate={onClose}
+            onToggle={() => setExpanded((current) => (current === item.label ? null : item.label))}
+            open={expanded === item.label}
+          />
+        ) : (
+          <a
+            className={cn(NAV_LABEL_CLASS, 'block w-full py-1 text-site-label')}
+            href={item.href}
+            key={item.label}
+            onClick={onClose}
+            {...(item.external ? { rel: 'noopener noreferrer', target: '_blank' } : {})}
+          >
+            {item.label}
+          </a>
+        ),
+      )}
       onClose={onClose}
       open={open}
       scrimClassName="lg:hidden"

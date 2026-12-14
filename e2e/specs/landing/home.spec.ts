@@ -22,7 +22,7 @@ test.describe('home page', () => {
     await page.setViewportSize({ width: 390, height: 844 });
     await landingPage.goto();
     await landingPage.openMenu();
-    await landingPage.expectMenuLinks(['Our work', 'HealthTech', 'PropTech', 'EdTech']);
+    await landingPage.expectMenuLinks(['Our work', 'Company']);
     await landingPage.closeMenu();
   });
 
