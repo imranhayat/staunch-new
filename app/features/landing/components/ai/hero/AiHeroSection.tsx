@@ -14,7 +14,7 @@ export function AiHeroSection() {
   return (
     <section
       aria-labelledby="ai-hero-title"
-      className="relative isolate flex flex-col overflow-hidden bg-site-ai-hero-bg min-h-screen pt-24 lg:min-h-[max(720px,100vh)] lg:pb-[84px]"
+      className="relative isolate flex flex-col overflow-hidden bg-site-ai-hero-bg pt-24 lg:min-h-[900px] lg:pb-[84px]"
       id="ai-hero"
     >
       <HeroGlow />
@@ -67,7 +67,7 @@ export function AiHeroSection() {
           </div>
         </div>
       </div>
-      <HeroRobot className="relative z-[2] mt-7 h-[min(70vw,440px)] min-h-[300px] w-full lg:absolute lg:w-auto lg:top-24 lg:bottom-[84px] lg:mt-0 lg:h-auto lg:min-h-0 lg:max-[1285px]:inset-x-6 min-[1286px]:inset-x-[calc(50%-619px)]" />
+      <HeroRobot className="relative z-[2] -mt-10 h-[min(70vw,440px)] min-h-[300px] w-full lg:absolute lg:w-auto lg:top-24 lg:bottom-[84px] lg:mt-0 lg:h-auto lg:min-h-0 lg:max-[1285px]:inset-x-6 min-[1286px]:inset-x-[calc(50%-619px)]" />
     </section>
   );
 }
