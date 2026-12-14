@@ -44,7 +44,7 @@ export function AiStatCard({ index, stat, total }: AiStatCardProps) {
   return (
     <Appear
       as="li"
-      className="w-full max-w-[306px] justify-self-center rounded-[32px] bg-site-bg-light p-7 shadow-site-ai-stat-card"
+      className="w-full max-w-[306px] justify-self-center rounded-[32px] bg-site-bg-light p-6 shadow-site-ai-stat-card sm:p-7"
       delay={delay}
       preset="lift"
       trigger="in-view"
@@ -58,7 +58,7 @@ export function AiStatCard({ index, stat, total }: AiStatCardProps) {
             {String(index + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
           </span>
         </div>
-        <p className="mt-10 min-h-[42px] font-site-heading text-site-ai-stat-caption text-site-ai-stat-muted">
+        <p className="mt-6 min-h-[42px] sm:mt-10 font-site-heading text-site-ai-stat-caption text-site-ai-stat-muted">
           {stat.label}
         </p>
         <p
@@ -79,7 +79,7 @@ export function AiStatCard({ index, stat, total }: AiStatCardProps) {
         <div className="mt-4">
           <Chart cycle={cycle} delay={delay} label={stat.chartLabel} />
         </div>
-        <div aria-hidden className="mt-[34px] flex justify-center gap-1">
+        <div aria-hidden className="mt-6 flex sm:mt-[34px] justify-center gap-1">
           {Array.from({ length: total }, (_, dash) => (
             <span
               className={cn(

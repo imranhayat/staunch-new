@@ -28,7 +28,7 @@ export function EdtechLmsCard() {
         </div>
         <div
           aria-hidden
-          className="group/diagram relative mx-auto mt-8 h-[301px] w-[319px] shrink-0 max-sm:origin-top max-sm:scale-[0.85] max-sm:-mb-10 min-[1200px]:absolute min-[1200px]:top-[50px] min-[1200px]:left-[307px] min-[1200px]:mx-0 min-[1200px]:mt-0"
+          className="group/diagram relative mx-auto mt-8 h-[301px] w-[319px] shrink-0 max-sm:min-[360px]:origin-top max-sm:min-[360px]:scale-[0.85] max-sm:min-[360px]:-mb-10 max-[359px]:origin-top-left max-[359px]:scale-[0.72] max-[359px]:-mb-[84px] min-[1200px]:absolute min-[1200px]:top-[50px] min-[1200px]:left-[307px] min-[1200px]:mx-0 min-[1200px]:mt-0"
         >
           <svg className="absolute inset-0 size-full" fill="none" viewBox="0 0 319 301">
             <path className={LINE} d="M116 157.5H227" />

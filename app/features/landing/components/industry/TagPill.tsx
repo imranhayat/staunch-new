@@ -11,7 +11,7 @@ export function TagPill({ children, className }: TagPillProps) {
   return (
     <span
       className={cn(
-        'inline-flex h-8 items-center rounded-site-tag px-3 font-site-mono text-site-label-sm font-medium whitespace-nowrap uppercase',
+        'inline-flex min-h-8 max-w-full items-center rounded-site-tag px-3 py-1 font-site-mono text-site-label-sm font-medium uppercase',
         className,
       )}
     >

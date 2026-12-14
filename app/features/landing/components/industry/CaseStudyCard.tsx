@@ -22,7 +22,7 @@ export function CaseStudyCard({ study }: CaseStudyCardProps) {
       ref={ref}
       aria-labelledby={`case-${study.id}`}
       className={cn(
-        'group relative isolate flex h-full min-h-[760px] flex-col justify-between overflow-hidden rounded-site-frame px-6 pt-8 pb-10 md:min-h-[825px] md:px-16 md:pt-[64px] md:pb-20 transition-shadow duration-300 focus-within:shadow-site-focus-ring motion-reduce:transition-none',
+        'group relative isolate flex h-full min-h-[680px] flex-col justify-between overflow-hidden rounded-site-frame px-6 pt-8 pb-8 md:min-h-[825px] md:px-10 md:pt-12 md:pb-14 lg:px-16 lg:pt-[64px] lg:pb-20 transition-shadow duration-300 focus-within:shadow-site-focus-ring motion-reduce:transition-none',
         study.surfaceClassName ?? 'bg-site-surface-dark',
       )}
     >
@@ -93,21 +93,21 @@ export function CaseStudyCard({ study }: CaseStudyCardProps) {
           ))}
         </div>
         <h3
-          className="mt-10 font-site-heading text-site-display-sm font-medium tracking-[-1px] md:text-site-display md:leading-16"
+          className="mt-8 font-site-heading text-site-display-sm md:mt-10 font-medium tracking-[-1px] md:text-site-display md:leading-16"
           id={`case-${study.id}`}
         >
           {study.title}
         </h3>
         <p
           className={cn(
-            'mt-2 font-site-heading text-site-heading-md tracking-[-0.25px] md:leading-8',
+            'mt-2 font-site-heading text-site-heading-md tracking-[-0.25px] max-sm:text-xl max-sm:leading-7 md:leading-8',
             dark ? 'text-site-text-dark/70' : 'text-fg-inverse/70',
           )}
         >
           {study.subtitle}
         </p>
-        <p className="mt-6 text-site-lead">{study.description}</p>
-        <div className="mt-10">
+        <p className="mt-5 text-site-lead md:mt-6">{study.description}</p>
+        <div className="mt-8 md:mt-10">
           <CtaButton
             aria-label={`${CASE_STUDY_CTA_LABEL}: ${study.title}`}
             className={cn(

@@ -115,7 +115,7 @@ export function FooterContactForm() {
               {(isSubmitting) => (
                 <CtaButton
                   busy={isSubmitting}
-                  className="px-6 [--_h:48px]"
+                  className="px-6 [--_h:48px] max-sm:w-full max-sm:px-4"
                   disabled={isSubmitting}
                   size="lg"
                   type="submit"

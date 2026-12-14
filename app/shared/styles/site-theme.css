@@ -118,6 +118,31 @@
   --text-site-stat--line-height: 32px;
 }
 
+/* Phones get a smaller step of the same scale. The utilities read these variables, so no class changes. */
+@media (max-width: 639px) {
+  :root {
+    --text-site-hero-sm: 36px;
+    --text-site-hero-sm--line-height: 42px;
+    --text-site-display-sm: 40px;
+    --text-site-display-sm--line-height: 48px;
+    --text-site-heading-lg: 32px;
+    --text-site-heading-lg--line-height: 40px;
+    --text-site-lead: 18px;
+    --text-site-lead--line-height: 26px;
+  }
+}
+
+@media (max-width: 379px) {
+  :root {
+    --text-site-hero-sm: 32px;
+    --text-site-hero-sm--line-height: 38px;
+    --text-site-display-sm: 36px;
+    --text-site-display-sm--line-height: 44px;
+    --text-site-heading-lg: 28px;
+    --text-site-heading-lg--line-height: 36px;
+  }
+}
+
 [data-site='staunch'] {
   --bg-primary: var(--color-site-brand);
   --bg-primary-pressed: var(--color-site-brand-pressed);
