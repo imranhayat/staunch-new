@@ -13,17 +13,17 @@ export const OPPORTUNITY_TITLES = {
   soap: 'Autonomous SOAP Notes Generation',
 } as const;
 
-/** Shown on the violet hover face of each card; the text is the design's own. */
+/** Shown on the violet hover face of each card. */
 export const OPPORTUNITY_DESCRIPTIONS = {
   buyBox:
-    'Extend software capabilities with AI-powered analysis, contextual assistance, and task execution built around real user needs.',
+    'Evaluate properties against your criteria; price, location, yield; surfacing high-potential deals before competitors do',
   medication:
-    'Extend software capabilities with AI-powered analysis, contextual assistance, and task execution built around real user needs.',
+    'Predict when a patient is due for their next refill based on treatment cycle, prompting timely reorders and reducing missed doses',
   provider:
-    'Personalize interactions, accelerate service delivery, and create more meaningful experiences across customer touchpoints.',
+    'Automatically assigns each patient to the right provider based on location, specialty, and availability, so intakes get routed for clinical review within hours',
   repair:
-    'Simplify complex operations by automating repetitive tasks, connecting workflows, and reducing manual intervention.',
-  soap: 'Help manufacturers, distributors, and 3PL providers manage bulk orders and claims while reducing errors, delays, and costly exceptions across the order lifecycle.',
+    'Turn a home inspection report into an itemized, priced repair estimate within 24 hours, giving buyers real numbers to negotiate with instead of guesses.',
+  soap: 'Convert patient-provider conversations into structured SOAP notes, helping clinicians reduce documentation time and focus more on patient care',
 } as const;
 
 export interface SoapRow {

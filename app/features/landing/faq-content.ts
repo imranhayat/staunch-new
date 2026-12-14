@@ -15,43 +15,43 @@ export const FAQ_CATEGORIES = [
     items: [
       {
         answer:
-          'Every project is scoped to its goals, so cost depends on the platform, integrations and timeline. After a short discovery call we send a fixed estimate with milestones before any work begins.',
+          "Our hourly rate falls between $35-$40. Full price of the project depends on the length of engagement and the resource experience required. After our no cost discovery workshop, we'll give you a fixed quote, no surprises later.",
         question: 'What does a project cost?',
         value: 'cost',
       },
       {
         answer:
-          'The team works across the US and Pakistan, with a standing overlap of several hours each US workday so standups, reviews and releases happen live.',
-        question: 'Where is the team, and what hours do you overlap?',
+          'We are spread across the globe which makes us cost effective. We provide you full coverage of whatever timezone you are in.',
+        question: 'Where is the team and what hours do you overlap?',
         value: 'team',
       },
       {
         answer:
-          'You do, from day one. The repository is yours, and handover is documentation and a walkthrough rather than a negotiation.',
-        question: 'Who owns the code and the IP?',
+          'You do, from day one. Whatever work we do is work made for hire. The repository is yours and handover is documentation and a walkthrough rather than a negotiation.',
+        question: 'Who owns the code and IP?',
         value: 'ownership',
       },
       {
         answer:
-          'Yes. We regularly join existing teams, follow your conventions and review process, and can take over a workstream or add capacity beside your engineers.',
+          'Absolutely. Staff augmentation is one of our engagement models where we become an extended part of your existing team and keep the ball rolling.',
         question: 'Can you work with our existing engineers?',
         value: 'engineers',
       },
       {
         answer:
-          'No. Healthtech is where our compliance experience is deepest, but we also build proptech and edtech products and bring the same standards to each.',
+          "Healthcare is our biggest focus, but we don't contain our scope there. We have worked with leading brands in PropTech and EdTech also. If your product doesn't fit those, please feel free to reach out instead of assuming it's a no.",
         question: 'Do you only do healthtech?',
         value: 'industries',
       },
       {
         answer:
-          'A first working MVP typically takes around 60 days. Timelines vary with scope, and we confirm a delivery plan after discovery.',
+          'An MVP typically ships in 8–12 weeks. Compliance-heavy builds (EHR, HL7+FHIR integrations, HIPAA workflows) run longer, 3–6 months. Book a no cost consultation to get the exact timeline.',
         question: 'How long does the build take?',
         value: 'timeline',
       },
       {
         answer:
-          'Both. We can build end to end, or step in for architecture reviews, technical due diligence and guidance for your in-house team.',
+          'Both. Our team of experts and our thought leadership advises on product strategy, technical roadmap, and compliance before writing a line of code, then stay in that advisory role through the build.',
         question: 'Do you build only, or do you offer consultation and guidance too?',
         value: 'consultation',
       },
@@ -65,42 +65,36 @@ export const FAQ_CATEGORIES = [
       titleAccent: 'Answers',
       titleLead: 'Straight',
     },
-    // Figma has the questions only; the answers are drafts for the owner to confirm.
+    // The content doc has answers for the first five questions only; the last three answers are drafts to confirm.
     id: 'ai',
     items: [
       {
         answer:
-          'We start with a discovery call and a short review of your workflows and data. Candidate use cases are ranked by business value, feasibility and risk, and we agree on the one or two worth validating first.',
+          'We identify repetitive workflows, data-heavy processes, and decisions where AI can deliver measurable business value. Each opportunity is evaluated for feasibility and expected impact.',
         question: 'How do you identify the right AI opportunities for our business?',
         value: 'opportunities',
       },
       {
         answer:
-          'Most use cases are tested with a working prototype on your own data, usually within a few weeks, so you see real results before committing to full-scale development.',
+          'We start with a proof of concept to test feasibility, output quality, and business value before committing to full-scale development.',
         question: 'How quickly can you validate an AI use case before full-scale development?',
         value: 'validate',
       },
       {
         answer:
-          'Yes. We connect to your CRMs, databases and internal tools through their APIs and work with the data where it already lives, instead of asking you to migrate.',
+          'Yes, we integrate AI solutions with existing databases, APIs, CRMs, ERPs, and third-party platforms. We assess your current architecture before defining the integration approach.',
         question: 'Can you work with our existing data and systems?',
         value: 'existing-systems',
       },
       {
         answer:
-          'Yes. We build around your data and business rules, using retrieval, fine-tuning or custom-trained models where each one fits, so outputs reflect how your business actually works.',
-        question: 'Can you build AI solutions around our proprietary data and business logic?',
-        value: 'proprietary',
-      },
-      {
-        answer:
-          'Access is scoped by role, and AI components only see the data they need. Encryption, audit logging and your compliance requirements, such as HIPAA, are designed in from the first step.',
+          "We implement role-based permissions, controlled data access, and safeguards across AI models, integrations, and infrastructure. Data governance and compliance requirements are addressed in line with your organization's policies.",
         question: 'How do you protect our data and control AI access?',
         value: 'security',
       },
       {
         answer:
-          'We ground outputs in your data, check them against structured rules, and send low-confidence results to human review. Evaluations run before launch and keep running afterwards.',
+          'We use retrieval-based grounding, output validation, and human review where needed. Retry mechanisms and fallback providers help maintain reliability.',
         question: 'How do you handle AI accuracy, hallucinations, and unexpected outputs?',
         value: 'accuracy',
       },

@@ -38,36 +38,20 @@ function wallLogo(name: string, asset: SiteAsset): LogoItem {
   return { height: Math.round(width / aspect), name, src: asset.src, width };
 }
 
-/** Every client logo in colour, once. The first five are what the wall shows before it starts cycling. */
+/**
+ * The nine clients, in the order they appear: the first five are what the wall shows before it starts
+ * cycling. Other logos stay in `CLIENT_LOGOS` for the pages that use them.
+ */
 const LOGO_WALL_LOGOS: readonly LogoItem[] = [
   wallLogo('Bliv', CLIENT_LOGOS.bliv),
   wallLogo('Fiverr', CLIENT_LOGOS.fiverr),
   wallLogo('Karpa Health', CLIENT_LOGOS.karpa),
   wallLogo('BackOps AI', CLIENT_LOGOS.backops),
-  wallLogo('Cliniloop', CLIENT_LOGOS.cliniloop),
+  wallLogo('Sparrowell', CLIENT_LOGOS.cliniloop),
   wallLogo('SaferHealth', CLIENT_LOGOS.saferhealth),
   wallLogo('FunctionRx', CLIENT_LOGOS.functionrx),
   wallLogo('Wizard Bid', CLIENT_LOGOS.wizardbid),
   wallLogo('LearnerPass', CLIENT_LOGOS.learnerpass),
-  wallLogo('SonarRx', CLIENT_LOGOS.sonarrx),
-  wallLogo('Instashowing', CLIENT_LOGOS.instashowing),
-  wallLogo('Homebldr', CLIENT_LOGOS.homebldrFull),
-  wallLogo('StellarGRE', CLIENT_LOGOS.stellargre),
-  wallLogo('ScholarDen', CLIENT_LOGOS.scholarden),
-  wallLogo('Animetics', CLIENT_LOGOS.animetics),
-  wallLogo('AutoBox', CLIENT_LOGOS.autobox),
-  wallLogo('Bam Leads', CLIENT_LOGOS.bamleads),
-  wallLogo('CruisersLINK', CLIENT_LOGOS.cruiserslink),
-  wallLogo('GetPricingPower', CLIENT_LOGOS.getpricingpower),
-  wallLogo('HealthNet Homecare', CLIENT_LOGOS.healthnethomecare),
-  wallLogo('Hitch', CLIENT_LOGOS.hitch),
-  wallLogo('Macrohive', CLIENT_LOGOS.macrohive),
-  wallLogo('Oneproof', CLIENT_LOGOS.oneproof),
-  wallLogo('PathSync', CLIENT_LOGOS.pathsync),
-  wallLogo('PsycHacks', CLIENT_LOGOS.psychacks),
-  wallLogo('Repair Pricer', CLIENT_LOGOS.repairpricerYellow),
-  wallLogo('Service Raider', CLIENT_LOGOS.serviceraider),
-  wallLogo('Whirpul', CLIENT_LOGOS.whirpul),
 ];
 
 /** Logos dealt round-robin into the reel slots, so each slot cycles through its own share. */
