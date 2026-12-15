@@ -8,21 +8,21 @@ test.describe('design system states', () => {
     await rest.scrollIntoViewIfNeeded();
     await expect(rest).toHaveCSS('height', '40px');
     await expect(rest).toHaveCSS('border-radius', '12px');
-    await expect(rest).toHaveCSS('background-color', 'rgb(139, 92, 246)');
+    await expect(rest).toHaveCSS('background-color', 'rgb(113, 55, 251)');
 
     await expect(page.locator('[data-case="Button-primary-state-pressed"] button')).toHaveCSS(
       'background-color',
-      'rgb(109, 40, 217)',
+      'rgb(93, 45, 206)',
     );
 
     const disabled = page.locator('[data-case="Button-primary-state-disabled"] button');
-    await expect(disabled).toHaveCSS('background-color', 'rgb(241, 241, 244)');
+    await expect(disabled).toHaveCSS('background-color', 'rgb(244, 244, 246)');
     await expect(disabled).toHaveCSS('cursor', 'not-allowed');
 
     const shadow = await page
       .locator('[data-case="Button-primary-state-focus"] button')
       .evaluate((element) => getComputedStyle(element).boxShadow);
-    expect(shadow).toContain('rgba(139, 92, 246, 0.2)');
+    expect(shadow).toContain('rgba(113, 55, 251, 0.2)');
   });
 
   test('password rules keep the API policy and the prototype look', async ({ page }) => {
@@ -46,7 +46,7 @@ test.describe('design system states', () => {
     await expect(open.locator('[data-icon="minus"]').first()).toBeVisible();
 
     const met = page.locator('[data-case="PasswordRules-met"] [data-state="met"]').first();
-    await expect(met).toHaveCSS('color', 'rgb(23, 128, 79)');
+    await expect(met).toHaveCSS('color', 'rgb(21, 128, 61)');
     await expect(met.locator('[data-icon="check"]')).toBeVisible();
   });
 });
