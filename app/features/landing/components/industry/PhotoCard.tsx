@@ -38,7 +38,7 @@ export function PhotoCard({
   return (
     <RimCard
       className={cn('aspect-[327/348]', className)}
-      innerClassName="@container bg-site-card-navy"
+      innerClassName="@container bg-neutral-1950"
     >
       <img
         alt=""
@@ -55,8 +55,8 @@ export function PhotoCard({
       />
       <h3
         className={cn(
-          'absolute top-[19px] max-w-[271px] font-site-heading text-[length:clamp(1.125rem,7.57cqw,1.5rem)] leading-tight font-semibold text-site-text-dark',
-          titleClassName ?? 'left-[23px]',
+          'absolute top-5 max-w-68 font-display text-[length:clamp(1.125rem,7.57cqw,1.5rem)] leading-tight font-semibold text-neutral-2200',
+          titleClassName ?? 'left-6',
         )}
       >
         {title}

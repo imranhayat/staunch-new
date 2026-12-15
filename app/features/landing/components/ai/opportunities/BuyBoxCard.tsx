@@ -36,20 +36,20 @@ const ICONS: Record<BuyBoxIcon, ComponentType<IconProps>> = {
 };
 
 const TILE_CLASS: Record<BuyBoxIcon, string> = {
-  eligibility: 'bg-site-ai-opp-tile-eligibility',
-  fulfilment: 'bg-site-ai-opp-tile-fulfilment',
-  landed: 'bg-site-brand',
-  return: 'bg-site-ai-opp-tile-return',
-  seller: 'bg-site-ai-opp-tile-seller',
-  shipping: 'bg-site-ai-opp-tile-shipping',
-  stock: 'bg-site-ai-opp-tile-stock',
+  eligibility: 'bg-warning-650',
+  fulfilment: 'bg-success',
+  landed: 'bg-primary',
+  return: 'bg-accent-150',
+  seller: 'bg-info-850',
+  shipping: 'bg-info-700',
+  stock: 'bg-neutral-550',
 };
 
 const SIZE_CLASS = {
-  lg: 'h-[52px] w-[480px] gap-3 rounded-2xl px-3.5 text-site-ai-opp-17 blur-none [&_[data-tile]]:size-[30px] [&_[data-tile]]:rounded-[9px]',
-  md: 'h-[45px] w-[413px] gap-[10.32px] rounded-[13.76px] px-[12.04px] text-site-ai-opp-14p5 blur-none [&_[data-tile]]:size-[26px] [&_[data-tile]]:rounded-[7.74px]',
-  sm: 'h-[38px] w-[355px] gap-[8.88px] rounded-[11.84px] px-[10.36px] text-site-ai-opp-12p5 blur-site-ai-opp-near [&_[data-tile]]:size-[22px] [&_[data-tile]]:rounded-[6.66px]',
-  xs: 'h-8 w-[298px] gap-[7.44px] rounded-[9.92px] px-[8.68px] text-site-ai-opp-10p5 blur-site-ai-opp-far [&_[data-tile]]:size-[19px] [&_[data-tile]]:rounded-[5.58px]',
+  lg: 'h-control-xl w-120 gap-3 rounded-2xl px-3.5 text-body-lg blur-none [&_[data-tile]]:size-control-sm [&_[data-tile]]:rounded-sm',
+  md: 'h-hit-min w-103 gap-2.5 rounded-md px-3 text-body-base blur-none [&_[data-tile]]:size-icon-lg [&_[data-tile]]:rounded-sm',
+  sm: 'h-control-md w-89 gap-2 rounded-md px-2.5 text-body-sm blur-2xs [&_[data-tile]]:size-icon-lg [&_[data-tile]]:rounded-sm',
+  xs: 'h-8 w-75 gap-2 rounded-sm px-2 text-xxs blur-xs [&_[data-tile]]:size-icon-md [&_[data-tile]]:rounded-xs',
 } as const;
 
 /** Slots top to bottom: the large middle pill is the highlighted check, the rest taper and fade. */
@@ -73,11 +73,11 @@ export function BuyBoxCard({ delay }: { delay?: number }) {
       visual={
         <ScaledStage height={335} width={588}>
           <SlotCycle
-            className="absolute top-3 left-[54px] w-[480px]"
+            className="absolute top-3 left-14 w-120"
             currentSlot={HIGHLIGHT_SLOT}
             gap={4.67}
             getKey={(check) => check.label}
-            itemClassName="flex items-center overflow-hidden border border-site-diagram-node-stroke bg-site-glass-10 font-site-heading font-medium whitespace-nowrap text-fg-inverse transition-[width,height,padding,gap,font-size,border-radius,filter]"
+            itemClassName="flex items-center overflow-hidden border border-white-a14 bg-white-a10 font-display font-medium whitespace-nowrap text-fg-inverse transition-[width,height,padding,gap,font-size,border-radius,filter]"
             items={BUY_BOX_CHECKS}
             label="Buy Box checks"
             renderItem={(check) => {

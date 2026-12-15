@@ -14,8 +14,8 @@ export const CASE_STUDY_PAGE_PATHS = {
   writenow: '/case-studies/writenow',
 } as const;
 
-export const AI_TAG_ACCENT = 'bg-site-brand/80';
-export const AI_TAG_GLASS = 'bg-site-bg-dark/20 text-fg-inverse';
+export const AI_TAG_ACCENT = 'bg-primary/80';
+export const AI_TAG_GLASS = 'bg-black/20 text-fg-inverse';
 
 export function svgLogo(
   alt: string,

@@ -7,16 +7,16 @@ import { LoopStat } from './LoopStat';
 export function PatientsCard({ playback }: { playback: LoopPlayback }) {
   return (
     <LoopMotionBox
-      className="absolute inset-0 overflow-hidden rounded-2xl border border-site-glass-stroke bg-site-glass-10 backdrop-blur-site-md"
+      className="absolute inset-0 overflow-hidden rounded-2xl border border-white-a10 bg-white-a10 backdrop-blur-lg"
       playback={playback}
       staticOpacity={0}
       tracks={CARD_TRACKS[2]}
     >
-      <LoopStat className="text-site-accent-teal" label="Active Patients" value="30,000" />
-      <div aria-hidden className="absolute top-[87px] left-6 h-[113px] w-[192px]">
+      <LoopStat className="text-info-150" label="Active Patients" value="30,000" />
+      <div aria-hidden className="absolute top-22 left-6 h-28 w-48">
         {PATIENT_BARS.map((bar, index) => (
           <LoopMotionBox
-            className="absolute w-2 rounded-t-full bg-linear-to-b from-site-accent-teal to-site-accent-teal/0"
+            className="absolute w-2 rounded-t-full bg-linear-to-b from-info-150 to-info-150/0"
             key={bar.left}
             playback={playback}
             staticOpacity={0}

@@ -11,13 +11,13 @@ export function AiCapabilitiesSection() {
   return (
     <section
       aria-labelledby={CAPABILITIES_TITLE_ID}
-      className="relative isolate overflow-hidden bg-site-bg-light pt-16 pb-12 text-site-ai-caps-navy md:pt-[66px] md:pb-[70px]"
+      className="relative isolate overflow-hidden bg-white pt-16 pb-12 text-neutral-1700 md:pt-17 md:pb-18"
       id="ai-capabilities"
     >
       <CapabilitiesBackdrop />
       <CapabilitiesDial active={active} />
       <CapabilitiesHeader />
-      <CapabilitiesCarousel className="mt-12 md:mt-[152px]" onActiveChange={setActive} />
+      <CapabilitiesCarousel className="mt-12 md:mt-38" onActiveChange={setActive} />
     </section>
   );
 }

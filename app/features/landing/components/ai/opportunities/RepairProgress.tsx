@@ -49,28 +49,24 @@ export function RepairProgress({ play, reduced }: RepairProgressProps) {
   const { percent, title, turnaround } = REPAIR_ESTIMATE.progress;
 
   return (
-    <div className="absolute top-[112px] left-[91px] h-[121px] w-[426px] rounded-[25px] border border-site-ai-opp-repair-progress-stroke bg-site-ai-opp-repair-progress-card p-[11px] shadow-site-ai-opp-repair-progress">
-      <div className="flex size-full flex-col gap-3 rounded-[15px] bg-site-bg-light px-[15px] pt-[15px] pb-3">
-        <div className="flex h-[21px] items-center justify-between">
-          <span className="text-site-ai-opp-17 font-semibold text-site-ai-opp-repair-ink">
-            {title}
-          </span>
-          <span className="text-site-ai-opp-13 font-medium text-site-ai-opp-repair-muted">
-            {turnaround}
-          </span>
+    <div className="absolute top-28 left-23 h-30 w-107 rounded-2xl border border-neutral-200 bg-neutral-150 p-3 shadow-soft-sm">
+      <div className="flex size-full flex-col gap-3 rounded-lg bg-white px-4 pt-4 pb-3">
+        <div className="flex h-icon-md items-center justify-between">
+          <span className="text-body-lg font-semibold text-neutral-1550">{title}</span>
+          <span className="text-body-sm font-medium text-neutral-800">{turnaround}</span>
         </div>
-        <div className="flex h-[30px] items-center gap-[22px]">
-          <span className="w-[65px] text-site-ai-opp-25 font-medium text-site-ai-opp-repair-ink tabular-nums">
+        <div className="flex h-control-sm items-center gap-6">
+          <span className="w-16 text-heading-lg font-medium text-neutral-1550 tabular-nums">
             <CountUp delay={FILL_DELAY} suffix="%" to={percent} />
           </span>
-          <div className="relative h-6 w-[285px]">
+          <div className="relative h-6 w-71">
             <span
-              className="absolute top-2.5 left-0 h-1.5 overflow-hidden rounded-[3px] bg-site-ai-opp-repair-milestone-idle"
+              className="absolute top-2.5 left-0 h-1.5 overflow-hidden rounded-xs bg-neutral-200"
               style={{ width: TRACK_WIDTH }}
             >
               <motion.span
                 animate={{ scaleX: play ? 1 : 0 }}
-                className="block size-full origin-left bg-site-ai-opp-repair-milestone"
+                className="block size-full origin-left bg-success-300"
                 initial={reduced ? false : { scaleX: 0 }}
                 transition={{
                   delay: reduced ? 0 : FILL_DELAY,
@@ -81,12 +77,12 @@ export function RepairProgress({ play, reduced }: RepairProgressProps) {
             </span>
             {DOTS.map((left) => (
               <span
-                className="absolute top-2 size-[9px] rounded-full border-[1.5px] border-site-bg-light bg-site-ai-opp-repair-milestone-idle"
+                className="absolute top-2 size-2.5 rounded-full border-2 border-white bg-neutral-200"
                 key={left}
                 style={{ left }}
               >
                 <Fill
-                  className="absolute -inset-[1.5px] rounded-full bg-site-ai-opp-repair-milestone"
+                  className="absolute -inset-0.5 rounded-full bg-success-300"
                   delay={FILL_DELAY + (left / TRACK_WIDTH) * FILL_SECONDS}
                   play={play}
                   reduced={reduced}
@@ -94,16 +90,12 @@ export function RepairProgress({ play, reduced }: RepairProgressProps) {
               </span>
             ))}
             <Fill
-              className="absolute top-px left-[262px] flex size-[23px] items-center justify-center rounded-full bg-site-ai-opp-repair-complete"
+              className="absolute top-px left-66 flex size-icon-lg items-center justify-center rounded-full bg-success-300"
               delay={FILL_DELAY + FILL_SECONDS}
               play={play}
               reduced={reduced}
             >
-              <CheckIcon
-                aria-hidden
-                className="size-[11px] text-site-ai-opp-repair-complete-check"
-                weight="bold"
-              />
+              <CheckIcon aria-hidden className="size-icon-xs text-success-650" weight="bold" />
             </Fill>
           </div>
         </div>

@@ -11,16 +11,16 @@ export function HealthtechSection() {
       art={
         <img
           alt=""
-          className="absolute top-3 left-1/2 w-[360px] max-w-none -translate-x-1/2 opacity-85 md:top-3.5 md:w-[736px]"
+          className="absolute top-3 left-1/2 w-90 max-w-none -translate-x-1/2 opacity-85 md:top-3.5 md:w-184"
           height={1024}
           loading="lazy"
           src="/images/landing/health-lungs.webp"
           width={1024}
         />
       }
-      artClassName="h-[180px] md:h-[381px]"
+      artClassName="h-45 md:h-95"
       cards={
-        <div className="mx-auto grid max-w-[1161px] grid-cols-1 gap-4 lg:grid-cols-[670fr_475fr]">
+        <div className="mx-auto grid max-w-290 grid-cols-1 gap-4 lg:grid-cols-[670fr_475fr]">
           <div className="grid grid-cols-1 content-start gap-4">
             <Reveal>
               <SafeguardsCard />
@@ -39,7 +39,7 @@ export function HealthtechSection() {
                   objectFill
                   src="/images/landing/health-stethoscope.webp"
                   title={HEALTHTECH_CARDS.stethoscope}
-                  titleClassName="left-[25px] max-w-[263px]"
+                  titleClassName="left-6 max-w-66"
                 />
               </Reveal>
             </div>
@@ -50,9 +50,9 @@ export function HealthtechSection() {
         </div>
       }
       cases={HEALTHTECH_CASES}
-      casesClassName="md:mt-[212px]"
+      casesClassName="md:mt-53"
       description={HEALTHTECH_COPY.description}
-      glowClassName="[--site-glow-ry:600px] [--site-glow-rx:780px] [--site-glow-y:170px] [--site-glow:var(--color-site-glow-health)]"
+      glowClassName="[--radial-glow-ry:--spacing(150)] [--radial-glow-rx:--spacing(195)] [--radial-glow-y:--spacing(43)] [--radial-glow-color:var(--color-success-450)]"
       id="healthtech"
       title={HEALTHTECH_COPY.title}
     />

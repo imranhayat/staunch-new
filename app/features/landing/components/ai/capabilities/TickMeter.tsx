@@ -32,11 +32,11 @@ export function TickMeter({ active, filled, total }: TickMeterProps) {
   return (
     <div aria-hidden className="flex h-6 justify-between" ref={ref}>
       {Array.from({ length: total }, (_, index) => (
-        <span className="relative w-0.5 bg-site-ai-caps-meter-off" key={index}>
+        <span className="relative w-0.5 bg-neutral-1700-a22" key={index}>
           {index < filled && (
             <motion.span
               animate={{ scaleY: lit ? 1 : 0 }}
-              className="absolute inset-0 origin-bottom bg-site-ai-caps-meter-on"
+              className="absolute inset-0 origin-bottom bg-primary"
               initial={reduced ? false : { scaleY: 0 }}
               key={cycle}
               transition={{

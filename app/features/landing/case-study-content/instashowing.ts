@@ -6,7 +6,7 @@ const img = (name: string, w: number, h: number, alt: string, position?: string)
   caseImage(`instashowing/${name}`, w, h, alt, position);
 
 export const INSTASHOWING: CaseStudyContent = {
-  accentClassName: 'text-site-cs-instashowing-stat',
+  accentClassName: 'text-primary-600',
   challenge: {
     frame: 'portrait',
     intro: 'Property showing coordination was taking too much manual effort.',
@@ -32,7 +32,7 @@ export const INSTASHOWING: CaseStudyContent = {
           '50% 60%',
         ),
         lead: 'No Self-Service Booking:',
-        className: 'min-h-[108px]',
+        className: 'min-h-27',
       },
       {
         body: 'There was no structured way to collect feedback or follow up after showings.',
@@ -55,23 +55,23 @@ export const INSTASHOWING: CaseStudyContent = {
   hero: {
     blurb:
       'We built a centralized platform for booking property showings, coordinating appointments, and managing offers, all in one place.',
-    blurbClassName: 'text-site-cs-hero-ink',
-    textClassName: 'min-[900px]:top-[calc(34%+8px)] min-[900px]:translate-y-0',
+    blurbClassName: 'text-neutral-2050',
+    textClassName: '900:top-[calc(34%+--spacing(2))] 900:translate-y-0',
     chips: [{ active: true, label: 'PROPTECH' }, { label: 'Real-Time Market Visibility' }],
     image: img('hero', 2400, 1390, 'Illustrated modern house with a for-sale sign', '50% 100%'),
     kind: 'banner',
     subtitle: 'From Showing Chaos to Seamless Scheduling',
-    subtitleClassName: 'text-site-cs-insta-subtitle',
+    subtitleClassName: 'text-info-1200',
     summary: {
       after: ', making real estate showings effortless.',
       before: 'Redesigning ',
       logo: img('logo', 338, 88, 'instashowing'),
-      logoClassName: 'h-[39px] min-[900px]:h-[39px]',
+      logoClassName: 'h-control-md 900:h-control-md',
       mark: 'instashowing',
-      markClassName: 'text-site-cs-instashowing',
+      markClassName: 'text-brand-instashowing',
     },
     title: 'Instashowing',
-    titleClassName: 'font-medium text-site-cs-insta-title',
+    titleClassName: 'font-medium text-primary-500',
     video: caseVideo(
       'instashowing',
       'hero',
@@ -79,7 +79,7 @@ export const INSTASHOWING: CaseStudyContent = {
       'instashowing/hero-poster',
     ),
   },
-  markClassName: 'bg-site-cs-instashowing text-site-bg-light',
+  markClassName: 'bg-brand-instashowing text-white',
   overview: {
     headline:
       'Ongoing product design for Instashowing, simplifying the way real estate professionals manage property showings.',
@@ -92,7 +92,7 @@ export const INSTASHOWING: CaseStudyContent = {
   },
   related: RELATED_CASES,
   screens: {
-    className: 'pt-[39px] pb-[155px]',
+    className: 'pt-10 pb-39',
     durationSeconds: 40,
     fit: 'cover',
     images: [
@@ -100,7 +100,7 @@ export const INSTASHOWING: CaseStudyContent = {
       img('screen-dashboard', 850, 1026, 'Instashowing dashboard'),
       img('screen-profile-card', 769, 1026, 'Instashowing profile card'),
     ],
-    radiusClassName: 'rounded-[16px]',
+    radiusClassName: 'rounded-lg',
   },
   slug: 'instashowing',
   solution: {

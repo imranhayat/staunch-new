@@ -7,23 +7,20 @@ import { LoopStat } from './LoopStat';
 export function MvpCard({ playback }: { playback: LoopPlayback }) {
   return (
     <LoopMotionBox
-      className="absolute inset-0 overflow-hidden rounded-2xl border border-site-glass-stroke bg-site-glass-10 backdrop-blur-site-md"
+      className="absolute inset-0 overflow-hidden rounded-2xl border border-white-a10 bg-white-a10 backdrop-blur-lg"
       playback={playback}
       tracks={CARD_TRACKS[0]}
     >
-      <LoopStat className="text-site-accent-gold" label="0 to MVP" value="60 days" />
-      <div
-        aria-hidden
-        className="absolute top-[103px] left-6 flex h-[97px] w-[192px] justify-between"
-      >
+      <LoopStat className="text-warning-100" label="0 to MVP" value="60 days" />
+      <div aria-hidden className="absolute top-26 left-6 flex h-24 w-48 justify-between">
         {CHART_GRID_LINES.map((line) => (
-          <span className="h-full w-px bg-site-glass-10" key={line} />
+          <span className="h-full w-px bg-white-a10" key={line} />
         ))}
       </div>
       {MVP_BARS.map((bar, index) => (
         <LoopMotionBox
           aria-hidden
-          className="absolute h-2 rounded-r-full bg-linear-to-r from-site-accent-gold/0 to-site-accent-gold"
+          className="absolute h-2 rounded-r-full bg-linear-to-r from-warning-100/0 to-warning-100"
           key={`${bar.left}-${bar.top}`}
           playback={playback}
           style={{ left: bar.left, top: bar.top, width: bar.width }}

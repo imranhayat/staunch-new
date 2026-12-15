@@ -19,9 +19,9 @@ import { useReplayCycle } from './use-replay-cycle';
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 const STATUS_CLASS = {
-  low: 'font-medium text-site-ai-opp-amber',
-  ok: 'text-site-ai-opp-text-soft',
-  reordered: 'font-medium text-site-ai-opp-green',
+  low: 'font-medium text-warning-250',
+  ok: 'text-white-a60',
+  reordered: 'font-medium text-success-350',
 } as const;
 
 function DayStrip() {
@@ -33,25 +33,23 @@ function DayStrip() {
           <li
             aria-current={selected ? 'date' : undefined}
             className={cn(
-              'flex h-[31px] w-[26.9px] flex-col overflow-hidden rounded-[9.3px]',
-              selected ? 'bg-site-ai-opp-day-selected text-site-ai-opp-ink' : 'bg-site-ai-opp-chip',
+              'flex h-control-sm w-7 flex-col overflow-hidden rounded-sm',
+              selected ? 'bg-white-a95 text-neutral-1850' : 'bg-white-a06',
             )}
             key={day.date}
           >
             <span
               className={cn(
-                'flex h-[11px] items-center justify-center text-[8.3px]',
-                selected
-                  ? 'bg-site-ai-opp-ink text-site-ai-opp-text-strong'
-                  : 'bg-site-ai-opp-med-row-active text-site-ai-opp-text-muted',
+                'flex h-icon-xs items-center justify-center text-xxs',
+                selected ? 'bg-neutral-1850 text-white-a85' : 'bg-white-a10 text-white-a55',
               )}
             >
               {day.weekday}
             </span>
             <span
               className={clsx(
-                'flex flex-1 items-center justify-center text-[11.4px] font-medium',
-                !selected && 'text-site-ai-opp-text-strong',
+                'flex flex-1 items-center justify-center text-body-sm font-medium',
+                !selected && 'text-white-a85',
               )}
             >
               {day.date}
@@ -79,18 +77,16 @@ function MedicationRow({
     <motion.li
       animate={play ? { opacity: 1, x: 0 } : { opacity: 0, x: 24 }}
       className={cn(
-        'flex h-[43.1px] items-center gap-[8.3px] rounded-[11.4px] border px-[7.3px]',
-        low
-          ? 'border-site-ai-opp-med-row-active-stroke bg-site-ai-opp-med-row-active'
-          : 'border-site-ai-opp-med-row-stroke bg-site-ai-opp-med-row',
+        'flex h-hit-min items-center gap-2 rounded-md border px-2',
+        low ? 'border-white-a25 bg-white-a10' : 'border-white-a10 bg-white-a06',
       )}
       initial={reduced ? false : { opacity: 0, x: 24 }}
       transition={{ delay: reduced ? 0 : 0.2 + index * 0.18, duration: 0.6, ease: EASE }}
     >
       <span
         className={cn(
-          'size-[26.9px] shrink-0 overflow-hidden rounded-[8.3px]',
-          low ? 'bg-site-ai-opp-med-tile-active' : 'bg-site-ai-opp-med-tile',
+          'size-7 shrink-0 overflow-hidden rounded-sm',
+          low ? 'bg-white-a10' : 'bg-white-a10',
         )}
       >
         <img
@@ -103,17 +99,12 @@ function MedicationRow({
         />
       </span>
       <span className="flex min-w-0 flex-1 flex-col gap-px">
-        <span className="text-[12px]/[14.5px] font-medium">{medication.name}</span>
-        <span className="text-[9.9px]/[12px] text-site-ai-opp-text-muted">{medication.dose}</span>
+        <span className="text-body-sm/3.5 font-medium">{medication.name}</span>
+        <span className="text-xxs/3 text-white-a55">{medication.dose}</span>
       </span>
-      <span
-        className={clsx(
-          'flex items-center gap-1 text-[9.9px]/[12px]',
-          STATUS_CLASS[medication.status],
-        )}
-      >
+      <span className={clsx('flex items-center gap-1 text-xxs/3', STATUS_CLASS[medication.status])}>
         {medication.status === 'reordered' ? (
-          <CheckIcon aria-hidden className="size-[10.4px]" weight="bold" />
+          <CheckIcon aria-hidden className="size-icon-xs" weight="bold" />
         ) : null}
         {medication.statusLabel}
       </span>
@@ -124,22 +115,22 @@ function MedicationRow({
 function ReorderBar({ active, reduced }: { active: boolean; reduced: boolean }) {
   const { cta, eyebrow, question } = MEDICATION_REORDER.reorder;
   return (
-    <div className="flex h-[45.7px] items-center justify-between gap-3 rounded-[14.5px] border border-site-ai-opp-reorder-stroke bg-site-ai-opp-reorder-bg py-2 pr-2 pl-3 text-site-ai-opp-ink shadow-site-ai-opp-reorder">
+    <div className="flex h-hit-min items-center justify-between gap-3 rounded-lg border border-white-a60 bg-neutral-100 py-2 pr-2 pl-3 text-neutral-1850 shadow-drag">
       <div className="flex flex-col gap-px">
-        <span className="text-[9.3px]/[11.3px] text-site-ai-opp-ink/60">{eyebrow}</span>
-        <span className="text-[12px]/[14.5px] font-medium">{question}</span>
+        <span className="text-xxs/3 text-neutral-1850/60">{eyebrow}</span>
+        <span className="text-body-sm/3.5 font-medium">{question}</span>
       </div>
       <div className="relative">
         {reduced ? null : (
           <motion.span
             animate={active ? { opacity: [0.45, 0], scale: [1, 1.22] } : { opacity: 0 }}
             aria-hidden
-            className="absolute inset-0 rounded-[10.4px] bg-site-brand"
+            className="absolute inset-0 rounded-md bg-primary"
             initial={{ opacity: 0 }}
             transition={{ duration: 1.8, ease: 'easeOut', repeat: Infinity, repeatDelay: 0.8 }}
           />
         )}
-        <span className="relative flex h-[27.5px] items-center rounded-[10.4px] bg-gradient-to-b from-site-brand-lighter to-site-brand px-3 text-[10.9px]/[13.2px] font-semibold text-fg-inverse">
+        <span className="relative flex h-7 items-center rounded-md bg-gradient-to-b from-primary-light to-primary px-3 text-xxs/3.5 font-semibold text-fg-inverse">
           {cta}
         </span>
       </div>
@@ -153,18 +144,18 @@ function MedicationPanel() {
 
   return (
     <div
-      className="flex size-full gap-[21.8px] rounded-[18.7px] border border-site-ai-opp-panel-stroke bg-site-ai-opp-panel p-[14.5px] font-site-heading"
+      className="flex size-full gap-5 rounded-xl border border-white-a14 bg-white-a06 p-3.5 font-display"
       ref={ref}
     >
-      <div className="flex w-[250px] shrink-0 flex-col gap-[13.8px]">
-        <div className="flex h-[18px] items-center justify-between">
-          <span className="text-[14.5px]/[17.6px] font-medium">{MEDICATION_REORDER.dateLabel}</span>
-          <CalendarBlankIcon aria-hidden className="size-[15.5px]" weight="regular" />
+      <div className="flex w-63 shrink-0 flex-col gap-3.5">
+        <div className="flex h-icon-md items-center justify-between">
+          <span className="text-body-base/4 font-medium">{MEDICATION_REORDER.dateLabel}</span>
+          <CalendarBlankIcon aria-hidden className="size-icon-sm" weight="regular" />
         </div>
         <DayStrip />
       </div>
       <div className="flex min-w-0 flex-1 flex-col gap-2.5">
-        <ul className="flex flex-col gap-[6.2px]" key={cycle}>
+        <ul className="flex flex-col gap-1.5" key={cycle}>
           {MEDICATION_REORDER.medications.map((medication, index) => (
             <MedicationRow
               index={index}

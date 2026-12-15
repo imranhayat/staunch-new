@@ -10,7 +10,7 @@ function PhotoBackdrop() {
     <>
       <div
         aria-hidden
-        className="absolute inset-0 bg-gradient-to-b from-site-ai-opp-photo-from to-site-ai-opp-photo-to"
+        className="absolute inset-0 bg-gradient-to-b from-neutral-1100 to-neutral-1850"
       />
       <img
         alt={PROVIDER_MATCHING.imageAlt}
@@ -20,10 +20,7 @@ function PhotoBackdrop() {
         src={PROVIDER_MATCHING.imageSrc}
         width={736}
       />
-      <div
-        aria-hidden
-        className="absolute inset-0 bg-gradient-to-b from-site-bg-dark/55 to-site-bg-dark/10"
-      />
+      <div aria-hidden className="absolute inset-0 bg-gradient-to-b from-black/55 to-black/10" />
     </>
   );
 }

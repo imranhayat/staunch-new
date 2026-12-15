@@ -31,7 +31,7 @@ export function IndustryItem({
 }: IndustryItemProps) {
   return (
     <div
-      className="min-w-0 md:flex md:flex-col md:justify-end md:overflow-hidden md:border-l md:border-site-ai-industry-divider md:pb-8 md:first:border-l-0"
+      className="min-w-0 md:flex md:flex-col md:justify-end md:overflow-hidden md:border-l md:border-white-a25 md:pb-8 md:first:border-l-0"
       onClick={onSelect}
       onPointerEnter={(event) => {
         if (event.pointerType === 'mouse') onSelect();
@@ -42,10 +42,10 @@ export function IndustryItem({
         aria-controls={panelId}
         aria-expanded={active}
         className={cn(
-          'w-full cursor-pointer border-t border-site-ai-industry-divider px-6 py-4 text-left font-site-heading text-site-ai-tab font-medium outline-none focus-visible:shadow-[inset_0_0_0_3px_var(--ring-focus)] md:w-auto md:border-t-0 md:py-0',
+          'w-full cursor-pointer border-t border-white-a25 px-6 py-4 text-left font-display text-3xl font-medium outline-none focus-visible:shadow-focus-inset md:w-auto md:border-t-0 md:py-0',
           active
             ? 'md:px-7 md:whitespace-nowrap'
-            : 'max-md:opacity-60 md:mr-auto md:ml-auto md:px-0 md:text-base/5 md:[writing-mode:vertical-rl] md:rotate-180',
+            : 'max-md:opacity-60 md:mr-auto md:ml-auto md:px-0 md:text-body-lg/5 md:[writing-mode:vertical-rl] md:rotate-180',
         )}
         id={buttonId}
         onKeyDown={onKeyDown}
@@ -55,7 +55,7 @@ export function IndustryItem({
         {industry.title}
       </button>
       <HeightCollapse aria-labelledby={buttonId} id={panelId} open={active} role="region">
-        <p className="px-6 pt-3 pb-4 text-site-ai-tab-copy md:w-[576px] md:px-7 md:pb-0">
+        <p className="px-6 pt-3 pb-4 text-body-base md:w-144 md:px-7 md:pb-0">
           {industry.description}
         </p>
       </HeightCollapse>

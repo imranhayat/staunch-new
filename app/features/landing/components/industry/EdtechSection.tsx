@@ -10,16 +10,16 @@ export function EdtechSection() {
       art={
         <img
           alt=""
-          className="absolute top-[16px] left-1/2 w-[240px] max-w-none -translate-x-1/2 md:left-[calc(50%-221px)] md:w-[444px] md:translate-x-0"
+          className="absolute top-4 left-1/2 w-60 max-w-none -translate-x-1/2 md:left-[calc(50%---spacing(55))] md:w-111 md:translate-x-0"
           height={1254}
           loading="lazy"
           src="/images/landing/edu-folder.webp"
           width={1254}
         />
       }
-      artClassName="h-[180px] md:h-[300px]"
+      artClassName="h-45 md:h-75"
       cards={
-        <div className="grid w-full grid-cols-[minmax(0,1fr)] gap-4 min-[1200px]:w-[1161px] min-[1200px]:grid-cols-[428fr_717fr]">
+        <div className="grid w-full grid-cols-[minmax(0,1fr)] gap-4 1200:w-290 1200:grid-cols-[428fr_717fr]">
           <Reveal>
             <EdtechInstitutionCard />
           </Reveal>
@@ -29,9 +29,9 @@ export function EdtechSection() {
         </div>
       }
       cases={EDTECH_CASES}
-      casesClassName="md:mt-[201px]"
+      casesClassName="md:mt-50"
       description={EDTECH_COPY.description}
-      glowClassName="[--site-glow-ry:760px] [--site-glow-rx:1100px] [--site-glow-y:0px] [--site-glow:var(--color-site-glow-edu)]"
+      glowClassName="[--radial-glow-ry:--spacing(190)] [--radial-glow-rx:--spacing(275)] [--radial-glow-y:--spacing(0)] [--radial-glow-color:var(--color-warning-800)]"
       id="edtech"
       title={EDTECH_COPY.title}
     />

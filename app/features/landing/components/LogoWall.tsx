@@ -23,12 +23,9 @@ export function LogoWall({ compact = false }: LogoWallProps) {
   );
 
   return (
-    <section
-      aria-label="Clients"
-      className={cn('bg-site-bg-light px-6', compact ? 'py-[29px]' : 'py-[100px]')}
-    >
+    <section aria-label="Clients" className={cn('bg-white px-6', compact ? 'py-7' : 'py-25')}>
       <ul
-        className="mx-auto flex max-w-[1254px] flex-wrap items-center justify-center gap-x-[86px] gap-y-8 min-[1400px]:flex-nowrap min-[1400px]:justify-between"
+        className="mx-auto flex max-w-314 flex-wrap items-center justify-center gap-x-22 gap-y-8 1400:flex-nowrap 1400:justify-between"
         ref={ref}
       >
         {LOGO_WALL_SLOTS.map((slot, index) => (

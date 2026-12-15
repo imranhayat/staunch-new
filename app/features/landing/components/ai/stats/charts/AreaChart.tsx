@@ -19,14 +19,8 @@ export function AreaChart({ label }: ChartProps) {
     >
       <defs>
         <linearGradient id={`${id}-fill`} x1="0" x2="0" y1="0" y2="1">
-          <stop
-            offset="0"
-            style={{ stopColor: 'var(--color-site-ai-stat-violet)', stopOpacity: 0.38 }}
-          />
-          <stop
-            offset="1"
-            style={{ stopColor: 'var(--color-site-ai-stat-violet)', stopOpacity: 0 }}
-          />
+          <stop offset="0" style={{ stopColor: 'var(--color-primary-600)', stopOpacity: 0.38 }} />
+          <stop offset="1" style={{ stopColor: 'var(--color-primary-600)', stopOpacity: 0 }} />
         </linearGradient>
       </defs>
       <g transform={`translate(0 ${TOP})`}>
@@ -34,14 +28,14 @@ export function AreaChart({ label }: ChartProps) {
         <path
           d={AREA_LINE}
           fill="none"
-          stroke="var(--color-site-ai-stat-violet)"
+          stroke="var(--color-primary-600)"
           strokeLinecap="round"
           strokeLinejoin="round"
           strokeWidth="2"
         />
         <line
           opacity="0.6"
-          stroke="var(--color-site-ai-stat-violet)"
+          stroke="var(--color-primary-600)"
           strokeDasharray="3 3"
           x1={CHART_WIDTH}
           x2={CHART_WIDTH}
@@ -52,7 +46,7 @@ export function AreaChart({ label }: ChartProps) {
           className="fx-chart-pulse"
           cx={CHART_WIDTH}
           cy={END_Y}
-          fill="var(--color-site-ai-stat-violet)"
+          fill="var(--color-primary-600)"
           r="4"
         />
       </g>

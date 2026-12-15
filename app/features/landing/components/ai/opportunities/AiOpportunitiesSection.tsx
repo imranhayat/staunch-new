@@ -14,30 +14,30 @@ export function AiOpportunitiesSection() {
   return (
     <section
       aria-labelledby={TITLE_ID}
-      className="bg-site-bg-dark px-4 py-16 text-fg-inverse sm:max-[1439px]:px-8 md:py-[100px] min-[1440px]:px-16"
+      className="bg-black px-4 py-16 text-fg-inverse sm:max-1440:px-8 md:py-25 1440:px-16"
       id={OPPORTUNITIES_COPY.id}
     >
-      <div className="mx-auto flex max-w-[1312px] flex-col items-center gap-10 md:gap-16">
+      <div className="mx-auto flex max-w-328 flex-col items-center gap-10 md:gap-16">
         <Appear
-          className="flex max-w-[900px] flex-col items-center gap-5 text-center"
+          className="flex max-w-225 flex-col items-center gap-5 text-center"
           preset="lift"
           trigger="in-view"
         >
           <h2
-            className="font-site-heading text-site-heading-lg font-medium sm:text-site-display-sm md:text-site-display"
+            className="font-display text-heading-xl font-medium sm:text-display-md md:text-display-lg"
             id={TITLE_ID}
           >
             {OPPORTUNITIES_COPY.title}
           </h2>
-          <p className="max-w-[680px] text-site-body-lg font-medium text-fg-inverse/60">
+          <p className="max-w-170 text-heading-sm font-medium text-fg-inverse/60">
             {OPPORTUNITIES_COPY.description}
           </p>
         </Appear>
-        <div className="grid w-full grid-cols-1 gap-5 min-[1100px]:grid-cols-[540fr_752fr]">
+        <div className="grid w-full grid-cols-1 gap-5 1100:grid-cols-[540fr_752fr]">
           <SoapCard delay={0} />
           <ProviderCard delay={0.1} />
           <MedicationCard delay={0.2} />
-          <div className="grid grid-cols-1 gap-5 min-[1100px]:col-span-2 min-[1100px]:grid-cols-2">
+          <div className="grid grid-cols-1 gap-5 1100:col-span-2 1100:grid-cols-2">
             <RepairCard delay={0.1} />
             <BuyBoxCard delay={0.2} />
           </div>

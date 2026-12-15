@@ -18,7 +18,7 @@ export function HeroLoopCard({ className }: { className?: string }) {
   return (
     <div
       aria-hidden
-      className={`relative h-[200px] w-[240px] overflow-hidden rounded-2xl ${className ?? ''}`}
+      className={`relative h-50 w-60 overflow-hidden rounded-2xl ${className ?? ''}`}
       ref={ref}
     >
       <MvpCard playback={playback} />

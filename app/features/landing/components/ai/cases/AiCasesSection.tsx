@@ -11,13 +11,13 @@ export function AiCasesSection() {
   return (
     <section
       aria-labelledby={TITLE_ID}
-      className="relative isolate overflow-x-clip bg-site-bg-dark pt-16 pb-16 text-fg-inverse md:pt-20 md:pb-20"
+      className="relative isolate overflow-x-clip bg-black pt-16 pb-16 text-fg-inverse md:pt-20 md:pb-20"
       id="ai-case-studies"
     >
-      <div className="mx-auto flex max-w-[897px] flex-col items-center gap-4 px-4 text-center">
+      <div className="mx-auto flex max-w-224 flex-col items-center gap-4 px-4 text-center">
         <Appear
           as="h2"
-          className="font-site-heading text-site-display-sm font-medium tracking-[-1px] md:text-site-display md:leading-16"
+          className="font-display text-display-md font-medium tracking-tighter md:text-display-lg md:leading-16"
           id={TITLE_ID}
           preset="lift"
           trigger="in-view"
@@ -26,7 +26,7 @@ export function AiCasesSection() {
         </Appear>
         <Appear
           as="p"
-          className="max-w-[738px] text-site-body-lg text-site-text-light md:text-site-lead"
+          className="max-w-185 text-heading-sm text-neutral-300 md:text-lead"
           delay={0.1}
           preset="lift"
           trigger="in-view"
@@ -35,13 +35,13 @@ export function AiCasesSection() {
         </Appear>
       </div>
       <RecedeStack
-        className="relative z-10 mx-auto mt-10 flex w-full max-w-[1350px] flex-col gap-10 px-4 md:mt-20"
+        className="relative z-10 mx-auto mt-10 flex w-full max-w-338 flex-col gap-10 px-4 md:mt-20"
         items={AI_CASES.map((study) => ({
           content: <CaseStudyCard study={study} />,
           id: study.id,
         }))}
         stickyTop={caseStickyTop}
-        veilClassName="rounded-site-frame"
+        veilClassName="rounded-5xl"
       />
     </section>
   );

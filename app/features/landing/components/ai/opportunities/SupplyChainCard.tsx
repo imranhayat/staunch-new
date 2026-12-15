@@ -27,8 +27,8 @@ function Meter({ play, reduced }: { play: boolean; reduced: boolean }) {
           <motion.span
             animate={play ? { opacity: 1, scaleY: 1 } : { opacity: 0, scaleY: 0.3 }}
             className={cn(
-              'h-full min-w-0 flex-1 origin-bottom rounded-[2px]',
-              filled ? 'bg-site-ai-opp-supply-meter' : 'bg-site-ai-opp-supply-empty',
+              'h-full min-w-0 flex-1 origin-bottom rounded-xs',
+              filled ? 'bg-warning-700' : 'bg-white-a10',
             )}
             initial={reduced ? false : { opacity: 0, scaleY: 0.3 }}
             key={index}
@@ -42,7 +42,7 @@ function Meter({ play, reduced }: { play: boolean; reduced: boolean }) {
 
 function Stepper() {
   return (
-    <span className="flex h-[30px] w-[62px] items-center max-sm:hidden justify-around rounded-[9px] border border-site-ai-opp-panel-stroke bg-site-ai-opp-chip text-fg-inverse/70">
+    <span className="flex h-control-sm w-16 items-center max-sm:hidden justify-around rounded-sm border border-white-a14 bg-white-a06 text-fg-inverse/70">
       <CaretLeftIcon aria-hidden className="size-3.5" weight="bold" />
       <CaretRightIcon aria-hidden className="size-3.5" weight="bold" />
     </span>
@@ -55,27 +55,27 @@ function SupplyPanel() {
   const { claims, details, label, stat, stepper } = SUPPLY_CHAIN;
 
   return (
-    <div className="flex h-[188px] flex-col justify-between font-site-heading" ref={ref}>
+    <div className="flex h-47 flex-col justify-between font-display" ref={ref}>
       <div className="flex flex-col gap-1.5">
         <div className="flex items-center justify-between gap-3">
-          <span className="flex min-w-0 items-center gap-2 text-base font-medium text-fg-inverse/90 sm:text-site-ai-opp-17">
+          <span className="flex min-w-0 items-center gap-2 text-body-lg font-medium text-fg-inverse/90 sm:text-body-lg">
             {label}
             <InfoIcon
               aria-hidden
-              className="size-[18px] shrink-0 text-fg-inverse/50"
+              className="size-icon-md shrink-0 text-fg-inverse/50"
               weight="regular"
             />
           </span>
-          <span className="flex h-9 w-[76px] shrink-0 items-center justify-center rounded-full border border-site-ai-opp-pill-stroke bg-site-ai-opp-pill text-site-ai-opp-15 font-medium">
+          <span className="flex h-9 w-19 shrink-0 items-center justify-center rounded-full border border-white-a20 bg-white-a10 text-body-base font-medium">
             {details}
           </span>
         </div>
         <div className="flex items-baseline gap-2.5">
-          <span className="text-[38px]/[44px] font-semibold text-fg-inverse/95">{stat.value}</span>
-          <span className="text-sm/[22px] font-medium text-site-ai-opp-supply-up sm:text-base/[22px]">
+          <span className="text-4xl/11 font-semibold text-fg-inverse/95">{stat.value}</span>
+          <span className="text-body-base/5.5 font-medium text-success-350 sm:text-body-lg/5.5">
             {stat.delta}
           </span>
-          <span className="text-sm/[22px] whitespace-nowrap text-fg-inverse/50 sm:text-base/[22px]">
+          <span className="text-body-base/5.5 whitespace-nowrap text-fg-inverse/50 sm:text-body-lg/5.5">
             {stat.note}
           </span>
         </div>
@@ -83,7 +83,7 @@ function SupplyPanel() {
       <div key={cycle}>
         <Meter play={play} reduced={reduced} />
       </div>
-      <div className="flex items-center justify-between text-base/[22px]">
+      <div className="flex items-center justify-between text-body-lg/5.5">
         <span className="flex items-center gap-3 font-medium whitespace-nowrap">
           {stepper}
           <Stepper />
@@ -93,7 +93,7 @@ function SupplyPanel() {
           <span aria-hidden className="text-fg-inverse/50">
             ·
           </span>
-          <span className="font-medium text-site-ai-opp-supply-up">{claims.delta}</span>
+          <span className="font-medium text-success-350">{claims.delta}</span>
         </span>
       </div>
     </div>

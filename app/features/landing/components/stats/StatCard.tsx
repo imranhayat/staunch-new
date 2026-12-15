@@ -17,15 +17,15 @@ export function StatCard({ index, stat, total }: StatCardProps) {
   return (
     <Appear
       as="li"
-      className="flex flex-col rounded-site-card border border-site-glass-stroke bg-site-glass-4 p-6 shadow-site-tile backdrop-blur-site-sm"
+      className="flex flex-col rounded-2xl border border-white-a10 bg-white-a06 p-6 shadow-soft backdrop-blur-md"
       delay={index * 0.1}
       preset="lift"
       trigger="in-view"
     >
-      <p className="min-h-12 text-site-body text-site-text-light">{stat.label}</p>
+      <p className="min-h-12 text-body-lg text-neutral-300">{stat.label}</p>
       <p
         aria-label={`${stat.prefix ?? ''}${stat.value}${stat.suffix ?? ''}+`}
-        className="mt-2 font-site-mono text-[44px] leading-[64px] font-medium tracking-[-1.5px] text-fg-inverse min-[1200px]:text-[56px]"
+        className="mt-2 font-label text-42 leading-16 font-medium tracking-tighter text-fg-inverse 1200:text-display-lg"
       >
         <span aria-hidden>
           <CountUp
@@ -35,15 +35,15 @@ export function StatCard({ index, stat, total }: StatCardProps) {
             suffix={stat.suffix}
             to={stat.value}
           />
-          <span className="text-site-brand-lighter">+</span>
+          <span className="text-primary-light">+</span>
         </span>
       </p>
       <div aria-hidden className="mt-5 flex justify-center gap-1">
         {Array.from({ length: total }, (_, dash) => (
           <span
             className={cn(
-              'h-[3px] w-[14px] rounded-xs',
-              dash === index ? 'bg-site-brand-lighter' : 'bg-site-glass-20',
+              'h-1 w-icon-sm rounded-xs',
+              dash === index ? 'bg-primary-light' : 'bg-white-a20',
             )}
             key={dash}
           />

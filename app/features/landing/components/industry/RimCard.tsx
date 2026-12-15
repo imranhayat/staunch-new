@@ -13,12 +13,12 @@ export function RimCard({ children, className, innerClassName }: RimCardProps) {
   return (
     <div
       className={cn(
-        'relative isolate flex flex-col rounded-site-rim border border-site-rim bg-site-rim-fill p-1 backdrop-blur-site-card',
-        'transition-colors duration-slow ease-standard hover:border-site-rim-hover motion-reduce:transition-none',
+        'relative isolate flex flex-col rounded-3xl border border-neutral-750 bg-white-a20 p-1 backdrop-blur-xl',
+        'transition-colors duration-slow ease-standard hover:border-neutral-550 motion-reduce:transition-none',
         className,
       )}
     >
-      <div className={cn('relative flex-1 overflow-hidden rounded-site-card', innerClassName)}>
+      <div className={cn('relative flex-1 overflow-hidden rounded-2xl', innerClassName)}>
         {children}
       </div>
     </div>

@@ -12,7 +12,7 @@ export function CapabilitiesDial({ active }: CapabilitiesDialProps) {
   return (
     <div
       aria-hidden
-      className="pointer-events-none absolute top-[calc(var(--dial-w)*-0.0541)] left-1/2 -z-10 w-(--dial-w) -translate-x-1/2 text-site-ai-caps-navy [--dial-w:665px] md:[--dial-w:clamp(700px,64.2vw,924px)] [--tick-dial-active:var(--color-site-brand)] md:left-[52.5%]"
+      className="pointer-events-none absolute top-[calc(var(--dial-w)*-0.0541)] left-1/2 -z-10 w-(--dial-w) -translate-x-1/2 text-neutral-1700 [--dial-w:--spacing(166)] md:[--dial-w:clamp(--spacing(175),64.2vw,--spacing(231))] [--tick-dial-active:var(--color-primary)] md:left-[52.5%]"
     >
       <Appear amount={0.05} preset="fade" trigger="in-view">
         <TickDial

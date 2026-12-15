@@ -23,8 +23,8 @@ export function CaseStudyCard({ study }: CaseStudyCardProps) {
       ref={ref}
       aria-labelledby={`case-${study.id}`}
       className={cn(
-        'group relative isolate flex h-full min-h-[680px] flex-col justify-between overflow-hidden rounded-site-frame px-6 pt-8 pb-8 md:min-h-[825px] md:px-10 md:pt-12 md:pb-14 lg:px-16 lg:pt-[64px] lg:pb-20 transition-shadow duration-300 focus-within:shadow-site-focus-ring motion-reduce:transition-none',
-        study.surfaceClassName ?? 'bg-site-surface-dark',
+        'group relative isolate flex h-full min-h-170 flex-col justify-between overflow-hidden rounded-5xl px-6 pt-8 pb-8 md:min-h-206 md:px-10 md:pt-12 md:pb-14 lg:px-16 lg:pt-16 lg:pb-20 transition-shadow duration-300 focus-within:shadow-focus motion-reduce:transition-none',
+        study.surfaceClassName ?? 'bg-neutral-2050',
       )}
     >
       {study.art === 'ribbons' ? <CaseRibbons /> : null}
@@ -62,9 +62,7 @@ export function CaseStudyCard({ study }: CaseStudyCardProps) {
         aria-hidden
         className={cn(
           'absolute inset-0 -z-10 bg-linear-to-t via-[55%] to-transparent to-[85%] lg:hidden',
-          dark
-            ? 'from-site-bg-light/95 via-site-bg-light/85'
-            : 'from-site-surface-dark/95 via-site-surface-dark/85',
+          dark ? 'from-white/95 via-white/85' : 'from-neutral-2050/95 via-neutral-2050/85',
         )}
       />
       <img
@@ -78,12 +76,12 @@ export function CaseStudyCard({ study }: CaseStudyCardProps) {
       />
       <div
         className={cn(
-          'flex max-w-[502px] flex-col',
-          dark ? 'text-site-text-dark' : 'text-fg-inverse',
+          'flex max-w-126 flex-col',
+          dark ? 'text-neutral-2200' : 'text-fg-inverse',
           study.contentClassName,
         )}
       >
-        <div className="flex flex-wrap gap-2 md:w-max md:max-w-[640px]">
+        <div className="flex flex-wrap gap-2 md:w-max md:max-w-160">
           <TagPill className={cn(study.tagAccentClassName, 'text-fg-inverse')}>
             {study.industry}
           </TagPill>
@@ -94,26 +92,26 @@ export function CaseStudyCard({ study }: CaseStudyCardProps) {
           ))}
         </div>
         <h3
-          className="mt-8 font-site-heading text-site-display-sm md:mt-10 font-medium tracking-[-1px] md:text-site-display md:leading-16"
+          className="mt-8 font-display text-display-md md:mt-10 font-medium tracking-tighter md:text-display-lg md:leading-16"
           id={`case-${study.id}`}
         >
           {study.title}
         </h3>
         <p
           className={cn(
-            'mt-2 font-site-heading text-site-heading-md tracking-[-0.25px] max-sm:text-xl max-sm:leading-7 md:leading-8',
-            dark ? 'text-site-text-dark/70' : 'text-fg-inverse/70',
+            'mt-2 font-display text-heading-lg tracking-tight max-sm:text-heading-md max-sm:leading-7 md:leading-8',
+            dark ? 'text-neutral-2200/70' : 'text-fg-inverse/70',
           )}
         >
           {study.subtitle}
         </p>
-        <p className="mt-5 text-site-lead md:mt-6">{study.description}</p>
+        <p className="mt-5 text-lead md:mt-6">{study.description}</p>
         <div className="mt-8 md:mt-10">
           <CtaButton
             aria-label={`${CASE_STUDY_CTA_LABEL}: ${study.title}`}
             className={cn(
-              'text-site-label [--_h:48px] [--_px:24px]',
-              dark && '[--_bd:color-mix(in_srgb,var(--color-site-text-dark)_15%,transparent)]',
+              'text-body-lg [--_h:var(--size-control-lg)] [--_px:--spacing(6)]',
+              dark && '[--_bd:color-mix(in_srgb,var(--color-neutral-2200)_15%,transparent)]',
             )}
             href={study.href}
             rel={external ? 'noopener noreferrer' : undefined}

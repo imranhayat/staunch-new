@@ -13,16 +13,11 @@ export function GlassCard({ children, className, innerClassName }: GlassCardProp
   return (
     <div
       className={cn(
-        'relative isolate rounded-site-glass-card border border-site-glass-card-stroke bg-site-glass-20 p-1 backdrop-blur-site-glass-card',
+        'relative isolate rounded-3xl border border-neutral-750 bg-white-a20 p-1 backdrop-blur-md',
         className,
       )}
     >
-      <div
-        className={cn(
-          'relative isolate size-full overflow-hidden rounded-site-glass-inner',
-          innerClassName,
-        )}
-      >
+      <div className={cn('relative isolate size-full overflow-hidden rounded-2xl', innerClassName)}>
         {children}
       </div>
     </div>

@@ -12,14 +12,14 @@ function RepairBackdrop() {
   const { play, reduced } = useReplayCycle(ref);
 
   return (
-    <div aria-hidden className="absolute inset-0 bg-site-ai-opp-repair-bg" ref={ref}>
+    <div aria-hidden className="absolute inset-0 bg-neutral-200" ref={ref}>
       <ScaledStage className="absolute inset-0" height={447} width={646}>
         <div className="relative size-full">
           <RepairSheet play={play} reduced={reduced} />
           <RepairProgress play={play} reduced={reduced} />
         </div>
       </ScaledStage>
-      <div className="absolute inset-0 bg-gradient-to-b from-site-bg-dark/55 to-site-bg-dark/10" />
+      <div className="absolute inset-0 bg-gradient-to-b from-black/55 to-black/10" />
     </div>
   );
 }

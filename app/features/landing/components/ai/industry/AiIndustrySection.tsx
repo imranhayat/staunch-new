@@ -60,15 +60,15 @@ export function AiIndustrySection() {
   return (
     <section
       aria-labelledby={TITLE_ID}
-      className="relative isolate flex min-h-[760px] flex-col overflow-hidden bg-site-bg-dark text-fg-inverse md:h-[861px]"
+      className="relative isolate flex min-h-190 flex-col overflow-hidden bg-black text-fg-inverse md:h-215"
       id="ai-industries"
       ref={sectionRef}
     >
       <IndustryBackdrop activeId={AI_INDUSTRIES[index]?.id ?? ''} armed={armed || nearViewport} />
-      <div className="px-6 pt-10 md:px-[55px] md:pt-[55px]">
+      <div className="px-6 pt-10 md:px-14 md:pt-14">
         <Appear
           as="h2"
-          className="font-site-heading text-site-display-sm font-medium md:text-site-display"
+          className="font-display text-display-md font-medium md:text-display-lg"
           id={TITLE_ID}
           preset="lift"
           trigger="in-view"
@@ -78,7 +78,7 @@ export function AiIndustrySection() {
       </div>
       <div
         aria-label={AI_INDUSTRY_COPY.listLabel}
-        className="relative mt-auto flex flex-col md:grid md:h-[650px] md:[grid-template-columns:var(--industry-columns)] md:transition-[grid-template-columns] md:duration-500 md:ease-out motion-reduce:md:transition-none"
+        className="relative mt-auto flex flex-col md:grid md:h-163 md:[grid-template-columns:var(--industry-columns)] md:transition-[grid-template-columns] md:duration-500 md:ease-out motion-reduce:md:transition-none"
         role="group"
         style={{ '--industry-columns': columnsFor(index) } as CSSProperties}
       >

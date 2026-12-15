@@ -14,7 +14,7 @@ const img = (
 ) => caseImage(`bliv/${name}`, w, h, alt, position, viewBox);
 
 export const BLIV: CaseStudyContent = {
-  accentClassName: 'text-site-cs-bliv',
+  accentClassName: 'text-brand-bliv',
   challenge: {
     frame: 'landscape',
     intro:
@@ -90,7 +90,7 @@ export const BLIV: CaseStudyContent = {
   hero: {
     blurb:
       'Automated clinical intake, intelligent provider matching, multistate pharmacy fulfillment, and a seamless patient portal.',
-    blurbClassName: 'text-site-bg-light',
+    blurbClassName: 'text-white',
     chips: [
       { active: true, label: 'Healthtech' },
       { label: '7-figure monthly sales' },
@@ -106,18 +106,18 @@ export const BLIV: CaseStudyContent = {
     ),
     kind: 'banner',
     overlayClassName:
-      'bg-linear-to-r from-site-cs-bliv-wash-from via-site-cs-bliv-wash-mid via-30% to-site-cs-bliv-wash-to to-62%',
+      'bg-linear-to-r from-info-1000-a82 via-info-900-a60 via-30% to-info-650-a00 to-62%',
     subtitle: 'GLP-1 & obesity care platform',
-    subtitleClassName: 'text-site-cs-bliv-subtitle',
+    subtitleClassName: 'text-info-250',
     summary: {
       after: ', an end-to-end telehealth platform for GLP-1 weight management.',
       before: 'Built ',
       logo: img('logo', 388, 206, 'Bliv'),
       mark: 'Bliv',
-      markClassName: 'text-site-cs-bliv-name',
+      markClassName: 'text-primary',
     },
     title: 'Bliv',
-    titleClassName: 'text-site-bg-light',
+    titleClassName: 'text-white',
     video: caseVideo('bliv', 'hero', 'Bliv platform case study video', 'bliv/hero-poster'),
   },
   integrations: {
@@ -162,7 +162,7 @@ export const BLIV: CaseStudyContent = {
     pill: 'Section 05',
     title: 'Integrations',
   },
-  markClassName: 'bg-site-cs-bliv text-site-bg-light',
+  markClassName: 'bg-brand-bliv text-white',
   overview: {
     headline:
       'Product design and engineering for Bliv, simplifying the way patients, providers and pharmacies connect for GLP-1 care.',
@@ -176,7 +176,7 @@ export const BLIV: CaseStudyContent = {
   },
   related: RELATED_CASES,
   screens: {
-    className: 'pb-[220px]',
+    className: 'pb-55',
     durationSeconds: 40,
     fit: 'cover',
     images: [
@@ -184,7 +184,7 @@ export const BLIV: CaseStudyContent = {
       img('screen-patient-portal', 850, 1026, 'Patient portal'),
       img('screen-provider-portal', 769, 1026, 'Provider portal'),
     ],
-    radiusClassName: 'rounded-[16px]',
+    radiusClassName: 'rounded-lg',
   },
   slug: 'bliv',
   solution: {

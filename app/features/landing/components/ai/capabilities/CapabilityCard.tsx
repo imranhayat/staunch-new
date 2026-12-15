@@ -17,41 +17,41 @@ export function CapabilityCard({ active, capability, index, total }: CapabilityC
       aria-label={`${index + 1} of ${total}`}
       aria-roledescription="slide"
       as="li"
-      className="flex w-[300px] shrink-0 md:w-[380px]"
+      className="flex w-75 shrink-0 md:w-95"
       delay={Math.min(index, 3) * 0.1}
       preset="lift"
       role="group"
       trigger="in-view"
     >
       <div
-        className="group relative flex min-h-[353px] w-full flex-col rounded-site-ai-caps-card px-[26px] pt-8 pb-6 opacity-90 transition-opacity duration-300 ease-out hover:opacity-100 data-[active=true]:opacity-100"
+        className="group relative flex min-h-88 w-full flex-col rounded-4xl px-7 pt-8 pb-6 opacity-90 transition-opacity duration-300 ease-out hover:opacity-100 data-[active=true]:opacity-100"
         data-active={active}
       >
         <div
           aria-hidden
-          className="absolute inset-0 -z-10 rounded-site-ai-caps-card border border-site-ai-caps-card-edge bg-site-ai-caps-card shadow-site-ai-caps-card backdrop-blur-site-ai-caps-card"
+          className="absolute inset-0 -z-10 rounded-4xl border border-white-a90 bg-white-a70 shadow-white-a70 backdrop-blur-2xl"
         />
         <div
           aria-hidden
-          className="absolute inset-0 -z-10 rounded-site-ai-caps-card border-2 border-site-ai-caps-card-hover-edge bg-(image:--gradient-site-ai-caps-card-hover) opacity-0 shadow-site-ai-caps-card-hover transition-opacity duration-300 ease-out group-hover:opacity-100 motion-reduce:transition-none"
+          className="absolute inset-0 -z-10 rounded-4xl border-2 border-primary bg-(image:--gradient-card-highlight) opacity-0 shadow-card-hover transition-opacity duration-300 ease-out group-hover:opacity-100 motion-reduce:transition-none"
         />
-        <p className="w-fit px-3 py-[5px] font-site-mono text-site-ai-caps-index font-medium text-site-ai-caps-navy">
+        <p className="w-fit px-3 py-1.5 font-label text-body-base font-medium text-neutral-1700">
           {String(index + 1).padStart(2, '0')}
         </p>
         <h3
           className={cn(
-            'mt-[18px] font-site-heading font-medium text-site-ai-caps-navy',
-            capability.compactTitle ? 'text-site-ai-caps-title-sm' : 'text-site-heading-md',
+            'mt-5 font-display font-medium text-neutral-1700',
+            capability.compactTitle ? 'text-heading-lg' : 'text-heading-lg',
           )}
         >
           {capability.title}
         </h3>
         {/* Tight tracking keeps the line breaks of the design, whose copy sits right on the 328px measure. */}
-        <p className="mt-[18px] font-site-heading text-site-ai-caps-body tracking-[-0.007em] text-site-ai-caps-text">
+        <p className="mt-5 font-display text-body-lg tracking-[-0.007em] text-neutral-1000">
           {capability.description}
         </p>
         <div className="mt-auto pt-6">
-          <div className="rounded-site-ai-caps-meter bg-site-ai-caps-meter p-3.5">
+          <div className="rounded-lg bg-neutral-1700-a05 p-3.5">
             <TickMeter active={active} filled={capability.filled} total={CAPABILITY_METER_TICKS} />
           </div>
         </div>

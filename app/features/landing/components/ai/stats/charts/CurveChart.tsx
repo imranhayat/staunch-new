@@ -22,11 +22,8 @@ export function CurveChart({ label }: ChartProps) {
           y1="0"
           y2="0"
         >
-          <stop
-            offset="0"
-            style={{ stopColor: 'var(--color-site-ai-stat-orange)', stopOpacity: 0 }}
-          />
-          <stop offset="1" style={{ stopColor: 'var(--color-site-ai-stat-orange)' }} />
+          <stop offset="0" style={{ stopColor: 'var(--color-warning-500)', stopOpacity: 0 }} />
+          <stop offset="1" style={{ stopColor: 'var(--color-warning-500)' }} />
         </linearGradient>
       </defs>
       <g transform={`translate(0 ${CURVE_TOP})`}>
@@ -41,16 +38,16 @@ export function CurveChart({ label }: ChartProps) {
           className="fx-chart-halo"
           cx={CURVE_END.x}
           cy={CURVE_END.y}
-          fill="var(--color-site-ai-stat-orange)"
+          fill="var(--color-warning-500)"
           fillOpacity="0.22"
           r="20"
         />
         <circle
           cx={CURVE_END.x}
           cy={CURVE_END.y}
-          fill="var(--color-site-ai-stat-orange)"
+          fill="var(--color-warning-500)"
           r="9.5"
-          stroke="var(--color-site-bg-light)"
+          stroke="var(--color-white)"
           strokeWidth="3"
         />
       </g>

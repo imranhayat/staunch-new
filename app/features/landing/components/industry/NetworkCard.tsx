@@ -24,26 +24,23 @@ const LINES = [
 
 export function NetworkCard() {
   return (
-    <RimCard className="min-h-[560px] lg:h-[749px]" innerClassName="bg-site-bg-dark">
+    <RimCard className="min-h-140 lg:h-187" innerClassName="bg-black">
       <div
         aria-hidden
-        className="absolute inset-0 lg:inset-auto lg:top-0 lg:left-[-17px] lg:h-[621px] lg:w-[497px]"
+        className="absolute inset-0 lg:inset-auto lg:top-0 lg:-left-4 lg:h-155 lg:w-124"
       >
         <BackgroundVideo media={NETWORK_GLOW_MEDIA} preload="none" />
       </div>
       <img
         alt=""
         aria-hidden
-        className="absolute inset-0 size-full max-w-none object-cover opacity-60 lg:inset-auto lg:top-0 lg:left-0 lg:h-[602px] lg:w-[469px]"
+        className="absolute inset-0 size-full max-w-none object-cover opacity-60 lg:inset-auto lg:top-0 lg:left-0 lg:h-151 lg:w-117"
         height={1204}
         loading="lazy"
         src="/images/landing/health-lattice.webp"
         width={938}
       />
-      <div
-        aria-hidden
-        className="absolute top-[104px] left-1/2 h-[355.5px] w-[288px] -translate-x-1/2"
-      >
+      <div aria-hidden className="absolute top-26 left-1/2 h-89 w-72 -translate-x-1/2">
         <svg className="absolute inset-0 size-full" fill="none" viewBox="0 0 288 355.5">
           <g className="stroke-fg-inverse/40" strokeLinejoin="round" strokeWidth="2">
             {LINES.map((path) => (
@@ -53,7 +50,7 @@ export function NetworkCard() {
         </svg>
         {TILES.map(({ icon: tileIcon, left, top }) => (
           <span
-            className="absolute flex size-12 items-center justify-center rounded-lg bg-site-tile-fill text-fg-inverse shadow-site-tile inset-shadow-site-glass backdrop-blur-site-sm"
+            className="absolute flex size-12 items-center justify-center rounded-lg bg-white-a10 text-fg-inverse shadow-soft inset-shadow-glass backdrop-blur-md"
             key={left}
             style={{ left, top }}
           >
@@ -62,13 +59,13 @@ export function NetworkCard() {
         ))}
         <img
           alt=""
-          className="absolute top-[153px] left-[96px] size-24 max-w-none rounded-3xl shadow-site-pill"
+          className="absolute top-38 left-24 size-24 max-w-none rounded-3xl shadow-float"
           height={96}
           src={BRAND_LOGOS.staunchIconDark.src}
           width={96}
         />
       </div>
-      <h3 className="absolute bottom-10 left-10 max-w-[402px] font-site-heading text-site-heading-md font-semibold text-fg-inverse">
+      <h3 className="absolute bottom-10 left-10 max-w-101 font-display text-heading-lg font-semibold text-fg-inverse">
         {HEALTHTECH_CARDS.network}
       </h3>
     </RimCard>

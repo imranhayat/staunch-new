@@ -26,7 +26,7 @@ interface IndustryShellProps {
 export const caseStickyTop = (index: number) =>
   `calc(max(24px, (100vh - 825px) / 2) + ${index * 20}px)`;
 
-const ctaSizeClass = 'text-site-label [--_h:48px] [--_px:24px]';
+const ctaSizeClass = 'text-body-lg [--_h:var(--size-control-lg)] [--_px:--spacing(6)]';
 
 export function IndustryShell({
   art,
@@ -45,28 +45,28 @@ export function IndustryShell({
   return (
     <section
       aria-labelledby={`${id}-title`}
-      className="relative isolate overflow-x-clip bg-site-surface-dark pb-16 text-fg-inverse md:pb-[100px]"
+      className="relative isolate overflow-x-clip bg-neutral-2050 pb-16 text-fg-inverse md:pb-25"
       id={id}
       ref={sectionRef}
     >
       <GrowIn
         aria-hidden
         className={cn(
-          'absolute inset-x-0 top-0 -z-10 h-[700px] origin-top bg-site-glow',
+          'absolute inset-x-0 top-0 -z-10 h-175 origin-top bg-radial-glow',
           glowClassName,
         )}
         watch={sectionRef}
       />
-      <div className="px-4 pt-16 text-center md:pt-[100px]">
+      <div className="px-4 pt-16 text-center md:pt-25">
         <h2
-          className="font-site-heading text-site-display-sm font-medium tracking-[-1px] md:text-site-display md:leading-16"
+          className="font-display text-display-md font-medium tracking-tighter md:text-display-lg md:leading-16"
           id={`${id}-title`}
         >
           {title}
         </h2>
         <p
           className={cn(
-            'mx-auto mt-6 max-w-[1140px] text-site-body-lg md:text-site-lead',
+            'mx-auto mt-6 max-w-285 text-heading-sm md:text-lead',
             descriptionClassName,
           )}
         >
@@ -82,7 +82,7 @@ export function IndustryShell({
             {INDUSTRY_CTAS.book.label}
           </CtaButton>
           <CtaButton
-            className={cn(ctaSizeClass, 'border-transparent [--_bg:var(--color-site-glass-20)]')}
+            className={cn(ctaSizeClass, 'border-transparent [--_bg:var(--color-white-a20)]')}
             href={INDUSTRY_CTAS.learn.href}
             size="md"
             variant="site-glass"
@@ -91,18 +91,18 @@ export function IndustryShell({
           </CtaButton>
         </div>
       </div>
-      <div aria-hidden className={cn('relative mx-auto w-full max-w-[1440px]', artClassName)}>
+      <div aria-hidden className={cn('relative mx-auto w-full max-w-360', artClassName)}>
         {art}
       </div>
-      <div className="relative z-10 mx-auto w-full max-w-[1193px] px-4">{cards}</div>
+      <div className="relative z-10 mx-auto w-full max-w-298 px-4">{cards}</div>
       <RecedeStack
         className={cn(
-          'relative z-10 mx-auto mt-16 flex w-full max-w-[1350px] flex-col gap-10 px-4',
-          casesClassName ?? 'md:mt-[212px]',
+          'relative z-10 mx-auto mt-16 flex w-full max-w-338 flex-col gap-10 px-4',
+          casesClassName ?? 'md:mt-53',
         )}
         items={cases.map((study) => ({ content: <CaseStudyCard study={study} />, id: study.id }))}
         stickyTop={caseStickyTop}
-        veilClassName="rounded-site-frame"
+        veilClassName="rounded-5xl"
       />
     </section>
   );

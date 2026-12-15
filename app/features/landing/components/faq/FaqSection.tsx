@@ -18,18 +18,18 @@ export function FaqSection({ category = 'home' }: FaqSectionProps) {
   return (
     <section
       aria-labelledby={`${id}-title`}
-      className="bg-site-bg-light px-6 py-16 text-site-text-dark lg:py-[100px]"
+      className="bg-white px-6 py-16 text-neutral-2200 lg:py-25"
       id={id}
     >
-      <div className="mx-auto flex max-w-[952px] flex-col items-center gap-[45px]">
+      <div className="mx-auto flex max-w-238 flex-col items-center gap-11">
         <div className="flex flex-col items-center gap-4 text-center">
           <h2
-            className="font-site-heading text-site-hero-sm font-medium md:text-site-display md:tracking-normal"
+            className="font-display text-display-sm font-medium md:text-display-lg md:tracking-normal"
             id={`${id}-title`}
           >
-            {copy.titleLead} <span className="text-site-brand">{copy.titleAccent}</span>
+            {copy.titleLead} <span className="text-primary">{copy.titleAccent}</span>
           </h2>
-          <p className="max-w-[430px] font-site-heading text-site-heading-sm font-medium text-site-text-medium">
+          <p className="max-w-108 font-display text-heading-md font-medium text-neutral-850">
             {copy.description}
           </p>
         </div>

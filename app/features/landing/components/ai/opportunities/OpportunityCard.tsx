@@ -33,14 +33,14 @@ const PADDING_CLASS = {
 const DESCRIPTION_CLASS = {
   banner:
     'inset-x-[3.72cqw] bottom-[3.72cqw] text-[length:clamp(0.875rem,2.39cqw,1.125rem)]/[1.44]',
-  full: 'inset-x-5 bottom-5 max-w-[760px] text-sm/[1.42] md:inset-x-7 md:bottom-7 md:text-[1.1875rem]/[1.42]',
+  full: 'inset-x-5 bottom-5 max-w-190 text-body-base/[1.42] md:inset-x-7 md:bottom-7 md:text-[1.1875rem]/[1.42]',
   half: 'inset-x-[4.33cqw] bottom-[4.33cqw] text-[length:clamp(0.875rem,2.79cqw,1.125rem)]/[1.44]',
   soap: 'inset-x-[5.19cqw] bottom-[5.19cqw] text-[length:clamp(0.9375rem,3.7cqw,1.25rem)]/[1.4]',
 } as const;
 
 const TITLE_CLASS = {
   banner: 'text-[length:clamp(1.125rem,3.19cqw,1.5rem)]',
-  full: 'text-lg md:text-2xl',
+  full: 'text-heading-sm md:text-heading-lg',
   half: 'text-[length:clamp(1.125rem,3.72cqw,1.5rem)]',
   soap: 'text-[length:clamp(1.125rem,4.44cqw,1.5rem)]',
 } as const;
@@ -53,24 +53,24 @@ const VISUAL_CLASS = {
 } as const;
 
 const WIDTH_CLASS = {
-  banner: 'max-w-[752px] min-[1100px]:max-w-none',
-  full: 'max-w-[1312px]',
-  half: 'max-w-[646px] min-[1100px]:max-w-none',
-  soap: 'max-w-[540px] min-[1100px]:max-w-none',
+  banner: 'max-w-188 1100:max-w-none',
+  full: 'max-w-328',
+  half: 'max-w-162 1100:max-w-none',
+  soap: 'max-w-135 1100:max-w-none',
 } as const;
 
 const GRID_CLASS = {
   banner: '',
-  full: 'min-[1100px]:col-span-2',
+  full: '1100:col-span-2',
   half: '',
-  soap: 'min-[1100px]:row-span-2 min-[1100px]:h-full',
+  soap: '1100:row-span-2 1100:h-full',
 } as const;
 
 const SHAPE_CLASS = {
   banner: 'aspect-[752/340]',
-  full: 'md:min-h-[300px]',
+  full: 'md:min-h-75',
   half: 'aspect-[4/3] sm:aspect-[646/447]',
-  soap: 'aspect-[540/700] max-[400px]:aspect-[540/800] min-[1100px]:aspect-auto min-[1100px]:h-full',
+  soap: 'aspect-[540/700] max-400:aspect-[540/800] 1100:aspect-auto 1100:h-full',
 } as const;
 
 const FADE = 'transition-opacity duration-300 ease-out motion-reduce:transition-none';
@@ -130,8 +130,8 @@ export function OpportunityCard({
         aria-describedby={`${id}-description`}
         aria-labelledby={`${id}-title`}
         className={cn(
-          'group @container relative isolate ml-auto mr-auto w-full overflow-hidden rounded-site-rim border border-site-glass-stroke bg-site-ai-opp-card text-fg-inverse outline-none',
-          'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-site-brand-lighter',
+          'group @container relative isolate ml-auto mr-auto w-full overflow-hidden rounded-3xl border border-white-a10 bg-neutral-1900 text-fg-inverse outline-none',
+          'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-light',
           WIDTH_CLASS[shape],
           SHAPE_CLASS[shape],
           articleClassName,
@@ -159,14 +159,14 @@ export function OpportunityCard({
             <div
               aria-hidden
               className={cn(
-                'pointer-events-none absolute inset-0 z-10 bg-site-ai-opp-scrim opacity-0 backdrop-blur-popup',
+                'pointer-events-none absolute inset-0 z-10 bg-neutral-1850-a55 opacity-0 backdrop-blur-xl',
                 FADE,
                 'group-data-[open=true]:opacity-100',
               )}
             />
             <h3
               className={cn(
-                'relative z-20 order-1 font-site-heading font-semibold text-fg-inverse',
+                'relative z-20 order-1 font-display font-semibold text-fg-inverse',
                 TITLE_CLASS[shape],
                 'leading-[1.25]',
               )}

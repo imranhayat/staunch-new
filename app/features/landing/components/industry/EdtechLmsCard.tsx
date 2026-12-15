@@ -5,13 +5,13 @@ import { DiagramNode } from './DiagramNode';
 import { GlassCard } from './GlassCard';
 
 const LINE =
-  'fill-none stroke-site-diagram-line stroke-2 transition-colors duration-300 ease-out group-hover/diagram:stroke-site-diagram-line-hover';
+  'fill-none stroke-white-a40 stroke-2 transition-colors duration-300 ease-out group-hover/diagram:stroke-white-a75';
 
 export function EdtechLmsCard() {
   const { description, title } = EDTECH_CARDS.courseware;
 
   return (
-    <GlassCard className="min-[1200px]:h-[447px]" innerClassName="bg-site-card-inner-dark">
+    <GlassCard className="1200:h-112" innerClassName="bg-neutral-1950">
       <img
         alt=""
         aria-hidden
@@ -21,14 +21,14 @@ export function EdtechLmsCard() {
         src="/images/landing/edu-orange-blur.webp"
         width={373}
       />
-      <div className="relative flex flex-col px-6 pt-10 pb-8 min-[1200px]:block min-[1200px]:h-full min-[1200px]:p-0">
-        <div className="flex max-w-[262px] flex-col gap-3 text-fg-inverse min-[1200px]:absolute min-[1200px]:top-[43px] min-[1200px]:left-11">
-          <h3 className="font-site-heading text-site-heading-lg font-medium">{title}</h3>
-          <p className="text-site-label">{description}</p>
+      <div className="relative flex flex-col px-6 pt-10 pb-8 1200:block 1200:h-full 1200:p-0">
+        <div className="flex max-w-66 flex-col gap-3 text-fg-inverse 1200:absolute 1200:top-11 1200:left-11">
+          <h3 className="font-display text-heading-xl font-medium">{title}</h3>
+          <p className="text-body-lg">{description}</p>
         </div>
         <div
           aria-hidden
-          className="group/diagram relative mx-auto mt-8 h-[301px] w-[319px] shrink-0 max-sm:min-[360px]:origin-top max-sm:min-[360px]:scale-[0.85] max-sm:min-[360px]:-mb-10 max-[359px]:origin-top-left max-[359px]:scale-[0.72] max-[359px]:-mb-[84px] min-[1200px]:absolute min-[1200px]:top-[50px] min-[1200px]:left-[307px] min-[1200px]:mx-0 min-[1200px]:mt-0"
+          className="group/diagram relative mx-auto mt-8 h-75 w-80 shrink-0 max-sm:360:origin-top max-sm:360:scale-[0.85] max-sm:360:-mb-10 max-360:origin-top-left max-360:scale-[0.72] max-360:-mb-21 1200:absolute 1200:top-13 1200:left-77 1200:mx-0 1200:mt-0"
         >
           <svg className="absolute inset-0 size-full" fill="none" viewBox="0 0 319 301">
             <path className={LINE} d="M116 157.5H227" />
@@ -41,23 +41,23 @@ export function EdtechLmsCard() {
             />
           </svg>
           <DiagramNode
-            className="absolute top-[74px] left-[56px]"
+            className="absolute top-19 left-14"
             icon={<SiteIcon icon={UI_ICONS.starFallMinimalistic2} />}
             label="LMS System"
             variant="rail"
           />
           <DiagramNode
-            className="absolute top-[3px] left-[226px]"
+            className="absolute top-1 left-57"
             icon={<SiteIcon icon={UI_ICONS.cardholder} />}
             label="LTI"
           />
           <DiagramNode
-            className="absolute top-[117px] left-[227px]"
+            className="absolute top-29 left-57"
             icon={<SiteIcon icon={UI_ICONS.buildings} />}
             label="Roster"
           />
           <DiagramNode
-            className="absolute top-[239px] left-[223px]"
+            className="absolute top-60 left-56"
             icon={<SiteIcon icon={UI_ICONS.homeSmile} />}
             label="Grade"
           />

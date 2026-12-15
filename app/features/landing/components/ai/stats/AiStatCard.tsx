@@ -24,10 +24,10 @@ const CHARTS: Record<StatChartKind, ComponentType<ChartProps>> = {
 };
 
 const ACCENT_CLASS: Record<StatAccent, string> = {
-  blue: 'text-site-ai-stat-blue',
-  magenta: 'text-site-ai-stat-magenta',
-  orange: 'text-site-ai-stat-orange',
-  violet: 'text-site-ai-stat-violet',
+  blue: 'text-info-850',
+  magenta: 'text-primary-400',
+  orange: 'text-warning-500',
+  violet: 'text-primary-600',
 };
 
 interface AiStatCardProps {
@@ -46,26 +46,26 @@ export function AiStatCard({ index, stat, total }: AiStatCardProps) {
   return (
     <Appear
       as="li"
-      className="w-full max-w-[306px] justify-self-center rounded-[32px] bg-site-bg-light p-6 shadow-site-ai-stat-card sm:p-7"
+      className="w-full max-w-77 justify-self-center rounded-4xl bg-white p-6 shadow-card sm:p-7"
       delay={delay}
       preset="lift"
       trigger="in-view"
     >
       <div className="flex h-full flex-col" data-breathing={inView} ref={ref}>
         <div className="flex items-center justify-between">
-          <h3 className="text-site-ai-stat-title font-site-heading font-medium text-site-ai-stat-ink">
+          <h3 className="text-heading-md font-display font-medium text-neutral-1800">
             {stat.title}
           </h3>
-          <span className="rounded-full bg-site-ai-stat-pill px-3.5 py-2 font-site-mono text-site-ai-stat-index text-site-ai-stat-pill-text">
+          <span className="rounded-full bg-neutral-150 px-3.5 py-2 font-label text-body-sm text-info-1450">
             {String(index + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
           </span>
         </div>
-        <p className="mt-6 min-h-[42px] sm:mt-10 font-site-heading text-site-ai-stat-caption text-site-ai-stat-muted">
+        <p className="mt-6 min-h-hit-min sm:mt-10 font-display text-body-lg text-info-800">
           {stat.label}
         </p>
         <p
           aria-label={`${stat.prefix ?? ''}${stat.value}${stat.suffix ?? ''}+`}
-          className="font-site-mono text-site-ai-stat-figure font-medium text-site-ai-stat-ink"
+          className="font-label text-display-3xl font-medium text-neutral-1800"
         >
           <span aria-hidden>
             <CountUp
@@ -81,12 +81,12 @@ export function AiStatCard({ index, stat, total }: AiStatCardProps) {
         <div className="mt-4">
           <Chart label={stat.chartLabel} />
         </div>
-        <div aria-hidden className="mt-6 flex sm:mt-[34px] justify-center gap-1">
+        <div aria-hidden className="mt-6 flex sm:mt-9 justify-center gap-1">
           {Array.from({ length: total }, (_, dash) => (
             <span
               className={cn(
-                'h-[3px] w-[14px] rounded-xs',
-                dash === index ? 'bg-site-ai-stat-ink' : 'bg-site-ai-stat-dash',
+                'h-1 w-icon-sm rounded-xs',
+                dash === index ? 'bg-neutral-1800' : 'bg-neutral-250',
               )}
               key={dash}
             />

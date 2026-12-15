@@ -14,7 +14,7 @@ interface CapabilitiesCarouselProps {
 }
 
 const arrowClass =
-  'grid size-12 cursor-pointer place-items-center rounded-full shadow-site-ai-caps-arrow outline-none transition-[transform,opacity,background-color] duration-200 ease-out focus-visible:shadow-site-focus-ring enabled:hover:-translate-y-0.5 enabled:active:scale-95 disabled:cursor-not-allowed disabled:opacity-40 motion-reduce:transition-none';
+  'grid size-12 cursor-pointer place-items-center rounded-full shadow-float-sm outline-none transition-[transform,opacity,background-color] duration-200 ease-out focus-visible:shadow-focus enabled:hover:-translate-y-0.5 enabled:active:scale-95 disabled:cursor-not-allowed disabled:opacity-40 motion-reduce:transition-none';
 
 export function CapabilitiesCarousel({ className, onActiveChange }: CapabilitiesCarouselProps) {
   const { canNext, canPrev, index, next, prev, trackRef, viewportRef, x } = useCardCarousel({
@@ -27,18 +27,14 @@ export function CapabilitiesCarousel({ className, onActiveChange }: Capabilities
       <div
         aria-label={AI_CAPABILITIES_COPY.carouselLabel}
         aria-roledescription="carousel"
-        className="cursor-grab touch-pan-y overflow-hidden pt-3 pb-[42px] outline-none select-none focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-site-brand data-[dragging=true]:cursor-grabbing"
+        className="cursor-grab touch-pan-y overflow-hidden pt-3 pb-11 outline-none select-none focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-primary data-[dragging=true]:cursor-grabbing"
         ref={viewportRef}
         role="region"
         // Focusable so ArrowLeft/ArrowRight page the carousel from the keyboard.
         // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex
         tabIndex={0}
       >
-        <motion.ul
-          className="flex w-max gap-[21px] pr-7 pl-5 md:pl-[25px]"
-          ref={trackRef}
-          style={{ x }}
-        >
+        <motion.ul className="flex w-max gap-5 pr-7 pl-5 md:pl-6" ref={trackRef} style={{ x }}>
           {AI_CAPABILITIES.map((capability, position) => (
             <CapabilityCard
               active={position === index}
@@ -53,7 +49,7 @@ export function CapabilitiesCarousel({ className, onActiveChange }: Capabilities
       <div className="flex justify-center gap-3">
         <button
           aria-label={AI_CAPABILITIES_COPY.previous}
-          className={cn(arrowClass, 'bg-site-bg-light text-site-ai-caps-navy')}
+          className={cn(arrowClass, 'bg-white text-neutral-1700')}
           disabled={!canPrev}
           onClick={prev}
           type="button"
@@ -62,7 +58,7 @@ export function CapabilitiesCarousel({ className, onActiveChange }: Capabilities
         </button>
         <button
           aria-label={AI_CAPABILITIES_COPY.next}
-          className={cn(arrowClass, 'bg-site-ai-caps-next text-site-bg-light')}
+          className={cn(arrowClass, 'bg-primary-600 text-white')}
           disabled={!canNext}
           onClick={next}
           type="button"

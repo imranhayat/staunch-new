@@ -6,7 +6,7 @@ const img = (name: string, w: number, h: number, alt: string, position = '50% 40
   caseImage(`homebldr/${name}`, w, h, alt, position);
 
 export const HOMEBLDR: CaseStudyContent = {
-  accentClassName: 'text-site-cs-homebldr',
+  accentClassName: 'text-brand-homebldr',
   challenge: {
     intro:
       'Real estate financing was often slow, rigid, and difficult to access. Investors and their business partners faced several challenges:',
@@ -65,7 +65,7 @@ export const HOMEBLDR: CaseStudyContent = {
     subtitle: 'From Property Data to Smarter Investments',
     title: 'Homebldr',
   },
-  markClassName: 'bg-site-cs-homebldr text-site-bg-light',
+  markClassName: 'bg-brand-homebldr text-white',
   overview: {
     headline:
       'HomeBldr is a financing platform built for real estate investors, agents, and wholesalers.',
@@ -78,7 +78,7 @@ export const HOMEBLDR: CaseStudyContent = {
   },
   related: RELATED_CASES,
   screens: {
-    className: 'pt-[60px] pb-[110px]',
+    className: 'pt-15 pb-28',
     durationSeconds: 48,
     fit: 'contain',
     images: [
@@ -87,7 +87,7 @@ export const HOMEBLDR: CaseStudyContent = {
       img('screen-testimonial', 826, 1026, 'Homebldr investor testimonial'),
       img('screen-cost-per-deal', 906, 1026, 'Lower your cost per deal as you scale'),
     ],
-    radiusClassName: 'rounded-[16px]',
+    radiusClassName: 'rounded-lg',
   },
   slug: 'homebldr',
   solution: {
@@ -95,10 +95,10 @@ export const HOMEBLDR: CaseStudyContent = {
       'We built a centralized financing platform connecting investors to dozens of lenders across different asset classes.',
     mediaShare: 54,
     scrollPerStep: 500,
-    stageClassName: 'min-[900px]:h-[clamp(520px,calc(100vh-140px),760px)]',
-    headingClassName: 'mt-[160px]',
-    paragraphClassName: 'max-w-[440px] font-site-heading text-[17px]',
-    titleClassName: 'font-site-heading',
+    stageClassName: '900:h-[clamp(--spacing(130),calc(100vh---spacing(35)),--spacing(190))]',
+    headingClassName: 'mt-40',
+    paragraphClassName: 'max-w-110 font-display text-heading-sm',
+    titleClassName: 'font-display',
     steps: [
       {
         copy: {
@@ -177,7 +177,7 @@ export const HOMEBLDR: CaseStudyContent = {
   stats: {
     image: img('overview', 946, 664, 'Smarter Capital hero scene in a living room', '100% 100%'),
     items: [
-      { caption: 'Loan terms delivered', unit: 'Business Day', value: '1' },
+      { accent: 'Business Day', accentKind: 'word', caption: 'Loan terms delivered', value: '1' },
       { accent: '%', caption: 'Partner earnings per transaction', unit: 'More', value: '10' },
       { accent: '+', caption: 'Financing across asset classes', unit: 'Lenders', value: '200' },
       { caption: 'Origination fees waived with subscription', unit: 'Months', value: '12' },

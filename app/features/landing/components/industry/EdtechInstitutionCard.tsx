@@ -5,21 +5,21 @@ export function EdtechInstitutionCard() {
   const { description, title } = EDTECH_CARDS.institution;
 
   return (
-    <GlassCard className="min-[1200px]:h-[447px]" innerClassName="bg-site-frame-fill">
+    <GlassCard className="1200:h-112" innerClassName="bg-neutral-250">
       <img
         alt=""
         aria-hidden
-        className="absolute inset-x-0 bottom-0 -z-10 h-[220px] w-full md:max-[1199px]:h-[300px] object-cover object-bottom md:max-[1199px]:object-[50%_72%] [mask-image:linear-gradient(to_bottom,transparent,black_28%)] min-[1200px]:top-[-85px] min-[1200px]:bottom-auto min-[1200px]:h-[628px] min-[1200px]:[mask-image:none]"
+        className="absolute inset-x-0 bottom-0 -z-10 h-55 w-full md:max-1200:h-75 object-cover object-bottom md:max-1200:object-[50%_72%] [mask-image:linear-gradient(to_bottom,transparent,black_28%)] 1200:-top-21 1200:bottom-auto 1200:h-157 1200:[mask-image:none]"
         height={1536}
         loading="lazy"
         src="/images/landing/edu-laptop.webp"
         width={1024}
       />
-      <div className="relative flex max-w-[332px] flex-col gap-2 px-6 pt-8 pb-[220px] md:max-[1199px]:pt-10 md:max-[1199px]:pb-[300px] min-[1200px]:absolute min-[1200px]:top-7 min-[1200px]:left-9 min-[1200px]:p-0">
-        <h3 className="font-site-heading text-site-heading-sm font-medium leading-7 tracking-[-0.25px] text-site-text-dark">
+      <div className="relative flex max-w-83 flex-col gap-2 px-6 pt-8 pb-55 md:max-1200:pt-10 md:max-1200:pb-75 1200:absolute 1200:top-7 1200:left-9 1200:p-0">
+        <h3 className="font-display text-heading-md font-medium leading-7 tracking-tight text-neutral-2200">
           {title}
         </h3>
-        <p className="text-site-label text-site-text-muted-dark">{description}</p>
+        <p className="text-body-lg text-neutral-850">{description}</p>
       </div>
     </GlassCard>
   );

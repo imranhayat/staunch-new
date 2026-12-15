@@ -5,9 +5,9 @@ import { CTA_COPY } from '../../closing-content';
 
 export function CtaBanner() {
   return (
-    <section aria-labelledby="cta-title" className="bg-site-bg-light px-6" id="cta">
-      <div className="relative isolate mx-auto flex min-h-[367px] max-w-[1150px] flex-col items-start justify-center overflow-hidden rounded-[30px] bg-site-cta-base p-8 text-fg-inverse md:p-16">
-        <Drift className="absolute inset-x-0 -top-[22px] -z-10 h-[409px] w-full">
+    <section aria-labelledby="cta-title" className="bg-white px-6" id="cta">
+      <div className="relative isolate mx-auto flex min-h-92 max-w-288 flex-col items-start justify-center overflow-hidden rounded-4xl bg-neutral-2100 p-8 text-fg-inverse md:p-16">
+        <Drift className="absolute inset-x-0 -top-6 -z-10 h-102 w-full">
           <img
             alt=""
             aria-hidden
@@ -20,7 +20,7 @@ export function CtaBanner() {
           />
         </Drift>
         <Sheen className="absolute inset-0 -z-10" />
-        <div aria-hidden className="absolute inset-0 -z-10 bg-site-brand/75 lg:hidden" />
+        <div aria-hidden className="absolute inset-0 -z-10 bg-primary/75 lg:hidden" />
         <ul aria-label="Clients" className="flex h-16 items-center">
           {CTA_COPY.avatars.map((avatar, index) => (
             <li
@@ -33,7 +33,7 @@ export function CtaBanner() {
                 className={
                   index === 1
                     ? 'size-16 rounded-full object-cover'
-                    : 'size-[54px] rounded-full object-cover'
+                    : 'size-14 rounded-full object-cover'
                 }
                 decoding="async"
                 height={index === 1 ? 64 : 54}
@@ -44,17 +44,17 @@ export function CtaBanner() {
             </li>
           ))}
         </ul>
-        <div className="mt-8 flex min-h-[63.2px] flex-col lg:h-[63.2px] justify-center font-sans">
+        <div className="mt-8 flex min-h-16 flex-col lg:h-16 justify-center font-sans">
           <h2
-            className="text-[28px] leading-11 font-semibold tracking-[-1px] md:text-[32px]"
+            className="text-3xl leading-11 font-semibold tracking-tighter md:text-3xl"
             id="cta-title"
           >
             {CTA_COPY.title}
           </h2>
-          <p className="mt-1 text-lg leading-[25px]">{CTA_COPY.description}</p>
+          <p className="mt-1 text-heading-sm leading-6">{CTA_COPY.description}</p>
         </div>
         <CtaButton
-          className="mt-8 [--_h:48px] [--_px:24px]"
+          className="mt-8 [--_h:var(--size-control-lg)] [--_px:--spacing(6)]"
           href={CTA_COPY.action.href}
           size="md"
           variant="site-white"

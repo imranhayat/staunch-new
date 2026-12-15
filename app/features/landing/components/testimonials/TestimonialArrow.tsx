@@ -12,7 +12,7 @@ export function TestimonialArrow({ direction, onClick }: TestimonialArrowProps) 
   return (
     <button
       aria-label={next ? 'Next testimonial' : 'Previous testimonial'}
-      className="grid size-16 cursor-pointer place-items-center rounded-full bg-site-arrow text-site-text-dark outline-none transition-[background-color,color,transform] duration-200 ease-out hover:bg-site-brand hover:text-fg-inverse focus-visible:[box-shadow:var(--shadow-focus)] active:scale-95 active:bg-site-brand-pressed active:text-fg-inverse motion-reduce:transition-none"
+      className="grid size-16 cursor-pointer place-items-center rounded-full bg-neutral-150 text-neutral-2200 outline-none transition-[background-color,color,transform] duration-200 ease-out hover:bg-primary hover:text-fg-inverse focus-visible:[box-shadow:var(--shadow-focus)] active:scale-95 active:bg-primary-pressed active:text-fg-inverse motion-reduce:transition-none"
       onClick={onClick}
       type="button"
     >

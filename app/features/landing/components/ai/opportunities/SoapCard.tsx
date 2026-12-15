@@ -28,20 +28,20 @@ function GhostCard({
   return (
     <div
       aria-hidden
-      className={`mx-auto flex h-12 w-[371px] items-center justify-between rounded-2xl border border-site-glass-stroke bg-site-ai-opp-chip px-[13px] font-site-heading blur-site-ai-opp-near ${opacity}`}
+      className={`mx-auto flex h-12 w-93 items-center justify-between rounded-2xl border border-white-a10 bg-white-a06 px-3.5 font-display blur-2xs ${opacity}`}
     >
-      <span className="flex items-center gap-2.5 text-site-ai-opp-15 font-medium text-fg-inverse/80">
+      <span className="flex items-center gap-2.5 text-body-base font-medium text-fg-inverse/80">
         {icon}
         {label}
       </span>
-      <span className="text-site-ai-opp-14 text-fg-inverse/50">{value}</span>
+      <span className="text-body-base text-fg-inverse/50">{value}</span>
     </div>
   );
 }
 
 function SignAndSend() {
   return (
-    <div className="relative mx-auto flex h-[68px] w-[392px] items-center justify-between overflow-hidden rounded-[18px] border border-site-ai-opp-panel-stroke bg-site-ai-opp-ink pr-3.5 pl-5 font-site-heading">
+    <div className="relative mx-auto flex h-17 w-98 items-center justify-between overflow-hidden rounded-xl border border-white-a14 bg-neutral-1850 pr-3.5 pl-5 font-display">
       <img
         alt=""
         className="absolute inset-0 size-full object-cover"
@@ -52,13 +52,13 @@ function SignAndSend() {
       />
       <div
         aria-hidden
-        className="absolute inset-0 bg-gradient-to-r from-site-ai-opp-ink/90 via-site-ai-opp-ink/40 to-transparent"
+        className="absolute inset-0 bg-gradient-to-r from-neutral-1850/90 via-neutral-1850/40 to-transparent"
       />
-      <span className="relative text-site-ai-opp-17 font-medium text-fg-inverse">
+      <span className="relative text-body-lg font-medium text-fg-inverse">
         {SOAP_NOTE.actions.signAndSend}
       </span>
-      <span className="relative flex size-[38px] items-center justify-center rounded-full border border-site-ai-opp-pill-stroke bg-site-ai-opp-pill">
-        <CaretRightIcon aria-hidden className="size-[18px]" weight="bold" />
+      <span className="relative flex size-control-md items-center justify-center rounded-full border border-white-a20 bg-white-a10">
+        <CaretRightIcon aria-hidden className="size-icon-md" weight="bold" />
       </span>
     </div>
   );
@@ -69,17 +69,17 @@ function SoapStack() {
   return (
     <div className="flex size-full flex-col gap-2.5">
       <GhostCard
-        icon={<PulseIcon aria-hidden className="size-[18px]" weight="regular" />}
+        icon={<PulseIcon aria-hidden className="size-icon-md" weight="regular" />}
         label={recording.label}
         opacity="opacity-40"
         value={recording.value}
       />
-      <div className="mx-auto h-[392px] w-full">
+      <div className="mx-auto h-98 w-full">
         <SoapPanel />
       </div>
       <SignAndSend />
       <GhostCard
-        icon={<SparkleIcon aria-hidden className="size-[18px]" weight="regular" />}
+        icon={<SparkleIcon aria-hidden className="size-icon-md" weight="regular" />}
         label={aiReport.label}
         opacity="opacity-25"
         value={aiReport.value}

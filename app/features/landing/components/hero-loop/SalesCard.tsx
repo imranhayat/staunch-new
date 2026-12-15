@@ -22,7 +22,7 @@ function SalesChart({ playback }: { playback: LoopPlayback }) {
   return (
     <svg
       aria-hidden
-      className="absolute top-[76px] -left-[32px] overflow-visible"
+      className="absolute top-19 -left-8 overflow-visible"
       fill="none"
       height="117"
       viewBox="0 0 304 117"
@@ -30,8 +30,8 @@ function SalesChart({ playback }: { playback: LoopPlayback }) {
     >
       <defs>
         <linearGradient id="sales-area" x1="0" x2="0" y1="0" y2="1">
-          <stop offset="0" stopColor="var(--color-site-accent-green)" stopOpacity="0.4" />
-          <stop offset="1" stopColor="var(--color-site-accent-green)" stopOpacity="0" />
+          <stop offset="0" stopColor="var(--color-success-200)" stopOpacity="0.4" />
+          <stop offset="1" stopColor="var(--color-success-200)" stopOpacity="0" />
         </linearGradient>
       </defs>
       <motion.path
@@ -46,7 +46,7 @@ function SalesChart({ playback }: { playback: LoopPlayback }) {
         d={LINE_PATH}
         initial={{ strokeDasharray: isStatic ? '1 1' : '0 1' }}
         pathLength={1}
-        stroke="var(--color-site-accent-green)"
+        stroke="var(--color-success-200)"
         strokeLinecap="round"
         strokeWidth="2.4"
         transition={lineTransition}
@@ -58,12 +58,12 @@ function SalesChart({ playback }: { playback: LoopPlayback }) {
 export function SalesCard({ playback }: { playback: LoopPlayback }) {
   return (
     <LoopMotionBox
-      className="absolute inset-0 overflow-hidden rounded-2xl border border-site-glass-stroke bg-site-glass-10 backdrop-blur-site-md"
+      className="absolute inset-0 overflow-hidden rounded-2xl border border-white-a10 bg-white-a10 backdrop-blur-lg"
       playback={playback}
       staticOpacity={0}
       tracks={CARD_TRACKS[1]}
     >
-      <LoopStat className="text-site-accent-green" label="Sales Generated" value="$845,294" />
+      <LoopStat className="text-success-200" label="Sales Generated" value="$845,294" />
       <SalesChart playback={playback} />
     </LoopMotionBox>
   );

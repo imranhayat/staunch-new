@@ -14,13 +14,10 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 
 function CountPill({ filled, value }: { filled?: boolean; value: number }) {
   return (
-    <span className="flex h-[31px] items-center gap-[7px] rounded-[15px] bg-site-ai-opp-chip px-3 text-site-ai-opp-17 text-site-ai-opp-text-dim">
+    <span className="flex h-control-sm items-center gap-2 rounded-lg bg-white-a06 px-3 text-body-lg text-white-a70">
       <span
         aria-hidden
-        className={cn(
-          'size-3 rounded-full border-[1.2px] border-site-ai-opp-text-dim',
-          filled && 'bg-site-ai-opp-text-dim',
-        )}
+        className={cn('size-3 rounded-full border border-white-a70', filled && 'bg-white-a70')}
       />
       {value}
     </span>
@@ -29,14 +26,11 @@ function CountPill({ filled, value }: { filled?: boolean; value: number }) {
 
 function StatusCircle({ done }: { done: boolean }) {
   return done ? (
-    <span className="flex size-[27.5px] shrink-0 items-center justify-center rounded-full bg-gradient-to-b from-site-brand-lighter to-site-brand text-fg-inverse shadow-site-ai-opp-check-glow">
-      <CheckIcon aria-hidden className="size-[13px]" weight="bold" />
+    <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-gradient-to-b from-primary-light to-primary text-fg-inverse shadow-glow">
+      <CheckIcon aria-hidden className="size-icon-xs" weight="bold" />
     </span>
   ) : (
-    <span
-      aria-hidden
-      className="size-[27.5px] shrink-0 rounded-full border-[1.65px] border-site-ai-opp-empty-ring"
-    />
+    <span aria-hidden className="size-7 shrink-0 rounded-full border-2 border-white-a50" />
   );
 }
 
@@ -54,13 +48,13 @@ function SoapRowItem({
   return (
     <motion.li
       animate={play ? { opacity: 1, y: 0 } : { opacity: 0, y: 8 }}
-      className="flex h-[51.7px] items-center gap-[13.75px] rounded-[13.75px] border border-site-glass-stroke bg-site-ai-opp-row px-[13.75px]"
+      className="flex h-control-xl items-center gap-3.5 rounded-md border border-white-a10 bg-white-a10 px-3.5"
       initial={reduced ? false : { opacity: 0, y: 8 }}
       transition={{ delay: reduced ? 0 : 0.3 + index * ROW_STAGGER, duration: 0.5, ease: EASE }}
     >
       <StatusCircle done={row.done} />
-      <span className="text-site-ai-opp-17 font-medium">{row.label}</span>
-      <span className="text-site-ai-opp-17 text-site-ai-opp-text-muted">{row.value}</span>
+      <span className="text-body-lg font-medium">{row.label}</span>
+      <span className="text-body-lg text-white-a55">{row.value}</span>
     </motion.li>
   );
 }
@@ -72,33 +66,33 @@ export function SoapPanel() {
 
   return (
     <div
-      className="flex size-full flex-col gap-[16.5px] rounded-[24.75px] border border-site-ai-opp-panel-stroke bg-site-ai-opp-panel p-[22px] font-site-heading"
+      className="flex size-full flex-col gap-4 rounded-2xl border border-white-a14 bg-white-a06 p-6 font-display"
       ref={ref}
     >
-      <div className="flex h-[38.5px] items-center gap-[13.75px]">
-        <span className="flex size-[38.5px] items-center justify-center rounded-[11px] bg-site-ai-opp-icon-tile">
-          <MicrophoneIcon aria-hidden className="size-[22px]" weight="regular" />
+      <div className="flex h-control-md items-center gap-3.5">
+        <span className="flex size-control-md items-center justify-center rounded-md bg-white-a10">
+          <MicrophoneIcon aria-hidden className="size-icon-lg" weight="regular" />
         </span>
-        <span className="text-site-ai-opp-21 font-medium">{SOAP_NOTE.title}</span>
-        <div className="ml-auto flex gap-[7.5px]">
+        <span className="text-heading-md font-medium">{SOAP_NOTE.title}</span>
+        <div className="ml-auto flex gap-2">
           <CountPill value={SOAP_NOTE.openCount} />
           <CountPill filled value={SOAP_NOTE.doneCount} />
         </div>
       </div>
-      <ul className="flex flex-col gap-[10.4px]" key={cycle}>
+      <ul className="flex flex-col gap-2.5" key={cycle}>
         {SOAP_NOTE.rows.map((row, index) => (
           <SoapRowItem index={index} key={row.label} play={play} reduced={reduced} row={row} />
         ))}
       </ul>
       <div className="flex flex-col gap-2.5">
-        <div className="flex justify-between font-site-mono text-site-ai-opp-13 text-site-ai-opp-text-soft">
-          <span className="tracking-[0.5px]">{SOAP_NOTE.completedLabel}</span>
+        <div className="flex justify-between font-label text-body-sm text-white-a60">
+          <span className="tracking-wide">{SOAP_NOTE.completedLabel}</span>
           <span>{SOAP_NOTE.percent}%</span>
         </div>
-        <div className="h-[5px] overflow-hidden rounded-[2.5px] bg-site-glass-14">
+        <div className="h-1.5 overflow-hidden rounded-xs bg-white-a14">
           <motion.div
             animate={{ scaleX: play ? 1 : 0 }}
-            className="h-full origin-left rounded-[2.5px] bg-site-ai-opp-progress-fill"
+            className="h-full origin-left rounded-xs bg-white-a95"
             initial={reduced ? false : { scaleX: 0 }}
             key={cycle}
             style={{ width: `${SOAP_NOTE.percent}%` }}

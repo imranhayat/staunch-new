@@ -13,16 +13,16 @@ export function ProptechSection() {
       art={
         <img
           alt=""
-          className="absolute top-0 left-1/2 w-[300px] max-w-none -translate-x-1/2 md:top-[10px] md:left-[calc(50%-356px)] md:w-[699px] md:translate-x-0"
+          className="absolute top-0 left-1/2 w-75 max-w-none -translate-x-1/2 md:top-2.5 md:left-[calc(50%---spacing(89))] md:w-175 md:translate-x-0"
           height={1254}
           loading="lazy"
           src="/images/landing/prop-house.webp"
           width={1254}
         />
       }
-      artClassName="h-[200px] md:h-[437px]"
+      artClassName="h-50 md:h-109"
       cards={
-        <div className="grid w-full grid-cols-[minmax(0,1fr)] gap-4 min-[1200px]:w-[1161px] lg:grid-cols-[475fr_670fr]">
+        <div className="grid w-full grid-cols-[minmax(0,1fr)] gap-4 1200:w-290 lg:grid-cols-[475fr_670fr]">
           <Reveal>
             <ProptechNetworkCard />
           </Reveal>
@@ -37,14 +37,14 @@ export function ProptechSection() {
         </div>
       }
       cases={PROPTECH_CASES}
-      casesClassName="md:mt-[221px]"
+      casesClassName="md:mt-55"
       description={
         <>
           {firstLine} <br className="hidden md:inline" />
           {secondLine}
         </>
       }
-      glowClassName="[--site-glow-ry:620px] [--site-glow-rx:700px] [--site-glow-y:0px] [--site-glow:var(--color-site-glow-prop)]"
+      glowClassName="[--radial-glow-ry:--spacing(155)] [--radial-glow-rx:--spacing(175)] [--radial-glow-y:--spacing(0)] [--radial-glow-color:var(--color-info-1100)]"
       id="proptech"
       title={PROPTECH_COPY.title}
     />

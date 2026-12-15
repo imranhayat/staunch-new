@@ -22,22 +22,10 @@ export function WaveChart({ label }: ChartProps) {
           y1="0"
           y2="0"
         >
-          <stop
-            offset="0"
-            style={{ stopColor: 'var(--color-site-ai-stat-blue)', stopOpacity: 0 }}
-          />
-          <stop
-            offset="0.35"
-            style={{ stopColor: 'var(--color-site-ai-stat-blue-soft)', stopOpacity: 0.9 }}
-          />
-          <stop
-            offset="0.55"
-            style={{ stopColor: 'var(--color-site-ai-stat-blue-soft)', stopOpacity: 0.95 }}
-          />
-          <stop
-            offset="1"
-            style={{ stopColor: 'var(--color-site-ai-stat-blue)', stopOpacity: 0 }}
-          />
+          <stop offset="0" style={{ stopColor: 'var(--color-info-850)', stopOpacity: 0 }} />
+          <stop offset="0.35" style={{ stopColor: 'var(--color-info-400)', stopOpacity: 0.9 }} />
+          <stop offset="0.55" style={{ stopColor: 'var(--color-info-400)', stopOpacity: 0.95 }} />
+          <stop offset="1" style={{ stopColor: 'var(--color-info-850)', stopOpacity: 0 }} />
         </linearGradient>
       </defs>
       <g transform={`translate(0 ${WAVE_TOP})`}>
@@ -54,9 +42,9 @@ export function WaveChart({ label }: ChartProps) {
           className="fx-chart-pulse"
           cx={WAVE_PEAK.x}
           cy={WAVE_PEAK.y}
-          fill="var(--color-site-ai-stat-blue)"
+          fill="var(--color-info-850)"
           r="7"
-          stroke="var(--color-site-bg-light)"
+          stroke="var(--color-white)"
           strokeWidth="2"
         />
       </g>

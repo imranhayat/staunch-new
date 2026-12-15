@@ -4,9 +4,9 @@ import type { Testimonial, TestimonialTone, VideoTestimonial } from '../../closi
 import { TestimonialVideo } from './TestimonialVideo';
 
 const toneClass: Record<TestimonialTone, string> = {
-  cream: 'bg-site-card-cream',
-  lilac: 'bg-site-card-lilac',
-  teal: 'bg-site-card-teal',
+  cream: 'bg-warning-soft',
+  lilac: 'bg-primary-soft',
+  teal: 'bg-neutral-200',
 };
 
 interface TestimonialCardProps {
@@ -23,7 +23,7 @@ export function TestimonialCard({ item, onPlay, tabbable = true }: TestimonialCa
   return (
     <figure
       className={cn(
-        'flex h-[400px] flex-col rounded-2xl p-6 text-site-text-dark transition-shadow duration-base ease-standard hover:shadow-site-card motion-reduce:transition-none',
+        'flex h-100 flex-col rounded-2xl p-6 text-neutral-2200 transition-shadow duration-base ease-standard hover:shadow-inset-ring motion-reduce:transition-none',
         toneClass[item.tone],
       )}
     >
@@ -37,14 +37,14 @@ export function TestimonialCard({ item, onPlay, tabbable = true }: TestimonialCa
           width={40}
         />
       </span>
-      <blockquote className="mt-6 flex flex-col text-site-body font-medium tracking-[-0.25px]">
+      <blockquote className="mt-6 flex flex-col text-body-lg font-medium tracking-tight">
         {item.quote.map((line) => (
           <p key={line}>{line}</p>
         ))}
       </blockquote>
       <figcaption className="mt-auto flex flex-col gap-1">
-        <p className="text-sm leading-5 font-medium tracking-[-0.25px]">{item.name}</p>
-        <p className="text-xs leading-4 tracking-[-0.25px]">{item.role}</p>
+        <p className="text-body-base leading-5 font-medium tracking-tight">{item.name}</p>
+        <p className="text-body-sm leading-4 tracking-tight">{item.role}</p>
       </figcaption>
     </figure>
   );

@@ -34,7 +34,7 @@ function Hero({ study }: { study: CaseStudyContent }) {
           subtitle={hero.subtitle}
           title={hero.title}
         />
-        <CaseHeroMedia className="mt-[61px]" image={hero.feature} />
+        <CaseHeroMedia className="mt-15" image={hero.feature} />
       </>
     );
   }
@@ -60,7 +60,10 @@ function Hero({ study }: { study: CaseStudyContent }) {
               {summary.after}
             </>
           ),
-          className: study.slug === 'instashowing' ? 'w-[min(984px,calc(100%-28px))]' : undefined,
+          className:
+            study.slug === 'instashowing'
+              ? 'w-[min(--spacing(246),calc(100%---spacing(7)))]'
+              : undefined,
           logo: summary.logo,
           logoClassName: summary.logoClassName,
         }}
@@ -87,7 +90,7 @@ export function CaseStudyPage({ study }: { study: CaseStudyContent }) {
   const { integrations, overview, screens, solution, stats } = study;
 
   return (
-    <main className="bg-site-bg-light">
+    <main className="bg-white">
       <Hero study={study} />
       <OverviewIntro
         headline={overview.headline}

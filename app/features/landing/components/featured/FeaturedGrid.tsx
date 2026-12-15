@@ -10,16 +10,16 @@ export function FeaturedGrid() {
   return (
     <section
       aria-labelledby="featured-title"
-      className="bg-site-surface-dark px-4 py-16 text-fg-inverse md:py-[100px]"
+      className="bg-neutral-2050 px-4 py-16 text-fg-inverse md:py-25"
       id="featured"
     >
       <h2
-        className="text-center font-site-heading text-site-display-sm font-medium md:text-site-display"
+        className="text-center font-display text-display-md font-medium md:text-display-lg"
         id="featured-title"
       >
         {FEATURED_TITLE}
       </h2>
-      <ul className="mx-auto mt-8 grid w-full max-w-[1128px] gap-6 md:mt-10 md:h-[552px] md:grid-cols-[648fr_456fr] md:grid-rows-2">
+      <ul className="mx-auto mt-8 grid w-full max-w-282 gap-6 md:mt-10 md:h-138 md:grid-cols-[648fr_456fr] md:grid-rows-2">
         <FeaturedCard
           className="aspect-[648/552] md:row-span-2 md:aspect-auto"
           item={FEATURED_FORBES}

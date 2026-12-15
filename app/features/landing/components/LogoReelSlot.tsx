@@ -5,7 +5,7 @@ import type { LogoItem, LogoSlot } from '../types';
 
 function LogoMark({ logo }: { logo: LogoItem }) {
   return (
-    <div className="flex h-[60px] w-[182px] items-center justify-center px-4">
+    <div className="flex h-15 w-46 items-center justify-center px-4">
       {logo.src ? (
         <img
           alt={logo.name}
@@ -16,7 +16,7 @@ function LogoMark({ logo }: { logo: LogoItem }) {
           width={logo.width}
         />
       ) : (
-        <span className="truncate font-site-heading text-site-heading-sm font-medium text-site-text-dark">
+        <span className="truncate font-display text-heading-md font-medium text-neutral-2200">
           {logo.name}
         </span>
       )}
@@ -43,7 +43,7 @@ export function LogoReelSlot({ index, slot, step }: LogoReelSlotProps) {
   };
 
   return (
-    <li className="relative h-[60px] w-[182px] shrink-0 overflow-hidden">
+    <li className="relative h-15 w-46 shrink-0 overflow-hidden">
       <AnimatePresence initial={false} mode="popLayout">
         {logo ? (
           <motion.div

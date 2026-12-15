@@ -17,19 +17,18 @@ export const AI_CASE_STUDIES = [
       'An AI-powered platform helping logistics, manufacturing, and distribution businesses automate shipment management, carrier coordination, claims processing, and streamline supply chain management.',
     href: CASE_STUDY_PAGE_PATHS.backops,
     blurClassName:
-      'backdrop-blur-[1.5px] mask-[linear-gradient(48.2deg,black_600px,transparent_950px)]',
+      'backdrop-blur-2xs mask-[linear-gradient(48.2deg,black_--spacing(150),transparent_--spacing(238))]',
     id: 'backops',
-    contentClassName: 'md:max-w-[494px]',
+    contentClassName: 'md:max-w-124',
     industry: 'AI-Powered Supply Chain',
     logo: {
       alt: 'BackOps',
-      className: 'mt-[11px] ml-[6px]',
+      className: 'mt-3 ml-1.5',
       height: 25.1,
       src: CLIENT_LOGOS.backops.src,
       width: 108,
     },
-    overlayGradient:
-      'linear-gradient(48.2deg, var(--color-site-ai-wash-backops) 187px, transparent 681px)',
+    overlayGradient: 'linear-gradient(48.2deg, var(--color-warning-850) 187px, transparent 681px)',
     subtitle: 'Intelligent Supply Chain Automation',
     tagAccentClassName: AI_TAG_ACCENT,
     tagClassName: AI_TAG_GLASS,
@@ -38,7 +37,7 @@ export const AI_CASE_STUDIES = [
     tone: 'light',
   },
   {
-    bgClassName: 'md:inset-auto md:top-0 md:left-[-218px] md:h-[864px] md:w-[1536px] md:max-w-none',
+    bgClassName: 'md:inset-auto md:top-0 md:-left-55 md:h-216 md:w-384 md:max-w-none',
     bgHeight: 941,
     bgSrc: '/images/ai/case-writenow-bg.webp',
     bgWidth: 1672,
@@ -46,14 +45,13 @@ export const AI_CASE_STUDIES = [
       'A platform simplifying insurance reporting, generating carrier-ready GLRs from inspection photos and claim documents in just 4 minutes.',
     href: CASE_STUDY_PAGE_PATHS.writenow,
     blurClassName:
-      'backdrop-blur-[2.5px] mask-[linear-gradient(58.4deg,black_200px,transparent_700px)]',
+      'backdrop-blur-2xs mask-[linear-gradient(58.4deg,black_--spacing(50),transparent_--spacing(175))]',
     id: 'writenow',
-    contentClassName: 'md:max-w-[442px]',
+    contentClassName: 'md:max-w-111',
     // The design shows "---" placeholders for all three tags.
     industry: '---',
     logo: { alt: 'Write Now', height: 45.4, src: CLIENT_LOGOS.writenow.src, width: 93.2 },
-    overlayGradient:
-      'linear-gradient(58.4deg, var(--color-site-ai-wash-writenow) 48px, transparent 575px)',
+    overlayGradient: 'linear-gradient(58.4deg, var(--color-info-1600) 48px, transparent 575px)',
     subtitle: 'From property inspections to carrier-ready reports',
     tagAccentClassName: AI_TAG_ACCENT,
     tagClassName: AI_TAG_GLASS,
@@ -62,7 +60,7 @@ export const AI_CASE_STUDIES = [
     tone: 'light',
   },
   {
-    bgClassName: 'md:max-[1299px]:object-cover min-[1300px]:object-fill',
+    bgClassName: 'md:max-1300:object-cover 1300:object-fill',
     bgHeight: 716,
     bgSrc: '/images/ai/case-fiverr-bg.webp',
     bgWidth: 1190,
@@ -70,20 +68,20 @@ export const AI_CASE_STUDIES = [
       'A platform simplifying content monetization, transforming daily social posts into affiliate-linked blog articles with automated publishing.',
     href: CASE_STUDY_PAGE_PATHS.fiverr,
     blurClassName:
-      'backdrop-blur-[1.5px] mask-[linear-gradient(to_top,black_150px,transparent_500px)]',
+      'backdrop-blur-2xs mask-[linear-gradient(to_top,black_--spacing(38),transparent_--spacing(125))]',
     id: 'fiverr',
-    contentClassName: 'md:max-w-[452px]',
+    contentClassName: 'md:max-w-113',
     // The design shows "---" placeholders for all three tags.
     industry: '---',
     logo: {
       alt: 'Fiverr',
-      className: 'mt-[9.5px] ml-4 opacity-80',
+      className: 'mt-2.5 ml-4 opacity-80',
       height: 41.5,
       src: CLIENT_LOGOS.fiverrWhite.src,
       width: 128.2,
     },
     overlayGradient:
-      'linear-gradient(54.7deg, color-mix(in srgb, var(--color-site-ai-wash-slate) 50%, transparent) 162px, transparent 589px)',
+      'linear-gradient(54.7deg, color-mix(in srgb, var(--color-neutral-1150) 50%, transparent) 162px, transparent 589px)',
     subtitle: 'Turning social content into monetized blog posts',
     tagAccentClassName: AI_TAG_ACCENT,
     tagClassName: AI_TAG_GLASS,

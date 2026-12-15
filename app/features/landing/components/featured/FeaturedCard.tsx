@@ -24,9 +24,7 @@ function HoverLayer({ hover }: { hover: FeaturedHover }) {
         as="span"
         className={cn(
           'absolute inset-0',
-          large
-            ? 'bg-site-hover-scrim-lg backdrop-blur-site-hover-lg'
-            : 'bg-site-hover-scrim backdrop-blur-site-hover',
+          large ? 'bg-black-a30 backdrop-blur-lg' : 'bg-black-a30 backdrop-blur-md',
         )}
       />
       <div
@@ -38,10 +36,10 @@ function HoverLayer({ hover }: { hover: FeaturedHover }) {
         <HoverSlide
           as="p"
           className={cn(
-            'relative font-site-heading text-fg-inverse text-shadow-site-quote',
+            'relative font-display text-fg-inverse text-shadow-soft',
             large
-              ? 'max-w-[547px] p-6 text-site-heading-md font-semibold md:p-10'
-              : 'max-w-[414px] p-5 text-site-heading-sm font-medium md:p-6',
+              ? 'max-w-137 p-6 text-heading-lg font-semibold md:p-10'
+              : 'max-w-104 p-5 text-heading-md font-medium md:p-6',
           )}
         >
           {hover.quote}
@@ -49,15 +47,15 @@ function HoverLayer({ hover }: { hover: FeaturedHover }) {
         <HoverSlide
           as="span"
           className={cn(
-            'absolute flex items-center justify-center rounded-full border border-site-play-stroke bg-site-glass-20 text-fg-inverse',
+            'absolute flex items-center justify-center rounded-full border border-white-a60 bg-white-a20 text-fg-inverse',
             large
-              ? 'right-4 bottom-4 size-14 backdrop-blur-site-md md:right-8 md:bottom-8 md:size-[84px]'
-              : 'right-4 bottom-4 size-12 backdrop-blur-site-sm md:right-6 md:bottom-6 md:size-[60px]',
+              ? 'right-4 bottom-4 size-14 backdrop-blur-lg md:right-8 md:bottom-8 md:size-21'
+              : 'right-4 bottom-4 size-12 backdrop-blur-md md:right-6 md:bottom-6 md:size-15',
           )}
           from="bottom"
         >
           <SiteIcon
-            className={large ? 'size-5 md:size-[26px]' : 'size-4 md:size-[19px]'}
+            className={large ? 'size-5 md:size-icon-lg' : 'size-4 md:size-icon-md'}
             icon={UI_ICONS.moveUpRight}
           />
         </HoverSlide>
@@ -76,7 +74,7 @@ export function FeaturedCard({ className, item }: FeaturedCardProps) {
     <li
       aria-label={item.hover.quote}
       className={cn(
-        'group relative isolate overflow-hidden rounded-site-card outline-none',
+        'group relative isolate overflow-hidden rounded-2xl outline-none',
         'focus-visible:[box-shadow:var(--shadow-focus)]',
         className,
       )}
@@ -92,13 +90,11 @@ export function FeaturedCard({ className, item }: FeaturedCardProps) {
         src={item.src}
         width={item.width}
       />
-      {item.rest === 'tint' ? (
-        <span aria-hidden className="absolute inset-0 bg-site-photo-tint" />
-      ) : null}
+      {item.rest === 'tint' ? <span aria-hidden className="absolute inset-0 bg-black-a20" /> : null}
       {item.rest === 'scrim' ? (
         <span
           aria-hidden
-          className="absolute inset-0 bg-linear-to-b from-transparent to-site-scrim-bliv transition-opacity duration-300 ease-out group-focus-within:opacity-0 group-hover:opacity-0 motion-reduce:transition-none"
+          className="absolute inset-0 bg-linear-to-b from-transparent to-neutral-2000-a60 transition-opacity duration-300 ease-out group-focus-within:opacity-0 group-hover:opacity-0 motion-reduce:transition-none"
         />
       ) : null}
       {/* The resting logo sits under the hover blur, so it softens away with the photo. */}

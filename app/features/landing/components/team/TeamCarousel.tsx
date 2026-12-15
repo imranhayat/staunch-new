@@ -10,12 +10,12 @@ function TeamSet({ decorative }: { decorative: boolean }) {
   return (
     <div
       aria-hidden={decorative || undefined}
-      className="flex shrink-0 gap-[calc(32px*var(--s))] pr-[calc(32px*var(--s))]"
+      className="flex shrink-0 gap-[calc(--spacing(8)*var(--s))] pr-[calc(--spacing(8)*var(--s))]"
       inert={decorative || undefined}
     >
       {TEAM_SLOTS.map((slot) => (
         <div
-          className="flex shrink-0 flex-col justify-center gap-[calc(32px*var(--s))]"
+          className="flex shrink-0 flex-col justify-center gap-[calc(--spacing(8)*var(--s))]"
           key={slot.photos[0]?.src}
           style={{ height: 'calc(639px * var(--s))', width: `calc(${slot.width}px * var(--s))` }}
         >
@@ -37,18 +37,18 @@ export function TeamCarousel() {
   return (
     <section
       aria-labelledby="team-title"
-      className="overflow-hidden border-b border-site-rule bg-site-bg-light pt-16 lg:pt-[119px]"
+      className="overflow-hidden border-b border-neutral-300 bg-white pt-16 lg:pt-30"
       id="team"
     >
       <h2
-        className="mx-auto max-w-[1200px] px-6 font-site-heading text-site-hero-sm font-medium text-site-text-dark min-[1248px]:px-0 md:text-site-display md:tracking-normal"
+        className="mx-auto max-w-page px-6 font-display text-display-sm font-medium text-neutral-2200 1248:px-0 md:text-display-lg md:tracking-normal"
         id="team-title"
       >
         {TEAM_COPY.lines.map((line) => (
           <span className="block" key={line.map((part) => part.text).join('')}>
             {line.map((part) =>
               'accent' in part ? (
-                <span className="text-site-brand" key={part.text}>
+                <span className="text-primary" key={part.text}>
                   {part.text}
                 </span>
               ) : (
@@ -61,7 +61,7 @@ export function TeamCarousel() {
       <div
         aria-label="Team photos"
         aria-roledescription="carousel"
-        className="mt-12 cursor-grab touch-pan-y overflow-hidden [--s:0.5] select-none active:cursor-grabbing lg:mt-[112px] lg:[--s:1]"
+        className="mt-12 cursor-grab touch-pan-y overflow-hidden [--s:0.5] select-none active:cursor-grabbing lg:mt-28 lg:[--s:1]"
         ref={viewportRef}
         role="region"
       >

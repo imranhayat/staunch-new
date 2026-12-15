@@ -46,17 +46,14 @@ export function IndustryBackdrop({ activeId, armed }: IndustryBackdropProps) {
       <img
         alt=""
         aria-hidden
-        className="absolute inset-0 -z-30 size-full object-cover opacity-[0.07] md:inset-auto md:top-[-8px] md:left-[-15px] md:h-[878px] md:w-[1541px] md:max-w-none"
+        className="absolute inset-0 -z-30 size-full object-cover opacity-[0.07] md:inset-auto md:-top-2 md:-left-4 md:h-220 md:w-385 md:max-w-none"
         height={750}
         loading="lazy"
         src="/images/ai/industry-photo-overlay.webp"
         width={1125}
       />
-      <span aria-hidden className="absolute inset-0 -z-20 bg-site-ai-industry-tint" />
-      <span
-        aria-hidden
-        className="absolute inset-x-0 top-[105px] bottom-0 -z-10 bg-site-ai-industry-fade"
-      />
+      <span aria-hidden className="absolute inset-0 -z-20 bg-neutral-2200-a35" />
+      <span aria-hidden className="absolute inset-x-0 top-26 bottom-0 -z-10 bg-fade-up" />
     </>
   );
 }

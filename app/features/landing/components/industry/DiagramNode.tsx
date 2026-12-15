@@ -15,16 +15,15 @@ export function DiagramNode({ className, icon, label, variant = 'tile' }: Diagra
   return (
     <div
       className={cn(
-        'group/node flex items-center justify-center gap-2 border border-site-diagram-node-stroke bg-site-diagram-node px-6 py-4 text-site-label-sm text-fg-inverse backdrop-blur-site-glass-card transition-[transform,background-color,border-color,box-shadow] duration-300 ease-out outline-none hover:border-site-diagram-node-stroke-hover hover:bg-site-diagram-node-hover focus-visible:border-site-diagram-node-stroke-hover focus-visible:shadow-site-focus-ring motion-safe:hover:-translate-y-0.5',
-        variant === 'tile' &&
-          'flex-col rounded-site-glass-inner shadow-site-node hover:shadow-site-node-hover',
-        variant === 'chip' && 'rounded-full shadow-site-chip',
+        'group/node flex items-center justify-center gap-2 border border-white-a14 bg-black-a20 px-6 py-4 text-body-base text-fg-inverse backdrop-blur-md transition-[transform,background-color,border-color,box-shadow] duration-300 ease-out outline-none hover:border-white-a40 hover:bg-black-a34 focus-visible:border-white-a40 focus-visible:shadow-focus motion-safe:hover:-translate-y-0.5',
+        variant === 'tile' && 'flex-col rounded-2xl shadow-lift hover:shadow-lift-hover',
+        variant === 'chip' && 'rounded-full shadow-halo',
         variant === 'rail' &&
-          'flex-col-reverse rounded-full px-4 py-6 shadow-site-chip motion-safe:hover:-translate-y-0.5',
+          'flex-col-reverse rounded-full px-4 py-6 shadow-halo motion-safe:hover:-translate-y-0.5',
         className,
       )}
     >
-      <span aria-hidden className="flex size-7 items-center justify-center text-[28px]">
+      <span aria-hidden className="flex size-7 items-center justify-center text-3xl">
         {icon}
       </span>
       <span

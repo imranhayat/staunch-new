@@ -17,18 +17,12 @@ export function BarsChart({ label }: ChartProps) {
     >
       <defs>
         <linearGradient id={`${id}-bar`} x1="0" x2="0" y1="0" y2="1">
-          <stop
-            offset="0"
-            style={{ stopColor: 'var(--color-site-ai-stat-magenta)', stopOpacity: 0.55 }}
-          />
-          <stop
-            offset="1"
-            style={{ stopColor: 'var(--color-site-ai-stat-magenta)', stopOpacity: 0.08 }}
-          />
+          <stop offset="0" style={{ stopColor: 'var(--color-primary-400)', stopOpacity: 0.55 }} />
+          <stop offset="1" style={{ stopColor: 'var(--color-primary-400)', stopOpacity: 0.08 }} />
         </linearGradient>
         <linearGradient id={`${id}-last`} x1="0" x2="0" y1="0" y2="1">
-          <stop offset="0" style={{ stopColor: 'var(--color-site-ai-stat-magenta-soft)' }} />
-          <stop offset="1" style={{ stopColor: 'var(--color-site-ai-stat-magenta)' }} />
+          <stop offset="0" style={{ stopColor: 'var(--color-primary-200)' }} />
+          <stop offset="1" style={{ stopColor: 'var(--color-primary-400)' }} />
         </linearGradient>
       </defs>
       {BAR_HEIGHTS.map((height, index) => (
