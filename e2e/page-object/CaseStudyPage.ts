@@ -58,6 +58,15 @@ export class CaseStudyPage extends BasePage {
     await expect(media).toHaveCSS('clip-path', /^inset\(100%/);
   }
 
+  async expectSummary(text: string) {
+    await expect(this.page.getByText(text)).toBeVisible();
+  }
+
+  /** The Challenge list on wide screens: one numbered row per problem. */
+  async expectChallengeRows(count: number) {
+    await expect(this.page.locator('section.bg-black ol > li')).toHaveCount(count);
+  }
+
   async expectNoHorizontalOverflow() {
     const overflow = await this.page.evaluate(
       () => document.documentElement.scrollWidth - document.documentElement.clientWidth,

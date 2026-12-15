@@ -54,11 +54,16 @@ test.describe('Case study pages', () => {
     ]);
   });
 
-  test('Homebldr opens a challenge panel by click', async ({ caseStudyPage, page }) => {
-    await page.setViewportSize({ width: 1440, height: 900 });
+  test('Homebldr renders its sections', async ({ caseStudyPage }) => {
     await caseStudyPage.goto('homebldr');
     await caseStudyPage.expectLoaded('Homebldr');
-    await caseStudyPage.openChallengePanel('Limited financing options');
+    await caseStudyPage.expectSectionHeadings([
+      'The Challenge',
+      'The Solution',
+      'More Case Study.',
+    ]);
+    await caseStudyPage.expectSummary('Built Homebldr, an AI-powered financing platform');
+    await caseStudyPage.expectChallengeRows(5);
   });
 
   test('related cases link to their pages', async ({ caseStudyPage }) => {

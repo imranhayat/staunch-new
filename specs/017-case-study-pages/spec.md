@@ -124,3 +124,13 @@ Every other case study in the app (Karpa Health, Safer Health, BackOps, Write No
 - 2026-12-15 fixes: tech tile icons sit in one square 84px box (Rails is now the swoosh mark only, like the source) so every logo has the same height; the Patient Flow step no longer rounds its clip corners, which had cut the "S" of "Step 1".
 - 2026-12-15 Patient Flow overlap fixed: the zero-radius clip was written as `round px` (invalid CSS), so the flow layer never hid. The flow step now uses a plain `inset()` clip. Regression e2e checks the flow step is clipped while step 1 is active (fails on the old code).
 - 2026-12-15 Our work page: new `/our-work` page (replaces the coming soon placeholder and the Behance link) listing every case study card from the registry (the same cards as the home, industry and AI pages) as a plain list with no stacking animation; the navbar "Our work" link and the "View All" link in More Case Study both point to it. In the sitemap and SEO pages. e2e: `our-work.spec.ts`, navbar and seo specs updated. Parafrugal has no card yet, so it is not listed.
+
+## Reopened scope 2026-12-15: Homebldr top sections from the new HTML (HbNew1)
+
+The designers replaced Homebldr's top sections so they follow Bliv and Instashowing. Hero through Challenge are rebuilt from `HbNew1.dc.html` with the shared blocks; The Solution and everything below stay as they were.
+
+- Hero: the full-bleed banner (picture, chips, name, one-liner, glass summary pill with the Homebldr mark) replaces the rounded card; the laptop picture sits under it as a rising still (`feature`), not a video.
+- Overview and stats: the editorial overview and the white list card (`variant: 'list'`) with the four new figures (1 Day, 10 %, 200 +, 12) and the 12-month caption; marquee of four screens, 425px wide, 40s.
+- The Challenge: the pinned numbered rows (`ChallengeRows`, portrait frame) replace the accordion panels; opening words are orange (`ScrollRows` and `ChallengeRows` take an optional `leadColor`, default unchanged). Rows 3 and 5 use the larger pictures from the new HTML.
+- Additive props only: `CaseHeroBanner.chipClassName`, `ChallengeRows.headingClassName` and `leadColor`, banner `summary.className` (moved from the page's slug check into the Instashowing content), `CaseStudyContent` banner `feature` with optional `video`.
+- Checked with Playwright against the source at 1440: landmarks within about 6px down to the Challenge; below 900px the hero copy gets a white wash for legibility (the source has no mobile rules).
