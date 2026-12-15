@@ -25,13 +25,13 @@ import { Typography } from '@/shared/ui/Typography';
 import { DialogCases } from './dialog-cases';
 
 const previewPanelClass =
-  'group/dialog-content pointer-events-none relative flex w-[456px] flex-col overflow-hidden rounded-xl bg-bg-elevated text-fg-default shadow-md';
+  'group/dialog-content pointer-events-none relative flex w-114 flex-col overflow-hidden rounded-xl bg-bg-elevated text-fg-default shadow-md';
 
 function PreviewClose() {
   return (
     <Button
       aria-label="Close"
-      className="absolute top-[6px] right-[6px] z-10"
+      className="absolute top-1.5 right-1.5 z-10"
       data-ui="dialog-close"
       size="icon-sm"
       variant="ghost"
@@ -130,15 +130,15 @@ function FormExample() {
             <Typography as="p" fontWeight="bold" variant="body2">
               Your Information
             </Typography>
-            <div className="flex w-full flex-col gap-[8px]">
+            <div className="flex w-full flex-col gap-2">
               <Label htmlFor={nameId}>Full Name</Label>
               <Input defaultValue="John Doe" id={nameId} size="md" />
             </div>
-            <div className="flex w-full flex-col gap-[8px]">
+            <div className="flex w-full flex-col gap-2">
               <Label htmlFor={addressId}>Address</Label>
               <Input defaultValue="Street 43" id={addressId} size="md" />
               <Input defaultValue="Line 2" id={line2Id} placeholder="Line 2" size="md" />
-              <div className="flex gap-[8px]">
+              <div className="flex gap-2">
                 <Input defaultValue="California" size="md" />
                 <Input defaultValue="San Diego" id={cityId} size="md" />
                 <Input defaultValue="12894" id={zipId} size="md" />
@@ -213,8 +213,8 @@ export function DialogDemo() {
         description="Title, supporting text, and a close icon in the top-right."
         title="Header"
       >
-        <div className="flex items-start gap-[24px]">
-          <span className="w-[118px] pt-[16px] font-mono text-[16px] text-fg-primary">Header</span>
+        <div className="flex items-start gap-6">
+          <span className="w-30 pt-4 font-mono text-body-lg text-fg-primary">Header</span>
           <div className={previewPanelClass}>
             <PreviewClose />
             <DialogHeader>
@@ -231,8 +231,8 @@ export function DialogDemo() {
         description="Left and right action groups. Medium outline and primary buttons."
         title="Footer"
       >
-        <div className="flex items-start gap-[24px]">
-          <span className="w-[118px] pt-[16px] font-mono text-[16px] text-fg-primary">Footer</span>
+        <div className="flex items-start gap-6">
+          <span className="w-30 pt-4 font-mono text-body-lg text-fg-primary">Footer</span>
           <div className={previewPanelClass}>
             <AnatomyFooter />
           </div>
@@ -243,10 +243,8 @@ export function DialogDemo() {
         description="Uses the background surface and a top border so it stays visually pinned while the body scrolls."
         title="Sticky footer"
       >
-        <div className="flex items-start gap-[24px]">
-          <span className="w-[118px] pt-[16px] font-mono text-[16px] text-fg-primary">
-            Sticky Footer
-          </span>
+        <div className="flex items-start gap-6">
+          <span className="w-30 pt-4 font-mono text-body-lg text-fg-primary">Sticky Footer</span>
           <div className={previewPanelClass}>
             <AnatomyFooter sticky />
           </div>

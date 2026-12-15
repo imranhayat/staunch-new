@@ -80,7 +80,7 @@ export function SegmentedDemo() {
 
       <Example description="Full width, equal segments." title="Block">
         <DsCase id="Segmented-block">
-          <div className="w-[320px]">
+          <div className="w-80">
             <Segmented aria-label="Billing period" block roving={false} value="monthly">
               <SegmentedItem value="monthly">Monthly</SegmentedItem>
               <SegmentedItem value="yearly">Yearly</SegmentedItem>

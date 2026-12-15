@@ -99,12 +99,12 @@ export function TabsDemo() {
         title="Underline"
       >
         <DsCase id="Tabs-underline">
-          <div className="w-[560px]">
+          <div className="w-140">
             <UnderlineTabs label="Directory views" />
           </div>
         </DsCase>
         <DsCase id="Tabs-underline-sm">
-          <div className="w-[560px]">
+          <div className="w-140">
             <UnderlineTabs label="Directory views, small" size="sm" />
           </div>
         </DsCase>
@@ -116,7 +116,7 @@ export function TabsDemo() {
         title="Tab row"
       >
         <DsCase id="Tabs-row">
-          <div className="w-[760px]">
+          <div className="w-190">
             <TabRow>
               <Tabs aria-label="Directory views" roving={false} value="all" variant="underline">
                 <TabItem badge="12" value="all">

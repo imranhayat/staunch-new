@@ -16,7 +16,7 @@ export function CommandSection() {
       title="Command"
     >
       <Example contentClassName="block p-0" title="Search list">
-        <Command className="max-w-[360px] rounded-md border border-subtle">
+        <Command className="max-w-90 rounded-md border border-subtle">
           <CommandInput placeholder="Search commands..." />
           <CommandList>
             <CommandEmpty>No results.</CommandEmpty>

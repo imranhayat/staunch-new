@@ -65,7 +65,7 @@ function BlurSweepDemo() {
     >
       <div className={CARD_CLASS}>
         <img alt="" className="absolute inset-0 size-full object-cover" src={PHOTO} />
-        <BlurSweep className="absolute inset-0 bg-site-hover-scrim backdrop-blur-site-hover" />
+        <BlurSweep className="absolute inset-0 bg-black-a30 backdrop-blur-md" />
       </div>
     </Example>
   );
@@ -79,14 +79,14 @@ function HoverSlideDemo() {
     >
       <div className={CARD_CLASS}>
         <img alt="" className="absolute inset-0 size-full object-cover" src={PHOTO} />
-        <BlurSweep className="absolute inset-0 bg-site-hover-scrim backdrop-blur-site-hover" />
+        <BlurSweep className="absolute inset-0 bg-black-a30 backdrop-blur-md" />
         <HoverSlide className="absolute inset-x-0 top-0 p-6" from="top">
-          <h4 className="font-site-heading text-site-heading-md text-fg-inverse">Meet the team</h4>
+          <h4 className="font-display text-heading-lg text-fg-inverse">Meet the team</h4>
         </HoverSlide>
         <HoverSlide className="absolute right-6 bottom-6" from="bottom">
           <button
             aria-label="Open the team page"
-            className="flex size-12 cursor-pointer items-center justify-center rounded-full bg-site-brand text-fg-inverse"
+            className="flex size-12 cursor-pointer items-center justify-center rounded-full bg-primary text-fg-inverse"
             type="button"
           >
             <ArrowUpRightIcon size={20} weight="bold" />
@@ -115,7 +115,7 @@ function GrowInDemo() {
       >
         <GrowIn
           amount={0.3}
-          className="absolute -bottom-24 left-1/2 size-72 origin-bottom -translate-x-1/2 rounded-full bg-site-brand blur-3xl"
+          className="absolute -bottom-24 left-1/2 size-72 origin-bottom -translate-x-1/2 rounded-full bg-primary blur-4xl"
           duration={1.6}
           from={{ opacity: 0, scale: 0.4 }}
           once

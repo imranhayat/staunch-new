@@ -21,6 +21,18 @@ export const NAV_GROUPS: NavGroup[] = [
     items: [{ id: 'colors', label: 'Colors' }],
   },
   {
+    title: 'Tokens',
+    items: [
+      { id: 'text-scale', label: 'Text scale' },
+      { id: 'radius', label: 'Radius' },
+      { id: 'shadows', label: 'Shadows' },
+      { id: 'blur', label: 'Blur' },
+      { id: 'spacing', label: 'Spacing and sizes' },
+      { id: 'gradients', label: 'Gradients' },
+      { id: 'timing', label: 'Timing and layers' },
+    ],
+  },
+  {
     title: 'Components',
     items: [
       { id: 'avatar', label: 'Avatar' },

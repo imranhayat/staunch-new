@@ -53,7 +53,7 @@ function LicenseStatesField({
   const [value, setValue] = useState<string[]>(defaultValue ?? []);
 
   return (
-    <div className="flex w-full max-w-[491px] flex-col gap-[8px]">
+    <div className="flex w-full max-w-123 flex-col gap-2">
       <Label error={error} htmlFor={id} required>
         Licensed States
       </Label>
@@ -100,7 +100,7 @@ function InfiniteScrollField() {
   }
 
   return (
-    <div className="flex w-full max-w-[491px] flex-col gap-[8px]">
+    <div className="flex w-full max-w-123 flex-col gap-2">
       <Label htmlFor={id}>Items</Label>
       <MultiSelect
         id={id}
@@ -153,7 +153,7 @@ export function MultiSelectDemo() {
         description="Invalid and disabled use the same trigger treatment as Input, Dropdown, and Combobox."
         title="Error and disabled"
       >
-        <div className="flex w-full flex-col gap-[24px]">
+        <div className="flex w-full flex-col gap-6">
           <LicenseStatesField error />
           <LicenseStatesField defaultValue={['texas']} disabled />
         </div>

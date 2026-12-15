@@ -60,7 +60,7 @@ function PeopleField({
   const id = useId();
 
   return (
-    <Field className="w-[264px]">
+    <Field className="w-66">
       <Label bold htmlFor={id}>
         {label}
       </Label>
@@ -87,7 +87,7 @@ function PeopleField({
 }
 
 function OpenStage({ children }: { children: React.ReactNode }) {
-  return <div className="min-h-[220px] w-[264px]">{children}</div>;
+  return <div className="min-h-55 w-66">{children}</div>;
 }
 
 function ReviewersField({ defaultOpen, query }: { defaultOpen?: boolean; query?: string }) {
@@ -95,7 +95,7 @@ function ReviewersField({ defaultOpen, query }: { defaultOpen?: boolean; query?:
   const [value, setValue] = useState(['aarav', 'jia']);
 
   return (
-    <Field className="w-[264px]">
+    <Field className="w-66">
       <Label bold htmlFor={id}>
         Reviewers
       </Label>
@@ -126,7 +126,7 @@ function LiveField() {
   const [value, setValue] = useState('aarav');
 
   return (
-    <Field className="w-[264px]">
+    <Field className="w-66">
       <Label bold htmlFor={id}>
         Interactive
       </Label>
@@ -199,7 +199,7 @@ export function ComboboxDemo() {
       <Example title="Create and load" contentClassName="items-start gap-8">
         <DsCase id="Combobox-create">
           <OpenStage>
-            <Field className="w-[264px]">
+            <Field className="w-66">
               <Label bold>Project</Label>
               <Combobox
                 aria-label="Project"

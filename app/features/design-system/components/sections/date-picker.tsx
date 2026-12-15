@@ -10,7 +10,7 @@ import {
 } from '@/shared/ui/date-picker';
 import { Label } from '@/shared/ui/label';
 
-const WIDTH = 'w-[320px] max-w-full';
+const WIDTH = 'w-80 max-w-full';
 const TODAY = new Date(2026, 9, 1);
 const MONTH = new Date(2026, 9, 1);
 const SELECTED = new Date(2026, 9, 14);
@@ -175,7 +175,7 @@ export function DatePickerSection() {
       </Example>
 
       <Example
-        contentClassName="w-full max-w-[400px] flex-col items-stretch overflow-visible"
+        contentClassName="w-full max-w-100 flex-col items-stretch overflow-visible"
         description="Open the calendar, pick a day, and the field shows that date."
         title="Single date"
       >
@@ -186,7 +186,7 @@ export function DatePickerSection() {
       </Example>
 
       <Example
-        contentClassName="w-full max-w-[400px] flex-col items-stretch overflow-visible"
+        contentClassName="w-full max-w-100 flex-col items-stretch overflow-visible"
         description="Two months in the popover. They stack on small screens."
         title="Two months"
       >
@@ -203,7 +203,7 @@ export function DatePickerSection() {
       </Example>
 
       <Example
-        contentClassName="w-full max-w-[400px] flex-col items-stretch overflow-visible"
+        contentClassName="w-full max-w-100 flex-col items-stretch overflow-visible"
         description="Click a start date, then an end date. Both appear in the field."
         title="Interactive date range"
       >

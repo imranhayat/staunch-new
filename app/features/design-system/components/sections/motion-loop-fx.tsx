@@ -15,8 +15,8 @@ function BorderLightDemo() {
       description="A light keeps running around the border, one lap every 5 seconds. The radius is inherited, so set it with className."
       title="border-light"
     >
-      <BorderLight className="w-full max-w-sm rounded-2xl bg-site-bg-dark p-8 text-site-text-light">
-        <p className="font-site-heading text-site-heading-md">Always moving</p>
+      <BorderLight className="w-full max-w-sm rounded-2xl bg-black p-8 text-neutral-300">
+        <p className="font-display text-heading-lg">Always moving</p>
         <p className="mt-2 text-body-sm">The border light never stops while this is on screen.</p>
       </BorderLight>
     </Example>
@@ -44,7 +44,7 @@ function SheenDemo() {
       description="A soft light passes over the layer beneath it every 7 seconds. Decorative and click-through."
       title="sheen"
     >
-      <div className="relative h-40 w-full overflow-hidden rounded-xl bg-site-brand">
+      <div className="relative h-40 w-full overflow-hidden rounded-xl bg-primary">
         <Sheen className="absolute inset-0" />
       </div>
     </Example>
@@ -56,7 +56,7 @@ function PathLightDemo() {
     <Example
       description="A comet of light travels along each SVG path. Render it after the static line, with a delay per line to stagger."
       title="path-light"
-      contentClassName="justify-center bg-site-bg-dark p-8"
+      contentClassName="justify-center bg-black p-8"
     >
       <svg aria-hidden className="h-64 w-auto" fill="none" viewBox="0 0 301 316">
         {LINES.map((d) => (

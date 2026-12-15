@@ -31,7 +31,7 @@ export function RadioSection() {
     <ComponentSection
       id="radio"
       title="Radio"
-      description="20px circle. Checked is solid bg-primary with a white dot; an unchecked radio rests on border-subtle and firms to border-strong on hover, pressed adds the pressed overlay. Groups stack with 12px gaps, or 24px in a row. The DS has a single size."
+      description="20px circle. Checked is solid bg-fg-primary with a white dot; an unchecked radio rests on border-subtle and firms to border-strong on hover, pressed adds the pressed overlay. Groups stack with 12px gaps, or 24px in a row. The DS has a single size."
     >
       {[
         { name: 'Unselected', selected: false },

@@ -37,18 +37,18 @@ export function CaseStudyHeroSection() {
       >
         <CaseHeroBanner
           blurb="Automated clinical intake, intelligent provider matching and a seamless patient portal."
-          blurbClassName="text-site-bg-light"
+          blurbClassName="text-white"
           chips={[{ active: true, label: 'Healthtech' }, { label: '50+ care providers' }]}
           image={image('bliv/hero', 2400, 1542, 'Bliv bottles')}
-          overlayClassName="bg-linear-to-r from-site-cs-bliv-wash-from via-site-cs-bliv-wash-mid via-30% to-site-cs-bliv-wash-to to-62%"
+          overlayClassName="bg-linear-to-r from-info-1000-a82 via-info-900-a60 via-30% to-info-650-a00 to-62%"
           subtitle="GLP-1 & obesity care platform"
-          subtitleClassName="text-site-cs-bliv-subtitle"
+          subtitleClassName="text-info-250"
           summary={{
             children: 'Built Bliv, an end-to-end telehealth platform.',
             logo: image('bliv/logo', 388, 206, 'Bliv'),
           }}
           title="Bliv"
-          titleClassName="text-site-bg-light"
+          titleClassName="text-white"
         />
       </Example>
 
@@ -61,7 +61,7 @@ export function CaseStudyHeroSection() {
           blurb="Helping investors compare opportunities with AI-powered property analysis."
           chips={[{ active: true, label: 'Proptech' }, { label: '100+ countries' }]}
           image={image('homebldr/hero', 1318, 825, 'Homebldr tablet')}
-          logo={<span className="font-site-heading text-2xl text-site-cs-homebldr">Homebldr</span>}
+          logo={<span className="font-display text-heading-lg text-brand-homebldr">Homebldr</span>}
           subtitle="From Property Data to Smarter Investments"
           title="Homebldr"
         />
@@ -89,7 +89,7 @@ export function CaseStudyHeroSection() {
       >
         <StatsPanel
           aboutHref="/company"
-          accentClassName="text-site-cs-bliv"
+          accentClassName="text-brand-bliv"
           image={image('bliv/overview', 1400, 951, 'Overview')}
           stats={[
             { accent: '+', caption: 'Patients served', value: '30K' },
@@ -103,7 +103,7 @@ export function CaseStudyHeroSection() {
         description="ScreensMarquee: endless strip of product screens (marquee), pauses on hover, each screen zooms (hover-zoom)."
         title="screens-marquee"
       >
-        <ScreensMarquee durationSeconds={30} images={SCREENS} radiusClassName="rounded-[16px]" />
+        <ScreensMarquee durationSeconds={30} images={SCREENS} radiusClassName="rounded-lg" />
       </Example>
     </ComponentSection>
   );

@@ -10,7 +10,7 @@ export function GroupContainerSection() {
       title="Group Container"
     >
       <Example
-        contentClassName="block w-full max-w-[420px] bg-transparent p-0 border-0"
+        contentClassName="block w-full max-w-105 bg-transparent p-0 border-0"
         title="With title"
       >
         <GroupContainer
@@ -21,7 +21,7 @@ export function GroupContainerSection() {
           }
           title="Contact details"
         >
-          <div className="rounded-sm bg-bg-raised p-[16px] text-sm text-fg-secondary">
+          <div className="rounded-sm bg-bg-raised p-4 text-body-base text-fg-secondary">
             Group body content
           </div>
         </GroupContainer>

@@ -64,15 +64,15 @@ function OffCanvasExample() {
             <Typography as="p" fontWeight="bold" variant="body2">
               Your Information
             </Typography>
-            <div className="flex w-full flex-col gap-[8px]">
+            <div className="flex w-full flex-col gap-2">
               <Label htmlFor={nameId}>Full Name</Label>
               <Input defaultValue="John Doe" id={nameId} size="md" />
             </div>
-            <div className="flex w-full flex-col gap-[8px]">
+            <div className="flex w-full flex-col gap-2">
               <Label htmlFor={addressId}>Address</Label>
               <Input defaultValue="Street 43" id={addressId} size="md" />
               <Input defaultValue="Line 2" id={line2Id} placeholder="Line 2" size="md" />
-              <div className="flex gap-[8px]">
+              <div className="flex gap-2">
                 <Input defaultValue="California" size="md" />
                 <Input defaultValue="San Diego" id={cityId} size="md" />
                 <Input defaultValue="12894" id={zipId} size="md" />
@@ -190,7 +190,7 @@ export function DrawerDemo() {
         description="Pass position on Drawer. Right and left are full-height; top and bottom cap at 80vh."
         title="Positions"
       >
-        <div className="flex flex-wrap gap-[12px]">
+        <div className="flex flex-wrap gap-3">
           {POSITIONS.map((position) => (
             <PositionExample key={position} position={position} />
           ))}

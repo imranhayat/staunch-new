@@ -12,20 +12,20 @@ import { Button } from '@/shared/ui/button';
 const STEPS = ['Discovery', 'Design', 'Prototype', 'Build', 'Launch'] as const;
 
 const SLOTS: SlotCycleSlot[] = [
-  { className: 'w-[150px]', height: 30, opacity: 0.45 },
-  { className: 'w-[180px]', height: 36, opacity: 0.7 },
-  { className: 'w-[210px]', height: 44, opacity: 1 },
-  { className: 'w-[180px]', height: 36, opacity: 0.7 },
-  { className: 'w-[150px]', height: 30, opacity: 0.45 },
+  { className: 'w-38', height: 30, opacity: 0.45 },
+  { className: 'w-45', height: 36, opacity: 0.7 },
+  { className: 'w-53', height: 44, opacity: 1 },
+  { className: 'w-45', height: 36, opacity: 0.7 },
+  { className: 'w-38', height: 30, opacity: 0.45 },
 ];
 
 const TILES = [
-  'bg-site-brand',
-  'bg-site-brand-lighter',
-  'bg-site-bg-dark',
-  'bg-site-glass-20',
-  'bg-site-brand-light',
-  'bg-site-text-light',
+  'bg-primary',
+  'bg-primary-light',
+  'bg-black',
+  'bg-white-a20',
+  'bg-primary-soft',
+  'bg-neutral-300',
 ];
 
 function TileSet({ hidden }: { hidden?: boolean }) {
@@ -33,7 +33,7 @@ function TileSet({ hidden }: { hidden?: boolean }) {
     <ul aria-hidden={hidden || undefined} className="flex shrink-0 gap-4 pr-4">
       {TILES.map((tile, index) => (
         <li
-          className={`flex size-28 shrink-0 items-center justify-center rounded-xl text-label-base text-fg-inverse ${tile}`}
+          className={`flex size-28 shrink-0 items-center justify-center rounded-xl text-body-base text-fg-inverse ${tile}`}
           key={tile}
         >
           {index + 1}
@@ -51,7 +51,7 @@ function SlotCycleDemo() {
       contentClassName="justify-center py-8"
     >
       <SlotCycle
-        className="w-[210px]"
+        className="w-53"
         currentSlot={2}
         getKey={(step) => step}
         itemClassName="flex items-center rounded-full border border-subtle bg-bg-surface px-4 text-body-sm text-fg-default"

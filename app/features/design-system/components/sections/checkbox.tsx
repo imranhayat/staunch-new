@@ -10,7 +10,7 @@ export function CheckboxSection() {
     <ComponentSection
       id="checkbox"
       title="Checkbox"
-      description="18px box with 8px radius. Hover fills the box with bg-primary-subtle and a purple edge; checked and indeterminate are solid bg-primary with a white mark; invalid turns the edge danger (and shakes once)."
+      description="18px box with 8px radius. Hover fills the box with bg-primary-subtle and a purple edge; checked and indeterminate are solid bg-fg-primary with a white mark; invalid turns the edge danger (and shakes once)."
     >
       <Example title="States" contentClassName="items-start gap-8">
         <DsCase id="CheckboxRadio-check-off">

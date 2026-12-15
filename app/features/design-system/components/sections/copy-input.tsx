@@ -12,10 +12,10 @@ export function CopyInputSection() {
       id="copy-input"
       title="Copy Input"
     >
-      <Example contentClassName="block w-full max-w-[420px]" title="Default">
+      <Example contentClassName="block w-full max-w-105" title="Default">
         <CopyInput aria-label="Invite link" value={value} />
       </Example>
-      <Example contentClassName="block w-full max-w-[420px]" title="Editable">
+      <Example contentClassName="block w-full max-w-105" title="Editable">
         <CopyInput
           aria-label="Editable invite link"
           editable

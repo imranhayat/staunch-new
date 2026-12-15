@@ -35,16 +35,16 @@ const STACK_ITEMS = CARD_IMAGES.map((image) => ({
 }));
 
 const RECEDE_CARDS = [
-  { id: 'brand', surface: 'bg-site-brand text-fg-inverse', title: 'Discover' },
-  { id: 'dark', surface: 'bg-site-bg-dark text-site-text-light', title: 'Design' },
-  { id: 'light', surface: 'bg-site-bg-light text-site-text-dark', title: 'Deliver' },
+  { id: 'brand', surface: 'bg-primary text-fg-inverse', title: 'Discover' },
+  { id: 'dark', surface: 'bg-black text-neutral-300', title: 'Design' },
+  { id: 'light', surface: 'bg-white text-neutral-2200', title: 'Deliver' },
 ];
 
 const RECEDE_ITEMS = RECEDE_CARDS.map(({ id, surface, title }) => ({
   id,
   content: (
-    <div className={`flex h-[320px] items-center justify-center rounded-xl p-8 ${surface}`}>
-      <h4 className="font-site-heading text-site-heading-md">{title}</h4>
+    <div className={`flex h-80 items-center justify-center rounded-xl p-8 ${surface}`}>
+      <h4 className="font-display text-heading-lg">{title}</h4>
     </div>
   ),
 }));
@@ -118,10 +118,10 @@ export function MotionScrollSection() {
         contentClassName={OPEN_FRAME}
       >
         <StackCards
-          cardHeightClassName="h-[320px]"
+          cardHeightClassName="h-80"
           className="mx-auto max-w-2xl"
           items={STACK_ITEMS}
-          spacingClassName="mb-[60px]"
+          spacingClassName="mb-15"
           stickyTop={(index) => 24 + index * 20}
         />
       </Example>
@@ -132,7 +132,7 @@ export function MotionScrollSection() {
         contentClassName={OPEN_FRAME}
       >
         <RecedeStack
-          className="mx-auto max-w-2xl space-y-[60px]"
+          className="mx-auto max-w-2xl space-y-15"
           items={RECEDE_ITEMS}
           stickyTop={(index) => 16 + index * 20}
           veilClassName="rounded-xl"
@@ -145,14 +145,14 @@ export function MotionScrollSection() {
         contentClassName={OPEN_FRAME}
       >
         <HorizontalScroll
-          className="w-full rounded-lg bg-site-bg-dark"
+          className="w-full rounded-lg bg-black"
           gapPx={20}
-          header={<h3 className="text-center text-site-text-light">Scroll down</h3>}
+          header={<h3 className="text-center text-neutral-300">Scroll down</h3>}
           scrollPadding={{ startVh: 5, endVh: 5 }}
           scrollSpeedVh={12}
         >
           {TRACK_ITEMS.map((item) => (
-            <li className="w-[300px] shrink-0" key={item.id}>
+            <li className="w-75 shrink-0" key={item.id}>
               <img
                 alt={item.alt}
                 className="aspect-square w-full rounded-2xl object-cover"
@@ -171,7 +171,7 @@ export function MotionScrollSection() {
         title="scroll-stage-3d"
         contentClassName={OPEN_FRAME}
       >
-        <div className="relative h-[200vh] w-full rounded-lg bg-site-bg-dark" ref={stageRef}>
+        <div className="relative h-[200vh] w-full rounded-lg bg-black" ref={stageRef}>
           <ScrollStage3D scrollTargetRef={stageRef}>
             <img
               alt="Health lungs illustration"

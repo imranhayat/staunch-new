@@ -15,12 +15,12 @@ export function SortableSection() {
 
   return (
     <ComponentSection description="Drag-and-drop reorderable list." id="sortable" title="Sortable">
-      <Example contentClassName="block w-full max-w-[360px]" title="List">
+      <Example contentClassName="block w-full max-w-90" title="List">
         <SortableList
           items={items}
           onReorder={setItems}
           renderItem={(item) => (
-            <Typography className="py-[8px]" variant="body3">
+            <Typography className="py-2" variant="body3">
               {item.label}
             </Typography>
           )}

@@ -71,7 +71,7 @@ export function StepperSection() {
         title="Horizontal with descriptions"
       >
         <DsCase id="Stepper-horizontal">
-          <div className="w-[720px]">
+          <div className="w-180">
             <Stepper aria-label="Setup progress">
               {STEPS.map((step) => (
                 <StepperItem
@@ -92,7 +92,7 @@ export function StepperSection() {
         title="Vertical"
       >
         <DsCase id="Stepper-vertical">
-          <div className="w-[320px]">
+          <div className="w-80">
             <Stepper aria-label="Setup progress" direction="vertical">
               {STEPS.map((step) => (
                 <StepperItem
@@ -125,7 +125,7 @@ export function StepperSection() {
         title="Wizard"
       >
         <DsCase id="Stepper-wizard">
-          <div className="w-[720px]">
+          <div className="w-180">
             <Stepper aria-label="Import steps" variant="wizard">
               <StepperItem label="Upload file" state="success" />
               <StepperItem label="Map columns" state="current" />
@@ -140,9 +140,9 @@ export function StepperSection() {
         description="variant dots, the compact request-card progress: joined dots (done, current with ring, upcoming), the current step's name and Step n of N."
         title="Dots"
       >
-        <div className="flex w-[640px] flex-col gap-3">
+        <div className="flex w-160 flex-col gap-3">
           <DsCase id="Stepper-dots-progress">
-            <div className="w-[560px]">
+            <div className="w-140">
               <Stepper aria-label="Referral progress" variant="dots">
                 <StepperItem label="Submitted" state="success" />
                 <StepperItem description="Waiting on Dr. Cole" label="Approval" state="current" />
@@ -152,7 +152,7 @@ export function StepperSection() {
             </div>
           </DsCase>
           <DsCase id="Stepper-dots-error">
-            <div className="w-[560px]">
+            <div className="w-140">
               <Stepper variant="dots">
                 <StepperItem label="Submitted" state="success" />
                 <StepperItem label="Approval" state="success" />
@@ -163,7 +163,7 @@ export function StepperSection() {
             </div>
           </DsCase>
           <DsCase id="Stepper-dots-start">
-            <div className="w-[560px]">
+            <div className="w-140">
               <Stepper variant="dots">
                 <StepperItem label="Submitted" state="current" />
                 <StepperItem label="Approval" />
@@ -172,7 +172,7 @@ export function StepperSection() {
             </div>
           </DsCase>
           <DsCase id="Stepper-dots-complete">
-            <div className="w-[560px]">
+            <div className="w-140">
               <Stepper getStepCountLabel={(n, total) => `${n} / ${total} done`} variant="dots">
                 <StepperItem label="Submitted" state="success" />
                 <StepperItem label="Approval" state="success" />

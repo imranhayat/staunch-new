@@ -58,7 +58,7 @@ export function BreadcrumbSection() {
 
       <Example contentClassName="flex-col items-start" title="Long labels">
         <DsCase id="Breadcrumb-long">
-          <div className="w-[520px]">
+          <div className="w-130">
             <Breadcrumb>
               <BreadcrumbList>
                 <Crumb

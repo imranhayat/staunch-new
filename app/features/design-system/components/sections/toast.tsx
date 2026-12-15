@@ -186,7 +186,7 @@ export function ToastSection() {
       </Example>
 
       <Example
-        contentClassName="flex flex-wrap items-center gap-[8px]"
+        contentClassName="flex flex-wrap items-center gap-2"
         description="Click a button to open that toast."
         title="Examples"
       >
@@ -224,7 +224,7 @@ export function ToastSection() {
       </Example>
 
       <Example
-        contentClassName="flex flex-wrap items-center gap-[8px]"
+        contentClassName="flex flex-wrap items-center gap-2"
         description="Pass position on the toast, or set a default on Toaster."
         title="Position"
       >

@@ -104,6 +104,7 @@ import { TimelineSection } from './components/sections/timeline';
 import { ToastSection } from './components/sections/toast';
 import { ToggleSection } from './components/sections/toggle';
 import { ToggleGroupSection } from './components/sections/toggle-group';
+import { TokenSections } from './components/sections/tokens';
 import { TooltipSection } from './components/sections/tooltip';
 import { TreeSection } from './components/sections/tree';
 import { TruncatedTextSection } from './components/sections/truncated-text';
@@ -118,7 +119,7 @@ export function DesignSystemPage() {
   return (
     <DsStageContext value={stage}>
       {isolated === null ? null : (
-        <div className="min-h-screen bg-bg-surface p-[24px]" id="ds-stage" ref={setStage} />
+        <div className="min-h-screen bg-bg-surface p-6" id="ds-stage" ref={setStage} />
       )}
       <div hidden={isolated !== null}>
         <DesignSystemSections />
@@ -130,7 +131,7 @@ export function DesignSystemPage() {
 function DesignSystemSections() {
   return (
     <div className="min-h-screen bg-bg-canvas text-fg-default">
-      <div className="mx-auto flex w-full max-w-[1400px] flex-1 gap-10 px-6 py-10 lg:px-10">
+      <div className="mx-auto flex w-full max-w-extra-wide flex-1 gap-10 px-6 py-10 lg:px-10">
         <aside className="hidden w-56 shrink-0 lg:block">
           <div
             className={[
@@ -158,6 +159,7 @@ function DesignSystemSections() {
 
           <TypographySection />
           <ColorsSection />
+          <TokenSections />
           <AvatarSection />
           <AvatarGroupSection />
           <BadgeSection />

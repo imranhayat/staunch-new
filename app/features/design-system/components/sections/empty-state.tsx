@@ -77,7 +77,7 @@ export function EmptyStateSection() {
       <Example title="Other compositions" contentClassName="flex flex-col items-start gap-10">
         <DsCase id="EmptyState-two-actions">
           <EmptyState
-            className="w-[480px]"
+            className="w-120"
             icon={<FolderIcon />}
             size="md"
             subheading={COPY}
@@ -93,7 +93,7 @@ export function EmptyStateSection() {
         </DsCase>
         <DsCase id="EmptyState-no-actions">
           <EmptyState
-            className="w-[480px]"
+            className="w-120"
             icon={<FolderIcon />}
             size="md"
             subheading={COPY}
@@ -102,7 +102,7 @@ export function EmptyStateSection() {
         </DsCase>
         <DsCase id="EmptyState-bordered-action">
           <EmptyState
-            className="w-[480px]"
+            className="w-120"
             icon={<FolderIcon />}
             size="md"
             subheading={COPY}

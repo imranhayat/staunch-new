@@ -96,7 +96,7 @@ export function ButtonSection() {
         <div className="flex w-full flex-col gap-6">
           {MATRIX_VARIANTS.map(({ label, variant }) => (
             <div className="flex flex-col gap-2" key={variant}>
-              <span className="text-label-sm text-fg-secondary">{label}</span>
+              <span className="text-body-sm text-fg-secondary">{label}</span>
               <div className="flex flex-wrap items-start gap-x-6 gap-y-4">
                 {STATES.map((state) => (
                   <DsCase

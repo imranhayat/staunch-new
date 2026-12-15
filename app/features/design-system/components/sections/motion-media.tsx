@@ -65,10 +65,7 @@ function AutoplayTicker() {
   useAutoplayInterval(onTick, { intervalMs: 1000, startDelayMs: 500, rootRef });
 
   return (
-    <div
-      ref={rootRef}
-      className="rounded-lg bg-site-bg-dark px-6 py-4 font-site-mono text-site-text-light"
-    >
+    <div ref={rootRef} className="rounded-lg bg-black px-6 py-4 font-label text-neutral-300">
       ticks: {ticks}
     </div>
   );
@@ -79,7 +76,7 @@ function TickDialDemo() {
 
   return (
     <>
-      <div className="w-full max-w-md text-fg-default [--tick-dial-active:var(--color-site-brand)]">
+      <div className="w-full max-w-md text-fg-default [--tick-dial-active:var(--color-primary)]">
         <TickDial className="block h-auto w-full" position={position} />
       </div>
       <div className="flex gap-2">
@@ -112,14 +109,14 @@ export function MotionMediaSection() {
         description="Full-width hero carousel. Starts after the first two images decode and the start delay passes."
         contentClassName="block"
       >
-        <div className="rounded-2xl bg-site-bg-dark p-4">
+        <div className="rounded-2xl bg-black p-4">
           <ScaleSlideshow
             slides={HERO_SLIDES}
             className="mx-auto w-full max-w-3xl"
             onSlideChange={setSlide}
             pauseOnHover
           />
-          <p className="mt-3 text-center font-site-mono text-site-text-light">
+          <p className="mt-3 text-center font-label text-neutral-300">
             slide {slide + 1} of {HERO_SLIDES.length}, pauses on hover
           </p>
         </div>
@@ -129,7 +126,7 @@ export function MotionMediaSection() {
         title="scale-slideshow (inline slot in a headline)"
         description="Same component sized by className, with no aspect ratio, sitting inside running text."
       >
-        <h3 className="font-site-heading text-4xl leading-tight text-site-text-dark">
+        <h3 className="font-display text-4xl leading-tight text-neutral-2200">
           We build{' '}
           <ScaleSlideshow
             slides={INLINE_SLIDES}

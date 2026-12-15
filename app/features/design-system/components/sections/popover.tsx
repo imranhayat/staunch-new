@@ -136,7 +136,7 @@ export function PopoverSection() {
           </PopoverTrigger>
           <PopoverContent>
             <p className="font-medium text-fg-default">Popover title</p>
-            <p className="text-sm text-fg-secondary">Short supporting copy.</p>
+            <p className="text-body-base text-fg-secondary">Short supporting copy.</p>
           </PopoverContent>
         </Popover>
       </Example>

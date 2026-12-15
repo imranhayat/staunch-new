@@ -16,7 +16,7 @@ export function TimelineSection() {
         title="Steps"
       >
         <DsCase id="Timeline-steps">
-          <div className="w-[320px]">
+          <div className="w-80">
             <Timeline aria-label="Order progress">
               <TimelineItem meta="Nov 24 · Dr. Maria Alvarez" state="done" title="Order placed" />
               <TimelineItem meta="Waiting 1 day" state="current" title="Pending your approval" />
@@ -33,7 +33,7 @@ export function TimelineSection() {
         title="Steps, nested"
       >
         <DsCase id="Timeline-steps-nested">
-          <div className="w-[320px]">
+          <div className="w-80">
             <Timeline aria-label="Referral progress">
               <TimelineItem meta="Nov 20" state="done" title="Referral sent">
                 <Timeline aria-label="Referral details">
@@ -54,7 +54,7 @@ export function TimelineSection() {
         title="Rows"
       >
         <DsCase id="Timeline-rows">
-          <div className="w-[640px]">
+          <div className="w-160">
             <Timeline aria-label="Cases" variant="rows">
               <TimelineItem
                 meta="No follow-up set after the last visit on Oct 28."
@@ -86,7 +86,7 @@ export function TimelineSection() {
         description="actions holds buttons or tags at the end of a row."
         title="Rows with actions"
       >
-        <div className="w-[640px]">
+        <div className="w-160">
           <Timeline aria-label="Cases with actions" variant="rows">
             <TimelineItem
               actions={
@@ -119,7 +119,7 @@ export function TimelineSection() {
         title="Bar"
       >
         <DsCase id="Timeline-bar">
-          <div className="w-[480px]">
+          <div className="w-120">
             <TimelineBar
               aria-label="Treatment so far: Coastal Chiropractic Aug 12 to Sep 30, Dr. Maria Alvarez since Oct 2, MRI approved but not scheduled"
               segments={[

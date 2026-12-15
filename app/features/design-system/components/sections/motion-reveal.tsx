@@ -87,7 +87,7 @@ function CollapseDemo() {
                   onClick={() => setOpenIndex(open ? null : index)}
                   type="button"
                 >
-                  <span className="text-label-base">{question}</span>
+                  <span className="text-body-base">{question}</span>
                   <PlusMinusIcon open={open} />
                 </button>
               </h4>
@@ -172,7 +172,7 @@ function MenuDemo() {
               href={href}
               key={href}
               label={label}
-              labelClassName="font-site-heading text-site-heading-md"
+              labelClassName="font-display text-heading-lg"
               onClick={(event) => {
                 event.preventDefault();
                 close();

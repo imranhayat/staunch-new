@@ -51,7 +51,7 @@ export function MotionLoopSection() {
         description="Props: durationSeconds, gapPx, reverse, pauseOnHover, className. Children are <li> items."
         title="marquee"
       >
-        <div className="flex w-full flex-col gap-4 rounded-lg bg-site-bg-dark py-6">
+        <div className="flex w-full flex-col gap-4 rounded-lg bg-black py-6">
           <Marquee durationSeconds={20} gapPx={16}>
             {MarqueeItems()}
           </Marquee>
@@ -66,12 +66,12 @@ export function MotionLoopSection() {
         title="circle-ticker"
       >
         <CircleTicker
-          className="h-[360px] rounded-lg"
+          className="h-90 rounded-lg"
           durationSeconds={60}
           items={TICKER_ITEMS}
           tileHeight={100}
           tileWidth={80}
-          wheelClassName="top-[40px]"
+          wheelClassName="top-10"
           wheelSize={820}
         />
       </Example>

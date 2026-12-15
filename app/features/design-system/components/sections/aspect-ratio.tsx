@@ -8,9 +8,9 @@ export function AspectRatioSection() {
       id="aspect-ratio"
       title="Aspect Ratio"
     >
-      <Example contentClassName="block w-full max-w-[280px]" title="16:9">
+      <Example contentClassName="block w-full max-w-70" title="16:9">
         <AspectRatio className="overflow-hidden rounded-md bg-bg-muted" ratio={16 / 9}>
-          <div className="flex size-full items-center justify-center text-sm text-fg-secondary">
+          <div className="flex size-full items-center justify-center text-body-base text-fg-secondary">
             16:9
           </div>
         </AspectRatio>

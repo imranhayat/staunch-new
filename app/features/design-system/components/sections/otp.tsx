@@ -3,7 +3,7 @@ import { ComponentSection, Example } from '@/features/design-system/components/S
 import { Link } from '@/shared/ui/link';
 import { Otp } from '@/shared/ui/otp';
 
-const WIDTH = 'w-[360px] max-w-full';
+const WIDTH = 'w-90 max-w-full';
 const RESEND_ROW = 'text-center font-body text-body-sm text-fg-secondary';
 
 function ResendActive() {

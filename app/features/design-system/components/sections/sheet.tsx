@@ -87,7 +87,7 @@ export function SheetSection() {
               <SheetTitle>Filters</SheetTitle>
               <SheetDescription>Narrow the list with status and date range.</SheetDescription>
             </SheetHeader>
-            <div className="flex-1 p-[16px] text-sm text-fg-secondary">Sheet body</div>
+            <div className="flex-1 p-4 text-body-base text-fg-secondary">Sheet body</div>
             <SheetFooter>
               <Button variant="outline">Reset</Button>
               <Button>Apply</Button>
@@ -106,7 +106,7 @@ export function SheetSection() {
               <SheetTitle>Delete items</SheetTitle>
               <SheetDescription>Confirming opens a dialog above this sheet.</SheetDescription>
             </SheetHeader>
-            <div className="flex-1 p-[16px]">
+            <div className="flex-1 p-4">
               <Dialog>
                 <DialogTrigger asChild>
                   <Button variant="outline">Open dialog</Button>

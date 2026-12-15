@@ -22,7 +22,7 @@ import { Tag, TagList } from '@/shared/ui/tag';
 
 import { PlanningBody, PlanningFooter, PlanningHeader } from './card-parts';
 
-const W = 'w-[360px]';
+const W = 'w-90';
 
 function Small({ title, description }: { description: string; title: string }) {
   return (

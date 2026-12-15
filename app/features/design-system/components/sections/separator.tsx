@@ -10,14 +10,14 @@ export function SeparatorSection() {
       title="Separator"
     >
       <Example contentClassName="block" title="Horizontal">
-        <div className="space-y-[12px]">
+        <div className="space-y-3">
           <Typography variant="body3">Above</Typography>
           <Separator />
           <Typography variant="body3">Below</Typography>
         </div>
       </Example>
       <Example title="Vertical">
-        <div className="flex h-[48px] items-center gap-[12px]">
+        <div className="flex h-control-lg items-center gap-3">
           <Typography variant="body3">Blog</Typography>
           <Separator orientation="vertical" />
           <Typography variant="body3">Docs</Typography>

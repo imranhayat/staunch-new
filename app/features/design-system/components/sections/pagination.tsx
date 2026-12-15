@@ -57,17 +57,17 @@ export function PaginationSection() {
     >
       <Example contentClassName="flex-col items-start" title="First, middle and last page">
         <DsCase id="Pagination-first">
-          <div className="w-[640px]">
+          <div className="w-160">
             <Specimen from={1} page={1} pageCount={6} to={8} />
           </div>
         </DsCase>
         <DsCase id="Pagination-middle">
-          <div className="w-[640px]">
+          <div className="w-160">
             <Specimen from={17} page={3} pageCount={6} to={24} />
           </div>
         </DsCase>
         <DsCase id="Pagination-last">
-          <div className="w-[640px]">
+          <div className="w-160">
             <Specimen from={41} page={6} pageCount={6} to={48} />
           </div>
         </DsCase>
@@ -75,7 +75,7 @@ export function PaginationSection() {
 
       <Example contentClassName="flex-col items-stretch" title="Narrow screens">
         <DsCase id="Pagination-mobile">
-          <div className="w-[752px]">
+          <div className="w-188">
             <Specimen from={9} page={2} pageCount={3} to={16} />
           </div>
         </DsCase>

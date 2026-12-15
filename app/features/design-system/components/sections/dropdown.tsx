@@ -22,8 +22,8 @@ import {
 } from '@/shared/ui/icons';
 import { Label } from '@/shared/ui/label';
 
-const WIDTH = 'w-[320px]';
-const OPEN_STAGE = 'h-[300px] w-[320px]';
+const WIDTH = 'w-80';
+const OPEN_STAGE = 'h-75 w-80';
 
 const owners = (
   <DropdownGroup label="Team">
@@ -141,7 +141,7 @@ function StateField({
   const [value, setValue] = useState('texas');
 
   return (
-    <div className="flex w-full max-w-[360px] flex-col gap-2">
+    <div className="flex w-full max-w-90 flex-col gap-2">
       <Label htmlFor={fieldId}>{label}</Label>
       <Dropdown id={fieldId} loading={loading} onValueChange={setValue} size={size} value={value}>
         {STATES.map((state) => (
@@ -159,7 +159,7 @@ function IconField() {
   const [value, setValue] = useState('texas');
 
   return (
-    <div className="flex w-full max-w-[360px] flex-col gap-2">
+    <div className="flex w-full max-w-90 flex-col gap-2">
       <Label htmlFor={id}>State</Label>
       <Dropdown id={id} onValueChange={setValue} value={value}>
         {ICON_STATES.map((state) => {
@@ -181,7 +181,7 @@ function RightIconField() {
   const [value, setValue] = useState('texas');
 
   return (
-    <div className="flex w-full max-w-[360px] flex-col gap-2">
+    <div className="flex w-full max-w-90 flex-col gap-2">
       <Label htmlFor={id}>State</Label>
       <Dropdown id={id} onValueChange={setValue} value={value}>
         {STATES.map((state) => (
@@ -248,7 +248,7 @@ function InfiniteScrollField() {
   }
 
   return (
-    <div className="flex w-full max-w-[360px] flex-col gap-2">
+    <div className="flex w-full max-w-90 flex-col gap-2">
       <Label htmlFor={id}>Item</Label>
       <Dropdown
         id={id}
@@ -318,7 +318,7 @@ export function DropdownSection() {
           </Dropdown>
         </DsCase>
         <DsCase id="CustomDropdown-select-truncate">
-          <Dropdown aria-label="Owner" className="w-[160px]" defaultValue="long" size="md">
+          <Dropdown aria-label="Owner" className="w-40" defaultValue="long" size="md">
             <DropdownItem value="long">Aarav Mehta from the Northside clinic</DropdownItem>
           </Dropdown>
         </DsCase>
@@ -338,7 +338,7 @@ export function DropdownSection() {
           { id: 'error', label: 'Error', props: { error: true } },
         ].map((state) => (
           <DsCase id={`CustomDropdown-state-${state.id}`} key={state.id}>
-            <div className="flex w-[264px] flex-col gap-2">
+            <div className="flex w-66 flex-col gap-2">
               <Label bold>{state.label}</Label>
               <Dropdown
                 aria-label={state.label}
@@ -414,16 +414,16 @@ export function DropdownSection() {
         description="Large and small, default and hover. Left icon, supporting text, and a chevron are optional."
         contentClassName={['overflow-x-auto', scrollbarClass].join(' ')}
       >
-        <div className="grid grid-cols-[auto_repeat(2,minmax(240px,1fr))] items-center gap-x-6 gap-y-6">
+        <div className="grid grid-cols-[auto_repeat(2,minmax(--spacing(60),1fr))] items-center gap-x-6 gap-y-6">
           <span />
           {INTERACTIONS.map(({ interaction, label }) => (
-            <span key={interaction} className="font-mono text-[12px] text-fg-primary">
+            <span key={interaction} className="font-mono text-body-sm text-fg-primary">
               {label}
             </span>
           ))}
           {ITEM_SIZES.map(({ size, label }) => (
             <div key={size} className="contents">
-              <span className="font-mono text-[12px] text-fg-primary">{label}</span>
+              <span className="font-mono text-body-sm text-fg-primary">{label}</span>
               {INTERACTIONS.map(({ interaction }) => (
                 <PreviewItem key={`${size}-${interaction}`} interaction={interaction} size={size} />
               ))}

@@ -47,11 +47,9 @@ const STEPS = [1, 2, 3].map((n) => ({
   id: `step-${n}`,
   media: <Picture name={`bliv/solution-${n}`} />,
   text: (
-    <div className="text-site-bg-light">
-      <p className="m-0 text-site-body-lg">Step {n}</p>
-      <p className="m-0 text-site-text-light">
-        The picture reveals, the copy swaps, the bar fills.
-      </p>
+    <div className="text-white">
+      <p className="m-0 text-heading-sm">Step {n}</p>
+      <p className="m-0 text-neutral-300">The picture reveals, the copy swaps, the bar fills.</p>
     </div>
   ),
 }));
@@ -73,7 +71,7 @@ export function CaseStudyMotionSection() {
         description="Props: children (img or video), className. Zooms about 8.7% over 0.8s on hover or focus."
         title="hover-zoom"
       >
-        <HoverZoom className="h-[240px] w-[320px] rounded-[28px]">
+        <HoverZoom className="h-60 w-80 rounded-3xl">
           <Picture name="bliv/overview" />
         </HoverZoom>
       </Example>
@@ -84,10 +82,8 @@ export function CaseStudyMotionSection() {
         contentClassName={OPEN_FRAME}
       >
         <div className="flex flex-col gap-6">
-          <ScrollReveal className="rounded-xl bg-site-bg-dark p-6 text-site-bg-light">
-            Rises in
-          </ScrollReveal>
-          <ScrollReveal className="rounded-xl bg-site-bg-dark p-6 text-site-bg-light" from="right">
+          <ScrollReveal className="rounded-xl bg-black p-6 text-white">Rises in</ScrollReveal>
+          <ScrollReveal className="rounded-xl bg-black p-6 text-white" from="right">
             Slides in from the right
           </ScrollReveal>
         </div>
@@ -97,16 +93,16 @@ export function CaseStudyMotionSection() {
         description="Props: glow (colour), icon, name, category, index, className. Rises with the scroll, lifts and glows on hover."
         title="tech-tile"
       >
-        <div className="flex gap-4 bg-site-bg-dark p-6">
+        <div className="flex gap-4 bg-black p-6">
           <TechTile
-            glow="var(--color-site-cs-tile-react)"
+            glow="var(--color-info-450)"
             icon={<TechLogoImage asset={TECH_LOGOS.react} name="React" />}
             index={0}
             name="React"
             category="Frontend"
           />
           <TechTile
-            glow="var(--color-site-cs-tile-aws)"
+            glow="var(--color-warning-400)"
             icon={<TechLogoImage asset={TECH_LOGOS.aws} name="AWS" />}
             index={1}
             name="AWS"
@@ -120,7 +116,7 @@ export function CaseStudyMotionSection() {
         title="connected-cards"
         contentClassName={OPEN_FRAME}
       >
-        <div className="@container bg-site-cs-integrations-bg p-6 [--s:calc(100cqw/1440)]">
+        <div className="@container bg-neutral-2200 p-6 [--s:calc(100cqw/1440)]">
           <ConnectedCards items={CARDS} />
         </div>
       </Example>
@@ -130,7 +126,7 @@ export function CaseStudyMotionSection() {
         title="panel-accordion"
         contentClassName={OPEN_FRAME}
       >
-        <div className="bg-site-bg-dark py-10">
+        <div className="bg-black py-10">
           <PanelAccordion panels={PANELS} scrollLength={1200} />
         </div>
       </Example>
@@ -139,15 +135,13 @@ export function CaseStudyMotionSection() {
         description="Props: items (id, title, tag, content), buttonLabel. Tap a title to open it; the first starts open. Used below 900px by the challenge and solution sections."
         title="mobile-accordion"
       >
-        <div className="mx-auto max-w-[390px] bg-site-bg-dark px-5 py-6">
+        <div className="mx-auto max-w-98 bg-black px-5 py-6">
           <MobileAccordion
             items={PANELS.map((panel) => ({
               content: (
                 <>
                   <MobileAccordionMedia>{panel.image}</MobileAccordionMedia>
-                  <p className="mt-4 mb-0 text-[16px] leading-6 text-site-bg-light/85">
-                    {panel.text}
-                  </p>
+                  <p className="mt-4 mb-0 text-body-lg leading-6 text-white/85">{panel.text}</p>
                 </>
               ),
               id: panel.id,
@@ -163,7 +157,7 @@ export function CaseStudyMotionSection() {
         title="scroll-rows"
         contentClassName={OPEN_FRAME}
       >
-        <div className="bg-site-bg-dark px-6 py-10 text-site-bg-light">
+        <div className="bg-black px-6 py-10 text-white">
           <ScrollRows frameClassName="aspect-[1.2/1] w-full" rows={ROWS} scrollPerRow={240} />
         </div>
       </Example>
@@ -173,7 +167,7 @@ export function CaseStudyMotionSection() {
         title="pinned-story"
         contentClassName={OPEN_FRAME}
       >
-        <div className="bg-site-bg-dark px-6 py-10">
+        <div className="bg-black px-6 py-10">
           <PinnedStory mediaAspect={1.6} scrollPerStep={300} steps={STEPS} />
         </div>
       </Example>

@@ -9,7 +9,7 @@ export function SwitchSection() {
     <ComponentSection
       id="switch"
       title="Switch"
-      description="For settings that apply immediately. 40 by 24 track, 20px thumb. The off track edge is border-strong; on is solid bg-primary."
+      description="For settings that apply immediately. 40 by 24 track, 20px thumb. The off track edge is border-strong; on is solid bg-fg-primary."
     >
       <Example title="States" contentClassName="items-start gap-8">
         <DsCase id="Switch-off">

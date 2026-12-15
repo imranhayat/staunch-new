@@ -63,7 +63,7 @@ export function StatusDotsSection() {
           <DsCase id="StatusDots-with-text">
             <div className="flex flex-col gap-2">
               <StatusDots label={SUMMARY} states={HISTORY} />
-              <span className="text-body-13 text-fg-secondary">{SUMMARY}</span>
+              <span className="text-body-base text-fg-secondary">{SUMMARY}</span>
             </div>
           </DsCase>
           <DsCase id="StatusDots-wrap">

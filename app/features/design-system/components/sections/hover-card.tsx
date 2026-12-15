@@ -16,9 +16,9 @@ export function HoverCardSection() {
           <HoverCardTrigger asChild>
             <Button variant="link">@staunch</Button>
           </HoverCardTrigger>
-          <HoverCardContent className="flex gap-[12px]">
+          <HoverCardContent className="flex gap-3">
             <Avatar size="40">SH</Avatar>
-            <div className="space-y-[2px] text-sm">
+            <div className="space-y-0.5 text-body-base">
               <p className="font-medium text-fg-default">{APP_NAME}</p>
               <p className="text-fg-secondary">Hover cards for quick profiles.</p>
             </div>

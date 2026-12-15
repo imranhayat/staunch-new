@@ -132,7 +132,7 @@ export function Specimen({
 
 export function Card({ children }: { children: ReactNode }) {
   return (
-    <div className="overflow-hidden rounded-table border border-subtle bg-bg-surface shadow-sm">
+    <div className="overflow-hidden rounded-lg border border-subtle bg-bg-surface shadow-sm">
       {children}
     </div>
   );

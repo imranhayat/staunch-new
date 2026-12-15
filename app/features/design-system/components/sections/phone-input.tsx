@@ -29,7 +29,7 @@ function Field({
   label?: ReactNode;
 } & Pick<LabelProps, 'description' | 'error' | 'hint' | 'optional' | 'required'>) {
   return (
-    <div className="flex w-full max-w-[360px] flex-col gap-[8px]">
+    <div className="flex w-full max-w-90 flex-col gap-2">
       <Label
         bold
         description={description}

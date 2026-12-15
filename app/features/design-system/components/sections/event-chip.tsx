@@ -5,7 +5,7 @@ import { ComponentSection, Example } from '@/features/design-system/components/S
 import { EventChip } from '@/shared/ui/event-chip';
 
 /** The box a calendar draws around the chip. The chip itself is the title and the time inside it. */
-function EventBox({ children, width = 'w-[160px]' }: { children: ReactNode; width?: string }) {
+function EventBox({ children, width = 'w-40' }: { children: ReactNode; width?: string }) {
   return (
     <div
       className={`${width} rounded-md border border-transparent bg-bg-primary-subtle p-2 text-body-sm text-fg-default`}
@@ -49,7 +49,7 @@ export function EventChipSection() {
           </EventBox>
         </DsCase>
         <DsCase id="EventChip-repeating-long">
-          <EventBox width="w-[120px]">
+          <EventBox width="w-30">
             <EventChip
               repeatLabel="Every 2 weeks on Tue, Thu, until 20 Dec"
               timeText="10:00 – 10:30"

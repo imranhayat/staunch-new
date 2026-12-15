@@ -16,9 +16,9 @@ const NAV_LINKS = [
 ];
 
 const BUTTON_VARIANTS = [
-  { label: 'Start project', surface: 'bg-site-bg-dark', variant: 'site-primary' },
-  { label: 'See our work', surface: 'bg-site-bg-dark', variant: 'site-glass' },
-  { label: 'Book a call', surface: 'bg-site-brand', variant: 'site-white' },
+  { label: 'Start project', surface: 'bg-black', variant: 'site-primary' },
+  { label: 'See our work', surface: 'bg-black', variant: 'site-glass' },
+  { label: 'Book a call', surface: 'bg-primary', variant: 'site-white' },
 ] as const;
 
 const SCROLL_COPY = 'Design that gets you funded,\nand is built to scale with your team.';
@@ -64,11 +64,11 @@ export function MotionButtonTextSection() {
         <Example
           description="Hover the label, or the whole card for the controlled form."
           title="roll-letters"
-          contentClassName="bg-site-bg-dark"
+          contentClassName="bg-black"
         >
           <RollLetters
-            className="font-site-heading text-site-heading-md text-site-text-light"
-            hoverClassName="text-site-brand-lighter"
+            className="font-display text-heading-lg text-neutral-300"
+            hoverClassName="text-primary-light"
             label="Hover the letters"
           />
           <ControlledRollCard />
@@ -77,15 +77,15 @@ export function MotionButtonTextSection() {
         <Example
           description="RollLink wraps RollLetters in a plain anchor. The roll also plays on keyboard focus."
           title="roll-letters (RollLink)"
-          contentClassName="gap-8 bg-site-bg-dark"
+          contentClassName="gap-8 bg-black"
         >
           {NAV_LINKS.map(({ href, label }) => (
             <RollLink
               href={href}
-              hoverClassName="text-site-brand-lighter"
+              hoverClassName="text-primary-light"
               key={href}
               label={label}
-              labelClassName="font-site-mono text-site-label text-site-text-light"
+              labelClassName="font-label text-body-lg text-neutral-300"
               onClick={(event) => event.preventDefault()}
             />
           ))}
@@ -94,11 +94,11 @@ export function MotionButtonTextSection() {
         <Example
           description="Scroll this page: each word fills from the rest colour to the active colour."
           title="scroll-fill-text"
-          contentClassName="bg-site-bg-light py-24"
+          contentClassName="bg-white py-24"
         >
           <ScrollFillText
             as="h3"
-            className="font-site-heading text-site-display-sm font-semibold tracking-tight"
+            className="font-display text-display-md font-semibold tracking-tight"
             text={SCROLL_COPY}
           />
         </Example>
@@ -106,11 +106,11 @@ export function MotionButtonTextSection() {
         <Example
           description="Words spring in from a 2px blur when the heading scrolls into view."
           title="blur-in-words"
-          contentClassName="flex-col items-start bg-site-bg-dark"
+          contentClassName="flex-col items-start bg-black"
         >
           <BlurInWords
             as="h3"
-            className="font-site-heading text-site-display-sm font-semibold text-site-text-light"
+            className="font-display text-display-md font-semibold text-neutral-300"
             key={blurRun}
             text={BLUR_COPY}
           />
@@ -130,17 +130,17 @@ function ControlledRollCard() {
 
   return (
     <div
-      className="flex items-center gap-3 rounded-lg border border-site-glass-stroke bg-site-glass-10 px-4 py-3"
+      className="flex items-center gap-3 rounded-lg border border-white-a10 bg-white-a10 px-4 py-3"
       onPointerEnter={() => setHovered(true)}
       onPointerLeave={() => setHovered(false)}
     >
       <RollLetters
-        className="font-site-mono text-site-label text-site-text-light"
-        hoverClassName="text-site-brand-lighter"
+        className="font-label text-body-lg text-neutral-300"
+        hoverClassName="text-primary-light"
         hovered={hovered}
         label="Read the case study"
       />
-      <ArrowUpRightIcon className="text-site-text-light" />
+      <ArrowUpRightIcon className="text-neutral-300" />
     </div>
   );
 }

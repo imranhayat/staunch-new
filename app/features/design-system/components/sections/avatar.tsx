@@ -111,7 +111,7 @@ export function AvatarSection() {
 
       <Example
         title="Rectangular"
-        description="shape rectangular: 10px radius (rounded-row) from 24 to 56, initials weight 600. The design file draws table and list avatars this way."
+        description="shape rectangular: 10px radius (rounded-md) from 24 to 56, initials weight 600. The design file draws table and list avatars this way."
       >
         {SIZES.map(({ id, label, letters, size }) => (
           <DsCase id={`Avatar-rectangular-${id}`} key={id}>

@@ -17,7 +17,7 @@ function CardCarouselDemo() {
       <div
         aria-label="Steps"
         aria-roledescription="carousel"
-        className="cursor-grab touch-pan-y overflow-hidden outline-none select-none focus-visible:outline-2 focus-visible:outline-site-brand data-[dragging=true]:cursor-grabbing"
+        className="cursor-grab touch-pan-y overflow-hidden outline-none select-none focus-visible:outline-2 focus-visible:outline-primary data-[dragging=true]:cursor-grabbing"
         ref={viewportRef}
         role="region"
         // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex
@@ -26,7 +26,7 @@ function CardCarouselDemo() {
         <motion.ul className="flex w-max gap-4" ref={trackRef} style={{ x }}>
           {CARDS.map((card, position) => (
             <li
-              className="flex h-32 w-56 shrink-0 items-center justify-center rounded-xl border border-subtle bg-bg-surface text-label-base text-fg-default aria-current:border-site-brand"
+              className="flex h-32 w-56 shrink-0 items-center justify-center rounded-xl border border-subtle bg-bg-surface text-body-base text-fg-default aria-current:border-primary"
               aria-current={position === index || undefined}
               key={card}
             >

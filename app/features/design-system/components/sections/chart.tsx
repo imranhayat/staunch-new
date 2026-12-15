@@ -32,11 +32,7 @@ export function ChartSection() {
       title="Chart"
     >
       <Example contentClassName="block" title="Bar">
-        <ChartContainer
-          aria-label={title}
-          className="h-[260px] w-full max-w-[420px]"
-          config={config}
-        >
+        <ChartContainer aria-label={title} className="h-65 w-full max-w-105" config={config}>
           <BarChart accessibilityLayer data={data} desc={description} title={title}>
             <CartesianGrid vertical={false} />
             <XAxis axisLine={false} dataKey="month" tickLine={false} tickMargin={8} />

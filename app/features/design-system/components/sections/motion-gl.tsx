@@ -23,11 +23,11 @@ export function MotionGlSection() {
             {SHAPES.map(({ shape, label }) => (
               <div className="flex flex-col gap-2" key={shape}>
                 <span className="text-body-sm text-fg-secondary">shape: {label}</span>
-                <div className="h-48 overflow-hidden rounded-lg bg-site-bg-dark">
+                <div className="h-48 overflow-hidden rounded-lg bg-black">
                   <GradientLava
-                    color1="var(--color-site-brand)"
-                    color2="var(--color-site-brand-lighter)"
-                    color3="var(--color-site-bg-dark)"
+                    color1="var(--color-primary)"
+                    color2="var(--color-primary-light)"
+                    color3="var(--color-black)"
                     distortion={7}
                     proportion={70}
                     rotation={114}
@@ -48,9 +48,9 @@ export function MotionGlSection() {
           title="lava-backdrop"
           description="Absolutely positioned footer-style backdrop with the source preset. Mounts just before it scrolls into view."
         >
-          <div className="relative flex h-64 w-full items-end overflow-hidden rounded-lg bg-site-bg-dark p-8">
+          <div className="relative flex h-64 w-full items-end overflow-hidden rounded-lg bg-black p-8">
             <LavaBackdrop />
-            <p className="relative z-10 font-site-heading text-2xl text-site-bg-light">
+            <p className="relative z-10 font-display text-heading-lg text-white">
               Content sits above the backdrop
             </p>
           </div>
@@ -59,9 +59,9 @@ export function MotionGlSection() {
           title="logo-glass"
           description="Liquid-glass render of a logo mask. Shows the static fallback while booting and under reduced motion."
         >
-          <div className="flex w-full flex-wrap items-center gap-8 rounded-lg bg-site-bg-dark p-6">
+          <div className="flex w-full flex-wrap items-center gap-8 rounded-lg bg-black p-6">
             <LogoGlass alt="Staunch logo" className="size-64" />
-            <LogoGlass className="size-40" colorB="var(--color-site-accent-teal)" seed={3} />
+            <LogoGlass className="size-40" colorB="var(--color-info-150)" seed={3} />
             <LogoGlass className="size-24" speed={0.8} />
           </div>
         </Example>

@@ -18,7 +18,7 @@ const INITIAL: DayAvailability[] = [
   { day: 'wed', enabled: false, ranges: [{ start: '09:00', end: '17:00' }] },
 ];
 
-const WIDTH = 'w-[320px] max-w-full';
+const WIDTH = 'w-80 max-w-full';
 const FORCE_HOVER = '[--bd-hover:var(--border-strong)]';
 const FORCE_FOCUS = '[--bd-focus:var(--border-focus)] [--sh-focus:var(--shadow-focus)]';
 
@@ -126,7 +126,7 @@ export function TimeRangePickerSection() {
         title="With a date"
       >
         <DsCase id="TimePicker-with-date">
-          <div className="grid w-[560px] max-w-full grid-cols-2 gap-4">
+          <div className="grid w-140 max-w-full grid-cols-2 gap-4">
             <div className="flex flex-col gap-2">
               <Label htmlFor="ds-with-date">Date</Label>
               <DatePicker
@@ -144,14 +144,14 @@ export function TimeRangePickerSection() {
       </Example>
 
       <Example
-        contentClassName="w-full max-w-[400px] flex-col items-stretch overflow-visible"
+        contentClassName="w-full max-w-100 flex-col items-stretch overflow-visible"
         description="Click to open the floating list."
         title="Floating list"
       >
         <TimePicker aria-label="Meeting time" />
       </Example>
 
-      <Example contentClassName="block w-full max-w-[560px]" title="Week days">
+      <Example contentClassName="block w-full max-w-140" title="Week days">
         <TimeRangePicker onChange={setValue} value={value} />
       </Example>
     </ComponentSection>

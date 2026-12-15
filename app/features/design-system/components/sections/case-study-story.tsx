@@ -114,7 +114,7 @@ export function CaseStudyStorySection() {
       >
         <SolutionStory
           intro="An end-to-end platform connecting patients, providers and pharmacies."
-          markClassName="bg-site-cs-bliv text-site-bg-light"
+          markClassName="bg-brand-bliv text-white"
           mediaAspect={1.6}
           scrollPerStep={300}
           steps={STEPS}
@@ -143,13 +143,13 @@ export function CaseStudyStorySection() {
         <TechStackSection
           items={[
             {
-              glow: 'var(--color-site-cs-tile-react)',
+              glow: 'var(--color-info-450)',
               icon: <TechLogoImage asset={TECH_LOGOS.react} name="React" />,
               name: 'React',
               category: 'Frontend',
             },
             {
-              glow: 'var(--color-site-cs-tile-aws)',
+              glow: 'var(--color-warning-400)',
               icon: <TechLogoImage asset={TECH_LOGOS.aws} name="AWS" />,
               name: 'AWS',
               category: 'Cloud',

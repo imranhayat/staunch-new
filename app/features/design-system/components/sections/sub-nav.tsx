@@ -18,7 +18,7 @@ export function SubNavSection() {
         title="Default"
       >
         <DsCase id="SubNav-default">
-          <div className="w-[260px]">
+          <div className="w-65">
             <SubNav aria-label="Settings">
               <SubNavHeading>Your account</SubNavHeading>
               <SubNavItem href="/design-system" icon={<UserIcon />}>
@@ -37,7 +37,7 @@ export function SubNavSection() {
 
       <Example contentClassName="block w-full" description="Without icons." title="Plain">
         <DsCase id="SubNav-plain">
-          <div className="w-[260px]">
+          <div className="w-65">
             <SubNav aria-label="Billing">
               <SubNavItem current href="/design-system">
                 Invoices
@@ -54,7 +54,7 @@ export function SubNavSection() {
         description="aria-disabled takes the link out of pointer use and mutes the text."
         title="Disabled"
       >
-        <div className="w-[260px]">
+        <div className="w-65">
           <SubNav aria-label="Billing, disabled">
             <SubNavItem href="/design-system">Invoices</SubNavItem>
             <SubNavItem aria-disabled href="/design-system">
@@ -69,7 +69,7 @@ export function SubNavSection() {
         description="asChild renders the router's NavLink as the link; the router sets aria-current on the active route."
         title="Router link"
       >
-        <div className="w-[260px]">
+        <div className="w-65">
           <SubNav aria-label="Design system">
             <SubNavItem asChild icon={<UserIcon />}>
               <NavLink to="/design-system">Design system</NavLink>

@@ -7,15 +7,15 @@ import { LettersIn, RotatingWord } from '@/shared/motion/text';
 import { Button } from '@/shared/ui/button';
 
 const CTA_VARIANTS = [
-  { label: 'Start project', surface: 'bg-site-bg-dark', variant: 'site-primary' },
-  { label: 'See our work', surface: 'bg-site-bg-dark', variant: 'site-glass' },
-  { label: 'Book a call', surface: 'bg-site-bg-dark', variant: 'site-white' },
+  { label: 'Start project', surface: 'bg-black', variant: 'site-primary' },
+  { label: 'See our work', surface: 'bg-black', variant: 'site-glass' },
+  { label: 'Book a call', surface: 'bg-black', variant: 'site-white' },
 ] as const;
 
 const ROTATING_WORDS = ['Healthtech', 'Proptech', 'Edtech'] as const;
 
 const ICON_POP_CLASS =
-  'flex size-12 items-center justify-center rounded-full bg-site-glass-20 text-fg-inverse';
+  'flex size-12 items-center justify-center rounded-full bg-white-a20 text-fg-inverse';
 
 function CtaButtonDemo() {
   return (
@@ -47,14 +47,14 @@ function IconPopDemo() {
     <Example
       description="Hover or focus: the link lifts and fills white, the glyph turns violet, pops and tilts. Size and shape come from className."
       title="icon-pop"
-      contentClassName="gap-4 bg-site-bg-dark p-8"
+      contentClassName="gap-4 bg-black p-8"
     >
       <IconPop aria-label="Open the case study" className={ICON_POP_CLASS} href="#icon-pop">
         <ArrowUpRightIcon size={20} weight="bold" />
       </IconPop>
       <IconPop
         aria-label="Open the case study, small"
-        className="flex size-10 items-center justify-center rounded-full bg-site-glass-20 text-fg-inverse"
+        className="flex size-10 items-center justify-center rounded-full bg-white-a20 text-fg-inverse"
         href="#icon-pop"
       >
         <ArrowUpRightIcon size={16} weight="bold" />
@@ -70,11 +70,11 @@ function LettersInDemo() {
     <Example
       description="Each letter rolls up out of a word mask with a stagger, from the first paint. Replay remounts it."
       title="letters-in"
-      contentClassName="flex-col items-start bg-site-bg-dark p-8"
+      contentClassName="flex-col items-start bg-black p-8"
     >
       <LettersIn
         as="h3"
-        className="font-site-heading text-site-display-sm font-semibold text-site-text-light"
+        className="font-display text-display-md font-semibold text-neutral-300"
         key={run}
         text="Designed to be built"
       />
@@ -90,9 +90,9 @@ function RotatingWordDemo() {
     <Example
       description="Cycles through the words with the button text roll. Slot widths ease so the word keeps its natural spacing."
       title="rotating-word"
-      contentClassName="bg-site-bg-dark p-8"
+      contentClassName="bg-black p-8"
     >
-      <h3 className="font-site-heading text-site-heading-md font-semibold text-site-text-light">
+      <h3 className="font-display text-heading-lg font-semibold text-neutral-300">
         Building the next <RotatingWord words={ROTATING_WORDS} /> product
       </h3>
     </Example>

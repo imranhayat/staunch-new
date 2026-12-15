@@ -77,7 +77,7 @@ function MenuButton({
 
 function Profile() {
   return (
-    <div className="flex items-center gap-[12px] px-[16px] py-[8px] group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:px-[16px]">
+    <div className="flex items-center gap-3 px-4 py-2 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:px-4">
       <Avatar alt="Sara Kruger" size="40" src="/images/avatar/female.png" />
       <div className="min-w-0 group-data-[collapsible=icon]:hidden">
         <Typography
@@ -175,7 +175,7 @@ function AppShellExample() {
   return (
     <div
       className={[
-        'relative h-[480px] w-full overflow-hidden rounded-md border border-subtle',
+        'relative h-120 w-full overflow-hidden rounded-md border border-subtle',
         // Sidebar uses fixed + h-svh; keep the demo pinned inside this frame.
         '[transform:translateZ(0)]',
         '[&_[data-slot=sidebar-container]]:absolute [&_[data-slot=sidebar-container]]:h-full',
@@ -184,13 +184,13 @@ function AppShellExample() {
       <SidebarProvider className="h-full min-h-0!">
         <AppSidebar activeId={activeId} onSelect={setActiveId} />
         <SidebarInset>
-          <div className="flex items-center gap-[8px] border-b border-subtle bg-bg-raised p-[16px] md:hidden">
+          <div className="flex items-center gap-2 border-b border-subtle bg-bg-raised p-4 md:hidden">
             <SidebarTrigger />
             <Typography fontWeight="semibold" variant="body2">
               Menu
             </Typography>
           </div>
-          <div className="flex flex-1 flex-col gap-[12px] p-[24px]">
+          <div className="flex flex-1 flex-col gap-3 p-6">
             <Typography fontWeight="semibold" variant="h6">
               {NAV_ITEMS.concat(FOOTER_ITEMS).find((item) => item.id === activeId)?.label ??
                 'Overview'}
@@ -226,18 +226,18 @@ const STATE_CELLS: {
 
 function Cell({ caption, children }: { caption: string; children: React.ReactNode }) {
   return (
-    <div className="flex w-60 flex-col gap-[6px]">
+    <div className="flex w-60 flex-col gap-1.5">
       <Typography className="text-fg-secondary" variant="caption">
         {caption}
       </Typography>
-      <div className="rounded-md bg-bg-canvas p-[8px]">{children}</div>
+      <div className="rounded-md bg-bg-canvas p-2">{children}</div>
     </div>
   );
 }
 
 function ItemStatesExample() {
   return (
-    <div className="flex flex-wrap gap-[16px]">
+    <div className="flex flex-wrap gap-4">
       {STATE_CELLS.map((cell) => (
         <DsCase id={`Sidebar-item-${cell.id}`} key={cell.id}>
           <Cell caption={cell.label}>
@@ -285,12 +285,10 @@ function ItemStatesExample() {
 function StaticSidebar({ collapsed }: { collapsed?: boolean }) {
   return (
     <div
-      className={`group flex flex-col gap-[16px] rounded-lg bg-bg-canvas p-[12px] ${collapsed ? 'w-18' : 'w-60'}`}
+      className={`group flex flex-col gap-4 rounded-lg bg-bg-canvas p-3 ${collapsed ? 'w-18' : 'w-60'}`}
       data-collapsible={collapsed ? 'icon' : undefined}
     >
-      <div
-        className={`flex items-center gap-[8px] p-[8px] ${collapsed ? 'justify-center px-0' : ''}`}
-      >
+      <div className={`flex items-center gap-2 p-2 ${collapsed ? 'justify-center px-0' : ''}`}>
         <Avatar alt="Staunch" size="40" src="/images/avatar/female.png" />
         {collapsed ? null : (
           <div className="min-w-0">
@@ -330,7 +328,7 @@ function StaticSidebar({ collapsed }: { collapsed?: boolean }) {
 
 function WidthsExample() {
   return (
-    <div className="flex flex-wrap items-start gap-[24px]">
+    <div className="flex flex-wrap items-start gap-6">
       <DsCase id="Sidebar-expanded">
         <StaticSidebar />
       </DsCase>
@@ -343,13 +341,13 @@ function WidthsExample() {
 
 function IconStatesExample() {
   return (
-    <div className="grid w-full grid-cols-2 gap-[12px] sm:grid-cols-3 md:grid-cols-4">
+    <div className="grid w-full grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4">
       {SIDEBAR_ICON_NAMES.map((name) => (
         <div
-          className="flex flex-col items-center gap-[8px] rounded-sm border border-subtle bg-bg-raised p-[12px]"
+          className="flex flex-col items-center gap-2 rounded-sm border border-subtle bg-bg-raised p-3"
           key={name}
         >
-          <div className="flex items-center gap-[12px]">
+          <div className="flex items-center gap-3">
             <SidebarIcon name={name} />
             <SidebarIcon active name={name} />
           </div>

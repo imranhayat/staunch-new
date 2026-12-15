@@ -38,7 +38,7 @@ export function ProgressSection() {
     >
       <Example
         contentClassName="flex-col items-start"
-        description="Track 8 high (sm 4), radius 6 (rounded-tag), bg-muted; bar bg-primary. tone success for a finished or healthy bar, danger for over-limit; indeterminate loops a bar."
+        description="Track 8 high (sm 4), radius 6 (rounded-sm), bg-muted; bar bg-fg-primary. tone success for a finished or healthy bar, danger for over-limit; indeterminate loops a bar."
         title="Bar"
       >
         {DS_CASES.map(({ id, label, ...rest }) => (
@@ -184,13 +184,21 @@ export function ProgressSection() {
         title="Linear direction"
       >
         <div className="space-y-2">
-          <Typography as="span" className="font-mono text-[12px] text-fg-primary" variant="caption">
+          <Typography
+            as="span"
+            className="font-mono text-body-sm text-fg-primary"
+            variant="caption"
+          >
             Direction=Horizontal
           </Typography>
           <Progress label="Label" value={90} valueLabel="Uploading" />
         </div>
         <div className="space-y-2">
-          <Typography as="span" className="font-mono text-[12px] text-fg-primary" variant="caption">
+          <Typography
+            as="span"
+            className="font-mono text-body-sm text-fg-primary"
+            variant="caption"
+          >
             Direction=Vertical
           </Typography>
           <Progress direction="vertical" label="Label" value={90} valueLabel="Uploading" />

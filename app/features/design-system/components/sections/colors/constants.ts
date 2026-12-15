@@ -1,266 +1,157 @@
-export type ColorStep = {
-  hex: string;
-  step: string;
-};
+import paletteCss from '@/shared/styles/tokens/palette.css?raw';
 
-export type ColorScale = {
-  name: string;
-  prefix: string;
-  steps: ColorStep[];
-};
-
-export type ColorSwatchItem = {
-  hex: string;
+export type PaletteColor = {
   name: string;
   token: string;
   utility: string;
 };
 
-export type ColorGroup = {
-  description: string;
-  swatches: ColorSwatchItem[];
+export type PaletteFamily = {
+  id: string;
   title: string;
+  description: string;
+  colors: PaletteColor[];
 };
 
-const SCALE_STEPS = [
-  '50',
-  '100',
-  '200',
-  '300',
-  '400',
-  '500',
-  '600',
-  '700',
-  '800',
-  '900',
-  '950',
-] as const;
+export type SemanticSwatch = {
+  name: string;
+  token: string;
+  utility: string;
+};
 
-function scale(
-  name: string,
-  prefix: string,
-  values: Record<(typeof SCALE_STEPS)[number], string>,
-  extra: ColorStep[] = [],
-): ColorScale {
+export type SemanticGroup = {
+  title: string;
+  description: string;
+  swatches: SemanticSwatch[];
+};
+
+const FAMILIES: Pick<PaletteFamily, 'id' | 'title' | 'description'>[] = [
+  {
+    id: 'primary',
+    title: 'Primary',
+    description:
+      'Violet brand ramp. primary-700 is the brand colour, primary-800 its pressed state.',
+  },
+  { id: 'success', title: 'Success', description: 'Greens for positive states.' },
+  { id: 'warning', title: 'Warning', description: 'Ambers and oranges for caution.' },
+  { id: 'danger', title: 'Danger', description: 'Reds for errors and destructive actions.' },
+  { id: 'info', title: 'Info', description: 'Blues and indigos for informational states.' },
+  { id: 'accent', title: 'Accent', description: 'Pinks and magentas.' },
+  { id: 'neutral', title: 'Neutral', description: 'Greys and near-blacks.' },
+  { id: 'brand', title: 'Client brands', description: 'Case study accent colours.' },
+  { id: 'white', title: 'White and black', description: 'Base colours.' },
+];
+
+const ALPHA_STEP = /-a\d{2}$/;
+
+const aliasTargets = new Map<string, string>(
+  [...paletteCss.matchAll(/^\s*--color-([a-z0-9-]+):\s*var\(--color-([a-z0-9-]+)\)/gm)].map(
+    (match) => [match[1], match[2]],
+  ),
+);
+
+function parsePalette(css: string): string[] {
+  return [...css.matchAll(/^\s*--color-([a-z0-9-]+):/gm)].map((match) => match[1]);
+}
+
+function familyOf(name: string): string {
+  const head = name.split('-')[0];
+  return head === 'black' ? 'white' : head;
+}
+
+function stepOf(name: string): number {
+  return Number(name.match(/-(\d+)(?:-a\d{2})?$/)?.[1] ?? -1);
+}
+
+function toColor(name: string): PaletteColor {
+  const target = aliasTargets.get(name);
   return {
-    name,
-    prefix,
-    steps: [...extra, ...SCALE_STEPS.map((step) => ({ hex: values[step], step }))],
+    name: target ? `${name} (${target})` : name,
+    token: `--color-${name}`,
+    utility: `bg-${name}`,
   };
 }
 
-export const PRIMITIVE_SCALES: ColorScale[] = [
-  scale(
-    'Brand',
-    'brand',
-    {
-      '50': '#ebfcf6',
-      '100': '#d8f9ec',
-      '200': '#baf2de',
-      '300': '#8be4c3',
-      '400': '#4ad9a4',
-      '500': '#14b87c',
-      '600': '#067c57',
-      '700': '#065d3d',
-      '800': '#08452e',
-      '900': '#082b1e',
-      '950': '#071b13',
-    },
-    [{ hex: '#f6fdfb', step: '25' }],
-  ),
-  scale('Slate', 'slate', {
-    '50': '#f8fafc',
-    '100': '#f1f5f9',
-    '200': '#e2e8f0',
-    '300': '#cbd5e1',
-    '400': '#94a3b8',
-    '500': '#64748b',
-    '600': '#475569',
-    '700': '#334155',
-    '800': '#1e293b',
-    '900': '#0f172a',
-    '950': '#020617',
-  }),
-  scale('Blue', 'blue', {
-    '50': '#eff6ff',
-    '100': '#dbeafe',
-    '200': '#bfdbfe',
-    '300': '#93c5fd',
-    '400': '#60a5fa',
-    '500': '#3b82f6',
-    '600': '#2563eb',
-    '700': '#1d4ed8',
-    '800': '#1e40af',
-    '900': '#1e3a8a',
-    '950': '#172554',
-  }),
-  scale('Green', 'green', {
-    '50': '#f0fdf4',
-    '100': '#dcfce7',
-    '200': '#bbf7d0',
-    '300': '#86efac',
-    '400': '#4ade80',
-    '500': '#22c55e',
-    '600': '#16a34a',
-    '700': '#15803d',
-    '800': '#166534',
-    '900': '#14532d',
-    '950': '#052e16',
-  }),
-  scale('Red', 'red', {
-    '50': '#fef2f2',
-    '100': '#fee2e2',
-    '200': '#fecaca',
-    '300': '#fca5a5',
-    '400': '#f87171',
-    '500': '#ef4444',
-    '600': '#dc2626',
-    '700': '#b91c1c',
-    '800': '#991b1b',
-    '900': '#7f1d1d',
-    '950': '#450a0a',
-  }),
-  scale('Yellow', 'yellow', {
-    '50': '#fefce8',
-    '100': '#fef9c3',
-    '200': '#fef08a',
-    '300': '#fde047',
-    '400': '#facc15',
-    '500': '#eab308',
-    '600': '#ca8a04',
-    '700': '#a16207',
-    '800': '#854d0e',
-    '900': '#713f12',
-    '950': '#422006',
-  }),
-  scale('Rosy', 'rosy', {
-    '50': '#fdf2f6',
-    '100': '#f8e4eb',
-    '200': '#eecdd8',
-    '300': '#d9abba',
-    '400': '#bb8b9b',
-    '500': '#99707e',
-    '600': '#725a62',
-    '700': '#59424a',
-    '800': '#402e34',
-    '900': '#271c1f',
-    '950': '#1b1316',
-  }),
-  scale('Amber', 'amber', {
-    '50': '#fcfaf8',
-    '100': '#fbf5ee',
-    '200': '#fbecdb',
-    '300': '#fadebc',
-    '400': '#faca8e',
-    '500': '#f6ab51',
-    '600': '#e98c1c',
-    '700': '#a7681b',
-    '800': '#6b4619',
-    '900': '#3c2a13',
-    '950': '#251b0e',
-  }),
-];
+export function paletteFamilies(): PaletteFamily[] {
+  const names = parsePalette(paletteCss).filter((name) => !ALPHA_STEP.test(name));
+  return FAMILIES.map((family) => ({
+    ...family,
+    colors: names
+      .filter((name) => familyOf(name) === family.id)
+      .sort((a, b) => stepOf(a) - stepOf(b) || a.localeCompare(b))
+      .map(toColor),
+  })).filter((family) => family.colors.length > 0);
+}
 
-export const BASE_SWATCHES: ColorSwatchItem[] = [
-  {
-    hex: '#ffffff',
-    name: 'White',
-    token: '--color-white',
-    utility: 'bg-white / text-white',
-  },
-  {
-    hex: '#000000',
-    name: 'Black',
-    token: '--color-black',
-    utility: 'bg-black / text-black',
-  },
-];
+export function paletteTintGroups(): PaletteFamily[] {
+  const names = parsePalette(paletteCss).filter((name) => ALPHA_STEP.test(name));
+  return FAMILIES.map((family) => ({
+    ...family,
+    colors: names
+      .filter((name) => familyOf(name) === family.id)
+      .sort((a, b) => stepOf(a) - stepOf(b) || a.localeCompare(b))
+      .map(toColor),
+  })).filter((family) => family.colors.length > 0);
+}
 
-export const SEMANTIC_GROUPS: ColorGroup[] = [
+const swatch = (name: string, token: string, utility: string): SemanticSwatch => ({
+  name,
+  token,
+  utility,
+});
+
+export const SEMANTIC_GROUPS: SemanticGroup[] = [
   {
     title: 'Text',
-    description: 'text-high, text-medium, and related body colors.',
+    description: 'text-fg-* colours. They switch with the theme.',
     swatches: [
-      { hex: '#067c57', name: 'Primary', token: '--color-primary', utility: 'text-primary' },
-      { hex: '#0f172a', name: 'High', token: '--color-high', utility: 'text-high' },
-      { hex: '#725a62', name: 'Medium', token: '--color-medium', utility: 'text-medium' },
-      { hex: '#bb8b9b', name: 'Low', token: '--color-low', utility: 'text-low' },
-      { hex: '#64748b', name: 'Disabled', token: '--color-disabled', utility: 'text-disabled' },
-      { hex: '#b91c1c', name: 'Error', token: '--color-error', utility: 'text-error' },
-    ],
-  },
-  {
-    title: 'Brand',
-    description: 'Primary brand alias used by components.',
-    swatches: [
-      {
-        hex: '#067c57',
-        name: 'Primary',
-        token: '--color-brand-primary',
-        utility: 'bg-brand-primary',
-      },
+      swatch('Default', '--color-fg-default', 'text-fg-default'),
+      swatch('Secondary', '--color-fg-secondary', 'text-fg-secondary'),
+      swatch('Muted', '--color-fg-muted', 'text-fg-muted'),
+      swatch('Primary', '--color-fg-primary', 'text-fg-primary'),
+      swatch('On primary', '--color-fg-on-primary', 'text-fg-on-primary'),
+      swatch('Inverse', '--color-fg-inverse', 'text-fg-inverse'),
+      swatch('Success', '--color-fg-success', 'text-fg-success'),
+      swatch('Warning', '--color-fg-warning', 'text-fg-warning'),
+      swatch('Danger', '--color-fg-danger', 'text-fg-danger'),
+      swatch('Info', '--color-fg-info', 'text-fg-info'),
     ],
   },
   {
     title: 'Surface',
-    description: 'Page, card, and variant fills.',
+    description: 'bg-bg-* fills for pages, cards and raised layers.',
     swatches: [
-      {
-        hex: '#fcfaf8',
-        name: 'Background',
-        token: '--color-surface-background',
-        utility: 'bg-surface-background',
-      },
-      {
-        hex: '#f1f5f9',
-        name: 'Background variant',
-        token: '--color-surface-background-variant',
-        utility: 'bg-surface-background-variant',
-      },
-      {
-        hex: '#ffffff',
-        name: 'White',
-        token: '--color-surface-white',
-        utility: 'bg-surface-white',
-      },
+      swatch('Canvas', '--color-bg-canvas', 'bg-bg-canvas'),
+      swatch('Surface', '--color-bg-surface', 'bg-bg-surface'),
+      swatch('Elevated', '--color-bg-elevated', 'bg-bg-elevated'),
+      swatch('Raised', '--color-bg-raised', 'bg-bg-raised'),
+      swatch('Muted', '--color-bg-muted', 'bg-bg-muted'),
+      swatch('Inverse', '--color-bg-inverse', 'bg-bg-inverse'),
+      swatch('Primary', '--color-bg-primary', 'bg-bg-primary'),
+      swatch('Primary subtle', '--color-bg-primary-subtle', 'bg-bg-primary-subtle'),
     ],
   },
   {
     title: 'Border',
-    description: 'border-low, border-primary, and related strokes.',
+    description: 'border-* strokes.',
     swatches: [
-      {
-        hex: '#067c57',
-        name: 'Primary',
-        token: '--border-color-primary',
-        utility: 'border-primary',
-      },
-      {
-        hex: '#94a3b8',
-        name: 'Medium',
-        token: '--border-color-medium',
-        utility: 'border-medium',
-      },
-      { hex: '#e2e8f0', name: 'Low', token: '--border-color-low', utility: 'border-low' },
+      swatch('Subtle', '--border-color-subtle', 'border-subtle'),
+      swatch('Default', '--border-color-default', 'border-default'),
+      swatch('Strong', '--border-color-strong', 'border-strong'),
+      swatch('Focus', '--border-color-focus', 'border-focus'),
+      swatch('Danger', '--border-color-danger', 'border-danger'),
     ],
   },
   {
-    title: 'Icon',
-    description: 'Phosphor and other glyph colors.',
+    title: 'Status',
+    description: 'Fills for success, warning, danger and info states.',
     swatches: [
-      {
-        hex: '#067c57',
-        name: 'Primary',
-        token: '--color-icon-primary',
-        utility: 'text-icon-primary',
-      },
-      { hex: '#0f172a', name: 'High', token: '--color-icon-high', utility: 'text-icon-high' },
-      {
-        hex: '#725a62',
-        name: 'Medium',
-        token: '--color-icon-medium',
-        utility: 'text-icon-medium',
-      },
+      swatch('Success', '--color-bg-success', 'bg-bg-success'),
+      swatch('Success subtle', '--color-bg-success-subtle', 'bg-bg-success-subtle'),
+      swatch('Warning subtle', '--color-bg-warning-subtle', 'bg-bg-warning-subtle'),
+      swatch('Danger', '--color-bg-danger', 'bg-bg-danger'),
+      swatch('Danger subtle', '--color-bg-danger-subtle', 'bg-bg-danger-subtle'),
+      swatch('Info subtle', '--color-bg-info-subtle', 'bg-bg-info-subtle'),
     ],
   },
 ];

@@ -2,9 +2,9 @@ import { ComponentSection, Example } from '@/features/design-system/components/S
 import { Button, type ButtonSiteVariant } from '@/shared/ui/button';
 
 const SITE_VARIANTS: { label: string; surface: string; variant: ButtonSiteVariant }[] = [
-  { label: 'Site primary', surface: 'bg-site-bg-dark', variant: 'site-primary' },
-  { label: 'Site glass', surface: 'bg-site-bg-dark', variant: 'site-glass' },
-  { label: 'Site white', surface: 'bg-site-brand', variant: 'site-white' },
+  { label: 'Site primary', surface: 'bg-black', variant: 'site-primary' },
+  { label: 'Site glass', surface: 'bg-black', variant: 'site-glass' },
+  { label: 'Site white', surface: 'bg-primary', variant: 'site-white' },
 ];
 const SITE_SIZES = ['sm', 'md', 'lg'] as const;
 const LABEL = 'Book a call';

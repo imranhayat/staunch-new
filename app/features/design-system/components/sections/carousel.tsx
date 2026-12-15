@@ -14,12 +14,12 @@ export function CarouselSection() {
       id="carousel"
       title="Carousel"
     >
-      <Example contentClassName="block px-[56px]" title="Basic">
-        <Carousel aria-label="Sample slides" className="w-full max-w-[360px]">
+      <Example contentClassName="block px-14" title="Basic">
+        <Carousel aria-label="Sample slides" className="w-full max-w-90">
           <CarouselContent>
             {['One', 'Two', 'Three'].map((label) => (
               <CarouselItem key={label}>
-                <div className="flex h-[140px] items-center justify-center rounded-md border border-subtle bg-bg-canvas text-sm font-medium text-fg-default">
+                <div className="flex h-35 items-center justify-center rounded-md border border-subtle bg-bg-canvas text-body-base font-medium text-fg-default">
                   Slide {label}
                 </div>
               </CarouselItem>

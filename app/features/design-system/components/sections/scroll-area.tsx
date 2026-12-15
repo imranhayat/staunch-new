@@ -9,8 +9,8 @@ export function ScrollAreaSection() {
       title="Scroll Area"
     >
       <Example contentClassName="block" title="Vertical">
-        <ScrollArea className="h-[160px] w-full max-w-[280px] rounded-sm border border-subtle p-[12px]">
-          <div className="space-y-[8px] pr-[8px] text-sm text-fg-secondary">
+        <ScrollArea className="h-40 w-full max-w-70 rounded-sm border border-subtle p-3">
+          <div className="space-y-2 pr-2 text-body-base text-fg-secondary">
             {Array.from({ length: 16 }, (_, i) => (
               <p key={i}>Scrollable row {i + 1}</p>
             ))}

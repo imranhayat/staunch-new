@@ -16,7 +16,7 @@ export function ContextMenuSection() {
     >
       <Example contentClassName="block" title="Basic">
         <ContextMenu>
-          <ContextMenuTrigger className="flex h-[120px] w-full items-center justify-center rounded-sm border border-dashed border-subtle text-sm text-fg-secondary">
+          <ContextMenuTrigger className="flex h-30 w-full items-center justify-center rounded-sm border border-dashed border-subtle text-body-base text-fg-secondary">
             Right-click or press Shift+F10
           </ContextMenuTrigger>
           <ContextMenuContent>

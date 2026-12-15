@@ -31,7 +31,7 @@ function TemperatureExample() {
   const [value, setValue] = useState<readonly [number, number]>([0.25, 0.85]);
 
   return (
-    <div className="flex w-full flex-col gap-[8px]">
+    <div className="flex w-full flex-col gap-2">
       <Label
         as="span"
         bold
@@ -61,7 +61,7 @@ function PressureExample() {
   const [value, setValue] = useState(200);
 
   return (
-    <div className="flex w-full flex-col gap-[8px]">
+    <div className="flex w-full flex-col gap-2">
       <Label as="span" bold description={String(value)} direction="horizontal" id={labelId}>
         Pressure
       </Label>
@@ -83,7 +83,7 @@ function EdgeCases() {
   const [stepValue, setStepValue] = useState(0.3);
 
   return (
-    <div className="flex w-full max-w-[320px] flex-col gap-6">
+    <div className="flex w-full max-w-80 flex-col gap-6">
       <div className="space-y-2" data-testid="slider-count-range">
         <span data-testid="range-count">{count}</span>
         <Slider
@@ -147,7 +147,7 @@ export function SliderSection() {
         <div className="flex items-center gap-10">
           {HANDLE_STATES.map(({ interaction, label }) => (
             <div key={interaction} className="flex flex-col items-center gap-3">
-              <span className="font-mono text-[12px] text-fg-primary">{label}</span>
+              <span className="font-mono text-body-sm text-fg-primary">{label}</span>
               <PreviewHandle interaction={interaction} />
             </div>
           ))}
@@ -159,13 +159,13 @@ export function SliderSection() {
         description="Default fills from the start to one handle. Range fills between two handles."
         contentClassName="w-full flex-col items-stretch overflow-visible"
       >
-        <div className="flex w-full max-w-[180px] flex-col gap-6">
+        <div className="flex w-full max-w-45 flex-col gap-6">
           <div className="space-y-2">
-            <span className="font-mono text-[12px] text-fg-primary">Type=Default</span>
+            <span className="font-mono text-body-sm text-fg-primary">Type=Default</span>
             <Slider defaultValue={78} />
           </div>
           <div className="space-y-2">
-            <span className="font-mono text-[12px] text-fg-primary">Type=Range</span>
+            <span className="font-mono text-body-sm text-fg-primary">Type=Range</span>
             <Slider defaultValue={[22, 78]} type="range" />
           </div>
         </div>

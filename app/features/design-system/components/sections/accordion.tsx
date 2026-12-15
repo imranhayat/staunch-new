@@ -26,7 +26,7 @@ export function AccordionSection() {
         description="Open=False and Open=True. CaretDown when collapsed, CaretUp when expanded."
         title="States"
       >
-        <Accordion className="max-w-[500px]" defaultValue={['open']} type="multiple">
+        <Accordion className="max-w-125" defaultValue={['open']} type="multiple">
           <AccordionItem value="closed">
             <AccordionTrigger>Question</AccordionTrigger>
             <AccordionContent>{OPEN_SAMPLE}</AccordionContent>
@@ -44,7 +44,7 @@ export function AccordionSection() {
         title="Without container"
       >
         <Accordion
-          className="max-w-[500px] rounded-none border-0"
+          className="max-w-125 rounded-none border-0"
           defaultValue={['open']}
           type="multiple"
         >
@@ -64,7 +64,7 @@ export function AccordionSection() {
         description="Accordion Group. Rounded 8px container with a low border; items share a 1px divider."
         title="Group"
       >
-        <Accordion className="max-w-[540px]" collapsible type="single">
+        <Accordion className="max-w-135" collapsible type="single">
           <AccordionItem value="plans">
             <AccordionTrigger>How do plans work?</AccordionTrigger>
             <AccordionContent>

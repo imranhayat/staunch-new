@@ -8,7 +8,7 @@ import {
 import { Label } from '@/shared/ui/label';
 import { Tag } from '@/shared/ui/tag';
 
-const WIDTH = 'w-[400px]';
+const WIDTH = 'w-100';
 
 const UPLOADING = { fileName: 'brand-guidelines.pdf', fileSize: 2516582, progress: 62 };
 const DONE = { fileName: 'homepage-hero.png', fileSize: 860160 };
@@ -189,7 +189,7 @@ export function FileUploaderSection() {
       </Example>
 
       <Example
-        contentClassName="w-full max-w-[456px] flex-col items-stretch"
+        contentClassName="w-full max-w-114 flex-col items-stretch"
         description="Drop or browse a file. Progress runs, then download and remove are available."
         title="Interactive"
       >
@@ -197,7 +197,7 @@ export function FileUploaderSection() {
       </Example>
 
       <Example
-        contentClassName="w-full max-w-[456px] flex-col items-stretch"
+        contentClassName="w-full max-w-114 flex-col items-stretch"
         description="Default, drag over, uploading, and completed."
         title="Types"
       >

@@ -9,12 +9,12 @@ export function CollapsibleSection() {
       id="collapsible"
       title="Collapsible"
     >
-      <Example contentClassName="block w-full max-w-[360px]" title="Basic">
-        <Collapsible className="space-y-[8px]">
+      <Example contentClassName="block w-full max-w-90" title="Basic">
+        <Collapsible className="space-y-2">
           <CollapsibleTrigger asChild>
             <Button variant="outline">Toggle details</Button>
           </CollapsibleTrigger>
-          <CollapsibleContent className="rounded-sm border border-subtle p-[12px] text-sm text-fg-secondary">
+          <CollapsibleContent className="rounded-sm border border-subtle p-3 text-body-base text-fg-secondary">
             Hidden content revealed when open.
           </CollapsibleContent>
         </Collapsible>
