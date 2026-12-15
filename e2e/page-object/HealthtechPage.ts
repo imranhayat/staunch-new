@@ -1,0 +1,82 @@
+import { expect, type Page } from '@playwright/test';
+
+import { BasePage } from './BasePage';
+
+export class HealthtechPage extends BasePage {
+  readonly heading = this.page.getByRole('heading', { level: 1 });
+  readonly showcase = this.page.locator('#healthtech-showcase');
+  readonly faq = this.page.getByRole('region', { name: /everything you.re wondering/i });
+
+  constructor(page: Page) {
+    super(page);
+  }
+
+  goto() {
+    return super.goto('/industries/healthtech');
+  }
+
+  async expectLoaded() {
+    await expect(this.heading).toContainText('Fastest-Growing');
+    await expect(this.heading).toContainText('HealthTech Platforms');
+  }
+
+  async expectNoHorizontalOverflow() {
+    const overflow = await this.page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    );
+    expect(overflow).toBeLessThanOrEqual(0);
+  }
+
+  async expectSectionHeadings(names: string[]) {
+    for (const name of names) {
+      await expect(this.page.getByRole('heading', { level: 2, name })).toBeAttached();
+    }
+  }
+
+  tab(name: string) {
+    return this.showcase.getByRole('tab', { name, exact: true });
+  }
+
+  async expectTabSelected(name: string) {
+    await expect(this.tab(name)).toHaveAttribute('aria-selected', 'true');
+  }
+
+  async selectTab(name: string) {
+    await this.tab(name).scrollIntoViewIfNeeded();
+    // The page is server-rendered, so a click before hydration is lost; retry until the tab opens.
+    await expect(async () => {
+      await this.tab(name).click();
+      await expect(this.tab(name)).toHaveAttribute('aria-selected', 'true', { timeout: 1000 });
+    }).toPass();
+  }
+
+  async expectPanel(title: string, linkName: string, href: string) {
+    const panel = this.showcase.getByRole('tabpanel');
+    await expect(panel.getByRole('heading', { level: 3, name: title })).toBeVisible();
+    await expect(panel.getByRole('link', { name: linkName })).toHaveAttribute('href', href);
+  }
+
+  async pressTabKey(name: string, key: string) {
+    await this.tab(name).focus();
+    await this.page.keyboard.press(key);
+  }
+
+  async expectCaseStudyLink(title: string, href: string) {
+    await expect(
+      this.page.getByRole('link', { name: `View case study: ${title}` }),
+    ).toHaveAttribute('href', href);
+  }
+
+  async expectComplianceCards(titles: string[]) {
+    for (const title of titles) {
+      await expect(this.page.getByRole('article').filter({ hasText: title })).toBeAttached();
+    }
+  }
+
+  async expectFaqOpenOnLoad(question: string) {
+    await expect(this.faq.getByRole('button', { name: question })).toHaveAttribute(
+      'aria-expanded',
+      'true',
+    );
+  }
+}

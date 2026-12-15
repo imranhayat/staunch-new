@@ -80,7 +80,6 @@ test.describe('pages kept from the old site', () => {
     ['/contact-us', /Get in Touch with our Technology Experts - Staunch/],
     ['/services', /Software Development Services Company - Staunch/],
     ['/services/web-app-development', /Web App Development Services \| Staunch/],
-    ['/industries/healthtech', /Custom Healthcare Software Development Services - Staunch/],
   ] as const) {
     test(`${path} keeps its old title and shows the coming soon page`, async ({ seoPage }) => {
       await seoPage.goto(path);
@@ -88,6 +87,16 @@ test.describe('pages kept from the old site', () => {
       await seoPage.expectComingSoon();
     });
   }
+
+  test('/industries/healthtech keeps its old title and shows the built page', async ({
+    seoPage,
+  }) => {
+    await seoPage.goto('/industries/healthtech');
+    await seoPage.expectIndexable(
+      '/industries/healthtech',
+      /Custom Healthcare Software Development Services - Staunch/,
+    );
+  });
 
   test('privacy policy shows the old policy text', async ({ seoPage }) => {
     await seoPage.goto('/privacy-policy');
