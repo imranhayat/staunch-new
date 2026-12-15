@@ -44,7 +44,7 @@ export function CtaBanner() {
             </li>
           ))}
         </ul>
-        <div className="mt-8 flex min-h-[63.2px] flex-col lg:h-[63.2px] justify-center font-site-cta">
+        <div className="mt-8 flex min-h-[63.2px] flex-col lg:h-[63.2px] justify-center font-sans">
           <h2
             className="text-[28px] leading-11 font-semibold tracking-[-1px] md:text-[32px]"
             id="cta-title"

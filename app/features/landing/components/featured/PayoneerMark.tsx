@@ -17,7 +17,7 @@ export function PayoneerMark({ className }: { className?: string }) {
         src={PAYONEER_RING.src}
         width={PAYONEER_RING.width}
       />
-      <span className="ml-[3.9%] font-site-cta text-[18cqw] leading-none font-semibold tracking-tight text-fg-inverse">
+      <span className="ml-[3.9%] font-sans text-[18cqw] leading-none font-semibold tracking-tight text-fg-inverse">
         Payoneer
       </span>
     </div>

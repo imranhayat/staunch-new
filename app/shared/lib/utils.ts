@@ -78,15 +78,7 @@ const twMerge = extendTailwindMerge({
       ],
       'font-family': [
         {
-          font: [
-            'body',
-            'heading',
-            'site-heading',
-            'site-mono',
-            'site-stat',
-            'site-stat-narrow',
-            'site-cta',
-          ],
+          font: ['body', 'heading', 'site-heading', 'site-mono'],
         },
       ],
     },
