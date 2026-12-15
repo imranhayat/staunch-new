@@ -82,12 +82,6 @@ export const PLACEHOLDER_PAGES: readonly PlaceholderPage[] = [
     'Staunch specializes in delivering cutting-edge solutions for EdTech, PropTech, and HealthTech industries.',
   ),
   placeholder(
-    '/industries/healthtech',
-    'HealthTech',
-    'Custom Healthcare Software Development Services - Staunch',
-    'As a HIPAA-compliant company specializing in custom healthcare software development services, we have a diverse portfolio of healthcare apps for the HealthTech industry.',
-  ),
-  placeholder(
     '/industries/edtech',
     'EdTech',
     'Education Software Development Services | Staunch',

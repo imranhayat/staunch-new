@@ -21,6 +21,14 @@ export const SEO_PAGES = {
     path: '/services/ai-development-services',
     title: 'Artificial Intelligence & Machine Learning Services | Staunch',
   },
+  healthtech: {
+    description:
+      'As a HIPAA-compliant company specializing in custom healthcare software development services, we have a diverse portfolio of healthcare apps for the HealthTech industry.',
+    image: '/images/og/home.jpg',
+    imageAlt: 'Staunch home page: Scaling businesses with AI and domain expertise',
+    path: '/industries/healthtech',
+    title: 'Custom Healthcare Software Development Services - Staunch',
+  },
   caseStudyBliv: {
     description:
       'How Staunch designed and built Bliv, an end-to-end telehealth platform for GLP-1 weight management: automated intake, provider matching, pharmacy fulfillment and a patient portal.',

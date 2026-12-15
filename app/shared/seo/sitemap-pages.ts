@@ -6,6 +6,7 @@ import { PLACEHOLDER_PAGES } from './placeholder-pages';
 export const SITEMAP_PAGES: readonly SeoPage[] = [
   SEO_PAGES.home,
   SEO_PAGES.ai,
+  SEO_PAGES.healthtech,
   SEO_PAGES.ourWork,
   SEO_PAGES.privacy,
   ...Object.values(CASE_STUDY_SEO),
