@@ -9,12 +9,14 @@ import { BOOK_CALL_URL } from '@/shared/site';
 import { SiteLogo } from './SiteLogo';
 import { SiteMobileMenu, SiteMobileMenuToggle, useCloseOnDesktop } from './SiteMobileMenu';
 import { SiteNavLinks } from './SiteNavLinks';
+import { SiteNavVeil } from './SiteNavVeil';
 
 export function SiteNavbar() {
   const headerRef = useRef<HTMLElement>(null);
   const tone = useNavTone(headerRef);
   const onLight = tone === 'on-light';
   const [menuOpen, setMenuOpen] = useState(false);
+  const [panelOpen, setPanelOpen] = useState(false);
   const closeMenu = useCallback(() => setMenuOpen(false), []);
   useCloseOnDesktop(menuOpen, closeMenu);
 
@@ -34,7 +36,7 @@ export function SiteNavbar() {
         kind="drop"
       >
         <SiteLogo tone={tone} />
-        <SiteNavLinks tone={tone} />
+        <SiteNavLinks onPanelOpenChange={setPanelOpen} tone={tone} />
         <div className="flex items-center gap-2">
           <CtaButton
             className={cn(
@@ -56,6 +58,7 @@ export function SiteNavbar() {
           />
         </div>
       </Entrance>
+      <SiteNavVeil open={panelOpen} />
       <SiteMobileMenu onClose={closeMenu} open={menuOpen} />
     </header>
   );

@@ -9,6 +9,14 @@ export const NAV_LABEL_ON_LIGHT_CLASS = 'text-neutral-2200 hover:text-primary';
 export const NAV_PANEL_SURFACE_CLASS =
   'rounded-2xl border border-white-a10 bg-black/95 p-3 text-fg-inverse supports-[backdrop-filter]:backdrop-blur-lg';
 
+/** Dark mega panel of the desktop "What we do" menu. */
+export const NAV_MEGA_SURFACE_CLASS =
+  'w-240 max-w-[calc(100vw-4rem)] rounded-3xl border border-white-a10 bg-neutral-2050/98 p-2.5 text-fg-inverse shadow-float supports-[backdrop-filter]:backdrop-blur-lg';
+
+/** Light card of the desktop "Expertise" menu. */
+export const NAV_SHEET_SURFACE_CLASS =
+  'w-275 max-w-[calc(100vw-4rem)] rounded-3xl bg-white text-neutral-1950 shadow-float';
+
 /** Two columns when a group has more than four links, one otherwise. */
 export function navPanelWidth(group: { links: readonly unknown[] }) {
   return group.links.length > 4
