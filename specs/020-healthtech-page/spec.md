@@ -1,0 +1,56 @@
+---
+spec_issue_number:
+spec_issue_url:
+status: human-review # draft | ready | in-progress | blocked | human-review | done
+priority: P2
+approver: # TBD: the one person who may set status: done
+branch: main
+---
+
+# Healthtech industry page (`/industries/healthtech`)
+
+## Clarifications
+
+### Session 2026-12-15
+
+- Q1: Which design? → A: Figma "Staunch Website Redesign", frame "Staunch Website - Consistent" (node `7265:1507`, 1440 x 11422).
+- Q2: URL? → A: `/industries/healthtech`. It is a coming-soon placeholder today (`PLACEHOLDER_PAGES`); the real page replaces it and keeps its SEO title and description.
+- Q3: Navbar and footer? → A: Reuse the marketing `SiteNavbar` and `SiteFooter` (`MarketingLayout`). The Figma navbar for this page has anchor links (Who we serve, Outcomes, ...); the global navbar stays, as on `/ai`.
+- Q4: Data source? → A: Figma REST API with a read-only file token (MCP seat limit is exhausted). Images are exported from Figma and stored in `public/images/healthtech/`.
+
+## Blocking Questions
+
+- BQ1: The footer form in Figma has page-specific fields (platform type, launch timeline) and a "Building the Next [Healthtech] Product?" heading. Whether the shared footer takes a per-page variant or stays as is needs an owner decision (see plan).
+- BQ2: Figma has no mobile or tablet frames. Layouts below 1024 are derived from desktop.
+- BQ4: The FAQ in Figma has answers only for the first question; the other five answers in `faq-content.ts` are drafts. Heading and description are the home FAQ's, by owner decision.
+- BQ5: Three card tints (pink, light green, peach) and the 56px and 48px radii have no token; nearest tokens used (see plan).
+- BQ3: "Who we serve" and "Compliance" animate in the live design (the "New Scrolll" frame and the badges that sit away from the folder suggest scroll-linked motion). Figma has no prototype interactions, so motion is designed from the static frames.
+
+## Section inventory (Figma px, 1440 wide)
+
+| #   | Section                                     | y / h        | Source                                                               |
+| --- | ------------------------------------------- | ------------ | -------------------------------------------------------------------- |
+| 1   | Hero (rings image, headline, CTAs)          | 0 / 921      | New light hero; logo wall reused (`LogoWall compact`)                |
+| 2   | Capabilities banner ("What We Help You Do") | 921 / 822    | New: lavender stage, phone art, label, heading, "Let's Talk"         |
+| 3   | Case studies (Bliv, Karpa, Safer Health)    | 1743 / 2755  | Reuse `CaseStudyCard` + `RecedeStack` with `HEALTHTECH_CASE_STUDIES` |
+| 4   | Customized for your business logic          | 4498 / 1337  | New: four-tab showcase card, bespoke CTA row                         |
+| 5   | Compliance that holds up                    | 5835 / 2761  | New: badges falling into a folder, heading, five cards               |
+| 6   | Testimonials                                | 8596 / 753   | Reuse `TestimonialsSection`                                          |
+| 7   | FAQ                                         | 9349 / 930   | Reuse `FaqSection` with a `healthtech` category                      |
+| 8   | Footer contact form                         | 10278 / 1143 | Reuse `SiteFooter`                                                   |
+
+## Acceptance Criteria
+
+1. WHEN a visitor opens `/industries/healthtech` THE SYSTEM SHALL render all eight sections with no auth and no horizontal overflow at 390, 768, 1024, 1440.
+2. THE SYSTEM SHALL serve the page at the placeholder URL with the placeholder's title and description, and remove the coming-soon entry for it.
+3. THE SYSTEM SHALL reuse the existing navbar, footer, logo wall, case study card and stack, testimonials and FAQ shell; no copy of them is created.
+4. WHEN a visitor clicks or arrows between the four "business logic" tabs THE SYSTEM SHALL show that tab's logo, title, copy, link and visual, and mark the tab `aria-selected`.
+5. WHEN a visitor scrolls the compliance section THE SYSTEM SHALL move the four badges toward the folder; reduced motion leaves the badges at rest, visible.
+6. THE SYSTEM SHALL show the Bliv, Karpa and Safer Health case cards linking to their case study pages.
+7. Animations reuse motion-library items (`appear`, `entrance`, `letters-in`, `recede-stack`, `cta-button`); new behaviour is added to the library catalog.
+8. Colours, shadows and sizes come from tokens; anything without a token is reported, not invented.
+9. `npm run typecheck`, eslint, prettier, build and Playwright pass; no file over 300 lines.
+
+## Out of scope
+
+Tablet and mobile frames; a page-specific navbar; the Karpa case study page (card links to its existing target).
