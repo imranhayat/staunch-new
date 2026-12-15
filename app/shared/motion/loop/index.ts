@@ -2,6 +2,8 @@ export type { BorderLightProps } from './ambient-fx';
 export { BorderLight, Drift, Sheen } from './ambient-fx';
 export type { CircleTickerArm, CircleTickerImage, CircleTickerProps } from './circle-ticker';
 export { CircleTicker } from './circle-ticker';
+export type { ConnectedCardItem, ConnectedCardsProps } from './connected-cards';
+export { ConnectedCards } from './connected-cards';
 export type { MarqueeProps } from './marquee';
 export { Marquee } from './marquee';
 export type { PathLightProps } from './path-light';

@@ -1,7 +1,7 @@
 import { CLIENT_LOGOS } from '@/shared/site/logos';
 
 import type { CaseStudy } from '../industry-types';
-import { AI_TAG_ACCENT, AI_TAG_GLASS, BEHANCE_CASE_STUDY_URLS, CASE_STUDY_HREF } from './helpers';
+import { AI_TAG_ACCENT, AI_TAG_GLASS, CASE_STUDY_PAGE_PATHS } from './helpers';
 
 /*
  * Each wash is the design's diagonal gradient, stop positions already adjusted for the 1.45x scale
@@ -15,7 +15,7 @@ export const AI_CASE_STUDIES = [
     bgWidth: 1618,
     description:
       'An AI-powered platform helping logistics, manufacturing, and distribution businesses automate shipment management, carrier coordination, claims processing, and streamline supply chain management.',
-    href: CASE_STUDY_HREF,
+    href: CASE_STUDY_PAGE_PATHS.backops,
     blurClassName:
       'backdrop-blur-[1.5px] mask-[linear-gradient(48.2deg,black_600px,transparent_950px)]',
     id: 'backops',
@@ -44,7 +44,7 @@ export const AI_CASE_STUDIES = [
     bgWidth: 1672,
     description:
       'A platform simplifying insurance reporting, generating carrier-ready GLRs from inspection photos and claim documents in just 4 minutes.',
-    href: CASE_STUDY_HREF,
+    href: CASE_STUDY_PAGE_PATHS.writenow,
     blurClassName:
       'backdrop-blur-[2.5px] mask-[linear-gradient(58.4deg,black_200px,transparent_700px)]',
     id: 'writenow',
@@ -68,7 +68,7 @@ export const AI_CASE_STUDIES = [
     bgWidth: 1190,
     description:
       'A platform simplifying content monetization, transforming daily social posts into affiliate-linked blog articles with automated publishing.',
-    href: BEHANCE_CASE_STUDY_URLS.fiverr,
+    href: CASE_STUDY_PAGE_PATHS.fiverr,
     blurClassName:
       'backdrop-blur-[1.5px] mask-[linear-gradient(to_top,black_150px,transparent_500px)]',
     id: 'fiverr',

@@ -1,7 +1,7 @@
 import { CLIENT_LOGOS } from '@/shared/site/logos';
 
 import type { CaseStudy } from '../industry-types';
-import { BEHANCE_CASE_STUDY_URLS, svgLogo } from './helpers';
+import { CASE_STUDY_PAGE_PATHS, svgLogo } from './helpers';
 
 export const EDTECH_CASE_STUDIES = [
   {
@@ -13,7 +13,7 @@ export const EDTECH_CASE_STUDIES = [
     bgWidth: 1421,
     description:
       'Engineered a digital learning experience that brings structured preparation, realistic practice, and performance insights together to help students prepare more effectively.',
-    href: BEHANCE_CASE_STUDY_URLS.stellargre,
+    href: CASE_STUDY_PAGE_PATHS.stellargre,
     id: 'stellargre',
     overlayGradient:
       'linear-gradient(63.4deg, var(--color-site-surface-stellar) 530px, transparent 987px)',
@@ -33,7 +33,7 @@ export const EDTECH_CASE_STUDIES = [
     bgWidth: 1586,
     description:
       'Built a digital experience that makes academic preparation, university applications, and scholarship guidance more accessible and manageable for students.',
-    href: BEHANCE_CASE_STUDY_URLS.scholarden,
+    href: CASE_STUDY_PAGE_PATHS.scholarden,
     id: 'scholarden',
     industry: 'Edtech',
     overlayGradient:

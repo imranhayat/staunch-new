@@ -1,7 +1,7 @@
 import { CLIENT_LOGOS } from '@/shared/site/logos';
 
 import type { CaseStudy } from '../industry-types';
-import { AI_TAG_ACCENT, AI_TAG_GLASS, BEHANCE_CASE_STUDY_URLS, svgLogo } from './helpers';
+import { AI_TAG_ACCENT, AI_TAG_GLASS, CASE_STUDY_PAGE_PATHS, svgLogo } from './helpers';
 
 export const PROPTECH_CASE_STUDIES = [
   {
@@ -12,7 +12,7 @@ export const PROPTECH_CASE_STUDIES = [
     bgWidth: 1672,
     description:
       'We built a centralized platform for booking property showings, coordinating appointments, and managing offers, all in one place.',
-    href: BEHANCE_CASE_STUDY_URLS.instashowing,
+    href: CASE_STUDY_PAGE_PATHS.instashowing,
     id: 'instashowing',
     industry: 'Proptech',
     overlayGradient:
@@ -31,7 +31,7 @@ export const PROPTECH_CASE_STUDIES = [
     bgWidth: 1586,
     description:
       'Helping real estate investors uncover renovation potential, evaluate rental returns, and compare opportunities with AI-powered property analysis.',
-    href: BEHANCE_CASE_STUDY_URLS.homebldr,
+    href: CASE_STUDY_PAGE_PATHS.homebldr,
     id: 'homebldr',
     industry: 'Proptech',
     overlayClassName: 'from-site-case-homebldr/50 to-[45%]',
@@ -50,7 +50,7 @@ export const PROPTECH_CASE_STUDIES = [
     bgWidth: 1536,
     description:
       'A platform simplifying repair estimation with localized pricing, powered by a custom-trained model built on 400,000+ inspection reports.',
-    href: BEHANCE_CASE_STUDY_URLS.repairpricer,
+    href: CASE_STUDY_PAGE_PATHS.repairpricer,
     id: 'repairpricer',
     contentClassName: 'md:max-w-[536px]',
     industry: 'Proptech',

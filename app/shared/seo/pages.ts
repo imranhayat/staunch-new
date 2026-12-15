@@ -21,6 +21,31 @@ export const SEO_PAGES = {
     path: '/services/ai-development-services',
     title: 'Artificial Intelligence & Machine Learning Services | Staunch',
   },
+  caseStudyBliv: {
+    description:
+      'How Staunch designed and built Bliv, an end-to-end telehealth platform for GLP-1 weight management: automated intake, provider matching, pharmacy fulfillment and a patient portal.',
+    image: '/images/og/case-study-bliv.jpg',
+    imageAlt:
+      'Bliv compounded semaglutide and oral tirzepatide bottles wrapped in a blue Bliv ribbon',
+    path: '/case-studies/bliv',
+    title: 'Bliv Case Study: GLP-1 Telehealth Platform | Staunch',
+  },
+  caseStudyHomebldr: {
+    description:
+      'How Staunch built Homebldr, a financing platform connecting real estate investors, agents and wholesalers to dozens of lenders, with AI-powered buy-box analysis.',
+    image: '/images/og/case-study-homebldr.jpg',
+    imageAlt: 'Homebldr property page on a tablet against an orange architectural backdrop',
+    path: '/case-studies/homebldr',
+    title: 'Homebldr Case Study: Real Estate Financing Platform | Staunch',
+  },
+  caseStudyInstashowing: {
+    description:
+      'How Staunch redesigned Instashowing: a centralized platform for booking property showings, coordinating appointments and managing offers.',
+    image: '/images/og/case-study-instashowing.jpg',
+    imageAlt: 'Illustrated modern house with a for-sale sign',
+    path: '/case-studies/instashowing',
+    title: 'Instashowing Case Study: Real Estate Showing Platform | Staunch',
+  },
   home: {
     description:
       'Staunch, a full-service technology company, is engineered to provide reliable technology solutions to businesses of all stripes.',
@@ -28,6 +53,14 @@ export const SEO_PAGES = {
     imageAlt: 'Staunch home page: Scaling businesses with AI and domain expertise',
     path: '/',
     title: 'Custom Software Development Company - Staunch',
+  },
+  ourWork: {
+    description:
+      'Products Staunch designed and built with founders and teams across health tech, prop tech, ed tech and AI, from first idea to a platform in production.',
+    image: '/images/og/home.jpg',
+    imageAlt: 'Staunch home page: Scaling businesses with AI and domain expertise',
+    path: '/our-work',
+    title: 'Our Portfolio & Case Studies | Staunch',
   },
   privacy: {
     description:
@@ -37,4 +70,11 @@ export const SEO_PAGES = {
     path: '/privacy-policy',
     title: 'Privacy Policy | Staunch',
   },
+} as const satisfies Record<string, SeoPage>;
+
+/** Case study pages, keyed by their URL slug. */
+export const CASE_STUDY_SEO = {
+  bliv: SEO_PAGES.caseStudyBliv,
+  homebldr: SEO_PAGES.caseStudyHomebldr,
+  instashowing: SEO_PAGES.caseStudyInstashowing,
 } as const satisfies Record<string, SeoPage>;

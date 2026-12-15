@@ -51,18 +51,23 @@ test.describe('home page', () => {
     await landingPage.expectWhyStaunchFigures(['15+', '5+', '100K+', '$50M+']);
   });
 
-  test('case studies link to Behance in a new tab, and the rest to the contact form', async ({
+  test('every case study links to its own page on the site, in the same tab', async ({
     landingPage,
   }) => {
     await landingPage.goto();
-    const behance = /^https:\/\/www\.behance\.net\/gallery\/\d+\//;
-    for (const title of ['Bliv', 'Instashowing', 'Homebldr', 'Resolve by Repair Pricer']) {
-      await landingPage.expectCaseStudyLink(title, behance, true);
+    const pages: Record<string, string> = {
+      Bliv: 'bliv',
+      Homebldr: 'homebldr',
+      Instashowing: 'instashowing',
+      'Karpa Health': 'karpa',
+      'Resolve by Repair Pricer': 'repairpricer',
+      'Safer Health': 'saferhealth',
+      ScholarDen: 'scholarden',
+      StellarGRE: 'stellargre',
+    };
+    for (const [title, slug] of Object.entries(pages)) {
+      await landingPage.expectCaseStudyLink(title, `/case-studies/${slug}`, false);
     }
-    await landingPage.expectCaseStudyLink('StellarGRE', behance, true);
-    await landingPage.expectCaseStudyLink('ScholarDen', behance, true);
-    await landingPage.expectCaseStudyLink('Karpa Health', '#contact', false);
-    await landingPage.expectCaseStudyLink('Safer Health', '#contact', false);
   });
 
   test('the safeguards card spells HIPAA correctly', async ({ landingPage }) => {

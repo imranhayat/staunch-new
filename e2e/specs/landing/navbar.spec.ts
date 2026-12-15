@@ -55,10 +55,9 @@ test.describe('navbar on desktop', () => {
     await navbarPage.expectOpen('Expertise', false);
   });
 
-  test('Our work opens the portfolio in a new tab safely', async ({ navbarPage }) => {
-    await expect(navbarPage.ourWork).toHaveAttribute('href', 'https://www.behance.net/staunch');
-    await expect(navbarPage.ourWork).toHaveAttribute('target', '_blank');
-    await expect(navbarPage.ourWork).toHaveAttribute('rel', /noopener/);
+  test('Our work links to the portfolio page on this site', async ({ navbarPage }) => {
+    await expect(navbarPage.ourWork).toHaveAttribute('href', '/our-work');
+    await expect(navbarPage.ourWork).not.toHaveAttribute('target', '_blank');
   });
 
   test('a service link opens its page', async ({ navbarPage }) => {

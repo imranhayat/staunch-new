@@ -1,5 +1,6 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 
+import { useNavTone } from '@/shared/layout';
 import { cn } from '@/shared/lib/utils';
 import { CtaButton } from '@/shared/motion/button';
 import { Entrance } from '@/shared/motion/reveal';
@@ -10,31 +11,46 @@ import { SiteMobileMenu, SiteMobileMenuToggle, useCloseOnDesktop } from './SiteM
 import { SiteNavLinks } from './SiteNavLinks';
 
 export function SiteNavbar() {
+  const headerRef = useRef<HTMLElement>(null);
+  const tone = useNavTone(headerRef);
+  const onLight = tone === 'on-light';
   const [menuOpen, setMenuOpen] = useState(false);
   const closeMenu = useCallback(() => setMenuOpen(false), []);
   useCloseOnDesktop(menuOpen, closeMenu);
 
   return (
-    <header className="absolute inset-x-5 top-5 z-(--z-sticky) mx-auto max-w-site-nav">
+    <header className="fixed inset-x-5 top-5 z-(--z-sticky) mx-auto max-w-site-nav" ref={headerRef}>
       <Entrance
         className={cn(
-          'relative flex h-[72px] items-center justify-between rounded-2xl border border-site-glass-stroke bg-site-glass-4 py-4 pr-4 pl-5 backdrop-blur-site-xl',
+          'relative flex h-[72px] items-center justify-between rounded-2xl border py-4 pr-4 pl-5 backdrop-blur-site-xl transition-colors duration-base ease-standard',
+          onLight
+            ? 'border-site-bg-light/85 bg-site-bg-light/40 text-site-text-dark'
+            : 'border-site-glass-stroke bg-site-glass-4',
           menuOpen && 'z-60',
         )}
         kind="drop"
       >
-        <SiteLogo />
-        <SiteNavLinks />
+        <SiteLogo tone={tone} />
+        <SiteNavLinks tone={tone} />
         <div className="flex items-center gap-2">
           <CtaButton
-            className="hidden [--_bd:transparent] [--_bg:var(--color-site-glass-20)] lg:inline-flex"
+            className={cn(
+              'hidden lg:inline-flex',
+              onLight
+                ? '[--_bd:transparent] [--_bg:var(--color-site-text-dark)] [--_fg:var(--color-site-bg-light)]'
+                : '[--_bd:transparent] [--_bg:var(--color-site-glass-20)]',
+            )}
             href={BOOK_CALL_URL}
             size="md"
             variant="site-glass"
           >
             Book a call
           </CtaButton>
-          <SiteMobileMenuToggle onToggle={() => setMenuOpen((value) => !value)} open={menuOpen} />
+          <SiteMobileMenuToggle
+            onToggle={() => setMenuOpen((value) => !value)}
+            open={menuOpen}
+            tone={tone}
+          />
         </div>
       </Entrance>
       <SiteMobileMenu onClose={closeMenu} open={menuOpen} />

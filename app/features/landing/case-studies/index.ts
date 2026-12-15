@@ -23,3 +23,6 @@ export function pickCaseStudies(ids: readonly CaseStudyId[]): readonly CaseStudy
     return study;
   });
 }
+
+/** Every case study card, in the order the Our work page lists them. */
+export const ALL_CASE_STUDY_CARDS: readonly CaseStudy[] = ALL_CASE_STUDIES;

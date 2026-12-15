@@ -39,7 +39,12 @@ test.describe('crawler files', () => {
     expect(body).toContain('<loc>https://staunch.co/</loc>');
     expect(body).toContain('<loc>https://staunch.co/services/ai-development-services</loc>');
     expect(body).toContain('<loc>https://staunch.co/privacy-policy</loc>');
+    expect(body).toContain('<loc>https://staunch.co/our-work</loc>');
     expect(body).toContain('<loc>https://staunch.co/industries/healthtech</loc>');
+    for (const slug of ['bliv', 'instashowing', 'homebldr']) {
+      expect(body).toContain(`<loc>https://staunch.co/case-studies/${slug}</loc>`);
+    }
+    expect(body).not.toContain('/case-studies/karpa');
     expect(body).not.toContain('design-system');
     expect(body).not.toContain('/faqs');
   });
@@ -52,6 +57,15 @@ test.describe('unknown and old urls', () => {
     await seoPage.goto('/no-such-page');
     await seoPage.expectNoIndex();
     await seoPage.expectSiteNotFound();
+  });
+
+  test('an unknown case study answers 404, a coming soon one 200 and noindex', async ({
+    seoPage,
+  }) => {
+    expect((await seoPage.fetchText('/case-studies/no-such-study')).status).toBe(404);
+    expect((await seoPage.fetchText('/case-studies/karpa')).status).toBe(200);
+    await seoPage.goto('/case-studies/karpa');
+    await seoPage.expectNoIndex();
   });
 
   test('the removed /ai address answers 404', async ({ seoPage }) => {
@@ -67,7 +81,6 @@ test.describe('pages kept from the old site', () => {
     ['/services', /Software Development Services Company - Staunch/],
     ['/services/web-app-development', /Web App Development Services \| Staunch/],
     ['/industries/healthtech', /Custom Healthcare Software Development Services - Staunch/],
-    ['/our-work/', /Our Portfolio & Case Studies \| Staunch/],
   ] as const) {
     test(`${path} keeps its old title and shows the coming soon page`, async ({ seoPage }) => {
       await seoPage.goto(path);

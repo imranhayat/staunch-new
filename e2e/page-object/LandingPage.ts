@@ -73,7 +73,10 @@ export class LandingPage extends BasePage {
   async openVideoTestimonial() {
     await this.testimonials.scrollIntoViewIfNeeded();
     await expect(async () => {
-      await this.testimonials.getByRole('button', { name: /^Play .*testimonial/ }).click();
+      // The row drifts on its own, so the slide can be off screen or moving; dispatch the click instead of aiming at it.
+      await this.testimonials
+        .getByRole('button', { name: /^Play .*testimonial/ })
+        .dispatchEvent('click');
       await expect(this.videoLightbox).toBeVisible({ timeout: 1000 });
     }).toPass();
   }

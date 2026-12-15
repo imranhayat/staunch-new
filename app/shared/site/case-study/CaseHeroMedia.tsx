@@ -1,0 +1,43 @@
+import { cn } from '@/shared/lib/utils';
+import { VideoLoop } from '@/shared/motion/media/video-loop';
+import { ScrollReveal } from '@/shared/motion/scroll/scroll-reveal';
+
+import { CaseImg } from './CaseImg';
+import type { CaseImage, CaseVideo } from './types';
+
+export type CaseHeroMediaProps = {
+  /** A looping product video under the hero, or a feature picture that rises in. */
+  video?: CaseVideo;
+  image?: CaseImage;
+  className?: string;
+  /** Aspect classes for the frame. */
+  frameClassName?: string;
+};
+
+/** Looping muted product video (or a still that rises in) directly under the hero. */
+export function CaseHeroMedia({ className, frameClassName, image, video }: CaseHeroMediaProps) {
+  if (video) {
+    return (
+      <div
+        aria-label={video.label}
+        className={cn(
+          'relative aspect-[3/2] w-full bg-site-brand-light',
+          frameClassName,
+          className,
+        )}
+        role="img"
+      >
+        <VideoLoop poster={video.poster} preload="none" src={video.src} />
+      </div>
+    );
+  }
+  if (!image) return null;
+
+  return (
+    <ScrollReveal className={className}>
+      <div className={cn('aspect-[1440/966] w-full overflow-hidden', frameClassName)}>
+        <CaseImg className="size-full object-cover" image={image} />
+      </div>
+    </ScrollReveal>
+  );
+}

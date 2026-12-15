@@ -20,6 +20,9 @@ import { ButtonSiteSection } from './components/sections/button-site';
 import { CalendarGridSection } from './components/sections/calendar-grid';
 import { CardSection } from './components/sections/card';
 import { CarouselSection } from './components/sections/carousel';
+import { CaseStudyHeroSection } from './components/sections/case-study-hero';
+import { CaseStudyMotionSection } from './components/sections/case-study-motion';
+import { CaseStudyStorySection } from './components/sections/case-study-story';
 import { ChartSection } from './components/sections/chart';
 import { CheckboxSection } from './components/sections/checkbox';
 import { ChipSection } from './components/sections/chip';
@@ -174,6 +177,9 @@ function DesignSystemSections() {
           <MotionMediaSection />
           <MotionScrollSection />
           <MotionPointerSection />
+          <CaseStudyMotionSection />
+          <CaseStudyHeroSection />
+          <CaseStudyStorySection />
           <MotionGlSection />
           <AccordionSection />
           <CollapsibleSection />

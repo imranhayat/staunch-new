@@ -1,0 +1,18 @@
+import { BLIV } from './bliv';
+import { HOMEBLDR } from './homebldr';
+import { INSTASHOWING } from './instashowing';
+import type { CaseStudyContent, CaseStudySlug } from './types';
+
+export type { CaseStudyContent, CaseStudySlug } from './types';
+
+const CASE_STUDIES: Record<CaseStudySlug, CaseStudyContent> = {
+  bliv: BLIV,
+  homebldr: HOMEBLDR,
+  instashowing: INSTASHOWING,
+};
+
+export const CASE_STUDY_SLUGS = Object.keys(CASE_STUDIES) as CaseStudySlug[];
+
+export function getCaseStudy(slug: string | undefined): CaseStudyContent | undefined {
+  return slug && slug in CASE_STUDIES ? CASE_STUDIES[slug as CaseStudySlug] : undefined;
+}

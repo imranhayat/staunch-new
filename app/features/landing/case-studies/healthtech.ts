@@ -1,7 +1,7 @@
 import { CLIENT_LOGOS } from '@/shared/site/logos';
 
 import type { CaseStudy } from '../industry-types';
-import { BEHANCE_CASE_STUDY_URLS, CASE_STUDY_HREF, svgLogo } from './helpers';
+import { CASE_STUDY_PAGE_PATHS, svgLogo } from './helpers';
 
 export const HEALTHTECH_CASE_STUDIES = [
   {
@@ -10,7 +10,7 @@ export const HEALTHTECH_CASE_STUDIES = [
     bgWidth: 1671,
     description:
       'Automated clinical intake, intelligent provider matching, multistate pharmacy fulfillment, and a seamless patient portal.',
-    href: BEHANCE_CASE_STUDY_URLS.bliv,
+    href: CASE_STUDY_PAGE_PATHS.bliv,
     id: 'bliv',
     industry: 'Healthtech',
     overlayGradient:
@@ -31,7 +31,7 @@ export const HEALTHTECH_CASE_STUDIES = [
     bgWidth: 1600,
     description:
       'A customizable healthcare platform empowering businesses to launch their own telehealth brands with connected patient, provider, prescription, and pharmacy workflows.',
-    href: CASE_STUDY_HREF,
+    href: CASE_STUDY_PAGE_PATHS.karpa,
     id: 'karpa',
     industry: 'White-Label Telehealth Solution',
     logo: svgLogo('Karpa', CLIENT_LOGOS.karpa, 180),
@@ -49,7 +49,7 @@ export const HEALTHTECH_CASE_STUDIES = [
     bgWidth: 2400,
     description:
       'A multi-tenant pharmacy platform covering patient onboarding, prescriptions, treatment plans, and order fulfillment.',
-    href: CASE_STUDY_HREF,
+    href: CASE_STUDY_PAGE_PATHS.saferhealth,
     id: 'saferhealth',
     industry: 'Healthtech',
     overlayGradient:

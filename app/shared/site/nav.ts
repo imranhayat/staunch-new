@@ -70,6 +70,6 @@ export const SITE_NAV: readonly SiteNavItem[] = [
     ],
     viewAll: { href: '/industries', label: 'View all industries' },
   },
-  { external: true, href: 'https://www.behance.net/staunch', label: 'Our work' },
+  { href: '/our-work', label: 'Our work' },
   { href: '/company', label: 'Company' },
 ];

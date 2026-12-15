@@ -22,42 +22,47 @@ Rules every item follows:
 
 ## Text
 
-| Name               | Exports                   | What it does                                                                                    |
-| ------------------ | ------------------------- | ----------------------------------------------------------------------------------------------- |
-| `roll-letters`     | `RollLetters`, `RollLink` | Per-letter roll-up text on hover; RollLink wraps it as a nav anchor.                            |
-| `scroll-fill-text` | `ScrollFillText`          | Words fill from a rest colour to an active colour as the heading scrolls through the viewport.  |
-| `blur-in-words`    | `BlurInWords`             | Words spring in from a blur with a stagger when the heading enters the viewport.                |
-| `letters-in`       | `LettersIn`               | Heading entrance: each letter rolls up out of a word mask with a stagger, from the first paint. |
-| `rotating-word`    | `RotatingWord`            | Cycles through words with the button text roll; slot widths ease so the word keeps its spacing. |
+| Name               | Exports                   | What it does                                                                                                                                   |
+| ------------------ | ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| `roll-letters`     | `RollLetters`, `RollLink` | Per-letter roll-up text on hover; RollLink wraps it as a nav anchor.                                                                           |
+| `scroll-fill-text` | `ScrollFillText`          | Words fill from a rest colour to an active colour as the heading scrolls through the viewport; optional second tone (`softFrom`, `softColor`). |
+| `blur-in-words`    | `BlurInWords`             | Words spring in from a blur with a stagger when the heading enters the viewport.                                                               |
+| `letters-in`       | `LettersIn`               | Heading entrance: each letter rolls up out of a word mask with a stagger, from the first paint.                                                |
+| `rotating-word`    | `RotatingWord`            | Cycles through words with the button text roll; slot widths ease so the word keeps its spacing.                                                |
 
 ## Reveal and disclosure
 
-| Name              | Exports                           | What it does                                                                                                                           |
-| ----------------- | --------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| `appear`          | `Appear`                          | Entrance wrapper with presets 'fade', 'slide-left', 'slide-right', 'lift', 'rise', 'scale' on mount or in view.                        |
-| `height-collapse` | `HeightCollapse`, `PlusMinusIcon` | Animated height 0 to auto panel for accordions and disclosures, plus a plus/minus icon.                                                |
-| `burger-morph`    | `BurgerMorph`                     | Three-bar hamburger that morphs into an X.                                                                                             |
-| `menu-drop`       | `MenuDrop`                        | Mobile menu panel that drops in with staggered items, scrim, Escape, scroll lock and focus handling.                                   |
-| `entrance`        | `Entrance`                        | First-paint hero entrances: 'rise', 'drop', 'fade' (opacity only) and 'settle' (zoom-out fade for background media).                   |
-| `blur-sweep`      | `BlurSweep`                       | Blur layer that wipes down over a card on hover or focus, with a soft mask edge.                                                       |
-| `hover-slide`     | `HoverSlide`                      | Content that slides in from above or below and fades in while its group is hovered or focused.                                         |
-| `grow-in`         | `GrowIn`                          | Decorative layer that grows and fades in when scrolled into view (glow, colour wash).                                                  |
-| `count-up`        | `CountUp`                         | Number that counts up from 0 to its value when it scrolls into view, optionally repeating every N seconds; final value without motion. |
-| `lightbox`        | `Lightbox`                        | Full-screen media viewer in a portal: Escape, backdrop or close button closes; scroll lock, Tab trap, focus return.                    |
+| Name               | Exports                                   | What it does                                                                                                                                             |
+| ------------------ | ----------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `appear`           | `Appear`                                  | Entrance wrapper with presets 'fade', 'slide-left', 'slide-right', 'lift', 'rise', 'scale' on mount or in view.                                          |
+| `height-collapse`  | `HeightCollapse`, `PlusMinusIcon`         | Animated height 0 to auto panel for accordions and disclosures, plus a plus/minus icon.                                                                  |
+| `burger-morph`     | `BurgerMorph`                             | Three-bar hamburger that morphs into an X.                                                                                                               |
+| `menu-drop`        | `MenuDrop`                                | Mobile menu panel that drops in with staggered items, scrim, Escape, scroll lock and focus handling.                                                     |
+| `entrance`         | `Entrance`                                | First-paint hero entrances: 'rise', 'drop', 'fade' (opacity only) and 'settle' (zoom-out fade for background media).                                     |
+| `blur-sweep`       | `BlurSweep`                               | Blur layer that wipes down over a card on hover or focus, with a soft mask edge.                                                                         |
+| `hover-slide`      | `HoverSlide`                              | Content that slides in from above or below and fades in while its group is hovered or focused.                                                           |
+| `grow-in`          | `GrowIn`                                  | Decorative layer that grows and fades in when scrolled into view (glow, colour wash).                                                                    |
+| `count-up`         | `CountUp`                                 | Number that counts up from 0 to its value when it scrolls into view, optionally repeating every N seconds; final value without motion.                   |
+| `lightbox`         | `Lightbox`                                | Full-screen media viewer in a portal: Escape, backdrop or close button closes; scroll lock, Tab trap, focus return.                                      |
+| `hover-zoom`       | `HoverZoom`                               | Wrapper that zooms its image about 8.7% over 0.8s on hover or focus, clipped to the wrapper corners.                                                     |
+| `panel-accordion`  | `PanelAccordion`                          | Pinned accordion of tall panels: one open, the rest narrow strips with a vertical label and blurred picture; scroll steps through them, click opens one. |
+| `mobile-accordion` | `MobileAccordion`, `MobileAccordionMedia` | Phone list of titles with dividers; tap opens a title's picture and copy, first starts open, scrolling never changes it.                                 |
+| `tech-tile`        | `TechTile`                                | Frosted square tile with a coloured glow that rises in with the scroll; hover lifts it and tilts the icon.                                               |
 
 ## Loops
 
-| Name                 | Exports            | What it does                                                                                                                                    |
-| -------------------- | ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| `marquee`            | `Marquee`          | Infinite horizontal ticker with edge fade, reverse and pause on hover.                                                                          |
-| `circle-ticker`      | `CircleTicker`     | Large slowly rotating wheel of image tiles.                                                                                                     |
-| `border-light`       | `BorderLight`      | Container with a light that keeps running around its border, one lap every 5 seconds.                                                           |
-| `drift`              | `Drift`            | Slow zoom-and-pan on a background image, alternating every 18 seconds.                                                                          |
-| `sheen`              | `Sheen`            | Soft light that passes over the layer beneath it every 7 seconds.                                                                               |
-| `path-light`         | `PathLight`        | Comet of light travelling along an SVG path (tail, glow, head), staggered per line.                                                             |
-| `slot-cycle`         | `SlotCycle`        | Items step through fixed slots with their own size and opacity; the top one wraps to the bottom.                                                |
-| `drag-marquee`       | `useDragMarquee`   | Hook: seamless auto-drifting track you can drag, swipe or nudge with arrows; pauses on hover and focus.                                         |
-| `use-replay-counter` | `useReplayCounter` | Hook: play counter that ticks when its element is first on screen and every N seconds after; use it as a key to restart charts with a count-up. |
+| Name                 | Exports            | What it does                                                                                                                                     |
+| -------------------- | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `marquee`            | `Marquee`          | Infinite horizontal ticker with edge fade, reverse and pause on hover.                                                                           |
+| `circle-ticker`      | `CircleTicker`     | Large slowly rotating wheel of image tiles.                                                                                                      |
+| `border-light`       | `BorderLight`      | Container with a light that keeps running around its border, one lap every 5 seconds.                                                            |
+| `drift`              | `Drift`            | Slow zoom-and-pan on a background image, alternating every 18 seconds.                                                                           |
+| `sheen`              | `Sheen`            | Soft light that passes over the layer beneath it every 7 seconds.                                                                                |
+| `path-light`         | `PathLight`        | Comet of light travelling along an SVG path (tail, glow, head), staggered per line.                                                              |
+| `slot-cycle`         | `SlotCycle`        | Items step through fixed slots with their own size and opacity; the top one wraps to the bottom.                                                 |
+| `drag-marquee`       | `useDragMarquee`   | Hook: seamless auto-drifting track you can drag, swipe or nudge with arrows; pauses on hover and focus.                                          |
+| `use-replay-counter` | `useReplayCounter` | Hook: play counter that ticks when its element is first on screen and every N seconds after; use it as a key to restart charts with a count-up.  |
+| `connected-cards`    | `ConnectedCards`   | Numbered cards joined by a dashed line: slide in, light sweep every 7s, pulsing badge, a dot travelling each connector, lime glow at mid screen. |
 
 ## Media
 
@@ -72,13 +77,16 @@ Rules every item follows:
 
 ## Scroll
 
-| Name                | Exports                    | What it does                                                                                       |
-| ------------------- | -------------------------- | -------------------------------------------------------------------------------------------------- |
-| `stack-cards`       | `StackCards`, `StackCard`  | Sticky stacked cards; the covered card scales down, rotates and fades as the next one slides over. |
-| `horizontal-scroll` | `HorizontalScroll`         | Pinned section where vertical scroll drives a horizontal track.                                    |
-| `scroll-stage-3d`   | `ScrollStage3D`            | Sticky stage that scales and tilts in 3D with scroll, with drifting glow blobs.                    |
-| `smooth-scroll`     | `SmoothScroll`, `useLenis` | Lenis smooth scrolling provider with eased hash links. Opt-in: mount once at the layout root.      |
-| `recede-stack`      | `RecedeStack`              | Sticky stack where the card underneath shrinks, rises and darkens as the next one slides over it.  |
+| Name                | Exports                            | What it does                                                                                                                           |
+| ------------------- | ---------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| `stack-cards`       | `StackCards`, `StackCard`          | Sticky stacked cards; the covered card scales down, rotates and fades as the next one slides over.                                     |
+| `horizontal-scroll` | `HorizontalScroll`                 | Pinned section where vertical scroll drives a horizontal track.                                                                        |
+| `scroll-stage-3d`   | `ScrollStage3D`                    | Sticky stage that scales and tilts in 3D with scroll, with drifting glow blobs.                                                        |
+| `smooth-scroll`     | `SmoothScroll`, `useLenis`         | Lenis smooth scrolling provider with eased hash links. Opt-in: mount once at the layout root.                                          |
+| `recede-stack`      | `RecedeStack`                      | Sticky stack where the card underneath shrinks, rises and darkens as the next one slides over it.                                      |
+| `scroll-reveal`     | `ScrollReveal`                     | Scroll-linked entrance: opacity and a 44px rise (or 70px slide from the right) follow how far the element has entered the viewport.    |
+| `scroll-rows`       | `ScrollRows`                       | Pinned list whose numbered rows fill word by word in turn while the matching picture crossfades. Stacks below 900px.                   |
+| `pinned-story`      | `PinnedStory`, `useStickyProgress` | Pinned stage: each step wipes its picture up with a 1.18 to 1 zoom, the copy swaps with a 24px lift, progress bar. Stacks below 900px. |
 
 ## Pointer
 

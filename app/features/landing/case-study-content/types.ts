@@ -1,0 +1,96 @@
+import type {
+  CaseChip,
+  CaseImage,
+  CaseStat,
+  CaseVideo,
+  ChallengePanel,
+  ChallengeRow,
+  IntegrationGroup,
+  RelatedCase,
+  SolutionStep,
+} from '@/shared/site/case-study';
+
+export type CaseStudySlug = 'bliv' | 'homebldr' | 'instashowing';
+
+type HeroBase = {
+  blurb: string;
+  chips: readonly CaseChip[];
+  image: CaseImage;
+  subtitle: string;
+  title: string;
+};
+
+export type CaseStudyHero =
+  | (HeroBase & {
+      blurbClassName: string;
+      kind: 'banner';
+      overlayClassName?: string;
+      textClassName?: string;
+      subtitleClassName: string;
+      summary: {
+        logo: CaseImage;
+        logoClassName?: string;
+        mark: string;
+        markClassName: string;
+        after: string;
+        before: string;
+      };
+      titleClassName: string;
+      video: CaseVideo;
+    })
+  | (HeroBase & { feature: CaseImage; kind: 'card' });
+
+export type CaseStudyContent = {
+  accentClassName: string;
+  challenge:
+    | {
+        frame: 'landscape' | 'portrait';
+        intro: string;
+        kind: 'rows';
+        rows: readonly ChallengeRow[];
+      }
+    | { intro: string; kind: 'panels'; panels: readonly ChallengePanel[] };
+  hero: CaseStudyHero;
+  integrations?: {
+    counts: readonly { label: string; value: string }[];
+    groups: readonly IntegrationGroup[];
+    intro: string;
+    pill: string;
+    title: string;
+  };
+  markClassName: string;
+  overview: {
+    headline: string;
+    label: string;
+    paragraphs: readonly string[];
+    softFrom: number;
+  };
+  related: readonly RelatedCase[];
+  screens: {
+    className?: string;
+    durationSeconds: number;
+    fit: 'contain' | 'cover';
+    images: readonly CaseImage[];
+    itemWidth?: number;
+    radiusClassName: string;
+  };
+  slug: CaseStudySlug;
+  solution: {
+    intro: string;
+    mediaAspect?: number;
+    mediaShare: number;
+    scrollPerStep: number;
+    stageClassName?: string;
+    headingClassName?: string;
+    paragraphClassName?: string;
+    titleClassName?: string;
+    steps: readonly SolutionStep[];
+  };
+  stats: {
+    image: CaseImage;
+    imageHeight?: number;
+    items: readonly CaseStat[];
+    variant: 'list' | 'tiles';
+  };
+  techStack: boolean;
+};

@@ -100,13 +100,6 @@ export const PLACEHOLDER_PAGES: readonly PlaceholderPage[] = [
     'Staunch specializes in providing PropTech Software Development services that drive innovation and growth in the real estate sector.',
   ),
   placeholder('/faqs', 'FAQs', 'FAQs | Staunch', GENERIC_DESCRIPTION, false),
-  placeholder(
-    '/our-work',
-    'Our work',
-    'Our Portfolio & Case Studies | Staunch',
-    GENERIC_DESCRIPTION,
-    false,
-  ),
 ];
 
 export function findPlaceholderPage(pathname: string) {

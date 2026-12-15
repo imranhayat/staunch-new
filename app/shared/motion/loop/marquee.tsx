@@ -18,6 +18,8 @@ export interface MarqueeProps {
   reverse?: boolean;
   /** Freeze while the pointer is over the marquee. */
   pauseOnHover?: boolean;
+  /** Fade the left and right edges (default). Turn off for full-bleed strips. */
+  fade?: boolean;
   className?: string;
 }
 
@@ -35,6 +37,7 @@ export function Marquee({
   gapPx = 12,
   reverse = false,
   pauseOnHover = false,
+  fade = true,
   className,
 }: MarqueeProps) {
   const reducedMotion = useReducedMotion();
@@ -93,7 +96,11 @@ export function Marquee({
 
   return (
     <div
-      className={cn('relative w-full max-w-full min-w-0 overflow-hidden', EDGE_MASK, className)}
+      className={cn(
+        'relative w-full max-w-full min-w-0 overflow-hidden',
+        fade && EDGE_MASK,
+        className,
+      )}
       onPointerEnter={pauseOnHover ? () => setHovered(true) : undefined}
       onPointerLeave={pauseOnHover ? () => setHovered(false) : undefined}
       ref={containerRef}

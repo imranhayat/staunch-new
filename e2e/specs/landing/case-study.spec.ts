@@ -1,0 +1,84 @@
+import { test } from '../../fixtures';
+
+const WIDTHS = [390, 768, 1024, 1440];
+
+test.describe('Case study pages', () => {
+  test('Bliv renders its sections', async ({ caseStudyPage }) => {
+    await caseStudyPage.goto('bliv');
+    await caseStudyPage.expectLoaded('Bliv');
+    await caseStudyPage.expectTitle('Bliv Case Study: GLP-1 Telehealth Platform | Staunch');
+    await caseStudyPage.expectSectionHeadings([
+      'The Challenge',
+      'The Solution',
+      'Integrations',
+      'Tech stack',
+      'More Case Study.',
+    ]);
+  });
+
+  test('the navbar uses the dark-text bar on case studies and the light bar elsewhere', async ({
+    caseStudyPage,
+  }) => {
+    await caseStudyPage.goto('bliv');
+    await caseStudyPage.expectNavbarTone('on-light');
+    await caseStudyPage.goto('karpa');
+    await caseStudyPage.expectNavbarTone('on-dark');
+  });
+
+  test('the fixed navbar switches tone as the page scrolls between light and dark', async ({
+    caseStudyPage,
+  }) => {
+    await caseStudyPage.goto('bliv');
+    await caseStudyPage.expectNavbarTone('on-light');
+    await caseStudyPage.scrollToBottom();
+    await caseStudyPage.expectNavbarTone('on-dark');
+    await caseStudyPage.scrollToTop();
+    await caseStudyPage.expectNavbarTone('on-light');
+  });
+
+  test('Patient Flow stays hidden until its step is reached', async ({ caseStudyPage, page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await caseStudyPage.allowMotion();
+    await caseStudyPage.goto('bliv');
+    await caseStudyPage.scrollToSolution();
+    await caseStudyPage.expectStoryStepClipped('flow');
+  });
+
+  test('Instashowing renders its sections', async ({ caseStudyPage }) => {
+    await caseStudyPage.goto('instashowing');
+    await caseStudyPage.expectLoaded('Instashowing');
+    await caseStudyPage.expectSectionHeadings([
+      'The Challenge',
+      'The Solution',
+      'More Case Study.',
+    ]);
+  });
+
+  test('Homebldr opens a challenge panel by click', async ({ caseStudyPage, page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await caseStudyPage.goto('homebldr');
+    await caseStudyPage.expectLoaded('Homebldr');
+    await caseStudyPage.openChallengePanel('Limited financing options');
+  });
+
+  test('related cases link to their pages', async ({ caseStudyPage }) => {
+    await caseStudyPage.goto('bliv');
+    await caseStudyPage.expectRelatedLink('Stellar GRE', '/case-studies/stellargre');
+    await caseStudyPage.expectRelatedLink('Parafrugal', '/case-studies/parafrugal');
+  });
+
+  test('a case study without a page yet shows coming soon', async ({ caseStudyPage }) => {
+    await caseStudyPage.goto('karpa');
+    await caseStudyPage.expectComingSoon('Karpa Health');
+  });
+
+  for (const slug of ['bliv', 'instashowing', 'homebldr']) {
+    for (const width of WIDTHS) {
+      test(`${slug} does not overflow sideways at ${width}px`, async ({ caseStudyPage, page }) => {
+        await page.setViewportSize({ width, height: 900 });
+        await caseStudyPage.goto(slug);
+        await caseStudyPage.expectNoHorizontalOverflow();
+      });
+    }
+  }
+});

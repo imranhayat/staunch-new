@@ -46,7 +46,7 @@ export const MOTION_CATALOG = {
     exports: ['ScrollFillText'],
     group: 'text',
     summary:
-      'Words fill from a rest colour to an active colour as the heading scrolls through the viewport.',
+      'Words fill from a rest colour to an active colour as the heading scrolls through the viewport; optional second tone via softFrom and softColor.',
     title: 'Scroll-fill text',
   },
   'blur-in-words': {
@@ -292,6 +292,62 @@ export const MOTION_CATALOG = {
     group: 'gl',
     summary: 'Liquid-glass WebGL render of a logo mask with a static fallback image.',
     title: 'Logo glass',
+  },
+  'hover-zoom': {
+    exports: ['HoverZoom'],
+    group: 'reveal',
+    summary:
+      'Wrapper that zooms its image about 8.7% over 0.8s on hover or focus, clipped to the wrapper corners.',
+    title: 'Hover zoom',
+  },
+  'panel-accordion': {
+    exports: ['PanelAccordion'],
+    group: 'reveal',
+    summary:
+      'Pinned accordion of tall panels: one open, the rest narrow strips with a vertical label and a blurred picture. Scrolling the stage steps through them, clicking opens one.',
+    title: 'Panel accordion',
+  },
+  'mobile-accordion': {
+    exports: ['MobileAccordion', 'MobileAccordionMedia'],
+    group: 'reveal',
+    summary:
+      'Phone list of titles with dividers: tapping one opens its picture and copy and closes the previous one. First starts open; scrolling never changes it.',
+    title: 'Mobile accordion',
+  },
+  'tech-tile': {
+    exports: ['TechTile'],
+    group: 'reveal',
+    summary:
+      'Frosted square tile with a coloured glow that rises in with the scroll; hover lifts it, brightens the glow and tilts the icon.',
+    title: 'Tech tile',
+  },
+  'connected-cards': {
+    exports: ['ConnectedCards'],
+    group: 'loop',
+    summary:
+      'Numbered cards joined by a dashed line: slide in from the right, light sweep every 7s, pulsing badge with spinning ring, a dot travelling each connector and a lime glow at mid screen.',
+    title: 'Connected cards',
+  },
+  'scroll-reveal': {
+    exports: ['ScrollReveal'],
+    group: 'scroll',
+    summary:
+      'Scroll-linked entrance: opacity and a 44px rise (or 70px slide from the right) follow how far the element has entered the viewport.',
+    title: 'Scroll reveal',
+  },
+  'scroll-rows': {
+    exports: ['ScrollRows'],
+    group: 'scroll',
+    summary:
+      'Pinned list whose numbered rows fill word by word in turn while the matching picture crossfades (scale 1.06 to 1). Stacks below 900px.',
+    title: 'Scroll rows',
+  },
+  'pinned-story': {
+    exports: ['PinnedStory', 'useStickyProgress'],
+    group: 'scroll',
+    summary:
+      'Pinned stage where each step wipes its picture up from the bottom with a 1.18 to 1 zoom, the previous one fades behind and the copy swaps with a 24px lift; progress bar. Stacks below 900px.',
+    title: 'Pinned story',
   },
 } as const satisfies Record<string, MotionCatalogEntry>;
 

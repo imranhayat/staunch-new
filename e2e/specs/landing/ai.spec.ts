@@ -85,15 +85,16 @@ test.describe('AI services page', () => {
     await aiPage.expectNavLink('Company', '/company');
   });
 
-  test('Repair Pricer and Fiverr link to Behance, the rest to the contact form', async ({
-    aiPage,
-  }) => {
+  test('every case study links to its own page on the site', async ({ aiPage }) => {
     await aiPage.goto();
-    const behance = /^https:\/\/www\.behance\.net\/gallery\/\d+\//;
-    await aiPage.expectCaseStudyLink('Resolve by Repair Pricer', behance, true);
-    await aiPage.expectCaseStudyLink('Fiverr AI Tool', behance, true);
-    await aiPage.expectCaseStudyLink('BackOps', '#contact', false);
-    await aiPage.expectCaseStudyLink('Write Now AI', '#contact', false);
+    await aiPage.expectCaseStudyLink(
+      'Resolve by Repair Pricer',
+      '/case-studies/repairpricer',
+      false,
+    );
+    await aiPage.expectCaseStudyLink('Fiverr AI Tool', '/case-studies/fiverr', false);
+    await aiPage.expectCaseStudyLink('BackOps', '/case-studies/backops', false);
+    await aiPage.expectCaseStudyLink('Write Now AI', '/case-studies/writenow', false);
   });
 
   test('the industry strip shows every industry and opens one at a time', async ({

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 
+import type { NavTone } from '@/shared/layout';
 import { cn } from '@/shared/lib/utils';
 import { CtaButton } from '@/shared/motion/button';
 import { BurgerMorph, MenuDrop } from '@/shared/motion/reveal';
@@ -29,15 +30,24 @@ export function useCloseOnDesktop(open: boolean, onClose: () => void) {
 interface SiteMobileMenuToggleProps {
   open: boolean;
   onToggle: () => void;
+  tone?: NavTone;
 }
 
-export function SiteMobileMenuToggle({ onToggle, open }: SiteMobileMenuToggleProps) {
+export function SiteMobileMenuToggle({
+  onToggle,
+  open,
+  tone = 'on-dark',
+}: SiteMobileMenuToggleProps) {
   return (
     <Button
       aria-controls={MOBILE_MENU_ID}
       aria-expanded={open}
       aria-label={open ? 'Close menu' : 'Open menu'}
-      className="lg:hidden"
+      className={cn(
+        'lg:hidden',
+        tone === 'on-light' &&
+          '[--_bd:transparent] [--_bg:var(--color-site-text-dark)] [--_fg:var(--color-site-bg-light)]',
+      )}
       onClick={onToggle}
       size="icon-md"
       variant="site-glass"
