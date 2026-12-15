@@ -65,6 +65,7 @@ export const INSTASHOWING: CaseStudyContent = {
     summary: {
       after: ', making real estate showings effortless.',
       before: 'Redesigning ',
+      className: 'w-[min(--spacing(246),calc(100%---spacing(7)))]',
       logo: img('logo', 338, 88, 'instashowing'),
       logoClassName: 'h-control-md 900:h-control-md',
       mark: 'instashowing',

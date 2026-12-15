@@ -23,11 +23,15 @@ type HeroBase = {
 export type CaseStudyHero =
   | (HeroBase & {
       blurbClassName: string;
+      /** Colours of the chips that are not highlighted. */
+      chipClassName?: string;
       kind: 'banner';
       overlayClassName?: string;
       textClassName?: string;
       subtitleClassName: string;
       summary: {
+        /** Width class of the pill on wide screens. */
+        className?: string;
         logo: CaseImage;
         logoClassName?: string;
         mark: string;
@@ -36,7 +40,9 @@ export type CaseStudyHero =
         before: string;
       };
       titleClassName: string;
-      video: CaseVideo;
+      /** A looping video under the hero, or (when there is none) a still that rises in. */
+      feature?: CaseImage;
+      video?: CaseVideo;
     })
   | (HeroBase & { feature: CaseImage; kind: 'card' });
 
@@ -45,8 +51,12 @@ export type CaseStudyContent = {
   challenge:
     | {
         frame: 'landscape' | 'portrait';
+        /** Space under the heading, as a margin class. */
+        headingClassName?: string;
         intro: string;
         kind: 'rows';
+        /** CSS colour of each row's opening words; defaults to the light violet. */
+        leadColor?: string;
         rows: readonly ChallengeRow[];
       }
     | { intro: string; kind: 'panels'; panels: readonly ChallengePanel[] };

@@ -46,6 +46,7 @@ function Hero({ study }: { study: CaseStudyContent }) {
       <CaseHeroBanner
         blurb={hero.blurb}
         blurbClassName={hero.blurbClassName}
+        chipClassName={hero.chipClassName}
         chips={hero.chips}
         image={hero.image}
         overlayClassName={hero.overlayClassName}
@@ -60,17 +61,14 @@ function Hero({ study }: { study: CaseStudyContent }) {
               {summary.after}
             </>
           ),
-          className:
-            study.slug === 'instashowing'
-              ? 'w-[min(--spacing(246),calc(100%---spacing(7)))]'
-              : undefined,
+          className: summary.className,
           logo: summary.logo,
           logoClassName: summary.logoClassName,
         }}
         title={hero.title}
         titleClassName={hero.titleClassName}
       />
-      <CaseHeroMedia video={hero.video} />
+      <CaseHeroMedia frameClassName="aspect-[3/2]" image={hero.feature} video={hero.video} />
     </>
   );
 }
@@ -79,7 +77,13 @@ function Challenge({ study }: { study: CaseStudyContent }) {
   const { challenge } = study;
 
   return challenge.kind === 'rows' ? (
-    <ChallengeRows frame={challenge.frame} intro={challenge.intro} rows={challenge.rows} />
+    <ChallengeRows
+      frame={challenge.frame}
+      headingClassName={challenge.headingClassName}
+      intro={challenge.intro}
+      leadColor={challenge.leadColor}
+      rows={challenge.rows}
+    />
   ) : (
     <ChallengePanels intro={challenge.intro} panels={challenge.panels} />
   );
