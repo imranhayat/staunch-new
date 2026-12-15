@@ -1,0 +1,9 @@
+/* Motion timing: durations and easings. */
+@theme static {
+  /* Design system */
+  --duration-fast: 90ms;
+  --duration-base: 160ms;
+  --duration-slow: 240ms;
+  --ease-standard: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-linear: linear;
+}

@@ -1,0 +1,82 @@
+/* Shadows. Colours change per theme (dark ring is white), so the utilities read the live variable. */
+@theme static {
+  --shadow-*: initial;
+
+  /* Elevation and glow */
+  --shadow-primary-glow: 0 8px 24px color-mix(in srgb, var(--color-primary) 40%, transparent);
+  --shadow-inset-ring: inset 0 0 0 1px var(--color-neutral-1400-a16);
+  --shadow-ring: 0 0 0 1px var(--color-white-a25);
+  --shadow-glass: 0 20px 60px var(--color-primary-750-a22), inset 0 1px 0 var(--color-white-a75);
+  --shadow-float: 0 24px 32px var(--color-black-a24);
+  --shadow-float-sm: 0 6px 20px -6px var(--color-neutral-1700-a22);
+  --shadow-halo: 0 8px 56px 6px var(--color-black-a40);
+  --shadow-soft: 0 12px 16px var(--color-black-a07);
+  --shadow-soft-sm: 0 7px 16px var(--color-neutral-1200-a11);
+  --shadow-lift: 0 16px 24px var(--color-black-a30);
+  --shadow-lift-hover: 0 22px 32px var(--color-black-a40);
+  --shadow-card: 0 12px 32px var(--color-neutral-1800-a06);
+  --shadow-card-hover: 0 20px 48px -12px var(--color-primary-a16);
+  --shadow-glow: 0 0 10px var(--color-primary-light-a45);
+  --shadow-drag: 0 12px 28px var(--color-black-a55);
+  --shadow-modal: var(--shadow-md);
+  --shadow-focus-inset: inset 0 0 0 3px var(--ring-focus);
+  --shadow-focus-inset-sm: inset 0 0 0 2px var(--color-primary);
+  --shadow-invalid: 0 0 0 3px color-mix(in srgb, var(--border-danger) 20%, transparent);
+  --shadow-ring-faint: 0 0 0 1px var(--color-white-a10);
+  --shadow-ring-soft: 0 0 0 1px var(--color-black-a07);
+  --shadow-divider-end: 1px 0 0 0 var(--border-subtle);
+  --shadow-raised: inset 0 1px 0 var(--color-white-a20), 0 24px 50px var(--color-black-a45);
+  --shadow-raised-hover:
+    inset 0 1px 0 var(--color-white-a25), 0 30px 60px var(--color-black-a55),
+    0 0 36px color-mix(in srgb, var(--glow) 45%, transparent);
+  --text-shadow-soft: 0 4px 52px var(--color-black-a24);
+  --inset-shadow-glass:
+    inset 0 1px 0 var(--color-white-a35), inset 0 0 0 1px var(--color-white-a10);
+}
+
+@theme inline {
+  --shadow-sm: var(--shadow-sm);
+  --shadow-md: var(--shadow-md);
+  --shadow-focus: var(--shadow-focus);
+  --shadow-popup: var(--shadow-popup);
+  --shadow-header-hover: var(--shadow-header-hover);
+  --shadow-primary-hover: var(--shadow-primary-hover);
+  --shadow-primary-pressed: var(--shadow-primary-pressed);
+}
+
+:root,
+[data-theme='light'] {
+  --shadow-sm: 0 0 0 0 transparent;
+  --shadow-md: 0 0 0 1px var(--color-black-a07), 0 4px 12px var(--shadow);
+  --shadow-focus: 0 0 0 3px var(--ring-focus);
+  --shadow-popup:
+    0 0 0 1px var(--color-neutral-1750-a08), 0 16px 40px var(--color-neutral-1750-a16),
+    0 4px 12px var(--color-neutral-1750-a08);
+  --shadow-header-hover: 0 6px 16px var(--color-primary-a30);
+  --shadow: var(--color-black-a07);
+  --shadow-primary-hover: 0 8px 20px var(--color-primary-a30), 0 2px 6px var(--color-primary-a20);
+  --shadow-primary-pressed: inset 0 2px 6px var(--color-black-a16);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --shadow-popup: 0 0 0 1px var(--color-white-a10), 0 16px 40px var(--color-black-a50);
+    --shadow: var(--color-black-a40);
+    --shadow-sm: 0 0 0 0 transparent;
+    --shadow-md: 0 0 0 1px var(--color-white-a06), 0 4px 12px var(--shadow);
+    --shadow-primary-hover:
+      0 8px 20px var(--color-primary-pressed-a40), 0 2px 6px var(--color-primary-pressed-a28);
+    --shadow-primary-pressed: inset 0 2px 6px var(--color-black-a30);
+  }
+}
+
+:root[data-theme='dark'],
+[data-theme='dark'] {
+  --shadow-popup: 0 0 0 1px var(--color-white-a10), 0 16px 40px var(--color-black-a50);
+  --shadow: var(--color-black-a40);
+  --shadow-sm: 0 0 0 0 transparent;
+  --shadow-md: 0 0 0 1px var(--color-white-a06), 0 4px 12px var(--shadow);
+  --shadow-primary-hover:
+    0 8px 20px var(--color-primary-pressed-a40), 0 2px 6px var(--color-primary-pressed-a28);
+  --shadow-primary-pressed: inset 0 2px 6px var(--color-black-a30);
+}

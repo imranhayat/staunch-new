@@ -1,0 +1,12 @@
+/* Soft radial wash that fades from the top centre of an industry section into the page surface. */
+@utility bg-radial-glow {
+  background-image: radial-gradient(
+    ellipse var(--radial-glow-rx, 720px) var(--radial-glow-ry, 760px) at 50%
+      var(--radial-glow-y, 0px),
+    color-mix(in srgb, var(--radial-glow-color) 100%, transparent) 0%,
+    color-mix(in srgb, var(--radial-glow-color) 91%, transparent) 25%,
+    color-mix(in srgb, var(--radial-glow-color) 61%, transparent) 50%,
+    color-mix(in srgb, var(--radial-glow-color) 27%, transparent) 75%,
+    transparent 100%
+  );
+}

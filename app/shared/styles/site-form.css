@@ -1,0 +1,128 @@
+/*
+ * Dark glass form surface. The DS utilities read `--color-*` / `--border-color-*` aliases that are resolved on :root,
+ * so the scope re-points those aliases (not only the underlying DS variables) for Input, Dropdown, Textarea and Label.
+ */
+[data-surface='site-form'] {
+  --color-fg-default: var(--color-white);
+  --color-fg-secondary: var(--color-white-a70);
+  --color-fg-muted: var(--color-white-a70);
+  --color-fg-tertiary: var(--color-white-a70);
+  --color-bg-raised: var(--color-white-a20);
+  --color-bg-muted: var(--color-white-a10);
+  --color-bg-primary-hover: var(--color-white-a25);
+  --border-color-default: transparent;
+  --border-color-strong: var(--color-white-a20);
+  --border-color-focus: var(--color-primary-light);
+  --shadow-sm: none;
+  --shadow-focus: 0 0 0 3px color-mix(in srgb, var(--color-primary-light) 35%, transparent);
+  --fg-default: var(--color-white);
+  --fg-secondary: var(--color-white-a70);
+  --border-default: transparent;
+  --border-strong: var(--color-white-a20);
+  --border-focus: var(--color-primary-light);
+  --bg-raised: var(--color-white-a20);
+  --bg-primary-hover: var(--color-white-a25);
+  --fg-danger: var(--color-danger-150);
+  --color-fg-danger: var(--color-danger-150);
+  --dot-danger: var(--color-danger-150);
+  --border-danger: var(--color-danger-150);
+  --border-color-danger: var(--color-danger-150);
+  --size-control-lg: 52px;
+  --spacing-control-lg: 52px;
+}
+
+[data-surface='site-form'] [data-slot='label'] {
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: 0;
+}
+
+[data-surface='site-form'] :has(> textarea) {
+  height: 162px;
+  border-radius: 8px;
+}
+
+[data-surface='site-form'] textarea {
+  min-height: 0;
+}
+
+/* Platform / timeline dropdown: trigger, open panel, hover row and selected row. */
+[data-surface='site-form'] [data-slot='dropdown-trigger'] {
+  height: 52px;
+  padding: 16px;
+  border-radius: 8px;
+  background-color: var(--color-white-a20);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+}
+
+[data-surface='site-form'] [data-slot='dropdown-trigger']:hover:not(:disabled) {
+  background-color: var(--color-white-a25);
+}
+
+[data-surface='site-form'] [data-slot='dropdown-trigger'][data-open] {
+  background-color: var(--color-white-a20);
+}
+
+[data-surface='site-form'] [data-slot='dropdown-trigger'] [data-slot='dropdown-caret'] {
+  color: var(--color-white);
+}
+
+[data-surface='site-form'] [data-slot='dropdown-trigger'] [data-slot='dropdown-caret'] svg {
+  display: none;
+}
+
+[data-surface='site-form'] [data-slot='dropdown-trigger'] [data-slot='dropdown-caret']::before {
+  display: block;
+  width: 14.42px;
+  height: 8.19px;
+  background-color: currentcolor;
+  content: '';
+  mask: url('/icons/ui/caret-down.svg') center / contain no-repeat;
+}
+
+[data-surface='site-form'] [data-slot='dropdown-menu'] {
+  top: calc(100% + 10px);
+  right: 0;
+  left: 0;
+  z-index: 20;
+  min-width: 0;
+  max-height: none;
+  border: 1px solid var(--color-primary);
+  border-radius: 20px;
+  background-color: var(--color-primary-900-a92);
+  box-shadow: 0 16px 40px var(--color-black-a34);
+  backdrop-filter: blur(24px);
+}
+
+[data-surface='site-form'] [data-slot='dropdown-menu-list'] {
+  gap: 8px;
+  padding: 8px;
+}
+
+[data-surface='site-form'] [data-slot='dropdown-item'] {
+  min-height: 40px;
+  padding: 8px;
+  border-radius: 12px;
+  background-image: none;
+  color: var(--color-white);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+  transition: background-color var(--duration-fast, 150ms) ease;
+}
+
+[data-surface='site-form'] [data-slot='dropdown-item']:hover,
+[data-surface='site-form'] [data-slot='dropdown-item'][data-highlighted] {
+  background-color: var(--color-primary-100-a10);
+}
+
+[data-surface='site-form'] [data-slot='dropdown-item'][aria-selected='true'] {
+  background-color: var(--color-primary);
+}
+
+[data-surface='site-form'] [data-slot='dropdown-item'] [data-check] {
+  display: none;
+}

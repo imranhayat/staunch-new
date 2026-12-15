@@ -1,0 +1,20 @@
+/* Blur scale for `blur-*` and `backdrop-blur-*`. */
+@theme static {
+  --blur-*: initial;
+
+  --blur-2xs: 1.5px;
+  --blur-xs: 4px;
+  --blur-sm: 8px;
+  --blur-md: 14px;
+  --blur-lg: 20px;
+  --blur-xl: 25px;
+  --blur-2xl: 32px;
+  --blur-3xl: 40px;
+  --blur-48: 48px;
+  --blur-56: 56px;
+  --blur-4xl: 64px;
+  --blur-5xl: 68.3px;
+  --blur-6xl: 80px;
+  --blur-7xl: 120px;
+  --blur-8xl: 200px;
+}

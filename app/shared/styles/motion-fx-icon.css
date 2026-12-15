@@ -17,10 +17,10 @@
 
 .fx-social:hover,
 .fx-social:focus-visible {
-  background-color: rgb(255 255 255);
-  color: var(--color-site-social);
+  background-color: var(--color-white);
+  color: var(--color-primary);
   transform: translateY(-4px);
-  box-shadow: 0 10px 24px -6px rgb(255 255 255 / 0.35);
+  box-shadow: 0 10px 24px -6px var(--color-white-a35);
 }
 
 .fx-social:hover > span,

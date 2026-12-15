@@ -1,0 +1,18 @@
+/* Extra breakpoints, named by their pixel width. `900:` is min-width 900px and `max-900:` is below it. Tailwind's sm, md, lg, xl and 2xl stay as they are. */
+@theme static {
+  --breakpoint-360: 360px;
+  --breakpoint-380: 380px;
+  --breakpoint-400: 400px;
+  --breakpoint-700: 700px;
+  --breakpoint-900: 900px;
+  --breakpoint-1100: 1100px;
+  --breakpoint-1176: 1176px;
+  --breakpoint-1200: 1200px;
+  --breakpoint-1248: 1248px;
+  --breakpoint-1286: 1286px;
+  --breakpoint-1296: 1296px;
+  --breakpoint-1300: 1300px;
+  --breakpoint-1344: 1344px;
+  --breakpoint-1400: 1400px;
+  --breakpoint-1440: 1440px;
+}

@@ -73,19 +73,19 @@
 @keyframes _glowHue {
   0%,
   100% {
-    filter: blur(var(--blur-glow)) hue-rotate(112deg);
+    filter: blur(var(--blur-6xl)) hue-rotate(112deg);
   }
   20% {
-    filter: blur(var(--blur-glow)) hue-rotate(83deg);
+    filter: blur(var(--blur-6xl)) hue-rotate(83deg);
   }
   40% {
-    filter: blur(var(--blur-glow)) hue-rotate(38deg);
+    filter: blur(var(--blur-6xl)) hue-rotate(38deg);
   }
   60% {
-    filter: blur(var(--blur-glow)) hue-rotate(0deg);
+    filter: blur(var(--blur-6xl)) hue-rotate(0deg);
   }
   80% {
-    filter: blur(var(--blur-glow)) hue-rotate(-45deg);
+    filter: blur(var(--blur-6xl)) hue-rotate(-45deg);
   }
 }
 

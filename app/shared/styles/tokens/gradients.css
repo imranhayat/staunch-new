@@ -1,0 +1,36 @@
+/* Gradient tokens. `bg-fade-up` is a utility; the others are used as `bg-(image:--gradient-*)`. */
+@theme static {
+  --gradient-glow-warm: radial-gradient(
+    closest-side,
+    var(--color-warning-400) 0%,
+    var(--color-warning-350-a88) 20%,
+    var(--color-warning-200-a75) 40%,
+    transparent 100%
+  );
+  --gradient-glow-sage: radial-gradient(
+    closest-side,
+    var(--color-success-150) 0%,
+    var(--color-success-150-a85) 22%,
+    var(--color-success-100-a70) 45%,
+    transparent 100%
+  );
+  --gradient-veil-white: linear-gradient(
+    to bottom,
+    var(--color-white) 0%,
+    var(--color-white-a85) 35%,
+    transparent 70%
+  );
+  --gradient-card-highlight: linear-gradient(
+    to bottom,
+    var(--color-primary-light-a40) 0%,
+    var(--color-white-a50) 35%,
+    var(--color-white-a50) 57%,
+    var(--color-primary-250-a50) 100%
+  );
+  --background-image-fade-up: linear-gradient(
+    to top,
+    var(--color-black-a75) 0%,
+    var(--color-black-a24) 42%,
+    transparent 72%
+  );
+}

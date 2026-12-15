@@ -1,0 +1,52 @@
+/* Spacing, sizes and containers. */
+@theme static {
+  /* Design system */
+  --border-width: 1px;
+  --size-control-sm: 32px;
+  --size-control-md: 40px;
+  --size-control-lg: 48px;
+  --size-icon-xs: 12px;
+  --size-icon-sm: 16px;
+  --size-icon-md: 20px;
+  --size-icon-lg: 24px;
+  --size-hit-min: 44px;
+  --size-sidebar: 240px;
+  --size-sidebar-collapsed: 72px;
+  --size-page: 1200px;
+  --size-search: 320px;
+  --size-search-expanded: 420px;
+
+  /* Tailwind aliases */
+  --spacing-control-sm: var(--size-control-sm);
+  --spacing-control-md: var(--size-control-md);
+  --spacing-control-lg: var(--size-control-lg);
+  --spacing-icon-xs: var(--size-icon-xs);
+  --spacing-icon-sm: var(--size-icon-sm);
+  --spacing-icon-md: var(--size-icon-md);
+  --spacing-icon-lg: var(--size-icon-lg);
+  --spacing-hit-min: var(--size-hit-min);
+  --spacing-sidebar: var(--size-sidebar);
+  --spacing-sidebar-collapsed: var(--size-sidebar-collapsed);
+  --container-page: var(--size-page);
+  --spacing-search: var(--size-search);
+  --spacing-search-expanded: var(--size-search-expanded);
+
+  /* Wide layouts */
+  --spacing-control-xl: 52px;
+  --container-wide: 1246px;
+  --container-extra-wide: 1400px;
+}
+
+/* Design-system space scale. Plain variables on purpose: inside @theme, Tailwind would read --space-* as its space-x/space-y scale. */
+:root {
+  --space-2: 2px;
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-48: 48px;
+  --space-64: 64px;
+}

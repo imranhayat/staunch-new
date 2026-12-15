@@ -62,11 +62,28 @@ const boundaryConfigs = [
 // picks its own entrance; it gets the one its layout or component already plays.
 const MOTION_CLASS =
   '(^|\\s)(animate-in|animate-out|animate-\\[|enter-(fade|rise|slide|pop|scale))';
+// Design tokens only (spec 019): no arbitrary pixel values such as w-[27px] or [--x:12px] in class strings. Use the numeric
+// scale (w-7), a size/radius/text/blur token, or --spacing(N) inside calc() and clamp().
+const ARBITRARY_PX = '(^|[\\s:-])\\[[^\\]\\s]*[0-9]px[^\\]\\s]*\\]';
+const pxSelectors = [
+  'Literal[value=/' + ARBITRARY_PX + '/]',
+  'TemplateElement[value.raw=/' + ARBITRARY_PX + '/]',
+].map((selector) => ({
+  selector,
+  message:
+    'No arbitrary pixel values in class names. Use the numeric scale (w-7), a design token, or --spacing(N) inside calc() and clamp() (see .claude/rules/design-tokens.md).',
+}));
+const pxConfig = {
+  files: ['app/shared/**/*.{ts,tsx}', 'app/layouts/**/*.{ts,tsx}'],
+  rules: { 'no-restricted-syntax': ['error', ...pxSelectors] },
+};
+
 const motionConfig = {
   files: ['app/features/**/*.{ts,tsx}', 'app/routes/**/*.{ts,tsx}'],
   rules: {
     'no-restricted-syntax': [
       'error',
+      ...pxSelectors,
       ...[
         'Literal[value=/' + MOTION_CLASS + '/]',
         'TemplateElement[value.raw=/' + MOTION_CLASS + '/]',
@@ -161,6 +178,7 @@ export default tseslint.config(
     },
   },
   ...boundaryConfigs,
+  pxConfig,
   motionConfig,
   prettierConfig,
 );
