@@ -11,6 +11,8 @@ export {
 } from './logos';
 export type { SiteNavGroup, SiteNavItem, SiteNavLeaf, SiteNavLink } from './nav';
 export { isNavGroup, SITE_NAV } from './nav';
+export type { NavIndustryItem, NavPanelContent, NavPanelImage, NavServiceItem } from './nav-panels';
+export { NAV_PANELS } from './nav-panels';
 export { SiteIcon } from './SiteIcon';
 export { SubpageHeader } from './SubpageHeader';
 export { UI_ICONS } from './ui-icons';
