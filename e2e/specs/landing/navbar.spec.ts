@@ -16,6 +16,20 @@ const INDUSTRIES = {
   'View all industries': '/industries',
 };
 
+const DESKTOP_SERVICES = {
+  'AI Development': '/services/ai-development-services',
+  'Custom Software Development': '/services/custom-software-development',
+  'Mobile App Development': '/services/mobile-app-development',
+  'UI UX Design': '/services/user-experience-design',
+  'Web App Development': '/services/web-app-development',
+};
+
+const DESKTOP_INDUSTRIES = {
+  Edtech: '/industries/edtech',
+  Healthtech: '/industries/healthtech',
+  Proptech: '/industries/proptech',
+};
+
 test.describe('navbar on desktop', () => {
   test.beforeEach(async ({ navbarPage, page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
@@ -24,7 +38,27 @@ test.describe('navbar on desktop', () => {
 
   test('hovering What we do lists every service', async ({ navbarPage }) => {
     await navbarPage.hoverTrigger('What we do');
-    await navbarPage.expectPanelLinks(SERVICES);
+    await navbarPage.expectPanelLinks(DESKTOP_SERVICES);
+    await navbarPage.expectNoPanelLink('View all services');
+  });
+
+  test('the preview shows the first service and follows the hovered one', async ({
+    navbarPage,
+  }) => {
+    await navbarPage.hoverTrigger('What we do');
+    await navbarPage.expectPreview('Dashboards, portals and SaaS');
+    await navbarPage.panelLink('AI Development').hover();
+    await navbarPage.expectPreview('Agents and copilots wired into your real data');
+  });
+
+  test('ArrowDown on a trigger opens the panel and moves through its links', async ({
+    navbarPage,
+  }) => {
+    await navbarPage.focusTriggerAndPressArrowDown('What we do');
+    await expect(navbarPage.panelLink('Web App Development')).toBeFocused();
+    await navbarPage.pressKey('ArrowDown');
+    await expect(navbarPage.panelLink('Custom Software Development')).toBeFocused();
+    await navbarPage.expectPreview('One system that connects the tools you already run');
   });
 
   test('hovering Expertise lists every industry and closes the other group', async ({
@@ -32,7 +66,8 @@ test.describe('navbar on desktop', () => {
   }) => {
     await navbarPage.hoverTrigger('What we do');
     await navbarPage.hoverTrigger('Expertise');
-    await navbarPage.expectPanelLinks(INDUSTRIES);
+    await navbarPage.expectPanelLinks(DESKTOP_INDUSTRIES);
+    await navbarPage.expectNoPanelLink('View all industries');
     await navbarPage.expectOpen('What we do', false);
   });
 

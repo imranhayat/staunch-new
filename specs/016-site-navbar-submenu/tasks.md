@@ -23,3 +23,10 @@
 ## Verify
 
 - [x] typecheck, eslint, prettier, build, Playwright full suite, screenshots
+
+## Reopened scope: desktop submenu redesign (AC11-17)
+
+- [ ] `app/shared/site/nav-panels.ts` content (services + industries, repo images)
+- [ ] `SiteNavServicesPanel`, `SiteNavIndustriesPanel`, veil, rework `SiteNavDropdown` / `SiteNavLinks`
+- [ ] e2e: desktop panel content, hover changes the preview, no View all on desktop; mobile and footer tests unchanged
+- [ ] Verify by hovering on a production build (port 4180), 1440 and 1100 wide, both navbar tones; typecheck, lint, prettier, token audit

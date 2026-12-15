@@ -47,3 +47,23 @@ Navbar pill size and look at rest, the logo, the footer links, the Book a call b
 ## Out of Scope
 
 A sticky or scroll-aware navbar, an active-page highlight, search, real content for the coming-soon pages.
+
+## Reopened scope: desktop submenu redesign (2026-12-15)
+
+Source: the "Staunch — Hero (Final · A Mega menu)" artifact. Only the **desktop** panels change. The mobile menu, the footer popover (`SiteNavPanel`), `SITE_NAV` and everything else stay as they are.
+
+Decisions: What we do uses the dark glass "mega" panel; Expertise uses the light "Core industries" card. Images reuse existing files in `public/images` until real ones arrive.
+
+### Acceptance Criteria
+
+11. WHEN What we do opens THE SYSTEM SHALL show a dark glass panel under the navbar with a list of the five services (icon, title, one-line description, arrow) on the left and a large preview (image, caption, title, blurb, tags, arrow button) on the right; the first service SHALL be active on open.
+12. WHEN the pointer rests on, or keyboard focus moves to, a service THE SYSTEM SHALL make it active and update the preview; the preview SHALL link to the active service.
+13. WHEN Expertise opens THE SYSTEM SHALL show a light card headed "Core industries" with Healthtech, Proptech and Edtech in three columns, each with image, icon, title and description, each linking to its industry page.
+14. WHILE a panel is open THE SYSTEM SHALL dim the page under the navbar with a veil that does not catch pointer events.
+15. WHEN a panel's trigger has focus and ArrowDown is pressed THE SYSTEM SHALL open it and focus its first link; arrow keys SHALL move between links; Escape closes and returns focus to the trigger.
+16. THE desktop panels SHALL NOT include a "View all" row; the mobile menu and the footer popover SHALL keep theirs.
+17. WHEN the user prefers reduced motion THE panels and veil SHALL switch without animation.
+
+### Must Not Change
+
+Mobile menu, footer popover and its panel component, `SITE_NAV` data, navbar pill at rest, logo, Book a call button.

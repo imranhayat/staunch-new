@@ -38,6 +38,26 @@ export class NavbarPage extends BasePage {
     return this.desktopNav.getByRole('link', { name });
   }
 
+  get preview(): Locator {
+    return this.desktopNav.getByTestId('nav-preview');
+  }
+
+  async expectPreview(text: string) {
+    await expect(this.preview).toContainText(text);
+  }
+
+  async expectNoPanelLink(name: string) {
+    await expect(this.panelLink(name)).toHaveCount(0);
+  }
+
+  async focusTriggerAndPressArrowDown(name: string) {
+    await expect(async () => {
+      await this.trigger(name).focus();
+      await this.pressKey('ArrowDown');
+      await this.expectOpen(name, true);
+    }).toPass();
+  }
+
   mobileGroup(name: string): Locator {
     return this.menuDialog.getByRole('button', { name });
   }
