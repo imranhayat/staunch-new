@@ -1,5 +1,5 @@
 import { motion, type MotionValue, useTransform } from 'motion/react';
-import { type ReactNode, useRef } from 'react';
+import { type CSSProperties, type ReactNode, useRef } from 'react';
 
 import { cn } from '@/shared/lib/utils';
 import { MobileAccordion, MobileAccordionMedia } from '@/shared/motion/reveal/mobile-accordion';
@@ -33,6 +33,8 @@ export type ScrollRowsProps = {
   frameClassName?: string;
   /** Where the picture frame sits in the pinned stage: centred (default) or at the top. */
   frameAlign?: 'center' | 'start';
+  /** CSS colour of each row's opening words once filled (default: light violet). */
+  leadColor?: string;
   /** Gap and padding of the list column. */
   listClassName?: string;
   /** Extra classes for the grid that holds the list and the frame (default top padding is 12px). */
@@ -44,16 +46,17 @@ const FILL_PX = 170;
 const FADE_PX = 50;
 const REST = 'var(--color-neutral-1050)';
 const LEAD_REST = 'var(--color-neutral-900)';
-const LEAD = 'var(--color-primary-150)';
 const WHITE = 'var(--color-white)';
 
 function RowText({
   index,
+  leadColor,
   px,
   row,
   scrollPerRow,
 }: {
   index: number;
+  leadColor: string;
   px: MotionValue<number>;
   row: ScrollRow;
   scrollPerRow: number;
@@ -66,8 +69,8 @@ function RowText({
   return (
     <p className="m-0 max-w-110 text-heading-md leading-7 tracking-[-0.015em]">
       <FillWords
-        activeColor={LEAD}
-        className="font-medium max-900:text-primary-150!"
+        activeColor={leadColor}
+        className="font-medium max-900:text-(--rows-lead)!"
         progress={progress}
         restColor={LEAD_REST}
         span={24}
@@ -129,6 +132,7 @@ export function ScrollRows({
   frameClassName,
   gridClassName,
   heading,
+  leadColor = 'var(--color-primary-150)',
   listClassName,
   rows,
   scrollPerRow = 320,
@@ -140,7 +144,11 @@ export function ScrollRows({
   const pinned = !reduced;
 
   return (
-    <div className={cn('relative', className)} ref={trackRef}>
+    <div
+      className={cn('relative', className)}
+      ref={trackRef}
+      style={{ '--rows-lead': leadColor } as CSSProperties}
+    >
       <div className={cn(pinned && '900:sticky 900:-top-28')}>
         {heading}
         <div
@@ -172,11 +180,17 @@ export function ScrollRows({
                   </span>
                   {reduced ? (
                     <p className="m-0 max-w-110 text-heading-md leading-7 tracking-[-0.015em] text-white">
-                      <span className="font-medium text-primary-150">{row.lead} </span>
+                      <span className="font-medium text-(--rows-lead)">{row.lead} </span>
                       {row.body}
                     </p>
                   ) : (
-                    <RowText index={index} px={px} row={row} scrollPerRow={scrollPerRow} />
+                    <RowText
+                      index={index}
+                      leadColor={leadColor}
+                      px={px}
+                      row={row}
+                      scrollPerRow={scrollPerRow}
+                    />
                   )}
                 </div>
                 <div

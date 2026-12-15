@@ -20,6 +20,10 @@ export type ChallengeRowsProps = {
   rows: readonly ChallengeRow[];
   /** `landscape` frames the pictures 1.2:1 and bleeds left; `portrait` is a tall 541:767 frame. */
   frame?: 'landscape' | 'portrait';
+  /** Overrides the space under the heading (default: 36px portrait, 80px landscape). */
+  headingClassName?: string;
+  /** CSS colour of each row's opening words. */
+  leadColor?: string;
   className?: string;
 };
 
@@ -27,7 +31,9 @@ export type ChallengeRowsProps = {
 export function ChallengeRows({
   className,
   frame = 'landscape',
+  headingClassName,
   intro,
+  leadColor,
   rows,
   title = 'The Challenge',
 }: ChallengeRowsProps) {
@@ -44,11 +50,12 @@ export function ChallengeRows({
           }
           heading={
             <CaseSectionHeading
-              className={frame === 'portrait' ? 'mb-9' : 'mb-20'}
+              className={headingClassName ?? (frame === 'portrait' ? 'mb-9' : 'mb-20')}
               intro={intro}
               title={title}
             />
           }
+          leadColor={leadColor}
           listClassName={frame === 'portrait' ? 'gap-14 900:pt-18' : undefined}
           rows={rows.map((row, index) => ({
             body: row.body,
