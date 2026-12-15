@@ -51,7 +51,7 @@ export function Lightbox({ children, closeLabel = 'Close', label, onClose, open 
         >
           <motion.div
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            className="relative w-full max-w-[960px] overflow-hidden rounded-2xl bg-bg-scrim shadow-modal"
+            className="relative w-full max-w-240 overflow-hidden rounded-2xl bg-bg-scrim shadow-modal"
             exit={{ opacity: 0, scale: 0.96, y: 12 }}
             initial={reduced ? false : { opacity: 0, scale: 0.92, y: 24 }}
             onClick={(event) => event.stopPropagation()}
@@ -60,7 +60,7 @@ export function Lightbox({ children, closeLabel = 'Close', label, onClose, open 
             {children}
             <button
               aria-label={closeLabel}
-              className="absolute top-3 right-3 grid size-11 cursor-pointer place-items-center rounded-full bg-bg-scrim text-fg-inverse backdrop-blur-sm transition-colors outline-none hover:bg-site-glass-20 focus-visible:[box-shadow:var(--shadow-focus)]"
+              className="absolute top-3 right-3 grid size-11 cursor-pointer place-items-center rounded-full bg-bg-scrim text-fg-inverse backdrop-blur-sm transition-colors outline-none hover:bg-white-a20 focus-visible:[box-shadow:var(--shadow-focus)]"
               onClick={onClose}
               type="button"
             >

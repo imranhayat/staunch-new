@@ -29,13 +29,13 @@ function GroupTitle({ children }: { children: string }) {
   return (
     <ScrollReveal range={[0, 0.55]}>
       <div
-        className="flex items-center gap-[calc(var(--s)*16)] font-site-mono text-[calc(var(--s)*12)] leading-[calc(var(--s)*16)] tracking-[0.1em] text-site-cs-lime uppercase"
+        className="flex items-center gap-[calc(var(--s)*16)] font-label text-[calc(var(--s)*12)] leading-[calc(var(--s)*16)] tracking-[0.1em] text-success-150 uppercase"
         ref={ref}
       >
         {children}
         <motion.span
           aria-hidden
-          className="h-px flex-1 origin-left bg-linear-to-r from-site-cs-lime/60 to-site-cs-lime/0"
+          className="h-px flex-1 origin-left bg-linear-to-r from-success-150/60 to-success-150/0"
           style={{ scaleX: reduced ? 1 : scaleX }}
         />
       </div>
@@ -59,25 +59,25 @@ export function IntegrationsSection({
   );
 
   return (
-    <section className="@container relative w-full overflow-clip bg-site-cs-integrations-bg text-site-bg-light">
+    <section className="@container relative w-full overflow-clip bg-neutral-2200 text-white">
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(105%_58%_at_72%_114%,rgb(134_137_250),rgb(110_106_232/0.8)_40%,rgb(60_60_170/0)_80%),radial-gradient(70%_50%_at_2%_114%,rgb(120_98_200/0.95),rgb(84_70_160/0.45)_50%,rgb(40_30_100/0)_80%),radial-gradient(34%_52%_at_104%_60%,rgb(52_88_210/0.7),rgb(40_70_190/0)_75%),radial-gradient(30%_60%_at_-6%_62%,rgb(112_96_190/0.6),rgb(60_50_120/0)_78%),radial-gradient(40%_22%_at_0%_0%,rgb(52_56_120/0.55),transparent_75%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(105%_58%_at_72%_114%,var(--color-info-650),var(--color-info-950-a80)_40%,transparent_80%),radial-gradient(70%_50%_at_2%_114%,var(--color-primary-550-a95),var(--color-info-1350-a45)_50%,transparent_80%),radial-gradient(34%_52%_at_104%_60%,var(--color-info-1250-a70),transparent_75%),radial-gradient(30%_60%_at_-6%_62%,var(--color-primary-550-a60),transparent_78%),radial-gradient(40%_22%_at_0%_0%,var(--color-info-1550-a55),transparent_75%)]"
       />
-      <div className="relative mx-auto grid w-[calc(var(--s)*1360)] grid-cols-1 items-start gap-y-[calc(var(--s)*50)] py-[calc(var(--s)*120)] [--s:calc(100cqw/1440)] max-[899px]:[--s:max(calc(100cqw/860),0.75px)] max-[899px]:w-[min(calc(var(--s)*780),calc(100%-40px))] max-[899px]:py-[calc(var(--s)*80)] min-[900px]:grid-cols-[calc(var(--s)*450)_1fr] min-[900px]:gap-x-[calc(var(--s)*80)]">
-        <div className="min-[900px]:sticky min-[900px]:top-[calc(var(--s)*120)]">
+      <div className="relative mx-auto grid w-[calc(var(--s)*1360)] grid-cols-1 items-start gap-y-[calc(var(--s)*50)] py-[calc(var(--s)*120)] [--s:calc(100cqw/1440)] max-900:[--s:max(calc(100cqw/860),--spacing(0.25))] max-900:w-[min(calc(var(--s)*780),calc(100%---spacing(10)))] max-900:py-[calc(var(--s)*80)] 900:grid-cols-[calc(var(--s)*450)_1fr] 900:gap-x-[calc(var(--s)*80)]">
+        <div className="900:sticky 900:top-[calc(var(--s)*120)]">
           <ScrollReveal range={[0, 0.55]}>
-            <span className="inline-block rounded-[calc(var(--s)*9)] bg-site-cs-integrations-pill/30 px-[calc(var(--s)*22)] py-[calc(var(--s)*9)] text-[calc(var(--s)*15)] font-medium tracking-[0.01em]">
+            <span className="inline-block rounded-[calc(var(--s)*9)] bg-info-650/30 px-[calc(var(--s)*22)] py-[calc(var(--s)*9)] text-[calc(var(--s)*15)] font-medium tracking-[0.01em]">
               {pill}
             </span>
           </ScrollReveal>
           <ScrollReveal range={[0, 0.55]}>
-            <h2 className="mt-[calc(var(--s)*30)] mb-0 text-[40px] leading-[1.04] font-medium tracking-[-0.025em]">
+            <h2 className="mt-[calc(var(--s)*30)] mb-0 text-42 leading-[1.04] font-medium tracking-[-0.025em]">
               {title}
             </h2>
           </ScrollReveal>
           <ScrollReveal range={[0, 0.55]}>
-            <p className="mt-[calc(var(--s)*34)] mb-0 text-[calc(var(--s)*19)] leading-[1.65] text-site-bg-light/85">
+            <p className="mt-[calc(var(--s)*34)] mb-0 text-[calc(var(--s)*19)] leading-[1.65] text-white/85">
               {intro}
             </p>
           </ScrollReveal>
@@ -87,10 +87,10 @@ export function IntegrationsSection({
           >
             {counts.map((count) => (
               <div
-                className="font-site-mono text-[calc(var(--s)*12)] tracking-[0.06em] text-site-bg-light/75 uppercase"
+                className="font-label text-[calc(var(--s)*12)] tracking-[0.06em] text-white/75 uppercase"
                 key={count.label}
               >
-                <b className="mb-[calc(var(--s)*6)] block font-sans text-[calc(var(--s)*44)] leading-none font-normal tracking-normal text-site-bg-light">
+                <b className="mb-[calc(var(--s)*6)] block font-sans text-[calc(var(--s)*44)] leading-none font-normal tracking-normal text-white">
                   {count.value}
                 </b>
                 {count.label}

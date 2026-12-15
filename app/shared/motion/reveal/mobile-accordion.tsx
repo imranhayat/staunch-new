@@ -30,7 +30,7 @@ export function MobileAccordionMedia({
   return (
     <div
       className={cn(
-        'relative aspect-[4/3] w-full overflow-hidden rounded-[20px] bg-site-cs-panel [&_img]:object-cover',
+        'relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-neutral-2050 [&_img]:object-cover',
         className,
       )}
     >
@@ -55,13 +55,13 @@ export function MobileAccordion({ buttonLabel, className, items }: MobileAccordi
         const regionId = `${base}-region-${index}`;
 
         return (
-          <div className="border-t border-site-ai-industry-divider last:border-b" key={item.id}>
+          <div className="border-t border-white-a25 last:border-b" key={item.id}>
             <button
               aria-controls={regionId}
               aria-expanded={active}
               aria-label={buttonLabel?.(item)}
               className={cn(
-                'flex w-full cursor-pointer items-start justify-between gap-4 py-4 text-left font-site-heading text-site-ai-tab font-medium text-site-bg-light outline-none focus-visible:shadow-[inset_0_0_0_3px_var(--ring-focus)]',
+                'flex w-full cursor-pointer items-start justify-between gap-4 py-4 text-left font-display text-3xl font-medium text-white outline-none focus-visible:shadow-focus-inset',
                 !active && 'opacity-60',
               )}
               id={buttonId}
@@ -70,7 +70,7 @@ export function MobileAccordion({ buttonLabel, className, items }: MobileAccordi
             >
               {item.title}
               {item.tag ? (
-                <span className="shrink-0 pt-1.5 font-site-heading text-[13px] leading-none font-normal whitespace-nowrap text-site-bg-light/70">
+                <span className="shrink-0 pt-1.5 font-display text-body-base leading-none font-normal whitespace-nowrap text-white/70">
                   {item.tag}
                 </span>
               ) : null}

@@ -22,11 +22,11 @@ export const rootDirectionClass: Record<ProgressDirection, string> = {
 };
 
 export const trackClass =
-  '[--_h:8px] relative h-(--_h) min-w-0 overflow-hidden rounded-tag bg-bg-muted';
+  '[--_h:--spacing(2)] relative h-(--_h) min-w-0 overflow-hidden rounded-sm bg-bg-muted';
 
 export const trackSizeClass: Record<ProgressSize, string> = {
   md: '',
-  sm: '[--_h:4px]',
+  sm: '[--_h:--spacing(1)]',
 };
 
 export const trackLinearClass: Record<ProgressDirection, string> = {

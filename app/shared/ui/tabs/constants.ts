@@ -8,7 +8,7 @@ import type { TabsSize, TabsVariant } from './types';
  * override fill, shadow, padding and weight.
  */
 const tabBaseClass = [
-  'relative inline-flex flex-none cursor-pointer items-center gap-2 border-0 font-body text-label-base font-medium whitespace-nowrap outline-none select-none',
+  'relative inline-flex flex-none cursor-pointer items-center gap-2 border-0 font-body text-body-base font-medium whitespace-nowrap outline-none select-none',
   '[--_ov:transparent] [--_h:var(--size-control-md)]',
   'h-(--_h) px-4 text-fg-secondary',
   '[background-image:linear-gradient(var(--_ov),var(--_ov))]',
@@ -47,8 +47,8 @@ export const itemVariantClass: Record<TabsVariant, string> = {
 };
 
 export const itemSizeClass: Record<TabsVariant, Record<TabsSize, string>> = {
-  pill: { default: '', sm: '[--_h:var(--size-control-sm)] px-3 text-label-sm' },
-  underline: { default: '', sm: 'text-label-sm' },
+  pill: { default: '', sm: '[--_h:var(--size-control-sm)] px-3 text-body-sm' },
+  underline: { default: '', sm: 'text-body-sm' },
 };
 
 export const itemFillClass = 'min-w-0 flex-1 justify-center';

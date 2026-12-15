@@ -9,8 +9,8 @@ export const sizeClass: Record<IconTileSize, string> = {
 };
 
 export const squareRadiusClass: Record<IconTileSize, string> = {
-  sm: 'rounded-row',
-  md: 'rounded-row',
+  sm: 'rounded-md',
+  md: 'rounded-md',
   lg: 'rounded-md',
 };
 

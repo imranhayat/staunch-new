@@ -33,7 +33,7 @@ export function SidebarIcon({ active = false, className, name }: SidebarIconProp
   return (
     <span
       className={cn(
-        'size-[24px] shrink-0 text-fg-accent [&_svg]:size-full [&_svg]:fill-fill-icon-brand [&_svg]:transition-[transform,fill,color] [&_svg]:duration-(--duration-base) [&_svg]:ease-(--ease-standard)',
+        'size-icon-lg shrink-0 text-fg-accent [&_svg]:size-full [&_svg]:fill-fill-icon-brand [&_svg]:transition-[transform,fill,color] [&_svg]:duration-(--duration-base) [&_svg]:ease-(--ease-standard)',
         active &&
           '[&_svg]:scale-[1.08] [&_svg]:fill-[color-mix(in_oklab,var(--bg-primary)_34%,transparent)]',
         className,

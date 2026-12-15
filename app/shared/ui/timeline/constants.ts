@@ -4,7 +4,7 @@ export const listClass: Record<TimelineVariant, string> = {
   steps: 'relative m-0 flex list-none flex-col gap-4 p-0',
   rows: [
     'relative m-0 flex list-none flex-col gap-1 p-0',
-    'before:pointer-events-none before:absolute before:top-0 before:bottom-6 before:left-3.5 before:w-[1.5px] before:bg-(--border-default) before:content-[""]',
+    'before:pointer-events-none before:absolute before:top-0 before:bottom-6 before:left-3.5 before:w-0.5 before:bg-(--border-default) before:content-[""]',
   ].join(' '),
 };
 
@@ -54,16 +54,15 @@ export const rowsMarkerStateClass: Record<TimelineState, string> = {
 export const rowsMarkerTintedClass = 'bg-transparent';
 
 export const idleMarkerClass =
-  'after:size-3.5 after:rounded-full after:border-dashed after:border-strong after:border-[1.5px] after:content-[""]';
+  'after:size-3.5 after:rounded-full after:border-dashed after:border-strong after:border-2 after:content-[""]';
 
 export const bodyClass = 'flex min-w-0 flex-1 flex-col';
 
 export const stepsBodyClass = 'min-w-0 flex-1 text-body-base';
 
 export const titleClass: Record<TimelineVariant, string> = {
-  steps:
-    'block text-label-base font-medium text-fg-default data-[state=upcoming]:text-fg-secondary',
-  rows: 'text-label-base font-medium text-fg-default data-[tone=danger]:text-fg-danger',
+  steps: 'block text-body-base font-medium text-fg-default data-[state=upcoming]:text-fg-secondary',
+  rows: 'text-body-base font-medium text-fg-default data-[tone=danger]:text-fg-danger',
 };
 
 export const metaClass = 'text-body-sm text-fg-secondary';

@@ -27,7 +27,7 @@ export function ChallengePanels({
   title = 'The Challenge',
 }: ChallengePanelsProps) {
   return (
-    <section className={cn('bg-site-bg-dark pt-[130px] pb-[130px] text-site-bg-light', className)}>
+    <section className={cn('bg-black pt-33 pb-33 text-white', className)}>
       <CaseContainer>
         <PanelAccordion
           heading={
@@ -35,7 +35,7 @@ export function ChallengePanels({
               className="mb-9"
               intro={intro}
               title={title}
-              titleClassName="text-[length:clamp(36px,5vh,50px)] leading-[1.21]"
+              titleClassName="text-[length:clamp(--spacing(9),5vh,--spacing(13))] leading-[1.21]"
             />
           }
           panels={panels.map((panel, index) => ({

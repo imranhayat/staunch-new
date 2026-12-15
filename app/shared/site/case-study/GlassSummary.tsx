@@ -27,7 +27,7 @@ export function GlassSummary({
   return (
     <Entrance
       className={cn(
-        'relative z-[2] mt-auto mr-auto mb-[27px] ml-auto w-[min(1070px,calc(100%-28px))] min-[900px]:absolute min-[900px]:right-0 min-[900px]:bottom-[27px] min-[900px]:left-0 min-[900px]:m-auto min-[900px]:mt-0 min-[900px]:mb-0 rounded-[32px] border border-site-cs-glass-stroke bg-linear-[135deg,var(--color-site-cs-glass-from)_50%,var(--color-site-cs-glass-to)_100%] px-7 pt-[22px] pb-5 text-center shadow-site-cs-glass backdrop-blur-[24px] backdrop-saturate-[1.6]',
+        'relative z-[2] mt-auto mr-auto mb-7 ml-auto w-[min(--spacing(268),calc(100%---spacing(7)))] 900:absolute 900:right-0 900:bottom-7 900:left-0 900:m-auto 900:mt-0 900:mb-0 rounded-4xl border border-white-a65 bg-linear-[135deg,var(--color-white-a50)_50%,var(--color-white-a20)_100%] px-7 pt-6 pb-5 text-center shadow-glass backdrop-blur-xl backdrop-saturate-[1.6]',
         className,
       )}
       delayMs={200}
@@ -35,14 +35,14 @@ export function GlassSummary({
     >
       <div className="mb-3 flex justify-center">
         <CaseImg
-          className={cn('block h-[39px] w-auto min-[900px]:h-[52px]', logoClassName)}
+          className={cn('block h-control-md w-auto 900:h-control-xl', logoClassName)}
           image={logo}
           priority
         />
       </div>
       <p
         className={cn(
-          'm-0 text-[clamp(18px,2vw,28px)] leading-[1.25] tracking-[-0.02em] text-site-cs-summary-ink',
+          'm-0 text-[clamp(--spacing(5),2vw,--spacing(7))] leading-[1.25] tracking-[-0.02em] text-neutral-1300',
           textClassName,
         )}
       >

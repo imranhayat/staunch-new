@@ -54,7 +54,7 @@ function RecedeItem({ behind, children, next, self, top, veilClassName }: ItemPr
         {children}
         <motion.span
           aria-hidden
-          className={cn('pointer-events-none absolute inset-0 bg-site-recede-dim', veilClassName)}
+          className={cn('pointer-events-none absolute inset-0 bg-black', veilClassName)}
           style={{ opacity: dim }}
         />
       </motion.div>

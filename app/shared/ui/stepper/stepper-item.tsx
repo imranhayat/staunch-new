@@ -55,7 +55,7 @@ export function StepperItem({
         ) : (
           <div
             className={cn(
-              'flex w-full flex-col justify-center gap-[2px]',
+              'flex w-full flex-col justify-center gap-0.5',
               itemLabelClass[itemDirection],
             )}
           >

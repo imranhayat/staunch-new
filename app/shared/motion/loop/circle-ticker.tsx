@@ -65,7 +65,7 @@ interface TileProps {
 
 function Tile({ image, width, height }: TileProps) {
   return (
-    <div className="relative shrink-0 bg-site-bg-dark" style={{ width, height }}>
+    <div className="relative shrink-0 bg-black" style={{ width, height }}>
       <img
         alt={image.alt}
         className="size-full object-cover"
@@ -92,7 +92,7 @@ export function CircleTicker({
   wheelSize = 1431,
   fadeBottom = true,
   className,
-  wheelClassName = 'top-[117px] sm:top-[137px] md:top-[157px]',
+  wheelClassName = 'top-29 sm:top-34 md:top-39',
 }: CircleTickerProps) {
   const reducedMotion = useReducedMotion();
   const sectionRef = useRef<HTMLElement>(null);
@@ -112,7 +112,7 @@ export function CircleTicker({
     <section
       aria-hidden="true"
       className={cn(
-        'relative h-[560px] w-full overflow-hidden bg-site-bg-dark [overflow-anchor:none] sm:h-[700px] md:h-[860px]',
+        'relative h-140 w-full overflow-hidden bg-black [overflow-anchor:none] sm:h-175 md:h-215',
         className,
       )}
       ref={sectionRef}

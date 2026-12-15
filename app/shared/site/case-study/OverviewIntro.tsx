@@ -27,26 +27,23 @@ export function OverviewIntro({
 
   return (
     <CaseContainer
-      className={cn(
-        'bg-site-bg-light text-site-cs-ink',
-        compact ? 'pt-[130px] pb-10' : 'pt-[130px] pb-[80px]',
-      )}
+      className={cn('bg-white text-neutral-1600', compact ? 'pt-33 pb-10' : 'pt-33 pb-20')}
       width={compact ? 1130 : 1360}
     >
       <ScrollFillText
-        activeColor={compact ? 'var(--color-site-cs-ink)' : 'var(--color-site-text-dark)'}
+        activeColor={compact ? 'var(--color-neutral-1600)' : 'var(--color-neutral-2200)'}
         as="h2"
         className={cn(
           'm-0 font-normal',
           compact
-            ? 'font-site-heading text-[clamp(34px,3.9vw,56px)] leading-[1.14] font-medium tracking-[-0.02em] min-[900px]:indent-[21%]'
-            : 'px-[clamp(0px,6.4vw,92px)] text-[clamp(30px,3.45vw,50px)] leading-[1.27] tracking-[-0.025em] min-[900px]:indent-[33%]',
+            ? 'font-display text-[clamp(--spacing(9),3.9vw,--spacing(14))] leading-[1.14] font-medium tracking-[-0.02em] 900:indent-[21%]'
+            : 'px-[clamp(--spacing(0),6.4vw,--spacing(23))] text-[clamp(--spacing(8),3.45vw,--spacing(13))] leading-[1.27] tracking-[-0.025em] 900:indent-[33%]',
         )}
         fillEnd={0.85}
         overlap={0}
-        restColor="var(--color-site-cs-ink-fade)"
+        restColor="var(--color-neutral-300)"
         scrollOffset={['0.25 end', '0.5 0.5']}
-        softColor="var(--color-site-cs-ink-soft)"
+        softColor="var(--color-neutral-650)"
         softFrom={softFrom}
         text={headline}
       />
@@ -54,16 +51,16 @@ export function OverviewIntro({
         className={cn(
           'flex flex-wrap',
           compact
-            ? 'mt-[85px] ml-auto max-w-[887px] justify-between gap-6'
-            : 'mt-[90px] px-[clamp(0px,6.4vw,92px)]',
+            ? 'mt-21 ml-auto max-w-222 justify-between gap-6'
+            : 'mt-23 px-[clamp(--spacing(0),6.4vw,--spacing(23))]',
         )}
       >
         <div
           className={cn(
-            'font-site-mono text-[11px] text-site-text-dark uppercase',
+            'font-label text-body-sm text-neutral-2200 uppercase',
             compact
-              ? 'pt-1 text-[12px]'
-              : 'box-border basis-full pt-1 min-[900px]:basis-[51.8%] min-[900px]:pl-[38%]',
+              ? 'pt-1 text-body-sm'
+              : 'box-border basis-full pt-1 900:basis-[51.8%] 900:pl-[38%]',
           )}
         >
           {label}
@@ -72,8 +69,8 @@ export function OverviewIntro({
           className={cn(
             'flex min-w-0 flex-col',
             compact
-              ? 'flex-[0_1_542px] gap-6 font-site-heading text-[18px] leading-6'
-              : 'max-w-[540px] flex-[1_1_300px] gap-6 text-[16px] leading-[1.5] tracking-[-0.01em] text-site-text-dark',
+              ? 'grow-0 shrink basis-136 gap-6 font-display text-heading-sm leading-6'
+              : 'max-w-135 grow shrink basis-75 gap-6 text-body-lg leading-[1.5] tracking-[-0.01em] text-neutral-2200',
           )}
         >
           {paragraphs.map((text) => (

@@ -8,4 +8,4 @@ export const barTrackClass = 'h-2 overflow-hidden rounded-full bg-bg-muted';
 export const barFillClass = 'block h-full rounded-[inherit] bg-bg-primary';
 
 export const barValueClass =
-  'text-end text-label-sm font-medium text-fg-default [font-variant-numeric:tabular-nums]';
+  'text-end text-body-sm font-medium text-fg-default [font-variant-numeric:tabular-nums]';

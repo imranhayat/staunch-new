@@ -22,7 +22,7 @@ export const rootBlockClass = 'flex';
 export const itemClass = [
   'relative z-0 data-selected:z-1 inline-flex flex-none cursor-pointer items-center justify-center gap-2 border-0 font-body font-medium whitespace-nowrap outline-none select-none',
   '[--_ov:transparent] [--_seg:calc(var(--_h)_-_var(--space-8))]',
-  'h-(--_seg) min-w-(--_seg) rounded-full bg-transparent px-4 text-label-base text-fg-secondary',
+  'h-(--_seg) min-w-(--_seg) rounded-full bg-transparent px-4 text-body-base text-fg-secondary',
   '[background-image:linear-gradient(var(--_ov),var(--_ov))]',
   String.raw`[transition:--\_ov_var(--duration-fast)_var(--ease-standard)]`,
   '[&>svg]:size-(--_icon)',
@@ -36,9 +36,9 @@ export const itemClass = [
 ].join(' ');
 
 export const itemSizeClass: Record<SegmentedSize, string> = {
-  sm: 'px-2 text-label-sm',
+  sm: 'px-2 text-body-sm',
   default: '',
-  lg: 'text-label-lg',
+  lg: 'text-body-lg',
 };
 
 export const itemIconClass =

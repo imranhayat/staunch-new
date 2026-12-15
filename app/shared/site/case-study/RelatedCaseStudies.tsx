@@ -31,16 +31,18 @@ export function RelatedCaseStudies({
   title = 'More Case Study.',
 }: RelatedCaseStudiesProps) {
   return (
-    <CaseContainer className="bg-site-bg-light py-[110px] text-site-text-dark">
+    <CaseContainer className="bg-white py-28 text-neutral-2200">
       <div className="mb-11 flex flex-wrap items-start justify-between gap-4">
         <div className="max-w-full">
-          <h2 className="m-0 text-[56px] leading-[1.21] font-normal tracking-[-0.04em]">{title}</h2>
-          <p className="mt-3 mb-0 w-[401px] max-w-full text-[12px] leading-[1.6] text-site-cs-muted">
+          <h2 className="m-0 text-display-lg leading-[1.21] font-normal tracking-[-0.04em]">
+            {title}
+          </h2>
+          <p className="mt-3 mb-0 w-100 max-w-full text-body-sm leading-[1.6] text-neutral-600">
             {intro}
           </p>
         </div>
         <a
-          className="mt-3 inline-flex items-center gap-1 text-[16px] text-site-cs-ink-soft transition-colors hover:text-site-text-dark"
+          className="mt-3 inline-flex items-center gap-1 text-body-lg text-neutral-650 transition-colors hover:text-neutral-2200"
           href={allHref}
         >
           View All
@@ -49,23 +51,23 @@ export function RelatedCaseStudies({
       </div>
       <ul className="m-0 flex list-none flex-wrap gap-6 p-0">
         {cases.map((item) => (
-          <li className="min-w-0 flex-[1_1_420px]" key={item.href}>
+          <li className="min-w-0 grow shrink basis-105" key={item.href}>
             <ScrollReveal>
               <a className="block" href={item.href}>
-                <HoverZoom className="relative aspect-[1.12] rounded-[28px]">
+                <HoverZoom className="relative aspect-[1.12] rounded-3xl">
                   <CaseImg className="size-full object-cover" image={item.cover} />
-                  <span className="absolute top-[18px] left-[18px] rounded-full bg-site-bg-light/40 px-2.5 py-[5px] text-[14px] text-site-cs-hero-ink">
+                  <span className="absolute top-5 left-5 rounded-full bg-white/40 px-2.5 py-1.5 text-body-base text-neutral-2050">
                     {item.category}
                   </span>
                 </HoverZoom>
-                <div className="mt-[18px] flex items-center gap-3">
+                <div className="mt-5 flex items-center gap-3">
                   <CaseImg
-                    className="size-[37px] flex-none rounded-full object-cover"
+                    className="size-9 flex-none rounded-full object-cover"
                     image={item.logo}
                   />
                   <div>
-                    <div className="text-[18px]">{item.name}</div>
-                    <div className="text-[13px] text-site-cs-muted">{item.summary}</div>
+                    <div className="text-heading-sm">{item.name}</div>
+                    <div className="text-body-base text-neutral-600">{item.summary}</div>
                   </div>
                 </div>
               </a>

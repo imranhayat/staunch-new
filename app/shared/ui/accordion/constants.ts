@@ -9,7 +9,7 @@ export const headerClass = 'm-0 w-full';
 /** Inset ring: the root clips overflow, so the focus ring is drawn inside the row (border-focus + shadow-focus). */
 export const triggerClass = [
   'group/trigger flex w-full cursor-pointer appearance-none items-center gap-2 border-0 bg-transparent',
-  'px-4 py-3 text-start text-label-base font-medium text-fg-default outline-none select-none',
+  'px-4 py-3 text-start text-body-base font-medium text-fg-default outline-none select-none',
   'transition-[background-color,box-shadow] duration-fast ease-standard motion-reduce:transition-none',
   'hover:bg-state-hover active:bg-state-pressed',
   'focus-visible:bg-state-hover focus-visible:[box-shadow:inset_0_0_0_var(--border-width)_var(--border-focus),inset_0_0_0_calc(var(--border-width)*3)_var(--ring-focus)]',

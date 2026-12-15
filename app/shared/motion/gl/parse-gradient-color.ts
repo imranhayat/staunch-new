@@ -115,7 +115,7 @@ function getProbeContext(): CanvasRenderingContext2D | null {
 }
 
 /**
- * Resolves any CSS colour the browser understands (`var(--color-site-brand)`, `currentColor`,
+ * Resolves any CSS colour the browser understands (`var(--color-primary)`, `currentColor`,
  * named colours, `color-mix()`, oklch...) against `host`'s cascade. Browser only; falls back
  * to `fallback` on the server or when the value is not a valid colour.
  */

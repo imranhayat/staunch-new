@@ -20,11 +20,7 @@ export function CaseHeroMedia({ className, frameClassName, image, video }: CaseH
     return (
       <div
         aria-label={video.label}
-        className={cn(
-          'relative aspect-[3/2] w-full bg-site-brand-light',
-          frameClassName,
-          className,
-        )}
+        className={cn('relative aspect-[3/2] w-full bg-primary-soft', frameClassName, className)}
         role="img"
       >
         <VideoLoop poster={video.poster} preload="none" src={video.src} />

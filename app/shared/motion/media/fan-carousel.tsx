@@ -64,7 +64,7 @@ export function FanCarousel({
   return (
     <div
       className={cn(
-        'relative mx-auto flex w-full max-w-[900px] items-center justify-center overflow-visible',
+        'relative mx-auto flex w-full max-w-225 items-center justify-center overflow-visible',
         className,
       )}
       style={{ perspective: 1400, height: containerHeight }}
@@ -77,7 +77,7 @@ export function FanCarousel({
         return (
           <motion.div
             key={index}
-            className="absolute top-1/2 left-1/2 overflow-hidden shadow-site-node"
+            className="absolute top-1/2 left-1/2 overflow-hidden shadow-lift"
             style={{
               width: cardWidth,
               height: cardHeight,

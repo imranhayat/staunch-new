@@ -9,7 +9,7 @@ export const fieldClass = [
   'group/combo relative box-border flex w-full min-w-0 cursor-text items-center gap-2 rounded-md border border-default bg-bg-raised px-3 text-fg-default shadow-sm',
   'hover:border-strong',
   'focus-within:border-focus focus-within:shadow-focus data-[open]:border-focus data-[open]:hover:border-focus',
-  'data-[invalid]:border-danger data-[invalid]:shadow-[0_0_0_3px_color-mix(in_srgb,var(--border-danger)_20%,transparent)] data-[invalid]:hover:border-danger data-[invalid]:focus-within:border-danger data-[invalid]:data-[open]:border-danger data-[invalid]:focus-within:shadow-focus',
+  'data-[invalid]:border-danger data-[invalid]:shadow-invalid data-[invalid]:hover:border-danger data-[invalid]:focus-within:border-danger data-[invalid]:data-[open]:border-danger data-[invalid]:focus-within:shadow-focus',
   'data-[invalid]:motion-safe:animate-[ds-error-shake_var(--duration-shake,400ms)_var(--ease-standard)_1_both]',
   'data-[disabled]:cursor-not-allowed data-[disabled]:border-transparent data-[disabled]:bg-bg-muted data-[disabled]:text-fg-muted data-[disabled]:shadow-none data-[disabled]:hover:border-transparent',
   'data-[loading]:cursor-wait',

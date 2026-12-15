@@ -44,7 +44,7 @@ export function CaseHeroBanner({
     <header
       data-nav-tone="on-light"
       className={cn(
-        'relative flex min-h-[620px] w-full flex-col overflow-hidden bg-site-brand-light min-[900px]:block min-[900px]:aspect-[2520/1460] min-[900px]:min-h-[560px]',
+        'relative flex min-h-155 w-full flex-col overflow-hidden bg-primary-soft 900:block 900:aspect-[2520/1460] 900:min-h-140',
         className,
       )}
     >
@@ -54,7 +54,7 @@ export function CaseHeroBanner({
       ) : null}
       <div
         className={cn(
-          'relative z-[2] mx-5 mt-[132px] mb-8 flex max-w-[560px] flex-col items-start min-[900px]:absolute min-[900px]:inset-x-auto min-[900px]:top-1/2 min-[900px]:m-0 min-[900px]:left-[clamp(20px,4.6vw,66px)] min-[900px]:-translate-y-1/2',
+          'relative z-[2] mx-5 mt-33 mb-8 flex max-w-140 flex-col items-start 900:absolute 900:inset-x-auto 900:top-1/2 900:m-0 900:left-[clamp(--spacing(5),4.6vw,--spacing(17))] 900:-translate-y-1/2',
           textClassName,
         )}
       >
@@ -62,10 +62,8 @@ export function CaseHeroBanner({
           {chips.map((chip) => (
             <span
               className={cn(
-                'rounded-[9px] px-3.5 py-[9px] font-site-mono text-[14px] font-medium tracking-[0.02em] whitespace-nowrap uppercase',
-                chip.active
-                  ? 'bg-site-cs-bliv-tag text-site-bg-light'
-                  : 'bg-site-bg-light/35 text-site-cs-chip-text',
+                'rounded-sm px-3.5 py-2.5 font-label text-body-base font-medium tracking-[0.02em] whitespace-nowrap uppercase',
+                chip.active ? 'bg-primary text-white' : 'bg-white/35 text-info-1300',
               )}
               key={chip.label}
             >
@@ -76,7 +74,7 @@ export function CaseHeroBanner({
         <Entrance delayMs={200}>
           <h1
             className={cn(
-              'mt-9 mb-0 text-[clamp(44px,4vw,58px)] leading-[1.1] font-normal tracking-[-0.03em]',
+              'mt-9 mb-0 text-[clamp(--spacing(11),4vw,--spacing(15))] leading-[1.1] font-normal tracking-[-0.03em]',
               titleClassName,
             )}
           >
@@ -86,7 +84,7 @@ export function CaseHeroBanner({
         <Entrance delayMs={300}>
           <p
             className={cn(
-              'mt-2.5 mb-0 text-[clamp(18px,1.55vw,22px)] leading-[1.3] tracking-[-0.015em]',
+              'mt-2.5 mb-0 text-[clamp(--spacing(5),1.55vw,--spacing(6))] leading-[1.3] tracking-[-0.015em]',
               subtitleClassName,
             )}
           >
@@ -96,7 +94,7 @@ export function CaseHeroBanner({
         <Entrance delayMs={400}>
           <p
             className={cn(
-              'mt-[26px] mb-0 max-w-[470px] text-[clamp(17px,1.4vw,20px)] leading-[1.4] tracking-[-0.015em]',
+              'mt-7 mb-0 max-w-118 text-[clamp(--spacing(4),1.4vw,--spacing(5))] leading-[1.4] tracking-[-0.015em]',
               blurbClassName,
             )}
           >

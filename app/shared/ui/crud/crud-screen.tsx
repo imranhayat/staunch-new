@@ -209,7 +209,7 @@ export function CrudScreen<T extends object>({
           ) : null}
 
           <div
-            className="flex w-full flex-col overflow-clip rounded-table border border-subtle bg-bg-surface"
+            className="flex w-full flex-col overflow-clip rounded-lg border border-subtle bg-bg-surface"
             data-slot="crud-screen"
           >
             {list.error ? (

@@ -15,7 +15,7 @@ export const menuContentClass = [
 ].join(' ');
 
 /**
- * One row: 40px, `rounded-row`, black 14/500 text and a 20px violet icon (`popupRowClass`). The overlay is the
+ * One row: 40px, `rounded-md`, black 14/500 text and a 20px violet icon (`popupRowClass`). The overlay is the
  * private `--_ov` the DS transitions (registered in `ds-motion.css`). Radix marks the hovered or arrow-keyed
  * row `data-highlighted`, which reads like the hover.
  */
@@ -38,7 +38,7 @@ export const menuIndicatorClass =
   'pointer-events-none ms-auto flex items-center text-fg-default [&_svg]:size-icon-sm! [&_svg]:text-fg-default! group-data-disabled/menu-item:[&_svg]:text-fg-muted!';
 
 export const menuLabelClass =
-  'px-2 pt-2 pb-1 text-overline font-semibold text-fg-secondary data-inset:ps-7';
+  'px-2 pt-2 pb-1 text-body-sm font-semibold text-fg-secondary data-inset:ps-7';
 
 export const menuSeparatorClass = 'mx-2 my-1 h-px bg-(color:--border-subtle)';
 

@@ -6,6 +6,6 @@ const countBaseClass =
 
 // Underline counts are 11px with a translucent fill: the accent at 12% when selected, the ink at 6% otherwise.
 export const tabCountClass: Record<TabCountVariant, string> = {
-  pill: `${countBaseClass} bg-bg-muted px-2 text-label-sm text-fg-default group-data-selected/tab:bg-bg-on-primary-subtle group-data-selected/tab:text-fg-on-primary`,
-  underline: `${countBaseClass} min-w-5 justify-center px-1.5 text-badge text-fg-tertiary bg-[color-mix(in_oklab,var(--fg-default)_6%,transparent)] group-data-selected/tab:bg-[color-mix(in_oklab,var(--fg-accent)_12%,transparent)] group-data-selected/tab:text-fg-accent`,
+  pill: `${countBaseClass} bg-bg-muted px-2 text-body-sm text-fg-default group-data-selected/tab:bg-bg-on-primary-subtle group-data-selected/tab:text-fg-on-primary`,
+  underline: `${countBaseClass} min-w-5 justify-center px-1.5 text-body-sm text-fg-tertiary bg-[color-mix(in_oklab,var(--fg-default)_6%,transparent)] group-data-selected/tab:bg-[color-mix(in_oklab,var(--fg-accent)_12%,transparent)] group-data-selected/tab:text-fg-accent`,
 };

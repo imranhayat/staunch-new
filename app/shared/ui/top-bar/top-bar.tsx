@@ -45,7 +45,7 @@ export function TopBarTitle({ children, className, ...props }: ComponentProps<'h
   return (
     <h1
       {...props}
-      className={cn('m-0 truncate text-label-lg text-fg-default', className)}
+      className={cn('m-0 truncate text-body-lg text-fg-default', className)}
       data-slot="top-bar-title"
     >
       {children}

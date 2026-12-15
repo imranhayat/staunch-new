@@ -105,7 +105,7 @@ export function CrudFilterDropdown({ filter, value, onChange }: CrudFilterDropdo
         aria-haspopup="listbox"
         aria-label={hasValue ? `${filter.label}: ${labels.join(', ')}` : filter.label}
         className={cn(
-          'gap-1.5 ps-3 pe-2.5 text-label-base font-medium',
+          'gap-1.5 ps-3 pe-2.5 text-body-base font-medium',
           '[--_h:var(--size-control-sm)] [background-image:linear-gradient(var(--_ov),var(--_ov))]',
           (hasValue || open) && '[--_bd:var(--border-focus)] [--_bg:var(--bg-primary-hover)]',
         )}

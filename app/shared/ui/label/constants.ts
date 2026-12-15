@@ -1,6 +1,6 @@
 import type { LabelDirection } from './types';
 
-export const labelClass = 'flex flex-wrap gap-x-1 text-label-base';
+export const labelClass = 'flex flex-wrap gap-x-1 text-body-base';
 
 /** `bold` is the medium weight the DS label uses; without it the label is regular, as before. */
 export const weightClass = { bold: 'font-medium', regular: 'font-regular' } as const;

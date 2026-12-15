@@ -8,7 +8,7 @@ export { fieldClass } from '../input/constants';
 /** The DS box (border, radius, state variables) is read from `fieldBoxBaseClass`; see input/constants. */
 const invalidClass = [
   'data-[invalid]:[--bd-invalid:var(--dot-danger)]',
-  'data-[invalid]:[--sh-invalid:0_0_0_3px_color-mix(in_srgb,var(--dot-danger)_20%,transparent)]',
+  'data-[invalid]:[--sh-invalid:var(--shadow-invalid)]',
   'data-[invalid]:motion-safe:animate-[ds-error-shake_var(--duration-shake,400ms)_var(--ease-standard)_1_both]',
 ].join(' ');
 
@@ -62,7 +62,7 @@ export const resizableHostClass = 'relative w-fit max-w-full min-w-0 align-top';
 export const resizableControlClass = [
   fieldBoxBaseClass,
   textareaBoxChainClass,
-  'block w-[100cqi] max-w-[100cqi] min-w-[min(160px,100cqi)] cursor-text resize appearance-none overflow-auto outline-none placeholder:text-fg-secondary placeholder:opacity-100',
+  'block w-[100cqi] max-w-[100cqi] min-w-[min(--spacing(40),100cqi)] cursor-text resize appearance-none overflow-auto outline-none placeholder:text-fg-secondary placeholder:opacity-100',
   'focus:relative',
   invalidClass,
   'read-only:[--bd-readonly:var(--border-subtle)] read-only:[--sh-off:none]',

@@ -31,8 +31,8 @@ export type ScrollFillTextProps = {
   overlap?: number;
 };
 
-const REST_COLOR = 'var(--color-site-text-medium)';
-const ACTIVE_COLOR = 'var(--color-site-text-dark)';
+const REST_COLOR = 'var(--color-neutral-850)';
+const ACTIVE_COLOR = 'var(--color-neutral-2200)';
 const SCROLL_OFFSET: UseScrollOptions['offset'] = ['start 0.85', 'start 0.3'];
 const DEFAULT_OVERLAP = 0.15;
 

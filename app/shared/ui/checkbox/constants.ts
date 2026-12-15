@@ -27,7 +27,7 @@ export const labelDisabledCursorClass = 'cursor-not-allowed';
 
 /** Box and its state variables (everything the DS box reads except the hover and pressed overlays). */
 export const controlBaseClass = [
-  'pointer-events-none grid size-4.5 flex-none place-items-center rounded-tag border border-(color:--_bd) bg-(color:--_bg) text-fg-on-primary',
+  'pointer-events-none grid size-4.5 flex-none place-items-center rounded-sm border border-(color:--_bd) bg-(color:--_bg) text-fg-on-primary',
   '[--_bg:var(--bg-h,var(--bg-d,var(--bg-c,var(--bg-raised))))]',
   '[--_bd:var(--bd-h,var(--bd-i,var(--bd-d,var(--bd-f,var(--bd-c,var(--border-default))))))]',
   '[--_ov:var(--ov-d,var(--ov-a,var(--ov-h,transparent)))]',

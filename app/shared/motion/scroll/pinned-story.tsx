@@ -58,10 +58,8 @@ function StepText({
   return (
     <motion.div
       className={cn(
-        'flex min-w-0 flex-col justify-center max-[899px]:opacity-100! max-[899px]:[transform:none]!',
-        step.layout === 'stack'
-          ? 'min-[900px]:flex-none min-[900px]:items-center min-[900px]:text-center'
-          : 'min-[900px]:flex-1',
+        'flex min-w-0 flex-col justify-center max-900:opacity-100! max-900:[transform:none]!',
+        step.layout === 'stack' ? '900:flex-none 900:items-center 900:text-center' : '900:flex-1',
       )}
       style={{ opacity, y }}
     >
@@ -104,21 +102,19 @@ function StepMedia({
     <motion.div
       data-step-id={step.id}
       className={cn(
-        'relative h-[360px] w-full flex-none overflow-hidden rounded-[28px] bg-site-cs-stage max-[899px]:[clip-path:none]! max-[899px]:opacity-100!',
+        'relative h-90 w-full flex-none overflow-hidden rounded-3xl bg-neutral-1850 max-900:[clip-path:none]! max-900:opacity-100!',
         stack
-          ? 'max-[899px]:h-auto max-[899px]:overflow-visible max-[899px]:p-5 min-[900px]:h-auto min-[900px]:flex-1 min-[900px]:overflow-visible min-[900px]:bg-transparent'
+          ? 'max-900:h-auto max-900:overflow-visible max-900:p-5 900:h-auto 900:flex-1 900:overflow-visible 900:bg-transparent'
           : cn(
-              'min-[900px]:h-auto min-[900px]:flex-[0_0_var(--story-media)]',
-              tall
-                ? 'min-[900px]:self-stretch'
-                : 'min-[900px]:aspect-(--story-aspect) min-[900px]:self-center',
+              '900:h-auto 900:flex-[0_0_var(--story-media)]',
+              tall ? '900:self-stretch' : '900:aspect-(--story-aspect) 900:self-center',
             ),
         step.mediaClassName,
       )}
       style={{ clipPath: index === 0 ? undefined : clipPath, opacity: fade }}
     >
       <motion.div
-        className="size-full max-[899px]:[transform:none]!"
+        className="size-full max-900:[transform:none]!"
         style={{ scale: index === 0 ? undefined : zoom }}
       >
         {step.media}
@@ -150,9 +146,9 @@ export function PinnedStory({
     step.accordion ? [{ ...step.accordion, id: step.id }] : [],
   );
   const phoneAccordion = accordionItems.length === steps.length;
-  const phoneHidden = phoneAccordion && 'max-[899px]:hidden';
+  const phoneHidden = phoneAccordion && 'max-900:hidden';
   const accordion = phoneAccordion ? (
-    <MobileAccordion className="min-[900px]:hidden" items={accordionItems} />
+    <MobileAccordion className="900:hidden" items={accordionItems} />
   ) : null;
 
   if (reduced) {
@@ -161,16 +157,13 @@ export function PinnedStory({
         {accordion}
         <div className={cn('flex flex-col gap-14', phoneHidden, className)}>
           {steps.map((step) => (
-            <div
-              className="flex flex-col gap-5 min-[900px]:flex-row min-[900px]:gap-14"
-              key={step.id}
-            >
+            <div className="flex flex-col gap-5 900:flex-row 900:gap-14" key={step.id}>
               <div className="flex min-w-0 flex-1 flex-col justify-center">{step.text}</div>
               <div
                 className={cn(
-                  'relative h-[360px] w-full flex-none overflow-hidden rounded-[28px] bg-site-cs-stage min-[900px]:w-[58%]',
+                  'relative h-90 w-full flex-none overflow-hidden rounded-3xl bg-neutral-1850 900:w-[58%]',
                   step.layout === 'stack' &&
-                    'max-[899px]:h-auto max-[899px]:overflow-visible max-[899px]:p-5 min-[900px]:h-[560px] min-[900px]:overflow-visible',
+                    'max-900:h-auto max-900:overflow-visible max-900:p-5 900:h-140 900:overflow-visible',
                   step.mediaClassName,
                 )}
               >
@@ -189,7 +182,7 @@ export function PinnedStory({
       <div className={cn('relative', phoneHidden, className)} ref={trackRef}>
         <div
           className={cn(
-            'relative min-[900px]:sticky min-[900px]:top-5 min-[900px]:h-[clamp(520px,calc(100vh-60px),980px)]',
+            'relative 900:sticky 900:top-5 900:h-[clamp(--spacing(130),calc(100vh---spacing(15)),--spacing(245))]',
             stageClassName,
           )}
           style={
@@ -202,9 +195,8 @@ export function PinnedStory({
           {steps.map((step, index) => (
             <div
               className={cn(
-                'relative mb-14 flex flex-col gap-5 min-[900px]:absolute min-[900px]:inset-0 min-[900px]:mb-0 min-[900px]:flex-row min-[900px]:items-stretch min-[900px]:gap-14',
-                step.layout === 'stack' &&
-                  'min-[900px]:flex-col min-[900px]:gap-6 min-[900px]:pb-[18px]',
+                'relative mb-14 flex flex-col gap-5 900:absolute 900:inset-0 900:mb-0 900:flex-row 900:items-stretch 900:gap-14',
+                step.layout === 'stack' && '900:flex-col 900:gap-6 900:pb-5',
               )}
               key={step.id}
             >
@@ -221,16 +213,13 @@ export function PinnedStory({
           ))}
           <div
             aria-hidden
-            className="absolute bottom-0 left-0 z-[5] hidden h-0.5 overflow-hidden rounded-full bg-site-glass-14 min-[900px]:block"
+            className="absolute bottom-0 left-0 z-[5] hidden h-0.5 overflow-hidden rounded-full bg-white-a14 900:block"
             style={{ width: `calc(${100 - mediaShare}% - 56px)` }}
           >
-            <motion.i
-              className="block h-full origin-left bg-site-bg-light"
-              style={{ scaleX: bar }}
-            />
+            <motion.i className="block h-full origin-left bg-white" style={{ scaleX: bar }} />
           </div>
         </div>
-        <div aria-hidden className="hidden min-[900px]:block" style={{ height: length }} />
+        <div aria-hidden className="hidden 900:block" style={{ height: length }} />
       </div>
     </>
   );

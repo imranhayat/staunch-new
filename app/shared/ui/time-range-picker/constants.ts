@@ -30,4 +30,4 @@ export const rootClass = 'relative flex w-full min-w-0 flex-col';
 
 /** Portalled to `document.body`, above dialogs (`--z-modal`), so no ancestor can clip it. */
 export const popoverClass =
-  'z-[calc(var(--z-modal)+1)] w-max max-w-[calc(100vw-32px)] outline-hidden';
+  'z-[calc(var(--z-modal)+1)] w-max max-w-[calc(100vw---spacing(8))] outline-hidden';

@@ -109,7 +109,7 @@ export function Setting({
       data-slot="setting"
     >
       <div className="min-w-48 flex-1 basis-48">
-        <div className="text-label-base font-medium" data-slot="setting-title">
+        <div className="text-body-base font-medium" data-slot="setting-title">
           {title}
         </div>
         {description ? (

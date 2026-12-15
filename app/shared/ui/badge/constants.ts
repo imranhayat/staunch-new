@@ -5,10 +5,10 @@ import type { BadgeSize, BadgeTone, BadgeVariant } from './types';
  * outline variant only change those.
  */
 export const baseClass = [
-  '[--_h:20px] [--_px:var(--space-8)] [--_bg:var(--bg-muted)] [--_fg:var(--fg-default)]',
+  '[--_h:var(--size-icon-md)] [--_px:var(--space-8)] [--_bg:var(--bg-muted)] [--_fg:var(--fg-default)]',
   'box-border inline-flex w-max max-w-[min(100%,calc(8ch+var(--_px)*2))] shrink-0 items-center justify-center gap-1 h-(--_h) px-(--_px) rounded-full',
   'has-[svg]:max-w-none has-[[data-slot=badge-dot]]:max-w-none has-[[data-slot=badge-dot]]:whitespace-nowrap has-[svg]:whitespace-nowrap has-[svg]:*:contents',
-  'bg-(color:--_bg) text-(color:--_fg) text-badge font-medium text-center whitespace-normal break-all select-none',
+  'bg-(color:--_bg) text-(color:--_fg) text-body-sm font-medium text-center whitespace-normal break-all select-none',
   '[&_svg]:size-icon-xs [&_svg]:[stroke-width:2]',
   'data-[variant=outline]:[--_ring:var(--border-default)] data-[variant=outline]:[box-shadow:inset_0_0_0_var(--border-width)_var(--_ring)]',
   'data-[variant=outline]:not-data-[tone]:[--_bg:var(--bg-surface)]',
@@ -17,7 +17,7 @@ export const baseClass = [
 
 export const sizeClass: Record<BadgeSize, string> = {
   sm: '',
-  md: '[--_h:24px] [--_px:var(--space-12)]',
+  md: '[--_h:var(--size-icon-lg)] [--_px:var(--space-12)]',
 };
 
 export const toneClass: Record<BadgeTone, string> = {

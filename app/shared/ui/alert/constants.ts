@@ -36,7 +36,7 @@ export const iconClass = 'text-(color:--_tone)';
 
 export const contentClass = 'min-w-0 flex-1';
 
-export const titleClass = 'text-label-base font-medium';
+export const titleClass = 'text-body-base font-medium';
 
 export const descriptionClass = 'text-body-base font-regular';
 

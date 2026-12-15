@@ -4,7 +4,7 @@ import { cn } from '@/shared/lib/utils';
 import { ScrollReveal } from '@/shared/motion/scroll/scroll-reveal';
 
 export type TechTileProps = {
-  /** Glow and hover-border colour: a CSS colour or token, e.g. `var(--color-site-cs-tile-react)`. */
+  /** Glow and hover-border colour: a CSS colour or token, e.g. `var(--color-info-450)`. */
   glow: string;
   /** The glyph (an `<svg>` using `fill-current`). */
   icon: ReactNode;
@@ -25,7 +25,7 @@ export function TechTile({ className, glow, icon, index = 0, name, category }: T
     <ScrollReveal range={[index * 0.05, 0.55 + index * 0.05]}>
       <div
         className={cn(
-          'group/tile relative flex aspect-square flex-col items-center justify-center gap-2.5 overflow-hidden rounded-[28px] border border-site-glass-14 bg-linear-to-br from-site-glass-10 to-site-glass-4 text-site-bg-light shadow-[inset_0_1px_0_rgb(255_255_255/0.18),0_24px_50px_rgb(0_0_0/0.45)] backdrop-blur-[10px] transition-[transform,border-color,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-2 hover:border-(--glow) hover:shadow-[inset_0_1px_0_rgb(255_255_255/0.25),0_30px_60px_rgb(0_0_0/0.55),0_0_36px_color-mix(in_srgb,var(--glow)_45%,transparent)]',
+          'group/tile relative flex aspect-square flex-col items-center justify-center gap-2.5 overflow-hidden rounded-3xl border border-white-a14 bg-linear-to-br from-white-a10 to-white-a06 text-white shadow-raised backdrop-blur-sm transition-[transform,border-color,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-2 hover:border-(--glow) hover:shadow-raised-hover',
           className,
         )}
         style={{ '--glow': glow } as CSSProperties}
@@ -37,10 +37,10 @@ export function TechTile({ className, glow, icon, index = 0, name, category }: T
         <span className="relative flex aspect-square w-[38%] min-w-9 max-w-21 items-center justify-center opacity-90 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/tile:scale-[1.12] group-hover/tile:-rotate-4 [&_svg]:h-auto [&_svg]:w-full">
           {icon}
         </span>
-        <span className="relative text-[clamp(14px,1.4vw,18px)] font-medium tracking-[-0.01em]">
+        <span className="relative text-[clamp(--spacing(3.5),1.4vw,--spacing(5))] font-medium tracking-[-0.01em]">
           {name}
         </span>
-        <span className="relative font-site-mono text-[11px] tracking-[0.08em] text-site-bg-light/60 uppercase">
+        <span className="relative font-label text-body-sm tracking-[0.08em] text-white/60 uppercase">
           {category}
         </span>
       </div>

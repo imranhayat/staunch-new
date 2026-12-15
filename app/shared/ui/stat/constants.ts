@@ -29,7 +29,7 @@ export const tileIconClass =
 
 export const tileTextClass = 'flex min-w-0 flex-col';
 
-export const tileLabelClass = 'text-label-sm font-medium text-fg-secondary';
+export const tileLabelClass = 'text-body-sm font-medium text-fg-secondary';
 
 export const tileValueClass =
   'text-display font-bold text-fg-default [font-variant-numeric:tabular-nums]';

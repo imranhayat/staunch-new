@@ -40,7 +40,7 @@ export const iconClass = 'text-(color:--_tone)';
 
 export const textClass = 'min-w-0 flex-1';
 
-export const titleClass = 'block text-label-base font-medium';
+export const titleClass = 'block text-body-base font-medium';
 
 export const actionClass = 'ms-auto flex flex-wrap items-center gap-2 max-sm:ms-0';
 

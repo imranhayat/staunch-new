@@ -60,7 +60,7 @@ export function PaginationPrevious({ disabled, onClick }: PaginationStepProps) {
       size="sm"
       variant="secondary"
     >
-      <span className="sr-only min-[380px]:not-sr-only">Previous</span>
+      <span className="sr-only 380:not-sr-only">Previous</span>
     </Button>
   );
 }
@@ -74,7 +74,7 @@ export function PaginationNext({ disabled, onClick }: PaginationStepProps) {
       size="sm"
       variant="secondary"
     >
-      <span className="sr-only min-[380px]:not-sr-only">Next</span>
+      <span className="sr-only 380:not-sr-only">Next</span>
     </Button>
   );
 }

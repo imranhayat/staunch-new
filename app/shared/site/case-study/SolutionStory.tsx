@@ -59,13 +59,13 @@ function StepParagraph({
   return (
     <p
       className={cn(
-        'mt-[18px] mb-0 max-w-[460px] text-[18px] leading-[1.6] text-site-cs-text-soft',
+        'mt-5 mb-0 max-w-115 text-heading-sm leading-[1.6] text-neutral-400',
         wide && 'max-w-none',
         className,
       )}
     >
       {before}
-      <span className={cn('rounded-[4px] px-1.5 py-px box-decoration-clone', markClassName)}>
+      <span className={cn('rounded-xs px-1.5 py-px box-decoration-clone', markClassName)}>
         {mark}
       </span>
       {after}
@@ -93,17 +93,17 @@ function StepCopy({
   return (
     <>
       {badge ? (
-        <div className="mb-4 flex size-6 items-center justify-center rounded-full bg-site-cs-badge-dark text-[10px] text-site-cs-flow-label">
+        <div className="mb-4 flex size-6 items-center justify-center rounded-full bg-neutral-1850 text-xxs text-neutral-600">
           {String(index + 1).padStart(2, '0')}
         </div>
       ) : (
-        <div className="mb-6 font-site-mono text-[13px] leading-none font-medium text-site-cs-text-faint">
+        <div className="mb-6 font-label text-body-base leading-none font-medium text-neutral-600">
           {String(index + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
         </div>
       )}
       <h3
         className={cn(
-          'm-0 text-[clamp(30px,3.2vw,46px)] leading-[1.12] font-normal tracking-[-0.035em] text-site-bg-light',
+          'm-0 text-[clamp(--spacing(8),3.2vw,--spacing(12))] leading-[1.12] font-normal tracking-[-0.035em] text-white',
           titleClassName,
         )}
       >
@@ -137,7 +137,7 @@ function StepMedia({ media, priority }: { media: SolutionStepMedia; priority: bo
         <div className="flex size-full gap-3">
           {media.images.map((image) => (
             <div
-              className="min-w-0 flex-1 overflow-hidden rounded-[28px] bg-site-cs-stage"
+              className="min-w-0 flex-1 overflow-hidden rounded-3xl bg-neutral-1850"
               key={image.src}
             >
               <CaseImg className="size-full object-cover" image={image} />
@@ -176,7 +176,7 @@ export function SolutionStory({
         content: (
           <>
             <StepParagraph
-              className="mt-0 mb-4 text-[16px] leading-6"
+              className="mt-0 mb-4 text-body-lg leading-6"
               copy={step.copy}
               markClassName={markClassName}
               wide
@@ -190,7 +190,7 @@ export function SolutionStory({
       id: step.id,
       layout: flow ? 'stack' : 'split',
       media,
-      mediaClassName: pair ? 'min-[900px]:overflow-visible bg-transparent' : undefined,
+      mediaClassName: pair ? '900:overflow-visible bg-transparent' : undefined,
       text: (
         <StepCopy
           badge={flow}
@@ -206,9 +206,7 @@ export function SolutionStory({
   });
 
   return (
-    <section
-      className={cn('overflow-x-clip bg-site-bg-dark py-[130px] text-site-bg-light', className)}
-    >
+    <section className={cn('overflow-x-clip bg-black py-33 text-white', className)}>
       <CaseContainer>
         <CaseSectionHeading className={cn('mb-14', headingClassName)} intro={intro} title={title} />
         <PinnedStory

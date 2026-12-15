@@ -12,7 +12,7 @@ export const baseClass = [
   'group/button relative inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 font-body font-medium whitespace-nowrap no-underline outline-none select-none',
   '[--_h:var(--size-control-md)] [--_px:var(--space-16)] [--_icon:var(--size-icon-md)]',
   '[--_bg:var(--bg-primary)] [--_fg:var(--fg-on-primary)] [--_bd:transparent] [--_sh:var(--shadow-sm)]',
-  'h-(--_h) rounded-md border border-(color:--_bd) bg-(color:--_bg) px-(--_px) text-label-base text-(color:--_fg)',
+  'h-(--_h) rounded-md border border-(color:--_bd) bg-(color:--_bg) px-(--_px) text-body-base text-(color:--_fg)',
   '[background-image:linear-gradient(var(--_ov),var(--_ov))] [background-origin:border-box] [box-shadow:var(--_sh)]',
   String.raw`[transition:--\_ov_var(--duration-fast)_var(--ease-standard),transform_var(--duration-fast)_var(--ease-standard)]`,
   'hover:[--_ov:var(--state-hover)] active:[--_ov:var(--state-pressed)]',
@@ -27,7 +27,7 @@ export const baseClass = [
 
 /** Invisible 44px hit area on controls under 44px (`.btn::after` in the DS). */
 export const hitAreaClass =
-  "after:absolute after:inset-[min(0px,calc((var(--_h)_-_var(--size-hit-min))/2))] after:content-['']";
+  "after:absolute after:inset-[min(--spacing(0),calc((var(--_h)_-_var(--size-hit-min))/2))] after:content-['']";
 
 /**
  * Same 44px hit area for the text link (a 16px-tall target): a message that appears above it when a
@@ -103,13 +103,13 @@ export const variantClass: Record<ButtonDsVariant, string> = {
  */
 export const sizeClass: Record<ButtonDsSize | 'xl', string> = {
   sm: [
-    'rounded-md in-data-[slot=table-toolbar]:rounded-tag [--_h:var(--size-control-sm)] [--_px:var(--space-12)] [--_icon:calc(var(--size-icon-sm)_-_var(--space-2))] text-label-sm',
-    'in-data-[slot=dialog-content]:[--_h:var(--size-control-md)] in-data-[slot=dialog-content]:[--_px:var(--space-16)] in-data-[slot=dialog-content]:text-label-base',
-    'in-data-[slot=detail-panel]:[--_h:var(--size-control-md)] in-data-[slot=detail-panel]:[--_px:var(--space-16)] in-data-[slot=detail-panel]:text-label-base',
+    'rounded-md in-data-[slot=table-toolbar]:rounded-sm [--_h:var(--size-control-sm)] [--_px:var(--space-12)] [--_icon:calc(var(--size-icon-sm)_-_var(--space-2))] text-body-sm',
+    'in-data-[slot=dialog-content]:[--_h:var(--size-control-md)] in-data-[slot=dialog-content]:[--_px:var(--space-16)] in-data-[slot=dialog-content]:text-body-base',
+    'in-data-[slot=detail-panel]:[--_h:var(--size-control-md)] in-data-[slot=detail-panel]:[--_px:var(--space-16)] in-data-[slot=detail-panel]:text-body-base',
   ].join(' '),
   md: '',
-  lg: '[--_h:var(--size-control-lg)] [--_px:var(--space-24)] text-label-lg',
-  xl: '[--_h:calc(var(--size-control-lg)_+_var(--space-8))] [--_px:var(--space-32)] text-label-lg',
+  lg: '[--_h:var(--size-control-lg)] [--_px:var(--space-24)] text-body-lg',
+  xl: '[--_h:calc(var(--size-control-lg)_+_var(--space-8))] [--_px:var(--space-32)] text-body-lg',
 };
 
 /** Square button (`.icon-btn`): width follows the height, the glyph is 16 / 20 / 24. */
@@ -151,14 +151,14 @@ export const linkClass = [
 ].join(' ');
 
 export const linkSizeClass: Record<ButtonDsSize | 'xl', string> = {
-  sm: 'text-label-sm [--_icon:var(--size-icon-sm)]',
-  md: 'text-label-base',
-  lg: 'text-label-lg',
-  xl: 'text-label-lg',
+  sm: 'text-body-sm [--_icon:var(--size-icon-sm)]',
+  md: 'text-body-base',
+  lg: 'text-body-lg',
+  xl: 'text-body-lg',
 };
 
 /** Actions inside an empty state are always small (32px), whatever size the caller passed. */
 export const emptyStateActionClass = [
-  'in-data-[slot=empty-state]:[--_h:var(--size-control-sm)] in-data-[slot=empty-state]:[--_px:var(--space-12)] in-data-[slot=empty-state]:text-label-sm',
+  'in-data-[slot=empty-state]:[--_h:var(--size-control-sm)] in-data-[slot=empty-state]:[--_px:var(--space-12)] in-data-[slot=empty-state]:text-body-sm',
   'in-data-[slot=empty-state]:rounded-md in-data-[slot=empty-state]:[--_icon:calc(var(--size-icon-sm)_-_var(--space-2))]',
 ].join(' ');

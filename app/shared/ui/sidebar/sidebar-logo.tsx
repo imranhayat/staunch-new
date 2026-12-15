@@ -7,7 +7,7 @@ export function SidebarLogo({ className, to = '/' }: { className?: string; to?: 
   return (
     <Link
       className={cn(
-        'inline-flex shrink-0 text-[16px] group-data-[collapsible=icon]:hidden',
+        'inline-flex shrink-0 text-body-lg group-data-[collapsible=icon]:hidden',
         className,
       )}
       data-slot="sidebar-logo"

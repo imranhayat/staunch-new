@@ -26,12 +26,12 @@ export const headClass = 'flex items-center justify-between gap-2';
 
 export const navGroupClass = 'flex items-center';
 
-export const titleClass = 'flex-1 text-center font-body text-label-base font-medium';
+export const titleClass = 'flex-1 text-center font-body text-body-base font-medium';
 
 export const gridClass = 'table-fixed border-collapse';
 
 export const weekdayClass =
-  'h-control-sm w-(--_cell) p-0 text-center font-body text-label-sm font-medium text-fg-secondary';
+  'h-control-sm w-(--_cell) p-0 text-center font-body text-body-sm font-medium text-fg-secondary';
 
 /** Range band: the cell draws it behind the day (`data-range`). */
 export const cellClass = [

@@ -36,13 +36,13 @@ export const statsClass = 'grid grid-cols-2 gap-2';
 
 export const statClass = 'flex flex-col gap-2 rounded-md border border-subtle px-4 py-3';
 
-export const statLabelClass = 'text-label-sm font-medium text-fg-muted';
+export const statLabelClass = 'text-body-sm font-medium text-fg-muted';
 
 export const statValueClass = 'text-heading-md font-semibold';
 
 export const sectionClass = 'flex flex-col items-stretch gap-3 border-t border-subtle pt-5';
 
-export const sectionTitleClass = 'm-0 text-label-base font-medium text-fg-default';
+export const sectionTitleClass = 'm-0 text-body-base font-medium text-fg-default';
 
 export const footClass = 'mt-auto flex justify-end gap-2 border-t border-subtle pt-4';
 
@@ -51,4 +51,4 @@ export const footClass = 'mt-auto flex justify-end gap-2 border-t border-subtle 
  * (`.detail-panel .btn`), not `.icon-btn`. Put this on icon-only buttons in the panel (close, more).
  */
 export const detailIconButtonClass =
-  'in-data-[slot=detail-panel]:[--_h:var(--size-control-sm)]! in-data-[slot=detail-panel]:[--_px:0px]! in-data-[slot=detail-panel]:text-label-sm!';
+  'in-data-[slot=detail-panel]:[--_h:var(--size-control-sm)]! in-data-[slot=detail-panel]:[--_px:--spacing(0)]! in-data-[slot=detail-panel]:text-body-sm!';

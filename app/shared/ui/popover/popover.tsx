@@ -95,7 +95,7 @@ function PopoverHeader({ className, ...props }: ComponentProps<'div'>) {
 function PopoverTitle({ className, ...props }: ComponentProps<'div'>) {
   return (
     <div
-      className={cn('text-label-base font-semibold text-fg-default', className)}
+      className={cn('text-body-base font-semibold text-fg-default', className)}
       data-slot="popover-title"
       {...props}
     />

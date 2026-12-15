@@ -9,8 +9,8 @@ export const TOOLTIP_MAX_WIDTH = 240;
  * 8px and `--_max` its 240px wrap width. The arrow is the `::after`, placed per `data-side`.
  */
 export const contentClass = [
-  'pointer-events-auto z-(--z-tooltip) w-max max-w-60 rounded-full bg-bg-inverse px-3 py-1 text-label-sm font-medium text-fg-inverse',
-  '[--_arrow:8px]',
+  'pointer-events-auto z-(--z-tooltip) w-max max-w-60 rounded-full bg-bg-inverse px-3 py-1 text-body-sm font-medium text-fg-inverse',
+  '[--_arrow:--spacing(2)]',
   "after:absolute after:size-(--_arrow) after:rotate-45 after:rounded-[var(--space-2)] after:bg-inherit after:content-['']",
   'data-[side=top]:after:inset-s-1/2 data-[side=top]:after:-bottom-1 data-[side=top]:after:-ms-1',
   'data-[side=bottom]:after:inset-s-1/2 data-[side=bottom]:after:-top-1 data-[side=bottom]:after:-ms-1',

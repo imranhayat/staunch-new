@@ -38,7 +38,7 @@ export function TableCellStack({
 }) {
   const lines = (
     <div>
-      <TableCellPrimary className="text-label-sm">{primary}</TableCellPrimary>
+      <TableCellPrimary className="text-body-sm">{primary}</TableCellPrimary>
       <TableCellSecondary className="text-body-sm font-regular">{secondary}</TableCellSecondary>
     </div>
   );
@@ -57,7 +57,10 @@ export function TableCellTruncate({ className, ...props }: ComponentProps<'div'>
   return (
     <div
       {...props}
-      className={cn('max-w-(--_max) overflow-hidden text-ellipsis [--_max:280px]', className)}
+      className={cn(
+        'max-w-(--_max) overflow-hidden text-ellipsis [--_max:--spacing(70)]',
+        className,
+      )}
       data-slot="table-cell-truncate"
     />
   );
@@ -104,7 +107,7 @@ export function TableSelectionToolbar({
       data-selection=""
       data-slot="table-toolbar"
     >
-      <span className="me-auto text-label-base font-medium">{count} selected</span>
+      <span className="me-auto text-body-base font-medium">{count} selected</span>
       {children}
     </div>
   );

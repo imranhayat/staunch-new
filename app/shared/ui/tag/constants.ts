@@ -1,8 +1,8 @@
 import type { TagSize, TagTone, TagVariant } from './types';
 
 export const statusClass = [
-  'box-border inline-flex w-fit shrink-0 items-center justify-center gap-1 rounded-tag select-none',
-  'font-body text-label-sm font-medium whitespace-nowrap',
+  'box-border inline-flex w-fit shrink-0 items-center justify-center gap-1 rounded-sm select-none',
+  'font-body text-body-sm font-medium whitespace-nowrap',
   '[&_svg]:size-icon-xs',
 ].join(' ');
 
@@ -14,7 +14,7 @@ export const sizeClass: Record<TagSize, string> = {
 export const labelClass = 'inline-flex items-center justify-center';
 
 export const descriptorClass =
-  'inline-flex w-fit shrink-0 items-center h-6 px-2 rounded-full select-none bg-bg-muted text-fg-secondary text-label-sm font-medium';
+  'inline-flex w-fit shrink-0 items-center h-6 px-2 rounded-full select-none bg-bg-muted text-fg-secondary text-body-sm font-medium';
 
 export const toneClass: Record<TagTone, string> = {
   neutral: 'bg-bg-neutral-subtle text-fg-secondary dark:text-fg-default',

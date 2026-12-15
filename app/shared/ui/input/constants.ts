@@ -34,7 +34,7 @@ export const containerClass = [
   'group/input relative flex w-full cursor-text min-w-0 items-center gap-2 h-(--fld-h) px-(--fld-px) hover:bg-bg-primary-hover',
   'has-[input[aria-expanded=true]]:[--bd-focus:var(--border-focus)]',
   'has-[input[aria-invalid=true]]:[--bd-invalid:var(--dot-danger)]',
-  'has-[input[aria-invalid=true]]:[--sh-invalid:0_0_0_3px_color-mix(in_srgb,var(--dot-danger)_20%,transparent)]',
+  'has-[input[aria-invalid=true]]:[--sh-invalid:var(--shadow-invalid)]',
   'has-[input[aria-invalid=true]]:motion-safe:animate-[ds-error-shake_var(--duration-shake,400ms)_var(--ease-standard)_1_both]',
   'has-[input[readonly]]:[--bd-readonly:var(--border-subtle)] has-[input[readonly]]:[--sh-off:none]',
   'has-[:disabled]:pointer-events-none has-[input:disabled]:[--bd-disabled:transparent] has-[input:disabled]:[--sh-off:none] has-[input:disabled]:cursor-not-allowed has-[input:disabled]:bg-bg-muted has-[input:disabled]:text-fg-muted',

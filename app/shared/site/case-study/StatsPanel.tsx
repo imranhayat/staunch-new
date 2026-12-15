@@ -38,9 +38,8 @@ function StatValue({
     <div className="flex items-baseline gap-1">
       <span
         className={cn(
-          'text-[42px] leading-[1.21] font-normal tracking-[-0.03em] text-site-cs-ink',
-          tiles &&
-            'font-site-heading text-[40px] leading-[44px] font-medium tracking-normal text-site-cs-hb-ink',
+          'text-42 leading-[1.21] font-normal tracking-[-0.03em] text-neutral-1600',
+          tiles && 'font-display text-42 leading-11 font-medium tracking-normal text-neutral-1900',
         )}
       >
         {stat.value}
@@ -51,18 +50,18 @@ function StatValue({
             accentClassName,
             word
               ? tiles
-                ? 'font-site-heading text-[26px] leading-[44px] font-medium'
-                : 'ml-1.5 text-[20px] font-medium tracking-[-0.03em]'
+                ? 'font-display text-heading-lg leading-11 font-medium'
+                : 'ml-1.5 text-heading-md font-medium tracking-[-0.03em]'
               : tiles
-                ? 'font-site-heading text-[40px] leading-[44px] font-medium'
-                : 'text-[42px] leading-[1.21] tracking-[-0.03em]',
+                ? 'font-display text-42 leading-11 font-medium'
+                : 'text-42 leading-[1.21] tracking-[-0.03em]',
           )}
         >
           {stat.accent}
         </span>
       ) : null}
       {stat.unit ? (
-        <span className="ml-1 font-site-heading text-[16px] leading-[19px] font-medium text-site-cs-hb-ink">
+        <span className="ml-1 font-display text-body-lg leading-5 font-medium text-neutral-1900">
           {stat.unit}
         </span>
       ) : null}
@@ -76,10 +75,10 @@ function AboutLink({ href, tiles }: { href: string; tiles: boolean }) {
   return (
     <a
       className={cn(
-        'group/about flex items-center justify-between bg-site-cs-hb-ink text-site-bg-light',
+        'group/about flex items-center justify-between bg-neutral-1900 text-white',
         tiles
-          ? 'h-[70px] rounded-2xl px-6 text-[18px] font-medium'
-          : 'm-2.5 rounded-2xl px-5 py-4 text-[16px]',
+          ? 'h-18 rounded-2xl px-6 text-heading-sm font-medium'
+          : 'm-2.5 rounded-2xl px-5 py-4 text-body-lg',
       )}
       href={href}
       onBlur={() => setHovered(false)}
@@ -90,7 +89,7 @@ function AboutLink({ href, tiles }: { href: string; tiles: boolean }) {
       <RollLetters hovered={hovered} label="More about us" />
       <ArrowUpRightIcon
         aria-hidden
-        className="size-[18px] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/about:translate-x-1 group-hover/about:-translate-y-1"
+        className="size-icon-md transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/about:translate-x-1 group-hover/about:-translate-y-1"
       />
     </a>
   );
@@ -109,21 +108,18 @@ export function StatsPanel({
 
   return (
     <CaseContainer
-      className={cn('bg-site-bg-light', tiles ? 'mt-[60px]' : 'pb-[110px]')}
+      className={cn('bg-white', tiles ? 'mt-15' : 'pb-28')}
       width={tiles ? 1384 : 1360}
     >
       <ScrollReveal
-        className={cn(
-          'flex flex-wrap gap-4',
-          tiles && 'gap-1.5 rounded-[20px] bg-site-cs-hb-panel p-1.5',
-        )}
+        className={cn('flex flex-wrap gap-4', tiles && 'gap-1.5 rounded-xl bg-neutral-150 p-1.5')}
       >
         <div
           className={cn(
             'flex min-w-0 flex-col',
             tiles
-              ? 'min-w-[280px] flex-[0_1_420px] gap-1.5'
-              : 'max-w-[340px] flex-[1_1_260px] rounded-[28px] bg-site-bg-light p-2.5 shadow-[0_0_0_1px_var(--color-site-cs-hairline)]',
+              ? 'min-w-70 grow-0 shrink basis-105 gap-1.5'
+              : 'max-w-85 grow shrink basis-65 rounded-3xl bg-white p-2.5 shadow-ring-soft',
           )}
         >
           {stats.map((stat, index) => (
@@ -131,20 +127,17 @@ export function StatsPanel({
               className={cn(
                 'flex flex-1 flex-col',
                 tiles
-                  ? 'gap-3 rounded-2xl bg-site-bg-light p-8'
-                  : cn(
-                      'px-6 py-[22px]',
-                      index < stats.length - 1 && 'border-b border-site-cs-hairline',
-                    ),
+                  ? 'gap-3 rounded-2xl bg-white p-8'
+                  : cn('px-6 py-6', index < stats.length - 1 && 'border-b border-black-a07'),
               )}
               key={stat.caption}
             >
               <StatValue accentClassName={accentClassName} stat={stat} tiles={tiles} />
               <div
                 className={cn(
-                  'text-[14px] leading-[1.21] text-site-cs-muted',
+                  'text-body-base leading-[1.21] text-neutral-600',
                   !tiles && 'mt-1',
-                  tiles && 'text-[16px] leading-[23px] font-medium text-site-cs-stat-caption',
+                  tiles && 'text-body-lg leading-6 font-medium text-neutral-1350',
                 )}
               >
                 {stat.caption}
@@ -162,8 +155,8 @@ export function StatsPanel({
                 : { aspectRatio: `${image.width} / ${image.height}` }
           }
           className={cn(
-            'relative min-h-[360px] min-w-0 self-stretch',
-            tiles ? 'flex-[1_1_520px] rounded-2xl' : 'flex-[3_1_480px] rounded-[28px]',
+            'relative min-h-90 min-w-0 self-stretch',
+            tiles ? 'grow shrink basis-130 rounded-2xl' : 'grow-3 shrink basis-120 rounded-3xl',
           )}
         >
           <CaseImg className="absolute inset-0 size-full object-cover" image={image} />

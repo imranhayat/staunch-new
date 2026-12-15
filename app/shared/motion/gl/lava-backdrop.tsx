@@ -19,9 +19,9 @@ export type LavaBackdropProps = Partial<Omit<GradientLavaProps, 'active' | 'clas
  * Defaults are the source footer preset in brand colours. Put it in a `relative` parent.
  */
 export function LavaBackdrop({
-  color1 = 'var(--color-site-brand)',
-  color2 = 'var(--color-site-brand)',
-  color3 = 'var(--color-site-bg-dark)',
+  color1 = 'var(--color-primary)',
+  color2 = 'var(--color-primary)',
+  color3 = 'var(--color-black)',
   scale = 0.52,
   rotation = 114,
   proportion = 100,
@@ -46,7 +46,7 @@ export function LavaBackdrop({
       aria-hidden="true"
       className={cn('pointer-events-none absolute inset-0 z-0 overflow-hidden', className)}
     >
-      <div className="h-full w-full bg-site-bg-dark">
+      <div className="h-full w-full bg-black">
         {hasBeenVisible ? (
           <GradientLava
             active={isVisible}

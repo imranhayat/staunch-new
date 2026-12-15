@@ -63,7 +63,7 @@ export const chevronClass =
 export const richTextClass = 'flex min-w-0 flex-1 flex-col';
 
 export const richLabelClass =
-  'truncate text-label-sm font-medium text-fg-default group-data-disabled/row:text-fg-muted';
+  'truncate text-body-sm font-medium text-fg-default group-data-disabled/row:text-fg-muted';
 
 export const richDescriptionClass = 'truncate text-body-sm text-fg-secondary';
 

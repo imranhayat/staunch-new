@@ -18,7 +18,7 @@ export const triggerClass = [
   'disabled:cursor-not-allowed disabled:border-transparent disabled:bg-bg-muted disabled:text-fg-muted disabled:shadow-none disabled:hover:border-transparent disabled:focus:border-transparent',
   'data-[placeholder]:text-fg-secondary data-[placeholder]:disabled:text-fg-muted',
   'data-[loading]:cursor-wait',
-  'data-[invalid]:border-danger data-[invalid]:shadow-[0_0_0_3px_color-mix(in_srgb,var(--border-danger)_20%,transparent)] data-[invalid]:focus:shadow-focus data-[invalid]:hover:border-danger data-[invalid]:focus:border-danger data-[invalid]:data-[open]:border-danger',
+  'data-[invalid]:border-danger data-[invalid]:shadow-invalid data-[invalid]:focus:shadow-focus data-[invalid]:hover:border-danger data-[invalid]:focus:border-danger data-[invalid]:data-[open]:border-danger',
   'data-[invalid]:motion-safe:animate-[ds-error-shake_var(--duration-shake,400ms)_var(--ease-standard)_1_both]',
 ].join(' ');
 
@@ -58,7 +58,7 @@ export const triggerIconSizeClass: Record<DropdownSize, string> = {
 
 /** `.listbox`: opaque pop-up; the list inside scrolls and carries the 4px padding. */
 export const menuClass =
-  'fixed z-[calc(var(--z-modal)+1)] flex max-h-70 flex-col overflow-hidden rounded-popup bg-bg-elevated text-fg-default shadow-popup';
+  'fixed z-[calc(var(--z-modal)+1)] flex max-h-70 flex-col overflow-hidden rounded-lg bg-bg-elevated text-fg-default shadow-popup';
 
 /** In-place menu: replaces `fixed`, the DS opens under the field with a 4px gap. */
 export const menuInlineClass = 'absolute top-[calc(100%+var(--space-4))] left-0';
@@ -118,7 +118,7 @@ export const itemRightAdornmentClass =
 export const itemCheckClass = 'ms-auto size-icon-sm! shrink-0 text-fg-default';
 
 export const groupLabelClass =
-  'px-2 pt-2 pb-1 font-body text-overline font-semibold text-fg-secondary';
+  'px-2 pt-2 pb-1 font-body text-body-sm font-semibold text-fg-secondary';
 
 export const separatorClass = 'my-1 h-(--border-width) bg-(--border-subtle)';
 

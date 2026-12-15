@@ -3,7 +3,7 @@ import type { ListBodyVariant, ListDotTone, ListRowVariant } from './types';
 export const listClass = 'flex min-h-0 flex-col';
 
 export const listHeadClass =
-  'flex justify-between gap-4 px-2 pt-1 pb-2 text-label-sm font-medium text-fg-muted';
+  'flex justify-between gap-4 px-2 pt-1 pb-2 text-body-sm font-medium text-fg-muted';
 
 export const listBodyClass: Record<ListBodyVariant, string> = {
   cards: 'flex flex-col gap-2',
@@ -48,7 +48,7 @@ export const rowVariantClass: Record<ListRowVariant, string> = {
 export const rowMainClass = 'flex min-w-0 flex-1 flex-col';
 
 export const rowTitleClass = [
-  'truncate text-label-base font-medium text-fg-default',
+  'truncate text-body-base font-medium text-fg-default',
   'group-aria-selected/list-row:text-fg-primary group-data-[state=selected]/list-row:text-fg-primary',
 ].join(' ');
 
@@ -56,7 +56,7 @@ export const rowSubClass = 'truncate text-body-sm text-fg-muted';
 
 export const rowMetaClass = [
   'w-24 flex-none text-body-sm text-fg-secondary',
-  '[&_strong]:text-label-sm [&_strong]:font-medium [&_strong]:text-fg-default',
+  '[&_strong]:text-body-sm [&_strong]:font-medium [&_strong]:text-fg-default',
   'in-data-[detail=open]:hidden',
 ].join(' ');
 
@@ -73,7 +73,7 @@ export const dotUnreadClass: Record<ListDotTone, string> = {
 export const whoClass = 'flex min-w-0 items-center gap-3';
 
 export const nameClass = [
-  'truncate text-label-sm font-medium text-fg-secondary',
+  'truncate text-body-sm font-medium text-fg-secondary',
   'group-data-[unread]/list-row:font-semibold group-data-[unread]/list-row:text-fg-default',
 ].join(' ');
 

@@ -11,7 +11,7 @@ export const headerVariantClass: Record<PageHeaderVariant, string | undefined> =
 export const entityBlockClass = 'flex min-w-0 flex-col gap-2.5';
 
 export const entityCrumbClass = [
-  'inline-flex items-center gap-1.5 self-start text-body-13 text-fg-tertiary',
+  'inline-flex items-center gap-1.5 self-start text-body-base text-fg-tertiary',
   '[&_a]:inline-flex [&_a]:items-center [&_a]:gap-1.5 [&_a]:text-inherit [&_a]:no-underline [&_a]:outline-none [&_a]:hover:text-fg-default [&_a]:focus-visible:shadow-focus',
   '[&_svg]:size-3.5',
 ].join(' ');

@@ -44,9 +44,9 @@ function Panel({
   return (
     <div
       className={cn(
-        'group/panel relative min-w-0 overflow-hidden rounded-[28px] bg-site-cs-panel transition-[flex-basis] duration-[900ms]',
+        'group/panel relative min-w-0 overflow-hidden rounded-3xl bg-neutral-2050 transition-[flex-basis] duration-[900ms]',
         EASE,
-        open ? 'min-[900px]:flex-[1_1_0]' : 'min-[900px]:flex-[0_0_96px]',
+        open ? '900:flex-[1_1_0]' : '900:grow-0 shrink-0 basis-24',
       )}
     >
       <div
@@ -55,7 +55,7 @@ function Panel({
           EASE,
           open
             ? 'scale-100 filter-none'
-            : 'scale-[1.12] blur-[7px] brightness-[0.55] saturate-[0.9] group-hover/panel:blur-[4px] group-hover/panel:brightness-[0.7]',
+            : 'scale-[1.12] blur-sm brightness-[0.55] saturate-[0.9] group-hover/panel:blur-xs group-hover/panel:brightness-[0.7]',
         )}
       >
         {panel.image}
@@ -63,7 +63,7 @@ function Panel({
       <div
         aria-hidden
         className={cn(
-          'absolute inset-0 bg-linear-to-t from-site-cs-panel-shade via-site-cs-panel-shade/15 to-site-cs-panel-shade/45 transition-opacity duration-[600ms]',
+          'absolute inset-0 bg-linear-to-t from-neutral-2050 via-neutral-2050/15 to-neutral-2050/45 transition-opacity duration-[600ms]',
           open ? 'opacity-100' : 'opacity-0',
         )}
       />
@@ -71,7 +71,7 @@ function Panel({
         aria-expanded={open}
         aria-label={`Show challenge: ${panel.label}`}
         className={cn(
-          'absolute inset-0 z-[3] size-full cursor-pointer border-0 bg-transparent p-0 focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-site-bg-light',
+          'absolute inset-0 z-[3] size-full cursor-pointer border-0 bg-transparent p-0 focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-white',
           open && 'pointer-events-none cursor-default',
         )}
         onClick={() => onOpen(index)}
@@ -84,7 +84,7 @@ function Panel({
           open && 'opacity-0',
         )}
       >
-        <span className="absolute top-8 left-1/2 -translate-x-1/2 rotate-180 font-site-heading text-[18px] leading-none tracking-[-0.01em] whitespace-nowrap text-site-bg-light [writing-mode:vertical-rl]">
+        <span className="absolute top-8 left-1/2 -translate-x-1/2 rotate-180 font-display text-heading-sm leading-none tracking-[-0.01em] whitespace-nowrap text-white [writing-mode:vertical-rl]">
           {panel.label}
         </span>
       </div>
@@ -94,13 +94,13 @@ function Panel({
           open ? 'opacity-100 delay-[350ms] duration-[600ms]' : 'opacity-0 duration-[250ms]',
         )}
       >
-        <span className="absolute top-7 right-7 font-site-heading text-[15px] leading-none text-site-bg-light">
+        <span className="absolute top-7 right-7 font-display text-body-lg leading-none text-white">
           {panel.tag}
         </span>
-        <div className="absolute right-10 bottom-11 left-10 max-w-[560px]">
+        <div className="absolute right-10 bottom-11 left-10 max-w-140">
           <h3
             className={cn(
-              'm-0 font-site-heading text-[clamp(26px,2.5vw,34px)] leading-[1.15] font-normal tracking-[-0.03em] text-site-bg-light transition-transform duration-[800ms]',
+              'm-0 font-display text-[clamp(--spacing(7),2.5vw,--spacing(9))] leading-[1.15] font-normal tracking-[-0.03em] text-white transition-transform duration-[800ms]',
               EASE,
               open ? 'translate-y-0' : 'translate-y-6',
             )}
@@ -109,7 +109,7 @@ function Panel({
           </h3>
           <p
             className={cn(
-              'mt-3.5 max-w-[480px] font-site-heading text-[16px] leading-6 text-site-bg-light/85 transition-transform delay-[60ms] duration-[800ms]',
+              'mt-3.5 max-w-120 font-display text-body-lg leading-6 text-white/85 transition-transform delay-[60ms] duration-[800ms]',
               EASE,
               open ? 'translate-y-0' : 'translate-y-6',
             )}
@@ -151,9 +151,9 @@ export function PanelAccordion({
 
   return (
     <div className={cn('relative', className)} ref={trackRef}>
-      <div className={cn(pinned && 'min-[900px]:sticky min-[900px]:top-5')}>
+      <div className={cn(pinned && '900:sticky 900:top-5')}>
         {heading}
-        <div className="hidden h-auto min-[900px]:flex min-[900px]:h-[clamp(380px,calc(100vh-300px),720px)] min-[900px]:flex-row min-[900px]:gap-3">
+        <div className="hidden h-auto 900:flex 900:h-[clamp(--spacing(95),calc(100vh---spacing(75)),--spacing(180))] 900:flex-row 900:gap-3">
           {panels.map((panel, index) => (
             <Panel
               index={index}
@@ -166,12 +166,12 @@ export function PanelAccordion({
         </div>
         <MobileAccordion
           buttonLabel={(item) => `Show challenge: ${item.title}`}
-          className="min-[900px]:hidden"
+          className="900:hidden"
           items={panels.map((panel) => ({
             content: (
               <>
                 <MobileAccordionMedia>{panel.image}</MobileAccordionMedia>
-                <p className="mt-4 mb-0 font-site-heading text-[16px] leading-6 text-site-bg-light/85">
+                <p className="mt-4 mb-0 font-display text-body-lg leading-6 text-white/85">
                   {panel.text}
                 </p>
               </>
@@ -183,7 +183,7 @@ export function PanelAccordion({
         />
       </div>
       {pinned ? (
-        <div aria-hidden className="hidden min-[900px]:block" style={{ height: scrollLength }} />
+        <div aria-hidden className="hidden 900:block" style={{ height: scrollLength }} />
       ) : null}
     </div>
   );

@@ -1,7 +1,7 @@
 import type { DateTileStatus } from './types';
 
 export const dateTileClass =
-  'box-border flex size-12 shrink-0 flex-col items-center justify-center overflow-hidden rounded-tag border';
+  'box-border flex size-12 shrink-0 flex-col items-center justify-center overflow-hidden rounded-sm border';
 
 export const monthClass = 'w-full text-center font-medium leading-4 tracking-wider uppercase';
 

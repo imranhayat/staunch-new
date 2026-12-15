@@ -28,10 +28,10 @@ export const slotClass = [
 ].join(' ');
 
 export const slotSizeClass: Record<OtpSize, string> = {
-  sm: 'aspect-square max-w-8 flex-[1_1_32px] rounded-sm',
-  md: 'aspect-square max-w-9 flex-[1_1_36px] rounded-sm',
-  lg: 'aspect-square max-w-10 flex-[1_1_40px] rounded-md',
-  xl: 'aspect-square max-w-12 flex-[1_1_48px] rounded-md',
+  sm: 'aspect-square max-w-8 grow shrink basis-8 rounded-sm',
+  md: 'aspect-square max-w-9 grow shrink basis-9 rounded-sm',
+  lg: 'aspect-square max-w-10 grow shrink basis-10 rounded-md',
+  xl: 'aspect-square max-w-12 grow shrink basis-12 rounded-md',
 };
 
 export const controlClass =

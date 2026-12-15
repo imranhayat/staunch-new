@@ -41,7 +41,7 @@ export const idleIconClass = [
 export const textGroupClass =
   'flex min-w-0 flex-col items-center gap-0.5 group-data-[size=sm]/dropzone:items-start';
 
-export const titleClass = 'font-body text-label-base font-medium';
+export const titleClass = 'font-body text-body-base font-medium';
 
 export const fieldClass = 'flex w-full min-w-0 flex-col gap-1';
 
@@ -59,11 +59,11 @@ export const fileClass =
   'flex items-start gap-3 rounded-md border border-solid border-subtle bg-bg-surface p-3 text-fg-default data-[state=error]:border-danger';
 
 export const fileIconClass =
-  'grid size-control-md shrink-0 place-items-center rounded-tag bg-bg-muted text-fg-secondary';
+  'grid size-control-md shrink-0 place-items-center rounded-sm bg-bg-muted text-fg-secondary';
 
 export const fileContentClass = 'flex min-w-0 flex-1 flex-col gap-1';
 
-export const fileNameClass = 'truncate font-body text-label-base font-medium';
+export const fileNameClass = 'truncate font-body text-body-base font-medium';
 
 export const fileMetaClass =
   'font-body text-body-sm text-fg-secondary group-data-[state=error]/file:text-fg-danger';

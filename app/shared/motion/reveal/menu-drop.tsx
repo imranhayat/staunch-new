@@ -62,7 +62,7 @@ export function MenuDrop({
           <motion.button
             animate={{ opacity: 1 }}
             aria-label={closeLabel}
-            className={cn('fixed inset-0 z-40 cursor-default bg-site-bg-dark/70', scrimClassName)}
+            className={cn('fixed inset-0 z-40 cursor-default bg-black/70', scrimClassName)}
             exit={{ opacity: 0 }}
             initial={{ opacity: 0 }}
             onClick={onClose}
@@ -76,7 +76,7 @@ export function MenuDrop({
             aria-labelledby={labelledBy}
             aria-modal="true"
             className={cn(
-              'fixed inset-x-4 top-4 z-50 overflow-hidden rounded-xl border border-site-glass-stroke bg-site-bg-dark/95 p-6 text-site-text-light outline-none supports-[backdrop-filter]:backdrop-blur-site-md',
+              'fixed inset-x-4 top-4 z-50 overflow-hidden rounded-xl border border-white-a10 bg-black/95 p-6 text-neutral-300 outline-none supports-[backdrop-filter]:backdrop-blur-lg',
               className,
             )}
             exit={panelState}
@@ -102,7 +102,7 @@ export function MenuDrop({
             {footer ? (
               <motion.div
                 animate={{ opacity: 1, y: 0 }}
-                className="mt-6 border-t border-site-glass-stroke pt-6"
+                className="mt-6 border-t border-white-a10 pt-6"
                 initial={{ opacity: 0, y: reduced ? 0 : 8 }}
                 transition={{ delay: items.length * step + step, duration: reduced ? 0 : 0.2 }}
               >

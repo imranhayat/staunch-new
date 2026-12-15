@@ -8,23 +8,23 @@ export const rootClass =
   'inline-flex shrink-0 items-center justify-center overflow-clip select-none';
 
 export const sizeClass: Record<AvatarPixelSize, string> = {
-  '16': '[--_s:16px] size-(--_s)',
-  '24': '[--_s:24px] size-(--_s)',
-  '32': '[--_s:32px] size-(--_s)',
-  '40': '[--_s:40px] size-(--_s)',
-  '48': '[--_s:48px] size-(--_s)',
-  '56': '[--_s:56px] size-(--_s)',
-  '80': '[--_s:80px] size-(--_s)',
+  '16': '[--_s:var(--size-icon-sm)] size-(--_s)',
+  '24': '[--_s:var(--size-icon-lg)] size-(--_s)',
+  '32': '[--_s:var(--size-control-sm)] size-(--_s)',
+  '40': '[--_s:var(--size-control-md)] size-(--_s)',
+  '48': '[--_s:var(--size-control-lg)] size-(--_s)',
+  '56': '[--_s:--spacing(14)] size-(--_s)',
+  '80': '[--_s:--spacing(20)] size-(--_s)',
 };
 
-/** Design file: the rounded square is 10px (`rounded-row`) from 24 to 56; 16 and 80 are not drawn there. */
+/** Design file: the rounded square is 10px (`rounded-md`) from 24 to 56; 16 and 80 are not drawn there. */
 export const rectangularRadiusClass: Record<AvatarPixelSize, string> = {
-  '16': 'rounded-[2px]',
-  '24': 'rounded-row',
-  '32': 'rounded-row',
-  '40': 'rounded-row',
-  '48': 'rounded-row',
-  '56': 'rounded-row',
+  '16': 'rounded-xs',
+  '24': 'rounded-md',
+  '32': 'rounded-md',
+  '40': 'rounded-md',
+  '48': 'rounded-md',
+  '56': 'rounded-md',
   '80': 'rounded-xl',
 };
 

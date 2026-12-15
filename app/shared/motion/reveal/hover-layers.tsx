@@ -10,7 +10,7 @@ type LayerProps = {
 
 /**
  * Blur that wipes down over a card on hover or focus (catalog name: blur-sweep). Render it as a direct child of an
- * element with the `group` class and give it the blur through `className` (e.g. `backdrop-blur-site-hover`);
+ * element with the `group` class and give it the blur through `className` (e.g. `backdrop-blur-md`);
  * a mask sweeps from top to bottom with a soft edge.
  */
 export function BlurSweep({ as: Component = 'div', children, className }: LayerProps) {

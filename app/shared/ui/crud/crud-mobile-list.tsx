@@ -64,7 +64,7 @@ function MobileField<T>({
 }) {
   return (
     <div className="min-w-0 space-y-0.5">
-      <div className="text-label-sm font-medium text-fg-secondary">
+      <div className="text-body-sm font-medium text-fg-secondary">
         {column.mobileLabel ?? column.header}
       </div>
       <div

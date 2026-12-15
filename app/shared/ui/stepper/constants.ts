@@ -7,7 +7,7 @@ import type {
 } from './types';
 
 export const badgeClass =
-  'relative flex size-[28px] shrink-0 items-center justify-center overflow-hidden rounded-full text-label-sm [font-variant-numeric:tabular-nums]';
+  'relative flex size-7 shrink-0 items-center justify-center overflow-hidden rounded-full text-body-sm [font-variant-numeric:tabular-nums]';
 
 export const badgeStateClass: Record<StepperState, string> = {
   default: 'border border-solid border-default bg-transparent text-fg-secondary',
@@ -23,8 +23,8 @@ export const badgeInteractionClass: Record<StepperInteraction, string> = {
 };
 
 export const itemDirectionClass: Record<StepperItemDirection, string> = {
-  horizontal: 'flex items-center gap-[8px]',
-  vertical: 'flex flex-col items-center gap-[8px]',
+  horizontal: 'flex items-center gap-2',
+  vertical: 'flex flex-col items-center gap-2',
 };
 
 export const itemLayoutClass: Record<`${StepperDirection}-${StepperItemDirection}`, string> = {
@@ -40,7 +40,7 @@ export const itemLabelClass: Record<StepperItemDirection, string | undefined> = 
 };
 
 export const overlayConnectorClass =
-  'pointer-events-none absolute top-[16px] left-[calc(50%+16px)] right-[calc(-50%+16px)] flex h-0 items-center px-[8px]';
+  'pointer-events-none absolute top-4 left-[calc(50%+--spacing(4))] right-[calc(-50%+--spacing(4))] flex h-0 items-center px-2';
 
 export const rootDirectionClass: Record<StepperDirection, string> = {
   horizontal: 'flex w-full',
@@ -55,10 +55,10 @@ export const rootAlignClass: Record<`${StepperDirection}-${StepperItemDirection}
 };
 
 export const connectorWrapClass: Record<`${StepperDirection}-${StepperItemDirection}`, string> = {
-  'horizontal-horizontal': 'flex min-w-0 flex-1 items-center px-[8px]',
-  'horizontal-vertical': 'flex h-[32px] min-w-0 flex-1 items-center self-start px-[8px]',
-  'vertical-horizontal': 'flex h-[40px] w-[32px] shrink-0 items-center justify-center',
-  'vertical-vertical': 'flex h-[40px] w-[32px] shrink-0 items-center justify-center',
+  'horizontal-horizontal': 'flex min-w-0 flex-1 items-center px-2',
+  'horizontal-vertical': 'flex h-control-sm min-w-0 flex-1 items-center self-start px-2',
+  'vertical-horizontal': 'flex h-control-md w-control-sm shrink-0 items-center justify-center',
+  'vertical-vertical': 'flex h-control-md w-control-sm shrink-0 items-center justify-center',
 };
 
 /**
@@ -77,7 +77,7 @@ export const rootVariantClass: Record<StepperVariant, string | undefined> = {
 
 /** `dots` variant: the compact request-card progress bar. */
 export const dotsBarClass =
-  'flex w-full items-center gap-4 rounded-row bg-bg-muted px-3.5 py-2.5 text-body-13';
+  'flex w-full items-center gap-4 rounded-md bg-bg-muted px-3.5 py-2.5 text-body-base';
 
 export const dotsDotsClass = 'flex min-w-35 flex-none items-center';
 
@@ -96,6 +96,6 @@ export const dotsDotStateClass: Record<StepperState, string> = {
 
 export const dotsNowClass = 'flex min-w-0 flex-1 items-baseline gap-2 text-fg-secondary';
 
-export const dotsNameClass = 'text-label-13 font-semibold whitespace-nowrap text-fg-default';
+export const dotsNameClass = 'text-body-sm font-semibold whitespace-nowrap text-fg-default';
 
 export const dotsCountClass = 'ms-auto text-body-sm whitespace-nowrap text-fg-tertiary';

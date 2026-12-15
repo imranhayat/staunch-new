@@ -31,7 +31,7 @@ export type ConnectedCardsProps = {
   className?: string;
 };
 
-const LIME = 'var(--color-site-cs-lime)';
+const LIME = 'var(--color-success-150)';
 const DEFAULT_FILLS = [0.34, 0.38, 0.42, 0.46] as const;
 
 function useCardClocks(index: number, active: boolean) {
@@ -76,12 +76,12 @@ function Badge({
 
   return (
     <motion.div
-      className="absolute top-1/2 left-[calc(var(--s)*-31)] z-[3] -mt-[calc(var(--s)*23)] grid size-[calc(var(--s)*46)] place-items-center rounded-full bg-site-cs-integrations-badge font-site-heading text-[calc(var(--s)*17)] font-medium text-site-bg-light transition-[background,transform,color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/card:scale-[1.12] group-hover/card:-rotate-6 group-hover/card:bg-site-cs-lime group-hover/card:text-site-cs-badge-ink"
+      className="absolute top-1/2 left-[calc(var(--s)*-31)] z-[3] -mt-[calc(var(--s)*23)] grid size-[calc(var(--s)*46)] place-items-center rounded-full bg-info-650 font-display text-[calc(var(--s)*17)] font-medium text-white transition-[background,transform,color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/card:scale-[1.12] group-hover/card:-rotate-6 group-hover/card:bg-success-150 group-hover/card:text-info-1700"
       style={{ boxShadow: shadow }}
     >
       <motion.span
         aria-hidden
-        className="absolute -inset-[calc(var(--s)*3)] rounded-full opacity-85 [mask:radial-gradient(farthest-side,transparent_calc(100%-2.5px),#000_calc(100%-2.5px))] bg-[conic-gradient(from_0deg,transparent_0deg_250deg,color-mix(in_srgb,var(--color-site-cs-lime)_90%,transparent)_320deg,transparent_360deg)]"
+        className="absolute -inset-[calc(var(--s)*3)] rounded-full opacity-85 [mask:radial-gradient(farthest-side,transparent_calc(100%---spacing(0.5)),#000_calc(100%---spacing(0.5)))] bg-[conic-gradient(from_0deg,transparent_0deg_250deg,color-mix(in_srgb,var(--color-success-150)_90%,transparent)_320deg,transparent_360deg)]"
         style={{ rotate: spin }}
       />
       <span className="relative">{label}</span>
@@ -97,7 +97,7 @@ function Dot({ pulse }: { pulse: MotionValue<number> }) {
   return (
     <motion.i
       aria-hidden
-      className="absolute top-[calc(50%+var(--s)*23)] left-[calc(var(--s)*-13)] z-[2] -mt-[calc(var(--s)*5)] size-[calc(var(--s)*10)] rounded-full bg-site-cs-lime shadow-[0_0_calc(var(--s)*12)_var(--color-site-cs-lime)]"
+      className="absolute top-[calc(50%+var(--s)*23)] left-[calc(var(--s)*-13)] z-[2] -mt-[calc(var(--s)*5)] size-[calc(var(--s)*10)] rounded-full bg-success-150 shadow-[0_0_calc(var(--s)*12)_var(--color-success-150)]"
       style={{ opacity, transform }}
     />
   );
@@ -128,7 +128,7 @@ function Card({
   return (
     <ScrollReveal from="right" range={[0, 0.7]}>
       <div
-        className="group/card relative grid grid-cols-1 items-center gap-y-[calc(var(--s)*14)] rounded-[calc(var(--s)*24)] border border-white/26 bg-[color-mix(in_srgb,var(--color-site-cs-integrations-card)_calc(var(--fill)*100%),transparent)] py-[calc(var(--s)*26)] pr-[calc(var(--s)*30)] pl-[calc(var(--s)*46)] shadow-[0_calc(var(--s)*24)_calc(var(--s)*50)_rgb(4_3_24/0.5)] transition-[transform,border-color,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-[calc(var(--s)*6)] hover:border-site-cs-lime/85 hover:shadow-[0_calc(var(--s)*30)_calc(var(--s)*60)_rgb(4_3_24/0.6),0_0_calc(var(--s)*26)_color-mix(in_srgb,var(--color-site-cs-lime)_22%,transparent)] min-[900px]:grid-cols-[calc(var(--s)*230)_1px_1fr] min-[900px]:gap-x-[calc(var(--s)*26)]"
+        className="group/card relative grid grid-cols-1 items-center gap-y-[calc(var(--s)*14)] rounded-[calc(var(--s)*24)] border border-white/26 bg-[color-mix(in_srgb,var(--color-info-650)_calc(var(--fill)*100%),transparent)] py-[calc(var(--s)*26)] pr-[calc(var(--s)*30)] pl-[calc(var(--s)*46)] shadow-[0_calc(var(--s)*24)_calc(var(--s)*50)_var(--color-neutral-2150-a50)] transition-[transform,border-color,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-[calc(var(--s)*6)] hover:border-success-150/85 hover:shadow-[0_calc(var(--s)*30)_calc(var(--s)*60)_var(--color-neutral-2150-a60),0_0_calc(var(--s)*26)_color-mix(in_srgb,var(--color-success-150)_22%,transparent)] 900:grid-cols-[calc(var(--s)*230)_--spacing(0.25)_1fr] 900:gap-x-[calc(var(--s)*26)]"
         data-position={position}
         ref={ref}
         style={{ '--fill': fill } as CSSProperties}
@@ -139,7 +139,7 @@ function Card({
         >
           {reduced ? null : (
             <motion.span
-              className="absolute top-0 bottom-0 left-0 w-[55%] bg-[linear-gradient(105deg,transparent,rgb(255_255_255/0.28),transparent)]"
+              className="absolute top-0 bottom-0 left-0 w-[55%] bg-[linear-gradient(105deg,transparent,var(--color-white-a25),transparent)]"
               style={{ skewX: -12, x: sheenX }}
             />
           )}
@@ -149,7 +149,7 @@ function Card({
           <>
             <span
               aria-hidden
-              className="absolute top-[calc(50%+var(--s)*23)] left-[calc(var(--s)*-9)] h-[calc(100%-var(--s)*16)] border-l-2 border-dashed border-site-cs-lime/60"
+              className="absolute top-[calc(50%+var(--s)*23)] left-[calc(var(--s)*-9)] h-[calc(100%-var(--s)*16)] border-l-2 border-dashed border-success-150/60"
             />
             {reduced ? null : <Dot pulse={pulse} />}
           </>
@@ -157,13 +157,13 @@ function Card({
         <div className="relative z-[2] font-sans text-[calc(var(--s)*21)] leading-[1.22] font-medium">
           {item.title}
         </div>
-        <div className="relative z-[2] hidden self-stretch bg-white/40 min-[900px]:block" />
-        <p className="relative z-[2] m-0 text-[calc(var(--s)*16)] leading-[1.55] text-white/86 min-[900px]:col-auto max-[899px]:col-span-full">
+        <div className="relative z-[2] hidden self-stretch bg-white/40 900:block" />
+        <p className="relative z-[2] m-0 text-[calc(var(--s)*16)] leading-[1.55] text-white/86 900:col-auto max-900:col-span-full">
           {item.description}
         </p>
         <motion.i
           aria-hidden
-          className="pointer-events-none absolute -inset-px rounded-[inherit] border-[1.5px] border-site-cs-lime shadow-[0_0_calc(var(--s)*28)_color-mix(in_srgb,var(--color-site-cs-lime)_35%,transparent),inset_0_0_calc(var(--s)*24)_color-mix(in_srgb,var(--color-site-cs-lime)_12%,transparent)]"
+          className="pointer-events-none absolute -inset-px rounded-[inherit] border-2 border-success-150 shadow-[0_0_calc(var(--s)*28)_color-mix(in_srgb,var(--color-success-150)_35%,transparent),inset_0_0_calc(var(--s)*24)_color-mix(in_srgb,var(--color-success-150)_12%,transparent)]"
           style={{ opacity: reduced ? 0 : glow }}
         />
       </div>

@@ -32,13 +32,15 @@ export function ChallengeRows({
   title = 'The Challenge',
 }: ChallengeRowsProps) {
   return (
-    <section className={cn('bg-site-bg-dark pt-[130px] pb-[30px] text-site-bg-light', className)}>
+    <section className={cn('bg-black pt-33 pb-8 text-white', className)}>
       <CaseContainer>
         <ScrollRows
           frameAlign={frame === 'portrait' ? 'start' : 'center'}
-          gridClassName={frame === 'portrait' ? 'pt-[29px]' : undefined}
+          gridClassName={frame === 'portrait' ? 'pt-7' : undefined}
           frameClassName={
-            frame === 'landscape' ? 'w-[calc(100%+48px)] -ml-12' : 'aspect-[541/767] w-full'
+            frame === 'landscape'
+              ? 'w-[calc(100%+--spacing(12))] -ml-12'
+              : 'aspect-[541/767] w-full'
           }
           heading={
             <CaseSectionHeading
@@ -47,7 +49,7 @@ export function ChallengeRows({
               title={title}
             />
           }
-          listClassName={frame === 'portrait' ? 'gap-[57px] min-[900px]:pt-[70px]' : undefined}
+          listClassName={frame === 'portrait' ? 'gap-14 900:pt-18' : undefined}
           rows={rows.map((row, index) => ({
             body: row.body,
             className: row.className,

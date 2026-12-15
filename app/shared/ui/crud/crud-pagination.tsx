@@ -130,7 +130,7 @@ export function CrudPagination({
             size="sm"
             trigger={
               <Button
-                className="gap-1 ps-2.5 pe-2 text-label-base font-regular"
+                className="gap-1 ps-2.5 pe-2 text-body-base font-regular"
                 rightIcon={<ChevronDownIcon className="size-icon-sm text-fg-tertiary" />}
                 role="combobox"
                 size="sm"

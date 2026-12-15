@@ -42,10 +42,10 @@ export type ScrollRowsProps = {
 
 const FILL_PX = 170;
 const FADE_PX = 50;
-const REST = 'var(--color-site-cs-dark-fade)';
-const LEAD_REST = 'var(--color-site-cs-dark-lead-fade)';
-const LEAD = 'var(--color-site-cs-lilac)';
-const WHITE = 'var(--color-site-bg-light)';
+const REST = 'var(--color-neutral-1050)';
+const LEAD_REST = 'var(--color-neutral-900)';
+const LEAD = 'var(--color-primary-150)';
+const WHITE = 'var(--color-white)';
 
 function RowText({
   index,
@@ -64,10 +64,10 @@ function RowText({
   const body = splitLines(row.body)[0] ?? [];
 
   return (
-    <p className="m-0 max-w-[441px] text-[19px] leading-[27px] tracking-[-0.015em]">
+    <p className="m-0 max-w-110 text-heading-md leading-7 tracking-[-0.015em]">
       <FillWords
         activeColor={LEAD}
-        className="font-medium max-[899px]:text-site-cs-lilac!"
+        className="font-medium max-900:text-primary-150!"
         progress={progress}
         restColor={LEAD_REST}
         span={24}
@@ -76,7 +76,7 @@ function RowText({
       />
       <FillWords
         activeColor={WHITE}
-        className="max-[899px]:text-site-bg-light!"
+        className="max-900:text-white!"
         offset={lead.length}
         progress={progress}
         restColor={REST}
@@ -141,12 +141,12 @@ export function ScrollRows({
 
   return (
     <div className={cn('relative', className)} ref={trackRef}>
-      <div className={cn(pinned && 'min-[900px]:sticky min-[900px]:-top-[110px]')}>
+      <div className={cn(pinned && '900:sticky 900:-top-28')}>
         {heading}
         <div
           className={cn(
-            'grid items-start gap-y-12 pt-3 max-[899px]:hidden',
-            pinned && 'min-[900px]:-mx-[2vw] min-[900px]:grid-cols-[minmax(0,1fr)_minmax(0,42%)]',
+            'grid items-start gap-y-12 pt-3 max-900:hidden',
+            pinned && '900:-mx-[2vw] 900:grid-cols-[minmax(0,1fr)_minmax(0,42%)]',
             gridClassName,
           )}
         >
@@ -155,7 +155,7 @@ export function ScrollRows({
               <li
                 className={cn(
                   'flex flex-col',
-                  pinned && index % 2 === 0 && 'min-[900px]:pl-[71px]',
+                  pinned && index % 2 === 0 && '900:pl-18',
                   row.className,
                 )}
                 key={row.id}
@@ -163,17 +163,16 @@ export function ScrollRows({
                 <div className="flex">
                   <span
                     className={cn(
-                      'w-10 flex-none pt-[3px] font-site-mono text-[11px] leading-[1.4] font-medium',
-                      index === 0 ? 'text-site-bg-light' : 'text-site-cs-index',
-                      pinned &&
-                        (index % 2 === 1 ? 'min-[900px]:w-[168px]' : 'min-[900px]:w-[177px]'),
+                      'w-10 flex-none pt-1 font-label text-body-sm leading-[1.4] font-medium',
+                      index === 0 ? 'text-white' : 'text-neutral-700',
+                      pinned && (index % 2 === 1 ? '900:w-42' : '900:w-44'),
                     )}
                   >
                     {row.label}
                   </span>
                   {reduced ? (
-                    <p className="m-0 max-w-[441px] text-[19px] leading-[27px] tracking-[-0.015em] text-site-bg-light">
-                      <span className="font-medium text-site-cs-lilac">{row.lead} </span>
+                    <p className="m-0 max-w-110 text-heading-md leading-7 tracking-[-0.015em] text-white">
+                      <span className="font-medium text-primary-150">{row.lead} </span>
                       {row.body}
                     </p>
                   ) : (
@@ -182,8 +181,8 @@ export function ScrollRows({
                 </div>
                 <div
                   className={cn(
-                    'relative mt-5 aspect-[1.2] overflow-hidden rounded-[22px] bg-site-cs-stage',
-                    pinned && 'min-[900px]:hidden',
+                    'relative mt-5 aspect-[1.2] overflow-hidden rounded-2xl bg-neutral-1850',
+                    pinned && '900:hidden',
                   )}
                 >
                   {row.image}
@@ -194,13 +193,13 @@ export function ScrollRows({
           {pinned ? (
             <div
               className={cn(
-                'hidden h-[811px] min-w-0 min-[900px]:flex',
+                'hidden h-203 min-w-0 900:flex',
                 frameAlign === 'start' ? 'items-start' : 'items-center',
               )}
             >
               <div
                 className={cn(
-                  'relative aspect-[1.2] w-full flex-none overflow-hidden rounded-[22px] bg-site-cs-stage shadow-[0_0_0_1px_rgb(255_255_255/0.08)]',
+                  'relative aspect-[1.2] w-full flex-none overflow-hidden rounded-2xl bg-neutral-1850 shadow-ring-faint',
                   frameClassName,
                 )}
               >
@@ -219,12 +218,12 @@ export function ScrollRows({
           ) : null}
         </div>
         <MobileAccordion
-          className="min-[900px]:hidden"
+          className="900:hidden"
           items={rows.map((row) => ({
             content: (
               <>
                 <MobileAccordionMedia>{row.image}</MobileAccordionMedia>
-                <p className="mt-4 mb-0 text-[16px] leading-6 text-site-bg-light/85">{row.body}</p>
+                <p className="mt-4 mb-0 text-body-lg leading-6 text-white/85">{row.body}</p>
               </>
             ),
             id: row.id,
@@ -233,9 +232,7 @@ export function ScrollRows({
           }))}
         />
       </div>
-      {pinned ? (
-        <div aria-hidden className="hidden min-[900px]:block" style={{ height: length }} />
-      ) : null}
+      {pinned ? <div aria-hidden className="hidden 900:block" style={{ height: length }} /> : null}
     </div>
   );
 }

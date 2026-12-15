@@ -22,9 +22,9 @@ export interface ScrollStage3DProps {
 }
 
 const DEFAULT_WRAPPER =
-  'order-2 py-4 md:sticky md:top-0 md:h-[min(100vh,1000px)] md:items-start md:justify-center md:pt-[min(26vh,260px)] md:pb-0';
+  'order-2 py-4 md:sticky md:top-0 md:h-[min(100vh,--spacing(250))] md:items-start md:justify-center md:pt-[min(26vh,--spacing(65))] md:pb-0';
 const DEFAULT_STAGE =
-  'h-[min(42vh,280px)] w-[min(68vw,250px)] translate-y-4 md:h-[min(54vh,520px)] md:w-[min(46vw,340px)] md:translate-y-0';
+  'h-[min(42vh,--spacing(70))] w-[min(68vw,--spacing(63))] translate-y-4 md:h-[min(54vh,--spacing(130))] md:w-[min(46vw,--spacing(85))] md:translate-y-0';
 
 function useMinWidth(px: number) {
   return useSyncExternalStore(
@@ -46,7 +46,7 @@ function useMinWidth(px: number) {
 export function ScrollStage3D({
   scrollTargetRef,
   children,
-  glowColor = 'var(--color-site-brand)',
+  glowColor = 'var(--color-primary)',
   className = DEFAULT_WRAPPER,
   stageClassName = DEFAULT_STAGE,
   enabledBreakpoint = 768,

@@ -1,6 +1,6 @@
 export const navClass = 'flex flex-col gap-0.5 border-r border-subtle px-3 py-7';
 
-export const headingClass = 'px-3 pb-2 text-body-13 leading-4.5 text-fg-tertiary';
+export const headingClass = 'px-3 pb-2 text-body-base leading-4.5 text-fg-tertiary';
 
 export const itemClass = [
   'flex h-10 items-center gap-3 rounded-md px-3 text-body-base text-fg-default no-underline outline-none',

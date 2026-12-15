@@ -31,26 +31,23 @@ export function CaseHeroCard({
   title,
 }: CaseHeroCardProps) {
   return (
-    <header data-nav-tone="on-light" className={cn('px-4 pt-[116px] min-[900px]:px-0', className)}>
-      <div className="relative mx-auto flex min-h-[760px] w-[min(1318px,100%)] flex-col justify-end overflow-hidden rounded-[28px] bg-site-cs-hb-orange p-6 pt-[110px] min-[900px]:block min-[900px]:aspect-[1318/825] min-[900px]:min-h-[720px] min-[900px]:w-[min(1318px,calc(100%-122px))] min-[900px]:rounded-[40px] min-[900px]:p-0">
+    <header data-nav-tone="on-light" className={cn('px-4 pt-29 900:px-0', className)}>
+      <div className="relative mx-auto flex min-h-190 w-[min(--spacing(330),100%)] flex-col justify-end overflow-hidden rounded-3xl bg-warning-300 p-6 pt-28 900:block 900:aspect-[1318/825] 900:min-h-180 900:w-[min(--spacing(330),calc(100%---spacing(31)))] 900:rounded-5xl 900:p-0">
         <CaseImg className="absolute inset-0 size-full object-cover" image={image} priority />
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-[78%] bg-linear-to-t from-site-bg-light/90 via-site-bg-light/75 to-transparent min-[900px]:hidden"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-[78%] bg-linear-to-t from-white/90 via-white/75 to-transparent 900:hidden"
         />
-        <Entrance
-          className="absolute top-7 left-6 z-[2] min-[900px]:top-16 min-[900px]:left-16"
-          delayMs={100}
-        >
+        <Entrance className="absolute top-7 left-6 z-[2] 900:top-16 900:left-16" delayMs={100}>
           {logo}
         </Entrance>
-        <div className="relative z-[2] flex flex-col gap-10 min-[900px]:absolute min-[900px]:bottom-[120px] min-[900px]:left-16 min-[900px]:w-[500px]">
+        <div className="relative z-[2] flex flex-col gap-10 900:absolute 900:bottom-30 900:left-16 900:w-125">
           <Entrance className="flex flex-wrap gap-2" delayMs={250}>
             {chips.map((chip) => (
               <span
                 className={cn(
-                  'rounded-lg px-3 py-1.5 font-site-mono text-[14px] leading-5 font-medium text-site-bg-light uppercase',
-                  chip.active ? 'bg-site-brand/80' : 'bg-site-bg-dark/20',
+                  'rounded-lg px-3 py-1.5 font-label text-body-base leading-5 font-medium text-white uppercase',
+                  chip.active ? 'bg-primary/80' : 'bg-black/20',
                 )}
                 key={chip.label}
               >
@@ -58,16 +55,16 @@ export function CaseHeroCard({
               </span>
             ))}
           </Entrance>
-          <Entrance className="flex flex-col gap-6 text-site-text-dark" delayMs={400}>
+          <Entrance className="flex flex-col gap-6 text-neutral-2200" delayMs={400}>
             <div className="flex flex-col gap-2">
-              <h1 className="m-0 font-site-heading text-[clamp(44px,4.25vw,56px)] leading-[1.14] font-medium tracking-[-1px]">
+              <h1 className="m-0 font-display text-[clamp(--spacing(11),4.25vw,--spacing(14))] leading-[1.14] font-medium tracking-tighter">
                 {title}
               </h1>
-              <p className="m-0 font-site-heading text-[24px] leading-8 tracking-[-0.25px] opacity-70">
+              <p className="m-0 font-display text-heading-lg leading-8 tracking-tight opacity-70">
                 {subtitle}
               </p>
             </div>
-            <p className="m-0 text-[20px] leading-7 tracking-[-0.25px]">{blurb}</p>
+            <p className="m-0 text-heading-md leading-7 tracking-tight">{blurb}</p>
           </Entrance>
         </div>
       </div>

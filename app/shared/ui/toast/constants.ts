@@ -47,14 +47,14 @@ export const toastClassNames = {
   toast: [
     'grid w-[min(100%,var(--width))] grid-cols-[auto_1fr_auto] items-start rounded-lg border-0 bg-bg-inverse py-3.5 pr-3 pl-3.5 text-body-base font-regular text-fg-inverse shadow-none',
     '[--_tile:color-mix(in_srgb,var(--fg-inverse)_12%,transparent)] [--_glyph:var(--fg-inverse)]',
-    'data-[type=success]:[--_tile:color-mix(in_srgb,var(--dot-success)_22%,transparent)] data-[type=success]:[--_glyph:var(--green-300)] data-[type=success]:dark:[--_glyph:var(--green-800)]',
+    'data-[type=success]:[--_tile:color-mix(in_srgb,var(--dot-success)_22%,transparent)] data-[type=success]:[--_glyph:var(--color-success-250)] data-[type=success]:dark:[--_glyph:var(--color-success-strong)]',
     'data-[expanded=false]:data-[front=false]:*:opacity-0',
   ].join(' '),
-  icon: 'col-start-1 row-start-1 me-3 flex size-8 shrink-0 items-center justify-center rounded-row bg-(color:--_tile) text-(color:--_glyph) [&>svg]:size-4.5',
+  icon: 'col-start-1 row-start-1 me-3 flex size-8 shrink-0 items-center justify-center rounded-md bg-(color:--_tile) text-(color:--_glyph) [&>svg]:size-4.5',
   content: 'col-start-2 row-start-1 flex min-w-0 flex-col',
-  title: 'text-label-base font-medium text-fg-inverse',
+  title: 'text-body-base font-medium text-fg-inverse',
   description:
-    'mt-0.5 text-body-13 font-regular text-[color-mix(in_srgb,var(--fg-inverse)_80%,transparent)]!',
+    'mt-0.5 text-body-base font-regular text-[color-mix(in_srgb,var(--fg-inverse)_80%,transparent)]!',
   actionButton: actionClass,
   cancelButton: cancelClass,
   closeButton: [

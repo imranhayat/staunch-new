@@ -83,7 +83,7 @@ export function SidebarGroupLabel({
   return (
     <Comp
       className={cn(
-        'flex shrink-0 items-center px-[12px] pt-[8px] pb-[4px] text-overline font-semibold text-fg-tertiary outline-hidden transition-[margin,opacity] duration-200 ease-linear',
+        'flex shrink-0 items-center px-3 pt-2 pb-1 text-body-sm font-semibold text-fg-tertiary outline-hidden transition-[margin,opacity] duration-200 ease-linear',
         'group-data-[collapsible=icon]:pointer-events-none group-data-[collapsible=icon]:mt-0 group-data-[collapsible=icon]:h-0 group-data-[collapsible=icon]:min-h-0 group-data-[collapsible=icon]:overflow-hidden group-data-[collapsible=icon]:opacity-0 group-data-[collapsible=icon]:p-0',
         className,
       )}
@@ -97,7 +97,7 @@ export function SidebarGroupLabel({
 export function SidebarGroupContent({ className, ...props }: ComponentProps<'div'>) {
   return (
     <div
-      className={cn('w-full text-sm', className)}
+      className={cn('w-full text-body-base', className)}
       data-sidebar="group-content"
       data-slot="sidebar-group-content"
       {...props}

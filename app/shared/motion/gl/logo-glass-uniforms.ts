@@ -72,12 +72,12 @@ export const LOGO_GLASS_DEFAULTS: LogoGlassTuning = {
   speed: 0.38,
   warp: 0.5,
   warpDepth: 2,
-  colorA: 'var(--color-site-bg-dark)',
-  colorB: 'var(--color-site-brand)',
+  colorA: 'var(--color-black)',
+  colorB: 'var(--color-primary)',
   colorBack: 'transparent',
-  colorHighlight: 'var(--color-site-bg-light)',
+  colorHighlight: 'var(--color-white)',
   // 20% white over black: the source's dark grey, built from tokens.
-  colorShadow: 'color-mix(in srgb, var(--color-site-bg-light) 20%, var(--color-site-bg-dark))',
+  colorShadow: 'color-mix(in srgb, var(--color-white) 20%, var(--color-black))',
 };
 
 export type LogoGlassUniforms = {

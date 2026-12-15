@@ -2,7 +2,7 @@ import type { PinColumnMeta } from './tanStackTableTypes';
 
 /** `.table-card`: white wrapper, hairline edge, no resting shadow beyond `shadow-sm`. */
 export const tableCardClass =
-  'flex min-w-0 flex-col overflow-hidden rounded-table border border-subtle bg-bg-surface text-fg-default shadow-sm [--_maxh:none] data-[sticky]:[--_maxh:360px]';
+  'flex min-w-0 flex-col overflow-hidden rounded-lg border border-subtle bg-bg-surface text-fg-default shadow-sm [--_maxh:none] data-[sticky]:[--_maxh:--spacing(90)]';
 
 /** `.table-scroll`. */
 export const tableScrollClass =
@@ -12,7 +12,7 @@ export const tableClass =
   'w-full border-separate border-spacing-0 text-body-base font-regular text-start';
 
 export const headerCellClass =
-  'group/th sticky top-0 z-(--z-sticky) h-control-md border-b border-subtle bg-bg-table-header px-3 text-start align-middle text-label-sm font-medium text-fg-tertiary first:ps-5 last:pe-5 group-data-[density=compact]/table:first:ps-3 group-data-[density=compact]/table:last:pe-3';
+  'group/th sticky top-0 z-(--z-sticky) h-control-md border-b border-subtle bg-bg-table-header px-3 text-start align-middle text-body-sm font-medium text-fg-tertiary first:ps-5 last:pe-5 group-data-[density=compact]/table:first:ps-3 group-data-[density=compact]/table:last:pe-3';
 
 /**
  * Body cells paint the row wash (`--_wash`, set on the row) as their background colour and the pressed
@@ -41,7 +41,7 @@ export const frozenHeaderCellClass =
   'bg-bg-surface [background-image:linear-gradient(var(--bg-table-header),var(--bg-table-header))]';
 
 /** Hairline on a start-pinned cell so scrolled columns do not blend into it. */
-export const pinnedStartEdgeClass = 'shadow-[1px_0_0_0_var(--border-subtle)]!';
+export const pinnedStartEdgeClass = 'shadow-divider-end!';
 
 /** `.sort`: a header button that carries the icon, the label and the sort chevron. */
 export const sortButtonClass =
@@ -52,7 +52,7 @@ const headerIconBase =
 
 /** Column icon (required by the DS) before the label: outline, dual-tone on header hover. */
 export function headerIconClass(sorted: boolean): string {
-  return `${headerIconBase} me-1.5 align-[-3px] ${sorted ? 'text-fg-default' : 'text-fg-tertiary'}`;
+  return `${headerIconBase} me-1.5 relative top-1 ${sorted ? 'text-fg-default' : 'text-fg-tertiary'}`;
 }
 
 /** Trailing sort chevron. Unsorted ones appear only while the header is hovered (`th-sort-icon`). */

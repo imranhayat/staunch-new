@@ -18,7 +18,7 @@ export const columnsClass: Record<ChoiceListColumns, string> = {
 
 /** An icon-over-label toggle: the outline `Toggle` reshaped into a column that fills its grid cell. */
 export const tileClass = [
-  'h-auto! min-w-0! flex-col items-start justify-start gap-1.5 rounded-row px-3 py-2.5 text-start text-label-13 text-fg-default',
+  'h-auto! min-w-0! flex-col items-start justify-start gap-1.5 rounded-md px-3 py-2.5 text-start text-body-sm text-fg-default',
   '[&>span]:max-w-full [&>span]:truncate',
   '[&_svg]:size-icon-sm [&_svg]:text-fg-secondary',
   'aria-pressed:text-fg-default aria-pressed:inset-ring-1 aria-pressed:inset-ring-bg-primary aria-pressed:[&_svg]:text-fg-primary',

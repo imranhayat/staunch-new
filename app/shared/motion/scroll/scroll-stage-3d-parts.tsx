@@ -60,7 +60,7 @@ export function StageFrame({
                 style={values ? { x: values.glowX, y: values.glowY } : undefined}
               >
                 <div
-                  className="absolute top-1/2 left-1/2 h-[90%] w-[90%] -translate-x-1/2 -translate-y-1/2 rounded-full blur-[48px]"
+                  className="absolute top-1/2 left-1/2 h-[90%] w-[90%] -translate-x-1/2 -translate-y-1/2 rounded-full blur-48"
                   style={{
                     background: `radial-gradient(circle, ${glow(glowColor, 70)} 0%, ${glow(glowColor, 35)} 32%, ${glow(glowColor, 10)} 52%, transparent 70%)`,
                   }}
@@ -71,7 +71,7 @@ export function StageFrame({
                 style={values ? { x: values.glowX2, y: values.glowY2 } : undefined}
               >
                 <div
-                  className="absolute top-[42%] left-[40%] h-[75%] w-[75%] -translate-x-1/2 -translate-y-1/2 rounded-full blur-[56px]"
+                  className="absolute top-[42%] left-[40%] h-[75%] w-[75%] -translate-x-1/2 -translate-y-1/2 rounded-full blur-56"
                   style={{
                     background: `radial-gradient(circle, ${glow(glowColor, 55)} 0%, ${glow(glowColor, 18)} 40%, transparent 68%)`,
                   }}

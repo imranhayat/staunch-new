@@ -11,9 +11,9 @@ export type CaseContainerProps = {
 };
 
 const WIDTH = {
-  1130: 'max-w-[1130px] px-5',
-  1360: 'max-w-[1360px] px-[clamp(20px,4.4vw,64px)]',
-  1384: 'max-w-[1384px] px-5',
+  1130: 'max-w-283 px-5',
+  1360: 'max-w-340 px-[clamp(--spacing(5),4.4vw,--spacing(16))]',
+  1384: 'max-w-346 px-5',
 } as const;
 
 /** Centered content column shared by every case study section. */

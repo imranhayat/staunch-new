@@ -111,7 +111,7 @@ function CommandGroup({ className, ...props }: ComponentProps<typeof CommandPrim
     <CommandPrimitive.Group
       className={cn(
         'overflow-hidden p-1 text-fg-default',
-        '**:[[cmdk-group-heading]]:px-2 **:[[cmdk-group-heading]]:pt-2 **:[[cmdk-group-heading]]:pb-1 **:[[cmdk-group-heading]]:text-overline **:[[cmdk-group-heading]]:font-semibold **:[[cmdk-group-heading]]:text-fg-secondary',
+        '**:[[cmdk-group-heading]]:px-2 **:[[cmdk-group-heading]]:pt-2 **:[[cmdk-group-heading]]:pb-1 **:[[cmdk-group-heading]]:text-body-sm **:[[cmdk-group-heading]]:font-semibold **:[[cmdk-group-heading]]:text-fg-secondary',
         className,
       )}
       data-slot="command-group"

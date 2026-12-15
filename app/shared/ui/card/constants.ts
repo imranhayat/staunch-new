@@ -10,7 +10,7 @@ export const cardClass = [
   '[--_ov:transparent] [background-image:linear-gradient(var(--_ov),var(--_ov))] [background-origin:border-box]',
   String.raw`[transition:--\_ov_var(--duration-fast)_var(--ease-standard)]`,
   '[&_[data-slot=card]]:[--_p:var(--space-16)]',
-  '[&_[data-slot=card]_[data-slot=card-title]]:text-label-lg [&_[data-slot=card]_[data-slot=card-title]]:font-medium',
+  '[&_[data-slot=card]_[data-slot=card-title]]:text-body-lg [&_[data-slot=card]_[data-slot=card-title]]:font-medium',
   'data-[tone=danger]:border-danger',
   'data-[interactive]:cursor-pointer',
   'data-[interactive]:hover:[--_ov:var(--state-hover)] data-[interactive]:active:[--_ov:var(--state-pressed)]',

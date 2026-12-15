@@ -3,7 +3,7 @@ export const summaryCardClass =
 
 export const summaryHeadClass = 'mb-1 flex items-center justify-between gap-2';
 
-export const summaryHeadTitleClass = 'm-0 text-label-lg font-medium';
+export const summaryHeadTitleClass = 'm-0 text-body-lg font-medium';
 
 export const summaryRowClass = [
   'flex items-center gap-3 border-t border-subtle py-3 first:border-t-0',
@@ -13,6 +13,6 @@ export const summaryRowClass = [
 
 export const summaryMainClass = 'flex min-w-0 flex-1 flex-col';
 
-export const summaryMainTitleClass = 'truncate text-label-base font-medium text-fg-default';
+export const summaryMainTitleClass = 'truncate text-body-base font-medium text-fg-default';
 
 export const summaryMainSubClass = 'truncate text-body-sm text-fg-muted';

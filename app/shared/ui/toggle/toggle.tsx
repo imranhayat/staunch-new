@@ -6,7 +6,7 @@ import { cn } from '@/shared/lib/utils';
 
 const toggleVariants = cva(
   [
-    'group/toggle inline-flex cursor-pointer items-center justify-center gap-1 rounded-md font-body text-label-base font-medium whitespace-nowrap text-fg-secondary outline-none',
+    'group/toggle inline-flex cursor-pointer items-center justify-center gap-1 rounded-md font-body text-body-base font-medium whitespace-nowrap text-fg-secondary outline-none',
     '[background-image:linear-gradient(var(--_ov),var(--_ov))] [background-origin:border-box]',
     String.raw`[transition:--\_ov_var(--duration-fast)_var(--ease-standard),color_var(--duration-fast)_var(--ease-standard),background-color_var(--duration-fast)_var(--ease-standard),border-color_var(--duration-fast)_var(--ease-standard),box-shadow_var(--duration-fast)_var(--ease-standard)]`,
     'hover:[--_ov:var(--state-hover)] hover:text-fg-default active:[--_ov:var(--state-pressed)]',
@@ -25,7 +25,7 @@ const toggleVariants = cva(
       },
       size: {
         default: 'h-control-sm min-w-control-sm px-3',
-        sm: 'h-[calc(var(--size-control-sm)-var(--space-4))] min-w-[calc(var(--size-control-sm)-var(--space-4))] px-3 text-label-sm',
+        sm: 'h-[calc(var(--size-control-sm)-var(--space-4))] min-w-[calc(var(--size-control-sm)-var(--space-4))] px-3 text-body-sm',
         lg: 'h-control-md min-w-control-md px-4',
       },
     },

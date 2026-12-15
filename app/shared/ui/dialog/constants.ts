@@ -18,8 +18,8 @@ export const FOCUSABLE_SELECTOR = [
  */
 export const portalClass = [
   'pointer-events-auto fixed inset-0 z-(--z-modal) grid place-items-center p-4',
-  '[background:color-mix(in_srgb,var(--charcoal-950)_16%,transparent)] backdrop-blur-(--space-16)',
-  'data-[variant=bottom-sheet]:[place-items:end_center] data-[variant=bottom-sheet]:p-0 data-[variant=bottom-sheet]:[background:color-mix(in_srgb,var(--charcoal-950)_6%,transparent)] data-[variant=bottom-sheet]:[backdrop-filter:none]',
+  '[background:color-mix(in_srgb,var(--color-neutral-2050)_16%,transparent)] backdrop-blur-(--space-16)',
+  'data-[variant=bottom-sheet]:[place-items:end_center] data-[variant=bottom-sheet]:p-0 data-[variant=bottom-sheet]:[background:color-mix(in_srgb,var(--color-neutral-2050)_6%,transparent)] data-[variant=bottom-sheet]:[backdrop-filter:none]',
   'has-data-[size=full]:place-items-stretch has-data-[size=full]:p-6',
   'max-sm:[place-items:end_center] max-sm:p-0 max-sm:has-data-[size=full]:p-0',
 ].join(' ');
@@ -35,7 +35,7 @@ export const contentClass = [
   'group/dialog-content relative z-10 flex max-h-full w-full flex-col overflow-hidden rounded-xl border-0 bg-bg-elevated text-fg-default outline-none',
   '[box-shadow:0_var(--space-24)_var(--space-64)_color-mix(in_srgb,var(--fg-default)_12%,transparent)]',
   'max-sm:max-h-[90%] max-sm:max-w-none max-sm:rounded-b-none',
-  String.raw`[--_tone:var(--fg-primary)] [--_band:linear-gradient(120deg,#B596FA,#F7AED2,#9FBDFB,#C7A3F9,#F4B6DA,#B596FA)]`,
+  String.raw`[--_tone:var(--fg-primary)] [--_band:linear-gradient(120deg,var(--color-primary-light),var(--color-accent-100),var(--color-info-400),var(--color-primary-300),var(--color-accent-100),var(--color-primary-light))]`,
   'data-[type=info]:[--_tone:var(--fg-default)] data-[type=success]:[--_tone:var(--fg-success)] data-[type=warning]:[--_tone:var(--fg-warning)] data-[type=danger]:[--_tone:var(--fg-danger)]',
   'has-[[data-slot=dialog-header]_[data-slot=dialog-media][data-tone=success]]:[--_tone:var(--fg-success)] has-[[data-slot=dialog-header]_[data-slot=dialog-media][data-tone=warning]]:[--_tone:var(--fg-warning)] has-[[data-slot=dialog-header]_[data-slot=dialog-media][data-tone=danger]]:[--_tone:var(--fg-danger)]',
   'data-[variant=bottom-sheet]:max-w-176 data-[variant=bottom-sheet]:rounded-t-2xl data-[variant=bottom-sheet]:rounded-b-none',
@@ -64,14 +64,14 @@ export const DIALOG_TYPES = [
 
 /** The close button: a frosted ghost at the top right (`.panel-close` in a dialog). */
 export const closeButtonClass = [
-  String.raw`absolute top-3 right-3 z-10 [background-image:none] [--_bg:color-mix(in_srgb,var(--bg-surface)_55%,transparent)] backdrop-blur-(--space-8) in-data-[slot=dialog-content]:[--_h:var(--size-control-sm)] in-data-[slot=dialog-content]:text-label-sm`,
+  String.raw`absolute top-3 right-3 z-10 [background-image:none] [--_bg:color-mix(in_srgb,var(--bg-surface)_55%,transparent)] backdrop-blur-(--space-8) in-data-[slot=dialog-content]:[--_h:var(--size-control-sm)] in-data-[slot=dialog-content]:text-body-sm`,
   'group-data-[variant=bottom-sheet]/dialog-content:top-4 group-data-[variant=bottom-sheet]/dialog-content:right-4',
 ].join(' ');
 
 /** The header carries the tinted band: a blurred gradient strip along the top edge that fades out. */
 export const headerClass = [
   'relative isolate flex shrink-0 items-center gap-4 overflow-hidden px-6 pt-8 pb-2',
-  "before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:-z-2 before:h-11 before:-translate-y-3.5 before:scale-x-110 before:bg-size-[300%_300%] before:opacity-90 before:blur-[14px] before:content-['']",
+  "before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:-z-2 before:h-11 before:-translate-y-3.5 before:scale-x-110 before:bg-size-[300%_300%] before:opacity-90 before:blur-md before:content-['']",
   String.raw`before:[background-image:var(--\_band)] before:[mask-image:linear-gradient(180deg,#000_30%,transparent_100%)]`,
   String.raw`before:animate-[\_mDrift_16s_ease-in-out_infinite] before:motion-reduce:animate-none`,
   'group-data-[type=plain]/dialog-content:before:hidden',
