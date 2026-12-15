@@ -12,20 +12,24 @@ export function SiteNotFoundPage() {
   return (
     <>
       <SubpageHeader title={COPY.title}>
-        <p className="max-w-[640px] font-site-heading text-site-heading-sm font-medium text-site-text-light">
+        <p className="max-w-160 font-display text-heading-md font-medium text-neutral-300">
           {COPY.description}
         </p>
       </SubpageHeader>
-      <section className="bg-site-bg-light px-6 py-16 text-site-text-dark lg:py-[100px]">
-        <div className="mx-auto flex max-w-[952px] flex-col items-center gap-8 text-center">
+      <section className="bg-white px-6 py-16 text-neutral-2200 lg:py-25">
+        <div className="mx-auto flex max-w-238 flex-col items-center gap-8 text-center">
           <p
             aria-hidden
-            className="font-site-heading text-[120px] leading-none font-medium text-site-brand md:text-[200px]"
+            className="font-display text-120 leading-none font-medium text-primary md:text-200"
           >
             404
           </p>
-          <p className="text-site-body-lg text-site-text-medium">{COPY.message}</p>
-          <CtaButton className="[--_h:48px] [--_px:24px]" href="/" size="md">
+          <p className="text-heading-sm text-neutral-850">{COPY.message}</p>
+          <CtaButton
+            className="[--_h:var(--size-control-lg)] [--_px:--spacing(6)]"
+            href="/"
+            size="md"
+          >
             {COPY.action}
           </CtaButton>
         </div>

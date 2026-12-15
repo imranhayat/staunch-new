@@ -6,21 +6,18 @@ export function PrivacyPolicyPage() {
   return (
     <>
       <SubpageHeader title={PRIVACY_TITLE} />
-      <div className="bg-site-bg-light px-6 py-16 text-site-text-dark lg:py-[100px]">
-        <div className="mx-auto flex max-w-[800px] flex-col gap-10">
+      <div className="bg-white px-6 py-16 text-neutral-2200 lg:py-25">
+        <div className="mx-auto flex max-w-200 flex-col gap-10">
           {PRIVACY_SECTIONS.map((section, index) => (
             <section
               aria-labelledby={`privacy-${index}`}
               className="flex flex-col gap-3"
               key={section.heading}
             >
-              <h2
-                className="font-site-heading text-site-heading-lg font-medium"
-                id={`privacy-${index}`}
-              >
+              <h2 className="font-display text-heading-xl font-medium" id={`privacy-${index}`}>
                 {section.heading}
               </h2>
-              <p className="text-site-body-lg text-site-text-medium">{section.body}</p>
+              <p className="text-heading-sm text-neutral-850">{section.body}</p>
             </section>
           ))}
         </div>

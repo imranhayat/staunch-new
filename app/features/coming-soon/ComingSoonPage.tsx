@@ -9,32 +9,30 @@ export function ComingSoonPage({ description, heading }: ComingSoonPageProps) {
   return (
     <>
       <SubpageHeader title={heading}>
-        <p className="max-w-[640px] font-site-heading text-site-heading-sm font-medium text-site-text-light">
+        <p className="max-w-160 font-display text-heading-md font-medium text-neutral-300">
           {description}
         </p>
       </SubpageHeader>
       <section
         aria-labelledby="coming-soon-title"
-        className="bg-site-bg-light px-6 py-16 text-site-text-dark lg:py-[100px]"
+        className="bg-white px-6 py-16 text-neutral-2200 lg:py-25"
       >
-        <div className="mx-auto flex max-w-[952px] flex-col items-center gap-8 text-center">
+        <div className="mx-auto flex max-w-238 flex-col items-center gap-8 text-center">
           <img
             alt="A crane building a new page"
-            className="h-auto w-full max-w-[409px]"
+            className="h-auto w-full max-w-102"
             height={393}
             src="/images/coming-soon.svg"
             width={409}
           />
           <div className="flex flex-col gap-2">
             <h2
-              className="font-site-heading text-site-heading-lg font-medium md:text-site-display-sm"
+              className="font-display text-heading-xl font-medium md:text-display-md"
               id="coming-soon-title"
             >
               This page is coming soon
             </h2>
-            <p className="text-site-body-lg text-site-text-medium">
-              We will be back with it shortly.
-            </p>
+            <p className="text-heading-sm text-neutral-850">We will be back with it shortly.</p>
           </div>
         </div>
       </section>
