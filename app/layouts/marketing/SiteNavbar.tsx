@@ -19,13 +19,16 @@ export function SiteNavbar() {
   useCloseOnDesktop(menuOpen, closeMenu);
 
   return (
-    <header className="fixed inset-x-5 top-5 z-(--z-sticky) mx-auto max-w-site-nav" ref={headerRef}>
+    <header
+      className="fixed inset-x-5 top-5 z-(--z-sticky) mx-auto max-w-extra-wide"
+      ref={headerRef}
+    >
       <Entrance
         className={cn(
-          'relative flex h-[72px] items-center justify-between rounded-2xl border py-4 pr-4 pl-5 backdrop-blur-site-xl transition-colors duration-base ease-standard',
+          'relative flex h-18 items-center justify-between rounded-2xl border py-4 pr-4 pl-5 backdrop-blur-8xl transition-colors duration-base ease-standard',
           onLight
-            ? 'border-site-bg-light/85 bg-site-bg-light/40 text-site-text-dark'
-            : 'border-site-glass-stroke bg-site-glass-4',
+            ? 'border-white/85 bg-white/40 text-neutral-2200'
+            : 'border-white-a10 bg-white-a06',
           menuOpen && 'z-60',
         )}
         kind="drop"
@@ -37,8 +40,8 @@ export function SiteNavbar() {
             className={cn(
               'hidden lg:inline-flex',
               onLight
-                ? '[--_bd:transparent] [--_bg:var(--color-site-text-dark)] [--_fg:var(--color-site-bg-light)]'
-                : '[--_bd:transparent] [--_bg:var(--color-site-glass-20)]',
+                ? '[--_bd:transparent] [--_bg:var(--color-neutral-2200)] [--_fg:var(--color-white)]'
+                : '[--_bd:transparent] [--_bg:var(--color-white-a20)]',
             )}
             href={BOOK_CALL_URL}
             size="md"

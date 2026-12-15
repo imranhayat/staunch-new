@@ -56,7 +56,7 @@ function RootErrorFallback({ error, fullPage }: { error: unknown; fullPage: bool
         fullPage ? 'min-h-dvh' : ['h-full min-h-0 flex-1 overflow-y-auto', scrollbarClass],
       )}
     >
-      <div className="w-full max-w-[491px]">
+      <div className="w-full max-w-123">
         <EmptyState icon={<CircleAlertIcon />} subheading={subheading} title="Something went wrong">
           {devError ? <DevErrorDetails error={devError} /> : null}
           <div className="flex w-full flex-col gap-3 sm:flex-row sm:justify-center">
@@ -81,7 +81,7 @@ function InlineNotFound() {
         scrollbarClass,
       )}
     >
-      <div className="w-full max-w-[491px]">
+      <div className="w-full max-w-123">
         <EmptyState
           icon={<SearchIcon />}
           subheading="The page you're looking for doesn't exist or may have moved."
@@ -102,7 +102,7 @@ function DevErrorDetails({ error }: { error: Error }) {
       <summary className="cursor-pointer text-body-sm text-fg-secondary">Error details</summary>
       <pre
         className={cn(
-          'mt-3 max-h-60 overflow-auto font-mono text-code text-fg-secondary',
+          'mt-3 max-h-60 overflow-auto font-mono text-body-base text-fg-secondary',
           scrollbarClass,
         )}
       >

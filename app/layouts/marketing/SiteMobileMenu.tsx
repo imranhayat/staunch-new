@@ -46,7 +46,7 @@ export function SiteMobileMenuToggle({
       className={cn(
         'lg:hidden',
         tone === 'on-light' &&
-          '[--_bd:transparent] [--_bg:var(--color-site-text-dark)] [--_fg:var(--color-site-bg-light)]',
+          '[--_bd:transparent] [--_bg:var(--color-neutral-2200)] [--_fg:var(--color-white)]',
       )}
       onClick={onToggle}
       size="icon-md"
@@ -68,7 +68,7 @@ export function SiteMobileMenu({ onClose, open }: SiteMobileMenuProps) {
   return (
     <MenuDrop
       ariaLabel={`${SITE_NAME} navigation`}
-      className="inset-x-5 top-[104px] mx-auto max-h-[calc(100dvh-124px)] max-w-site-nav overflow-y-auto lg:hidden"
+      className="inset-x-5 top-26 mx-auto max-h-[calc(100dvh---spacing(31))] max-w-extra-wide overflow-y-auto lg:hidden"
       closeLabel="Close menu"
       footer={
         <CtaButton block href={BOOK_CALL_URL} onClick={onClose} size="md" variant="site-primary">
@@ -87,7 +87,7 @@ export function SiteMobileMenu({ onClose, open }: SiteMobileMenuProps) {
           />
         ) : (
           <a
-            className={cn(NAV_LABEL_CLASS, 'block w-full py-1 text-site-label')}
+            className={cn(NAV_LABEL_CLASS, 'block w-full py-1 text-body-lg')}
             href={item.href}
             key={item.label}
             onClick={onClose}

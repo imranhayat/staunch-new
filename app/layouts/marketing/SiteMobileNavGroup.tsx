@@ -5,7 +5,7 @@ import { HeightCollapse } from '@/shared/motion/reveal';
 import { SiteIcon, type SiteNavGroup, UI_ICONS } from '@/shared/site';
 
 const ROW_CLASS =
-  'flex w-full items-center justify-between gap-3 rounded-xs py-1 font-site-mono text-site-label font-medium text-fg-inverse uppercase outline-none focus-visible:[box-shadow:var(--shadow-focus)]';
+  'flex w-full items-center justify-between gap-3 rounded-xs py-1 font-label text-body-lg font-medium text-fg-inverse uppercase outline-none focus-visible:[box-shadow:var(--shadow-focus)]';
 
 interface SiteMobileNavGroupProps {
   group: SiteNavGroup;
@@ -22,7 +22,7 @@ export function SiteMobileNavGroup({ group, onNavigate, onToggle, open }: SiteMo
       <button
         aria-controls={panelId}
         aria-expanded={open}
-        className={cn(ROW_CLASS, 'cursor-pointer', open && 'text-site-brand-lighter')}
+        className={cn(ROW_CLASS, 'cursor-pointer', open && 'text-primary-light')}
         onClick={onToggle}
         type="button"
       >
@@ -37,12 +37,12 @@ export function SiteMobileNavGroup({ group, onNavigate, onToggle, open }: SiteMo
           {group.links.map((link) => (
             <li key={link.href}>
               <a
-                className="flex items-center gap-3 rounded-xl p-2 text-site-body text-fg-inverse outline-none hover:bg-site-overlay-hover focus-visible:[box-shadow:var(--shadow-focus)]"
+                className="flex items-center gap-3 rounded-xl p-2 text-body-lg text-fg-inverse outline-none hover:bg-white-a10 focus-visible:[box-shadow:var(--shadow-focus)]"
                 href={link.href}
                 onClick={onNavigate}
               >
                 {link.icon ? (
-                  <span className="flex size-10 shrink-0 items-center justify-center rounded-lg border border-site-glass-stroke bg-site-glass-10 text-site-brand-lighter">
+                  <span className="flex size-10 shrink-0 items-center justify-center rounded-lg border border-white-a10 bg-white-a10 text-primary-light">
                     <SiteIcon icon={link.icon} />
                   </span>
                 ) : null}
@@ -52,7 +52,7 @@ export function SiteMobileNavGroup({ group, onNavigate, onToggle, open }: SiteMo
           ))}
           <li>
             <a
-              className="flex items-center justify-between rounded-xl px-2 py-2 font-site-mono text-site-label-sm font-medium text-site-brand-lighter uppercase outline-none focus-visible:[box-shadow:var(--shadow-focus)]"
+              className="flex items-center justify-between rounded-xl px-2 py-2 font-label text-body-base font-medium text-primary-light uppercase outline-none focus-visible:[box-shadow:var(--shadow-focus)]"
               href={group.viewAll.href}
               onClick={onNavigate}
             >

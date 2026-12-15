@@ -52,7 +52,7 @@ function FooterNavGroup({
 export function FooterNavLinks({ label }: { label: string }) {
   return (
     <nav aria-label="Footer" className="flex flex-col gap-2">
-      <p className="text-site-body-lg font-medium">{label}</p>
+      <p className="text-heading-sm font-medium">{label}</p>
       <ul className="flex flex-wrap gap-x-8 gap-y-2">
         {SITE_NAV.map((item) => (
           <li key={item.label}>

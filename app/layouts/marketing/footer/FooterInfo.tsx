@@ -11,7 +11,7 @@ const socialIcons = {
   youtube: UI_ICONS.youtube,
 } as const;
 
-const labelClass = 'text-site-body-lg font-medium';
+const labelClass = 'text-heading-sm font-medium';
 
 export function FooterInfo() {
   return (
@@ -26,7 +26,7 @@ export function FooterInfo() {
               <li key={social.name}>
                 <IconPop
                   aria-label={social.label}
-                  className="flex size-12 items-center justify-center rounded-full bg-site-glass-20 text-fg-inverse outline-none focus-visible:[box-shadow:var(--shadow-focus)]"
+                  className="flex size-12 items-center justify-center rounded-full bg-white-a20 text-fg-inverse outline-none focus-visible:[box-shadow:var(--shadow-focus)]"
                   href={social.href}
                   rel="noopener noreferrer"
                   target="_blank"
@@ -40,7 +40,7 @@ export function FooterInfo() {
       </div>
       <div className="flex flex-col gap-2">
         <p className={labelClass}>{FOOTER_COPY.addressLabel}</p>
-        <address className="text-site-body font-medium text-site-text-light not-italic">
+        <address className="text-body-lg font-medium text-neutral-300 not-italic">
           {FOOTER_COPY.address.map((line) => (
             <span className="block" key={line}>
               {line}

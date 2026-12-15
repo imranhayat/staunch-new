@@ -59,7 +59,7 @@ export function SiteNavDropdown({
           NAV_LABEL_CLASS,
           tone === 'on-light' && NAV_LABEL_ON_LIGHT_CLASS,
           'flex cursor-pointer items-center gap-2',
-          open && (tone === 'on-light' ? 'text-site-brand' : 'text-site-brand-lighter'),
+          open && (tone === 'on-light' ? 'text-primary' : 'text-primary-light'),
         )}
         onClick={() => {
           // A mouse hover already opened it; the click keeps it open. Touch and keyboard toggle.

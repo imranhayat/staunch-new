@@ -43,7 +43,7 @@ export function FooterContactForm() {
 
   return (
     <BorderLight
-      className="rounded-[24px] bg-site-form-card shadow-site-form backdrop-blur-site-form"
+      className="rounded-2xl bg-neutral-450-a11 shadow-ring backdrop-blur-5xl"
       data-surface="site-form"
     >
       {submittedName === null ? (
@@ -55,7 +55,7 @@ export function FooterContactForm() {
             void form.handleSubmit();
           }}
         >
-          <p className="px-6 py-6 font-site-heading text-site-heading-md font-semibold sm:px-8">
+          <p className="px-6 py-6 font-display text-heading-lg font-semibold sm:px-8">
             {FORM_COPY.intro}
           </p>
           <div className="flex flex-col gap-5 px-6 sm:px-8">
@@ -97,7 +97,7 @@ export function FooterContactForm() {
               placeholder={FORM_COPY.detailsPlaceholder}
               validate={detailsValidator}
             />
-            <p className="text-site-body text-site-text-light">
+            <p className="text-body-lg text-neutral-300">
               {FORM_COPY.terms.lead}{' '}
               <Link
                 className="rounded-xs text-fg-inverse underline underline-offset-4 outline-none focus-visible:[box-shadow:var(--shadow-focus)]"
@@ -108,14 +108,14 @@ export function FooterContactForm() {
               .
             </p>
           </div>
-          <div className="mt-[30px] h-px bg-site-divider" />
-          <div className="flex flex-col gap-4 px-6 pt-[30px] pb-8 sm:flex-row sm:items-center sm:gap-8 sm:px-[30px]">
-            <p className="flex-1 text-site-body font-medium">{FORM_COPY.followUp}</p>
+          <div className="mt-8 h-px bg-neutral-250-a45" />
+          <div className="flex flex-col gap-4 px-6 pt-8 pb-8 sm:flex-row sm:items-center sm:gap-8 sm:px-8">
+            <p className="flex-1 text-body-lg font-medium">{FORM_COPY.followUp}</p>
             <form.Subscribe selector={(state) => state.isSubmitting}>
               {(isSubmitting) => (
                 <CtaButton
                   busy={isSubmitting}
-                  className="px-6 [--_h:48px] max-sm:w-full max-sm:px-4"
+                  className="px-6 [--_h:var(--size-control-lg)] max-sm:w-full max-sm:px-4"
                   disabled={isSubmitting}
                   size="lg"
                   type="submit"
