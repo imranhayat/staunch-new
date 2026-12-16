@@ -48,14 +48,13 @@ export const AI_CASE_STUDIES = [
       'backdrop-blur-2xs mask-[linear-gradient(58.4deg,black_--spacing(50),transparent_--spacing(175))]',
     id: 'writenow',
     contentClassName: 'md:max-w-111',
-    // The design shows "---" placeholders for all three tags.
-    industry: '---',
+    industry: 'InsurTech',
     logo: { alt: 'Write Now', height: 45.4, src: CLIENT_LOGOS.writenow.src, width: 93.2 },
     overlayGradient: 'linear-gradient(58.4deg, var(--color-info-1600) 48px, transparent 575px)',
     subtitle: 'From property inspections to carrier-ready reports',
     tagAccentClassName: AI_TAG_ACCENT,
     tagClassName: AI_TAG_GLASS,
-    tags: ['---', '---'],
+    tags: ['Generative AI', 'Claims Automation'],
     title: 'Write Now AI',
     tone: 'light',
   },
@@ -67,12 +66,9 @@ export const AI_CASE_STUDIES = [
     description:
       'A platform simplifying content monetization, transforming daily social posts into affiliate-linked blog articles with automated publishing.',
     href: CASE_STUDY_PAGE_PATHS.fiverr,
-    blurClassName:
-      'backdrop-blur-2xs mask-[linear-gradient(to_top,black_--spacing(38),transparent_--spacing(125))]',
     id: 'fiverr',
     contentClassName: 'md:max-w-113',
-    // The design shows "---" placeholders for all three tags.
-    industry: '---',
+    industry: 'Open AI',
     logo: {
       alt: 'Fiverr',
       className: 'mt-2.5 ml-4 opacity-80',
@@ -85,7 +81,7 @@ export const AI_CASE_STUDIES = [
     subtitle: 'Turning social content into monetized blog posts',
     tagAccentClassName: AI_TAG_ACCENT,
     tagClassName: AI_TAG_GLASS,
-    tags: ['---', '---'],
+    tags: ['AI Automation'],
     title: 'Fiverr AI Tool',
     tone: 'light',
   },

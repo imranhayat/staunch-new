@@ -52,14 +52,7 @@ export function AiStatCard({ index, stat, total }: AiStatCardProps) {
       trigger="in-view"
     >
       <div className="flex h-full flex-col" data-breathing={inView} ref={ref}>
-        <div className="flex items-center justify-between">
-          <h3 className="text-heading-md font-display font-medium text-neutral-1800">
-            {stat.title}
-          </h3>
-          <span className="rounded-full bg-neutral-150 px-3.5 py-2 font-label text-body-sm text-info-1450">
-            {String(index + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
-          </span>
-        </div>
+        <h3 className="text-heading-md font-display font-medium text-neutral-1800">{stat.title}</h3>
         <p className="mt-6 min-h-hit-min sm:mt-10 font-display text-body-lg text-info-800">
           {stat.label}
         </p>

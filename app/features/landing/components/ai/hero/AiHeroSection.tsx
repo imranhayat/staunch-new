@@ -1,14 +1,11 @@
 import { CtaButton } from '@/shared/motion/button';
 import { Entrance } from '@/shared/motion/reveal';
-import { LettersIn } from '@/shared/motion/text';
 
 import { AI_HERO_COPY } from '../../../ai-hero-content';
 import { GradientBorder } from './GradientBorder';
 import { HeroGlow } from './HeroGlow';
 import { HeroGuides } from './HeroGuides';
 import { HeroRobot } from './HeroRobot';
-
-const BUTTON_TEXT = 'text-[length:var(--text-body-sm)]';
 
 export function AiHeroSection() {
   return (
@@ -25,7 +22,9 @@ export function AiHeroSection() {
             className="font-display text-display font-medium text-fg-inverse sm:text-display-sm"
             id="ai-hero-title"
           >
-            <LettersIn text={AI_HERO_COPY.titleLead} />
+            <Entrance as="span" className="block" kind="rise">
+              {AI_HERO_COPY.titleLead}
+            </Entrance>
             <Entrance
               as="span"
               className="relative mt-2 block w-fit max-w-full"
@@ -33,30 +32,18 @@ export function AiHeroSection() {
               kind="fade"
             >
               <GradientBorder />
-              <span className="block px-5 pt-0.5 pb-1">
-                <LettersIn text={AI_HERO_COPY.titleAccent} />
-              </span>
+              <span className="block px-5 pt-0.5 pb-1">{AI_HERO_COPY.titleAccent}</span>
             </Entrance>
           </h1>
-          <div className="mt-5 flex max-w-105 flex-col gap-6">
-            <Entrance as="p" className="font-display text-body-base text-white-a70" delayMs={900}>
+          <div className="mt-6 flex max-w-140 flex-col gap-8">
+            <Entrance as="p" className="font-display text-lead text-white-a70" delayMs={900}>
               {AI_HERO_COPY.description}
             </Entrance>
             <Entrance className="flex flex-wrap items-stretch gap-2.5" delayMs={1050}>
-              <CtaButton
-                className={BUTTON_TEXT}
-                href={AI_HERO_COPY.primaryCta.href}
-                size="md"
-                variant="site-white"
-              >
+              <CtaButton href={AI_HERO_COPY.primaryCta.href} size="lg" variant="site-white">
                 {AI_HERO_COPY.primaryCta.label}
               </CtaButton>
-              <CtaButton
-                className={BUTTON_TEXT}
-                href={AI_HERO_COPY.secondaryCta.href}
-                size="md"
-                variant="site-glass"
-              >
+              <CtaButton href={AI_HERO_COPY.secondaryCta.href} size="lg" variant="site-glass">
                 {AI_HERO_COPY.secondaryCta.label}
               </CtaButton>
             </Entrance>

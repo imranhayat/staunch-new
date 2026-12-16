@@ -15,7 +15,7 @@ test.describe('AI services page', () => {
       'Engineered AI Measurable Outcomes',
       'AI Opportunities in Your Business',
       'Engineering AI for Real-World Impact',
-      'Our AI Capabilities',
+      'Our Capabilities',
       'AI in Your Industry',
       'What our partners say about us',
       'Everything You’re Wondering',

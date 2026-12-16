@@ -5,7 +5,7 @@ export function AiStatsSection() {
   return (
     <section
       aria-labelledby="ai-outcomes-title"
-      className="bg-white px-6 pt-16 pb-24 md:pt-18 md:pb-34"
+      className="bg-white px-6 pt-0 pb-24 md:pb-34"
       id={AI_STATS_COPY.id}
     >
       <noscript>

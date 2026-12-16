@@ -57,3 +57,18 @@ The home page (`/`, spec 011) is done. Design added an "AI Services" inner page 
 ## Out of scope
 
 Tablet and mobile frames do not exist in Figma; layouts below 1024 are derived from desktop. The nav gets no new link to `/ai` unless requested.
+
+## Reopened scope — 2026-12-16
+
+Owner feedback on the AI services page:
+
+- The hero title shows as plain text with a rise-in entrance. The letter-by-letter reveal that clipped the text is not used here. The hero description is larger and both buttons use the large size.
+- The logo wall is spaced evenly: the gap between the hero and the logos equals the gap between the logos and the stats heading. The wall uses the shared one-by-one flip, bigger logos, the Sparrowell logo and the priority order from the home page.
+- The stat cards no longer show the "01 / 04" tag, because the dashes at the bottom already show the order. Labels read "AI platforms launched", "$6M+ Annualized Client Sales" and "Data, AI, and APIs integrated".
+- The opportunities intro is "A few of the many business areas where we implement AI, from the data you already have to the work your teams do every day." No em dashes remain in the AI page copy.
+- Write Now AI has the tags InsurTech, Generative AI and Claims Automation. Fiverr AI Tool has Open AI and AI Automation. The Fiverr cover no longer has the frosted blur over its bottom edge, so the X, ChatGPT and WordPress icons are sharp.
+- The "Our AI Capabilities" heading is removed, because the "Our Capabilities" label above it says the same. That label is now the section's heading for assistive technology.
+- Generative AI, RAG and Agentic AI & Business Systems are the last three capability cards. The dial's violet tick starts at the far left tick on the first card and ends near the right end on the last card.
+- The footer form changes from the home page apply here through the shared footer.
+
+Waiting on the owner: client testimonial videos for all clients, and the article links for the logos.
