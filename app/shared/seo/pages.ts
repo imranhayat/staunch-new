@@ -54,6 +54,14 @@ export const SEO_PAGES = {
     path: '/case-studies/instashowing',
     title: 'Instashowing Case Study: Real Estate Showing Platform | Staunch',
   },
+  caseStudyKarpa: {
+    description:
+      'How Staunch built Karpa Health, a white-label telehealth platform that lets clinics launch branded GLP-1, HRT/TRT and wellness care with provider matching, pharmacy fulfillment and automated refills.',
+    image: '/images/og/case-study-karpa.jpg',
+    imageAlt: 'Karpa Health telehealth platform over a map of the United States',
+    path: '/case-studies/karpa',
+    title: 'Karpa Health Case Study: White-Label Telehealth Platform | Staunch',
+  },
   home: {
     description:
       'Staunch, a full-service technology company, is engineered to provide reliable technology solutions to businesses of all stripes.',
@@ -85,4 +93,5 @@ export const CASE_STUDY_SEO = {
   bliv: SEO_PAGES.caseStudyBliv,
   homebldr: SEO_PAGES.caseStudyHomebldr,
   instashowing: SEO_PAGES.caseStudyInstashowing,
+  karpa: SEO_PAGES.caseStudyKarpa,
 } as const satisfies Record<string, SeoPage>;

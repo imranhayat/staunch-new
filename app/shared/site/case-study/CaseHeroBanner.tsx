@@ -16,7 +16,8 @@ export type CaseHeroBannerProps = {
   subtitleClassName?: string;
   blurb: string;
   blurbClassName?: string;
-  summary: Omit<GlassSummaryProps, 'className'> & { className?: string };
+  /** The frosted pill under the copy; leave out for none. */
+  summary?: Omit<GlassSummaryProps, 'className'> & { className?: string };
   /** Colours of the chips that are not highlighted. */
   chipClassName?: string;
   /** Position of the copy block on wide screens; centred vertically by default. */
@@ -107,7 +108,7 @@ export function CaseHeroBanner({
           </p>
         </Entrance>
       </div>
-      <GlassSummary {...summary} />
+      {summary ? <GlassSummary {...summary} /> : null}
     </header>
   );
 }

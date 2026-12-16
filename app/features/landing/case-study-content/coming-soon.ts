@@ -2,7 +2,6 @@
 export const COMING_SOON_CASE_STUDIES = {
   backops: { name: 'BackOps', summary: 'Intelligent Supply Chain Automation' },
   fiverr: { name: 'Fiverr AI Tool', summary: 'Turning social content into monetized blog posts' },
-  karpa: { name: 'Karpa Health', summary: 'Branded Telehealth Infrastructure' },
   parafrugal: { name: 'Parafrugal', summary: 'An advanced rental platform designed to streamline' },
   repairpricer: {
     name: 'Resolv by Repair Pricer',

@@ -21,7 +21,7 @@ test.describe('Case study pages', () => {
   }) => {
     await caseStudyPage.goto('bliv');
     await caseStudyPage.expectNavbarTone('on-light');
-    await caseStudyPage.goto('karpa');
+    await caseStudyPage.goto('backops');
     await caseStudyPage.expectNavbarTone('on-dark');
   });
 
@@ -72,12 +72,24 @@ test.describe('Case study pages', () => {
     await caseStudyPage.expectRelatedLink('Parafrugal', '/case-studies/parafrugal');
   });
 
-  test('a case study without a page yet shows coming soon', async ({ caseStudyPage }) => {
+  test('Karpa renders its sections', async ({ caseStudyPage }) => {
     await caseStudyPage.goto('karpa');
-    await caseStudyPage.expectComingSoon('Karpa Health');
+    await caseStudyPage.expectLoaded('Karpa Health');
+    await caseStudyPage.expectSectionHeadings([
+      'The Challenge',
+      'The Solution',
+      'How Care Flows',
+      'More Case Study.',
+    ]);
+    await caseStudyPage.expectChallengeRows(6);
   });
 
-  for (const slug of ['bliv', 'instashowing', 'homebldr']) {
+  test('a case study without a page yet shows coming soon', async ({ caseStudyPage }) => {
+    await caseStudyPage.goto('backops');
+    await caseStudyPage.expectComingSoon('BackOps');
+  });
+
+  for (const slug of ['bliv', 'instashowing', 'homebldr', 'karpa']) {
     for (const width of WIDTHS) {
       test(`${slug} does not overflow sideways at ${width}px`, async ({ caseStudyPage, page }) => {
         await page.setViewportSize({ width, height: 900 });

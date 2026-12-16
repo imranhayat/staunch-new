@@ -81,22 +81,24 @@ export function IntegrationsSection({
               {intro}
             </p>
           </ScrollReveal>
-          <ScrollReveal
-            className="mt-[calc(var(--s)*40)] flex gap-[calc(var(--s)*40)]"
-            range={[0, 0.55]}
-          >
-            {counts.map((count) => (
-              <div
-                className="font-label text-[calc(var(--s)*12)] tracking-[0.06em] text-white/75 uppercase"
-                key={count.label}
-              >
-                <b className="mb-[calc(var(--s)*6)] block font-sans text-[calc(var(--s)*44)] leading-none font-normal tracking-normal text-white">
-                  {count.value}
-                </b>
-                {count.label}
-              </div>
-            ))}
-          </ScrollReveal>
+          {counts.length > 0 ? (
+            <ScrollReveal
+              className="mt-[calc(var(--s)*40)] flex gap-[calc(var(--s)*40)]"
+              range={[0, 0.55]}
+            >
+              {counts.map((count) => (
+                <div
+                  className="font-label text-[calc(var(--s)*12)] tracking-[0.06em] text-white/75 uppercase"
+                  key={count.label}
+                >
+                  <b className="mb-[calc(var(--s)*6)] block font-sans text-[calc(var(--s)*44)] leading-none font-normal tracking-normal text-white">
+                    {count.value}
+                  </b>
+                  {count.label}
+                </div>
+              ))}
+            </ScrollReveal>
+          ) : null}
         </div>
         <div className="flex flex-col gap-[calc(var(--s)*30)]">
           {groups.map((group, groupIndex) => (

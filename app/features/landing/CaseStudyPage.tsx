@@ -53,18 +53,20 @@ function Hero({ study }: { study: CaseStudyContent }) {
         subtitle={hero.subtitle}
         subtitleClassName={hero.subtitleClassName}
         textClassName={hero.textClassName}
-        summary={{
-          children: (
-            <>
-              {summary.before}
-              <span className={summary.markClassName}>{summary.mark}</span>
-              {summary.after}
-            </>
-          ),
-          className: summary.className,
-          logo: summary.logo,
-          logoClassName: summary.logoClassName,
-        }}
+        summary={
+          summary && {
+            children: (
+              <>
+                {summary.before}
+                <span className={summary.markClassName}>{summary.mark}</span>
+                {summary.after}
+              </>
+            ),
+            className: summary.className,
+            logo: summary.logo,
+            logoClassName: summary.logoClassName,
+          }
+        }
         title={hero.title}
         titleClassName={hero.titleClassName}
       />

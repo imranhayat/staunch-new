@@ -41,10 +41,10 @@ test.describe('crawler files', () => {
     expect(body).toContain('<loc>https://staunch.co/privacy-policy</loc>');
     expect(body).toContain('<loc>https://staunch.co/our-work</loc>');
     expect(body).toContain('<loc>https://staunch.co/industries/healthtech</loc>');
-    for (const slug of ['bliv', 'instashowing', 'homebldr']) {
+    for (const slug of ['bliv', 'instashowing', 'homebldr', 'karpa']) {
       expect(body).toContain(`<loc>https://staunch.co/case-studies/${slug}</loc>`);
     }
-    expect(body).not.toContain('/case-studies/karpa');
+    expect(body).not.toContain('/case-studies/backops');
     expect(body).not.toContain('design-system');
     expect(body).not.toContain('/faqs');
   });
@@ -63,8 +63,8 @@ test.describe('unknown and old urls', () => {
     seoPage,
   }) => {
     expect((await seoPage.fetchText('/case-studies/no-such-study')).status).toBe(404);
-    expect((await seoPage.fetchText('/case-studies/karpa')).status).toBe(200);
-    await seoPage.goto('/case-studies/karpa');
+    expect((await seoPage.fetchText('/case-studies/backops')).status).toBe(200);
+    await seoPage.goto('/case-studies/backops');
     await seoPage.expectNoIndex();
   });
 

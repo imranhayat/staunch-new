@@ -10,7 +10,7 @@ import type {
   SolutionStep,
 } from '@/shared/site/case-study';
 
-export type CaseStudySlug = 'bliv' | 'homebldr' | 'instashowing';
+export type CaseStudySlug = 'bliv' | 'homebldr' | 'instashowing' | 'karpa';
 
 type HeroBase = {
   blurb: string;
@@ -29,7 +29,8 @@ export type CaseStudyHero =
       overlayClassName?: string;
       textClassName?: string;
       subtitleClassName: string;
-      summary: {
+      /** The frosted pill under the copy; some pages have none. */
+      summary?: {
         /** Width class of the pill on wide screens. */
         className?: string;
         logo: CaseImage;
