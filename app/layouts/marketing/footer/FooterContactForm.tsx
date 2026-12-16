@@ -8,7 +8,7 @@ import { emailSchema, fullNameSchema, requiredText } from '@/shared/lib/schemas'
 import { CtaButton } from '@/shared/motion/button';
 import { BorderLight } from '@/shared/motion/loop';
 
-import { FORM_COPY, PLATFORM_OPTIONS, TIMELINE_OPTIONS } from './footer-content';
+import { FORM_COPY, INDUSTRY_OPTIONS, INTENT_OPTIONS } from './footer-content';
 import { FooterContactSuccess } from './FooterContactSuccess';
 import { FooterSelectField } from './FooterSelectField';
 
@@ -18,9 +18,9 @@ const SUBMIT_DELAY_MS = 900;
 const defaultValues = {
   details: '',
   email: '',
+  industry: INDUSTRY_OPTIONS[0].value as string,
+  intent: INTENT_OPTIONS[0].value as string,
   name: '',
-  platform: PLATFORM_OPTIONS[0].value as string,
-  timeline: TIMELINE_OPTIONS[0].value as string,
 };
 
 function detailsValidator({ value }: { value: string }) {
@@ -78,17 +78,17 @@ export function FooterContactForm() {
             />
             <FooterSelectField
               form={form}
-              label="What type of platform are you building?"
-              name="platform"
-              options={PLATFORM_OPTIONS}
-              validate={requiredText('Please choose a platform')}
+              label="Which industry does your business operate in?"
+              name="industry"
+              options={INDUSTRY_OPTIONS}
+              validate={requiredText('Please choose an industry')}
             />
             <FooterSelectField
               form={form}
-              label="Target Launch Timeline"
-              name="timeline"
-              options={TIMELINE_OPTIONS}
-              validate={requiredText('Please choose a timeline')}
+              label="I am looking to…"
+              name="intent"
+              options={INTENT_OPTIONS}
+              validate={requiredText('Please choose an option')}
             />
             <FormTextarea
               form={form}

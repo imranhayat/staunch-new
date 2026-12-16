@@ -36,18 +36,19 @@ export const FORM_COPY = {
   },
 } as const;
 
-export const PLATFORM_OPTIONS = [
-  { label: 'Telehealth / GLP-1', value: 'telehealth' },
-  { label: 'HRT / TRT / Peptides', value: 'hrt' },
-  { label: 'CCM / RPM / Care Mgmt', value: 'care-management' },
-  { label: 'EHR Interoperability (FHIR/HL7)', value: 'ehr-interoperability' },
-  { label: 'Healthcare Marketplace', value: 'marketplace' },
-  { label: 'Custom Architecture', value: 'custom' },
+export const INDUSTRY_OPTIONS = [
+  { label: 'Healthcare', value: 'healthcare' },
+  { label: 'Real Estate', value: 'real-estate' },
+  { label: 'Education', value: 'education' },
+  { label: 'Supply Chain and Logistics', value: 'supply-chain-logistics' },
+  { label: 'Information Technology', value: 'information-technology' },
+  { label: 'Other', value: 'other' },
 ] as const;
 
-export const TIMELINE_OPTIONS = [
-  { label: 'ASAP (< 60 Days MVP)', value: 'asap' },
-  { label: '2 to 3 months', value: 'two-three-months' },
-  { label: '3 to 6 months', value: 'three-six-months' },
-  { label: 'Just exploring', value: 'exploring' },
+export const INTENT_OPTIONS = [
+  { label: 'Start a new project', value: 'new-project' },
+  { label: 'Product revamp', value: 'product-revamp' },
+  { label: 'Discovery workshop', value: 'discovery-workshop' },
+  { label: 'Expand my team', value: 'expand-team' },
+  { label: 'Other', value: 'other' },
 ] as const;
