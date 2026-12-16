@@ -61,12 +61,12 @@ export const PROPTECH_CARDS = {
 export const EDTECH_CARDS = {
   courseware: {
     description:
-      'Progress, assessment and completion that reconcile across learner, instructor and institution — so a transcript and a dashboard never disagree.',
+      'Progress, assessment and completion that reconcile across learner, instructor and institution, so a transcript and a dashboard never disagree.',
     title: 'Courseware that reports honestly',
   },
   institution: {
     description:
-      'LTI launches, roster and grade sync, single sign-on. Nobody replaces their student information system to try your product.',
+      'We build AI-powered test prep platforms with adaptive practice, intelligent feedback, automated grading, and performance insights that help students prepare more effectively.',
     title: 'Plugs into what the institution already runs',
   },
 } as const;

@@ -223,3 +223,22 @@ Foundations (fonts, tokens, layout, route, motion dep): small. Shared-UI variant
 ## Reopened scope — 2026-12-10
 
 - The app is now a static marketing site. The landing page is served at `/` (the `/home` route is removed), and all auth, session, GraphQL, dashboard and admin code is deleted. Only the UI components, design system, layouts, styles and marketing pages remain. Further landing pages are added as routes under `layouts/marketing`.
+
+### Reopened 2026-12-16 — owner feedback round on the home page
+
+Done:
+
+- The logo wall flips one slot at a time (one flip every 1.6 seconds, first to last slot, then again). Every slot has several logos, so the last slot flips too. Logos are larger (48px tall, 190px at most, in a 208 x 72 cell). Extra logos are the case study clients (Instashowing, Homebldr, Repair Pricer, StellarGRE, Scholarden, WriteNow).
+- The first EdTech card has the new test prep description. The em dash in the second EdTech card is removed.
+- The footer form's second question is now "I am looking to…", a dropdown with Start a new project, Product revamp, Discovery workshop, Expand my team and Other. It replaces "Target Launch Timeline". The field is named `intent`.
+- The Repair Pricer logo on the wall uses the yellow-text file, and Sparrowell uses the logo supplied by the owner.
+- The footer form asks "Which industry does your business operate in?" with Healthcare, Real Estate, Education, Supply Chain and Logistics, Information Technology and Other. The field is named `industry`.
+- "Resolve by Repair Pricer" is spelled "Resolv by Repair Pricer".
+- The Instashowing case card has a light warm background with dark text and a larger logo (180px), like Karpa.
+
+Waiting on the owner:
+
+- Any client logos beyond the 15 on the wall.
+- The article links for the logo wall.
+- The new description copy for the line the owner said they would send.
+- The video testimonials.
