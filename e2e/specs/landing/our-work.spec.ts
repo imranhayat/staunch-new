@@ -6,7 +6,7 @@ const CASES = [
   ['Safer Health', '/case-studies/saferhealth'],
   ['Instashowing', '/case-studies/instashowing'],
   ['Homebldr', '/case-studies/homebldr'],
-  ['Resolve by Repair Pricer', '/case-studies/repairpricer'],
+  ['Resolv by Repair Pricer', '/case-studies/repairpricer'],
   ['StellarGRE', '/case-studies/stellargre'],
   ['ScholarDen', '/case-studies/scholarden'],
   ['BackOps', '/case-studies/backops'],

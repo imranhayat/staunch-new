@@ -60,7 +60,7 @@ test.describe('home page', () => {
       Homebldr: 'homebldr',
       Instashowing: 'instashowing',
       'Karpa Health': 'karpa',
-      'Resolve by Repair Pricer': 'repairpricer',
+      'Resolv by Repair Pricer': 'repairpricer',
       'Safer Health': 'saferhealth',
       ScholarDen: 'scholarden',
       StellarGRE: 'stellargre',

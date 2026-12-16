@@ -5,7 +5,7 @@ export const COMING_SOON_CASE_STUDIES = {
   karpa: { name: 'Karpa Health', summary: 'Branded Telehealth Infrastructure' },
   parafrugal: { name: 'Parafrugal', summary: 'An advanced rental platform designed to streamline' },
   repairpricer: {
-    name: 'Resolve by Repair Pricer',
+    name: 'Resolv by Repair Pricer',
     summary: 'Turning home inspections into actionable repair estimates',
   },
   saferhealth: { name: 'Safer Health', summary: 'Pharmacy partner' },

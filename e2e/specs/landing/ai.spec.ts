@@ -88,7 +88,7 @@ test.describe('AI services page', () => {
   test('every case study links to its own page on the site', async ({ aiPage }) => {
     await aiPage.goto();
     await aiPage.expectCaseStudyLink(
-      'Resolve by Repair Pricer',
+      'Resolv by Repair Pricer',
       '/case-studies/repairpricer',
       false,
     );

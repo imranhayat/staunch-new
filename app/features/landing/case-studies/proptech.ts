@@ -15,14 +15,14 @@ export const PROPTECH_CASE_STUDIES = [
     id: 'instashowing',
     industry: 'Proptech',
     overlayGradient:
-      'linear-gradient(66.5deg, color-mix(in srgb, var(--color-warning-750) 90%, transparent) 418px, transparent 916px)',
-    logo: svgLogo('Instashowing', CLIENT_LOGOS.instashowing, 139),
+      'linear-gradient(66.5deg, color-mix(in srgb, var(--color-warning-soft) 96%, transparent) 418px, transparent 916px)',
+    logo: svgLogo('Instashowing', CLIENT_LOGOS.instashowing, 180),
     subtitle: 'From Showing Chaos to Seamless Scheduling',
-    tagAccentClassName: 'bg-primary',
-    tagClassName: 'bg-neutral-500 text-fg-inverse',
+    tagAccentClassName: 'bg-primary-450',
+    tagClassName: 'bg-info-550 text-fg-inverse',
     tags: ['Real-Time Market Visibility'],
     title: 'Instashowing',
-    tone: 'light',
+    tone: 'dark',
   },
   {
     bgHeight: 992,
@@ -64,7 +64,7 @@ export const PROPTECH_CASE_STUDIES = [
     tagAccentClassName: AI_TAG_ACCENT,
     tagClassName: AI_TAG_GLASS,
     tags: ['Home Inspection', 'Smarter Negotiation'],
-    title: 'Resolve by Repair Pricer',
+    title: 'Resolv by Repair Pricer',
     tone: 'light',
   },
 ] as const satisfies readonly CaseStudy[];
