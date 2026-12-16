@@ -92,7 +92,7 @@ export const HEALTHTECH_SHOWCASE_TABS: readonly ShowcaseTab[] = [
     id: 'care-management',
     label: 'Care Management & Patient Portals',
     linkLabel: 'See Sparrowell: 30k+ Patient',
-    logo: { alt: 'SparroWell', height: 37, src: CLIENT_LOGOS.cliniloop.src, width: 145 },
+    logo: { alt: 'SparroWell', height: 32, src: CLIENT_LOGOS.sparrowell.src, width: 202 },
     title: 'Care Management & Patient Portals',
     visual: visual('tab-care', 'Patient portal with heart rate, care plan and care team message'),
   },

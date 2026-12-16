@@ -23,12 +23,12 @@ export const NETWORK_GLOW_MEDIA: HeroMedia = {
   videoWebm: '/videos/landing/network-glow.webm',
 };
 
-const LOGO_HEIGHT = 36;
-const LOGO_TALL_HEIGHT = 44;
-const LOGO_MAX_WIDTH = 150;
+const LOGO_HEIGHT = 48;
+const LOGO_TALL_HEIGHT = 56;
+const LOGO_MAX_WIDTH = 190;
 const LOGO_SLOT_COUNT = 5;
 
-/** Fits a logo into the 182x60 reel cell: 36px tall, 150px at most, a little taller for near-square marks. */
+/** Fits a logo into the 208x72 reel cell: 48px tall, 190px at most, a little taller for near-square marks. */
 function wallLogo(name: string, asset: SiteAsset): LogoItem {
   const aspect = asset.width / asset.height;
   const height = aspect < 1.5 ? LOGO_TALL_HEIGHT : LOGO_HEIGHT;
@@ -39,19 +39,25 @@ function wallLogo(name: string, asset: SiteAsset): LogoItem {
 }
 
 /**
- * The nine clients, in the order they appear: the first five are what the wall shows before it starts
- * cycling. Other logos stay in `CLIENT_LOGOS` for the pages that use them.
+ * The clients, in the order they appear: the first five are what the wall shows before it starts cycling,
+ * and every slot has more than one logo so each one flips. Other logos stay in `CLIENT_LOGOS` for the pages that use them.
  */
 const LOGO_WALL_LOGOS: readonly LogoItem[] = [
   wallLogo('Bliv', CLIENT_LOGOS.bliv),
   wallLogo('Fiverr', CLIENT_LOGOS.fiverr),
   wallLogo('Karpa Health', CLIENT_LOGOS.karpa),
   wallLogo('BackOps AI', CLIENT_LOGOS.backops),
-  wallLogo('Sparrowell', CLIENT_LOGOS.cliniloop),
+  wallLogo('Sparrowell', CLIENT_LOGOS.sparrowell),
   wallLogo('SaferHealth', CLIENT_LOGOS.saferhealth),
   wallLogo('FunctionRx', CLIENT_LOGOS.functionrx),
   wallLogo('Wizard Bid', CLIENT_LOGOS.wizardbid),
   wallLogo('LearnerPass', CLIENT_LOGOS.learnerpass),
+  wallLogo('Instashowing', CLIENT_LOGOS.instashowing),
+  wallLogo('Homebldr', CLIENT_LOGOS.homebldrFull),
+  wallLogo('Repair Pricer', CLIENT_LOGOS.repairpricerBlack),
+  wallLogo('StellarGRE', CLIENT_LOGOS.stellargre),
+  wallLogo('Scholarden', CLIENT_LOGOS.scholarden),
+  wallLogo('WriteNow', CLIENT_LOGOS.writenow),
 ];
 
 /** Logos dealt round-robin into the reel slots, so each slot cycles through its own share. */
@@ -60,19 +66,12 @@ export const LOGO_WALL_SLOTS: readonly LogoSlot[] = Array.from(
   (_, slot) => LOGO_WALL_LOGOS.filter((_, index) => index % LOGO_SLOT_COUNT === slot),
 );
 
-function lcm(a: number, b: number): number {
-  const gcd = (x: number, y: number): number => (y === 0 ? x : gcd(y, x % y));
-  return (a * b) / gcd(a, b);
-}
-
 export const REEL = {
-  dwellMs: 1500,
   durationSeconds: 0.64,
   ease: [0.65, 0, 0.35, 1],
-  staggerSeconds: 0.12,
-  stepPx: 60,
-  /** Step counter wraps after a whole number of laps for every slot, so no slot jumps at the wrap. */
-  steps: LOGO_WALL_SLOTS.map((slot) => slot.length).reduce(lcm, 1),
+  /** Time between one logo starting to flip and the next slot starting, so the wall flips one by one. */
+  gapMs: 1600,
+  stepPx: 72,
 } as const;
 
 export const MVP_BARS = [
