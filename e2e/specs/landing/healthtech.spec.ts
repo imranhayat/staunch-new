@@ -21,11 +21,12 @@ test.describe('Healthtech page', () => {
     ]);
   });
 
-  test('the three case study cards link to their pages', async ({ healthtechPage }) => {
+  test('the four case study cards link to their pages', async ({ healthtechPage }) => {
     await healthtechPage.goto();
     await healthtechPage.expectCaseStudyLink('Bliv', '/case-studies/bliv');
     await healthtechPage.expectCaseStudyLink('Karpa Health', '/case-studies/karpa');
     await healthtechPage.expectCaseStudyLink('Safer Health', '/case-studies/saferhealth');
+    await healthtechPage.expectCaseStudyLink('Sparrowell', '/case-studies/sparrowell');
   });
 
   test('the business logic tabs switch the panel by click and by arrow key', async ({

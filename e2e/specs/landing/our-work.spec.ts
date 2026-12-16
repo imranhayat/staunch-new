@@ -4,6 +4,7 @@ const CASES = [
   ['Bliv', '/case-studies/bliv'],
   ['Karpa Health', '/case-studies/karpa'],
   ['Safer Health', '/case-studies/saferhealth'],
+  ['Sparrowell', '/case-studies/sparrowell'],
   ['Instashowing', '/case-studies/instashowing'],
   ['Homebldr', '/case-studies/homebldr'],
   ['Resolv by Repair Pricer', '/case-studies/repairpricer'],

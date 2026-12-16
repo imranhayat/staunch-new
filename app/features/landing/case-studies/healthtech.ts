@@ -60,4 +60,28 @@ export const HEALTHTECH_CASE_STUDIES = [
     title: 'Safer Health',
     tone: 'light',
   },
+  {
+    bgClassName:
+      'md:inset-auto md:top-1/2 md:right-16 md:h-4/5 md:w-auto md:max-w-none md:-translate-y-1/2 md:object-contain',
+    bgHeight: 996,
+    bgSrc: '/images/healthtech/tab-care.webp',
+    bgWidth: 1038,
+    description: 'Track outcomes and stay connected with patients between visits.',
+    href: CASE_STUDY_PAGE_PATHS.sparrowell,
+    id: 'sparrowell',
+    industry: 'Healthtech',
+    logo: {
+      alt: 'Sparrowell',
+      height: 32,
+      src: CLIENT_LOGOS.sparrowell.src,
+      width: 202,
+    },
+    subtitle: 'Care management and patient portals',
+    surfaceClassName: 'bg-primary-soft',
+    tagAccentClassName: 'bg-primary-450',
+    tagClassName: 'bg-info-550 text-fg-inverse',
+    tags: ['30k+ Patients'],
+    title: 'Sparrowell',
+    tone: 'dark',
+  },
 ] as const satisfies readonly CaseStudy[];

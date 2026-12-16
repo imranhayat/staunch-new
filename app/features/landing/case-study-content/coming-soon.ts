@@ -13,6 +13,7 @@ export const COMING_SOON_CASE_STUDIES = {
     name: 'ScholarDen',
     summary: 'Simplifying the Path to International Education',
   },
+  sparrowell: { name: 'Sparrowell', summary: 'Care management and patient portals' },
   stellargre: { name: 'StellarGRE', summary: 'Rethinking How Students Prepare for the GRE' },
   writenow: { name: 'Write Now AI', summary: 'From property inspections to carrier-ready reports' },
 } as const;

@@ -87,7 +87,7 @@ export const HEALTHTECH_SHOWCASE_TABS: readonly ShowcaseTab[] = [
   },
   {
     description: 'Track outcomes and stay connected with patients between visits.',
-    href: '/our-work',
+    href: CASE_STUDY_PAGE_PATHS.sparrowell,
     icon: 'care',
     id: 'care-management',
     label: 'Care Management & Patient Portals',

@@ -71,7 +71,7 @@ export const EDTECH_CARDS = {
   },
 } as const;
 
-export const HEALTHTECH_CASES = pickCaseStudies(['bliv', 'karpa', 'saferhealth']);
+export const HEALTHTECH_CASES = pickCaseStudies(['bliv', 'karpa', 'saferhealth', 'sparrowell']);
 
 export const PROPTECH_CASES = pickCaseStudies(['instashowing', 'homebldr', 'repairpricer']);
 
