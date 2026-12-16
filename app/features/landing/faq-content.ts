@@ -96,6 +96,12 @@ export const FAQ_CATEGORIES = [
         question: 'How do you handle AI accuracy, hallucinations, and unexpected outputs?',
         value: 'accuracy',
       },
+      {
+        answer:
+          'We are model-agnostic. Hosted LLM APIs, open models and custom-trained ML are chosen per task for accuracy, cost, latency and data-privacy needs.',
+        question: 'Which AI models and platforms do you work with?',
+        value: 'models',
+      },
     ],
     openFirst: true,
     sectionId: 'ai-faq',
