@@ -134,3 +134,13 @@ The designers replaced Homebldr's top sections so they follow Bliv and Instashow
 - The Challenge: the pinned numbered rows (`ChallengeRows`, portrait frame) replace the accordion panels; opening words are orange (`ScrollRows` and `ChallengeRows` take an optional `leadColor`, default unchanged). Rows 3 and 5 use the larger pictures from the new HTML.
 - Additive props only: `CaseHeroBanner.chipClassName`, `ChallengeRows.headingClassName` and `leadColor`, banner `summary.className` (moved from the page's slug check into the Instashowing content), `CaseStudyContent` banner `feature` with optional `video`.
 - Checked with Playwright against the source at 1440: landmarks within about 6px down to the Challenge; below 900px the hero copy gets a white wash for legibility (the source has no mobile rules).
+
+## Reopened scope 2026-12-16: Karpa Health case study
+
+`/case-studies/karpa` is a full page (it was a coming soon notice), built from the designers' `Karpa-Health-Case-Study/index.html` with the existing shared blocks only.
+
+- Content: `case-study-content/karpa.ts` (registered in `index.ts`, removed from the coming soon list). Banner hero with chips "50 states covered" and "100% licensed providers" and a looping video under it; editorial overview; list stats (50, 100%, 37%, 3 Days, 34%) beside the provider map; six-picture marquee; six challenge rows; seven solution steps (four videos, three pictures); "How Care Flows" through `IntegrationsSection` (8 cards in two groups, no counts); related cases; no tech stack.
+- Additive changes: the banner hero `summary` pill is optional (`CaseHeroBanner`, `CaseStudyHero`), and `IntegrationsSection` hides the counts row when there are none.
+- Assets: pictures as webp in `public/images/case-studies/karpa/`, five videos (muted, no audio, 2.2 MB) in `public/videos/case-studies/karpa/`. The merchant-of-record, provider-matching and messaging steps and the provider map are still frames captured from the HTML's animated CSS mockups, so they do not animate.
+- Colour: Karpa blue `#0c50ec` had no palette match within ΔE 3 (nearest `info-1050`, ΔE 9.9), so the owner approved a new client colour `brand-karpa` (`palette.css`), used for the highlight and stat accents.
+- SEO: `caseStudyKarpa` entry and `og/case-study-karpa.jpg`; in the sitemap. e2e: Karpa renders its sections, overflow at four widths, the coming soon checks now use BackOps.
