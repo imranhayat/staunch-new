@@ -106,37 +106,37 @@ export const FAQ_CATEGORIES = [
     items: [
       {
         answer:
-          'Yes. Every healthtech platform we engineer adheres to strict HIPAA compliance: AES256 encrypted PHI storage (at rest and in transit), rolebased access control (RBAC), immutable automated audit logging, and signed Business Associate Agreements (BAAs) before a single line of code is written.',
+          'Yes. Every healthtech platform we engineer adheres to strict HIPAA compliance: AES-256 encrypted PHI storage (at rest and in transit), role-based access control (RBAC), immutable automated audit logging, and signed Business Associate Agreements (BAAs) before a single line of code is written.',
         question: 'Is Staunch HIPAA compliant?',
         value: 'hipaa',
       },
       {
         answer:
-          'Yes. Bliv, our GLP-1 and obesity care platform, covers clinical intake, provider matching, multistate pharmacy fulfillment, and a patient portal. We build the same building blocks for your own telehealth brand.',
-        question: 'Does Staunch build GLP1 and telehealth platforms?',
+          'Yes. Bliv is a GLP-1 telehealth platform we built end-to-end — from dynamic patient intake questionnaires to provider consultation and compounding pharmacy fulfillment — now generating 7-figure monthly sales.',
+        question: 'Does Staunch build GLP-1 and telehealth platforms?',
         value: 'telehealth',
       },
       {
         answer:
-          'Yes. We build the prescription routing layer that matches each order to a licensed provider and pharmacy by state, with compliance checks and an audit trail at every handoff.',
+          'Yes. AlphaSync, a platform we engineered, automates multi-state prescription routing, zero-inventory fulfillment, and direct-to-patient shipping for HRT, TRT, and peptide therapies nationwide.',
         question: 'Can Staunch handle prescription routing across multiple states?',
         value: 'routing',
       },
       {
         answer:
-          'Yes. We give HRT, TRT, and peptide clinics the compliance and logistics layer they need to scale without extra headcount, from intake and lab ordering to refills and delivery.',
-        question: 'Does Staunch work with HRT, TRT, & peptide clinics specifically?',
+          'Yes. Specialized endocrinology, HRT/TRT, and peptide longevity clinics are a core vertical of our healthtech practice alongside GLP-1, telehealth, and chronic care management.',
+        question: 'Does Staunch work with HRT, TRT, and peptide clinics specifically?',
         value: 'clinics',
       },
       {
         answer:
-          'Yes. We integrate with EHR and EMR systems through FHIR and HL7 interfaces, so patient records, orders, and results flow between your platform and the systems providers already use.',
+          'Yes. We build custom EHR/EMR integrations on FHIR and HL7 standards tailored directly to your infrastructure stack, avoiding brittle one-size-fits-all third-party connectors.',
         question: 'Can Staunch integrate with EHR/EMR systems using FHIR or HL7?',
         value: 'ehr',
       },
       {
         answer:
-          'Fixed Price fits a defined scope: after a no cost discovery workshop you get one quote with no surprises. Dedicated Engineers fit evolving products: engineers join your team full time and work from your roadmap.',
+          'Fixed Price suits clearly scoped MVPs with defined deliverables, firm budgets, and strict launch dates (< 60 days). Dedicated Engineers suits evolving platforms requiring an agile, dedicated engineering team working in continuous 2-week sprint cycles.',
         question: 'What is the difference between Fixed Price and Dedicated Engineers?',
         value: 'engagement',
       },
