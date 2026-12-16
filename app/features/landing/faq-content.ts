@@ -134,12 +134,6 @@ export const FAQ_CATEGORIES = [
         question: 'Can Staunch integrate with EHR/EMR systems using FHIR or HL7?',
         value: 'ehr',
       },
-      {
-        answer:
-          'Fixed Price suits clearly scoped MVPs with defined deliverables, firm budgets, and strict launch dates (< 60 days). Dedicated Engineers suits evolving platforms requiring an agile, dedicated engineering team working in continuous 2-week sprint cycles.',
-        question: 'What is the difference between Fixed Price and Dedicated Engineers?',
-        value: 'engagement',
-      },
     ],
     openFirst: true,
     sectionId: 'healthtech-faq',

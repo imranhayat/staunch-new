@@ -6,8 +6,6 @@ import { HEALTHTECH_HERO_COPY } from '../../../healthtech-content';
 const { description, flag, pill, primaryCta, secondaryCta } = HEALTHTECH_HERO_COPY;
 
 const GLYPH_CLASS = 'mx-1 inline-block h-auto align-middle md:mx-3';
-const BUTTON_CLASS =
-  'text-body-base [--_h:var(--size-control-lg)] [--_px:--spacing(6)] [--_fg:var(--color-neutral-2200)]';
 
 /** Title with the flag and capsule sitting between words, as one inline run so it wraps like text. */
 function HeroTitle() {
@@ -71,18 +69,13 @@ export function HealthtechHeroSection() {
             className="mt-3 flex flex-wrap items-stretch justify-center gap-3"
             delayMs={700}
           >
-            <CtaButton
-              className={BUTTON_CLASS}
-              href={primaryCta.href}
-              size="md"
-              variant="site-white"
-            >
+            <CtaButton href={primaryCta.href} size="lg" variant="site-primary">
               {primaryCta.label}
             </CtaButton>
             <CtaButton
-              className={`${BUTTON_CLASS} [--_bd:transparent] [--_bg:var(--color-white-a20)]`}
+              className="[--_bd:transparent] [--_bg:var(--color-white-a20)] [--_fg:var(--color-neutral-2200)]"
               href={secondaryCta.href}
-              size="md"
+              size="lg"
               variant="site-glass"
             >
               {secondaryCta.label}

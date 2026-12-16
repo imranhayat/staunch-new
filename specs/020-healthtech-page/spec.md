@@ -54,3 +54,14 @@ branch: main
 ## Out of scope
 
 Tablet and mobile frames; a page-specific navbar; the Karpa case study page (card links to its existing target).
+
+## Reopened scope — 2026-12-16
+
+Owner feedback on the Healthtech page:
+
+- The hero buttons match the home page buttons: 16px text, 52px tall, violet primary button, and a light secondary button.
+- The case studies show Bliv, Karpa Health, Safer Health and Sparrowell on the same case card as the other pages. The Sparrowell card has a light violet background so its logo stands out, and its page is `/case-studies/sparrowell` (a coming soon notice for now). The "Care Management & Patient Portals" tab links to it. The Sparrowell wording comes from the existing tab copy ("30k+ Patient") and needs the owner's review.
+- The last FAQ question ("What is the difference between Fixed Price and Dedicated Engineers?") is removed. The EHR/EMR FHIR/HL7 answer was already supplied and stays.
+- The logo wall is the shared one with the one-by-one flip, bigger logos and the priority order.
+
+Waiting on the owner: the client testimonial videos for the Healthtech clients, and which section the owner means by "this card" with a hover effect and an unreadable background (and "movie serve section font size").
