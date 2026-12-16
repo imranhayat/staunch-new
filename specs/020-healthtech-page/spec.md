@@ -22,7 +22,7 @@ branch: main
 
 - BQ1: The footer form in Figma has page-specific fields (platform type, launch timeline) and a "Building the Next [Healthtech] Product?" heading. Whether the shared footer takes a per-page variant or stays as is needs an owner decision (see plan).
 - BQ2: Figma has no mobile or tablet frames. Layouts below 1024 are derived from desktop.
-- BQ4: The FAQ in Figma has answers only for the first question; the other five answers in `faq-content.ts` are drafts. Heading and description are the home FAQ's, by owner decision.
+- BQ4 (resolved 2026-12-16): The FAQ in Figma has an answer only for the first question; the owner supplied the final copy for all six, now in `faq-content.ts`. Heading and description are the home FAQ's, by owner decision.
 - BQ5: Three card tints (pink, light green, peach) and the 56px and 48px radii have no token; nearest tokens used (see plan).
 - BQ3: "Who we serve" and "Compliance" animate in the live design (the "New Scrolll" frame and the badges that sit away from the folder suggest scroll-linked motion). Figma has no prototype interactions, so motion is designed from the static frames.
 
