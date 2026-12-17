@@ -154,3 +154,9 @@ Feedback from "Staunch Website.pdf" applied across the marketing pages.
 - Navbar: Web App and AI Development previews use the supplied pictures (mapping of picture to service is an assumption); Core industries tiles use radial glows and drop the heading icon; the light-surface bar is more opaque with a soft shadow.
 - AI: industry photos no longer sit under a dark overlay on desktop (phones keep a light scrim for text contrast); logo band spacing above "Engineered AI"; funding stat unified to `$50M+`; capabilities reduced to the seven documented cards with the dial range re-tuned and more space before the cards; Supply Chain opportunity card animates (counters, scan sweep, live dot).
 - Healthtech: tablet photo strip fixed in the home section.
+
+## Reopened scope (2026-12-17, form states and headings)
+
+- Footer contact form fields follow the Figma outlined floating-label states: default, hover, focused (violet stroke and label, hint shown), filled (grey floating label, white value), open dropdown (violet, light option panel), selected, invalid. "I am looking to" lists the four Figma options.
+- AI services capabilities section shows the "Our AI Capabilities" title again, as drawn in Figma.
+- Overflow e2e checks for AI, Healthtech and case study pages now include 320px.

@@ -37,95 +37,245 @@
   letter-spacing: 0;
 }
 
-/* Outlined fields: a clear fill, a 1px grey stroke and 16px corners; the label sits inside as the placeholder. */
-[data-surface='site-form'] [data-slot='input-container'],
-[data-surface='site-form'] :has(> textarea) {
+/*
+ * Outlined floating-label fields. A `fieldset` draws the 1px outline so its legend can cut a notch for the label;
+ * the label rests inside as the placeholder and floats into the notch on focus, while open, or once filled.
+ */
+[data-surface='site-form'] .site-field {
+  position: relative;
+  padding-top: 8px;
+  --site-field-height: 64px;
+  --shadow-focus: 0 0 var(--color-black-a03);
+}
+
+[data-surface='site-form'] .site-field[data-tall] {
+  --site-field-height: 170px;
+}
+
+[data-surface='site-form'] .site-field-outline {
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--site-field-height);
+  min-width: 0;
+  margin: 0;
+  padding: 0 1px;
   border: 1px solid var(--color-neutral-550);
   border-radius: 16px;
-  background-color: transparent;
+  pointer-events: none;
   transition: border-color 150ms ease;
 }
 
-[data-surface='site-form'] [data-slot='input-container'] {
+[data-surface='site-form'] .site-field-outline legend {
+  float: none;
+  width: auto;
+  max-width: 0.01px;
+  height: 16px;
+  margin-inline-start: 15px;
+  padding: 0;
+  overflow: hidden;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  white-space: nowrap;
+  transition:
+    max-width 150ms ease,
+    padding 150ms ease;
+}
+
+[data-surface='site-form'] .site-field-outline legend span {
+  opacity: 0;
+}
+
+[data-surface='site-form'] .site-field-label {
+  position: absolute;
+  top: 24px;
+  left: 17px;
+  z-index: 1;
+  max-width: calc(100% - 56px);
+  overflow: hidden;
+  color: var(--color-neutral-300);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  pointer-events: none;
+  transition:
+    top 150ms ease,
+    left 150ms ease,
+    font-size 150ms ease,
+    line-height 150ms ease,
+    color 150ms ease;
+}
+
+/* The control draws no frame of its own: the outline above is the frame. */
+[data-surface='site-form'] .site-field [data-slot='input-container'],
+[data-surface='site-form'] .site-field [data-slot='textarea-container'] {
+  border: 0;
+  background-color: transparent;
+  box-shadow: none;
+}
+
+[data-surface='site-form'] .site-field [data-slot='input-container'] {
   height: 56px;
 }
 
-[data-surface='site-form'] :has(> textarea) {
+[data-surface='site-form'] .site-field [data-slot='textarea-container'] {
   height: 162px;
 }
 
-[data-surface='site-form'] [data-slot='input-container']:hover,
-[data-surface='site-form'] :has(> textarea):hover {
-  border-color: var(--color-white-a70);
-}
-
-[data-surface='site-form'] [data-slot='input-container']:focus-within,
-[data-surface='site-form'] :has(> textarea):focus-within {
-  border-color: var(--color-primary-light);
-}
-
-[data-surface='site-form'] [data-slot='input-container'][data-invalid],
-[data-surface='site-form'] :has(> textarea[aria-invalid='true']) {
-  border-color: var(--color-danger-150);
-}
-
-[data-surface='site-form'] input::placeholder,
-[data-surface='site-form'] textarea::placeholder {
-  color: var(--color-neutral-300);
-  opacity: 1;
-}
-
-[data-surface='site-form'] input,
-[data-surface='site-form'] textarea {
+[data-surface='site-form'] .site-field input,
+[data-surface='site-form'] .site-field textarea {
+  color: var(--color-white);
   font-size: 16px;
   font-weight: 500;
   line-height: 24px;
 }
 
-[data-surface='site-form'] textarea {
+[data-surface='site-form'] .site-field textarea {
   min-height: 0;
 }
 
-/* Platform / timeline dropdown: trigger, open panel, hover row and selected row. */
-[data-surface='site-form'] [data-slot='dropdown-trigger'] {
+/* The hint shows only while the field has focus; at rest the label is the only text. */
+[data-surface='site-form'] .site-field input::placeholder,
+[data-surface='site-form'] .site-field textarea::placeholder {
+  color: transparent;
+  opacity: 1;
+  transition: color 150ms ease;
+}
+
+[data-surface='site-form'] .site-field input:focus::placeholder,
+[data-surface='site-form'] .site-field textarea:focus::placeholder {
+  color: var(--color-neutral-300);
+}
+
+/* Hover (not drawn in the design): a lighter stroke. */
+[data-surface='site-form'] .site-field:hover .site-field-outline {
+  border-color: var(--color-white-a70);
+}
+
+/* Focused, open, or filled: the label floats into the notch. */
+[data-surface='site-form']
+  .site-field:has(input:focus, textarea:focus, [data-slot='dropdown-trigger'][data-open])
+  .site-field-outline
+  legend,
+[data-surface='site-form']
+  .site-field:has(
+    input:not(:placeholder-shown),
+    textarea:not(:placeholder-shown),
+    [data-slot='dropdown-trigger']:not([data-placeholder])
+  )
+  .site-field-outline
+  legend {
+  max-width: 100%;
+  padding: 0 3px;
+}
+
+[data-surface='site-form']
+  .site-field:has(input:focus, textarea:focus, [data-slot='dropdown-trigger'][data-open])
+  .site-field-label,
+[data-surface='site-form']
+  .site-field:has(
+    input:not(:placeholder-shown),
+    textarea:not(:placeholder-shown),
+    [data-slot='dropdown-trigger']:not([data-placeholder])
+  )
+  .site-field-label {
+  top: 0;
+  left: 18px;
+  font-size: 12px;
+  line-height: 16px;
+}
+
+/* Focused or open: violet stroke and label. */
+[data-surface='site-form']
+  .site-field:has(
+    input:focus,
+    textarea:focus,
+    [data-slot='dropdown-trigger'][data-open],
+    [data-slot='dropdown-trigger']:focus-visible
+  )
+  .site-field-outline {
+  border-color: var(--color-primary-light);
+}
+
+[data-surface='site-form']
+  .site-field:has(
+    input:focus,
+    textarea:focus,
+    [data-slot='dropdown-trigger'][data-open],
+    [data-slot='dropdown-trigger']:focus-visible
+  )
+  .site-field-label {
+  color: var(--color-primary-light);
+}
+
+/* Invalid: red stroke and label. */
+[data-surface='site-form'] .site-field:has([data-invalid]) .site-field-outline {
+  border-color: var(--color-danger-150);
+}
+
+[data-surface='site-form'] .site-field:has([data-invalid]) .site-field-label {
+  color: var(--color-danger-150);
+}
+
+/* Dropdown: trigger text, caret and the light option panel. */
+[data-surface='site-form'] .site-field [data-slot='dropdown-trigger'] {
   height: 56px;
   padding: 16px;
-  border: 1px solid var(--color-neutral-550);
-  border-radius: 16px;
+  border: 0;
   background-color: transparent;
+  color: var(--color-white);
   font-family: var(--font-sans);
   font-size: 16px;
   font-weight: 500;
   line-height: 24px;
 }
 
-[data-surface='site-form'] [data-slot='dropdown-trigger']:hover:not(:disabled) {
-  border-color: var(--color-white-a70);
+[data-surface='site-form'] .site-field [data-slot='dropdown-trigger']:focus-visible,
+[data-surface='site-form'] .site-field [data-slot='dropdown-trigger'][data-open] {
+  box-shadow: none;
+}
+
+[data-surface='site-form'] .site-field [data-slot='dropdown-trigger']:hover:not(:disabled) {
   background-color: transparent;
 }
 
-[data-surface='site-form'] [data-slot='dropdown-trigger'][data-open] {
-  border-color: var(--color-primary-light);
-  background-color: transparent;
-}
-
-[data-surface='site-form'] [data-slot='dropdown-trigger'][data-invalid] {
-  border-color: var(--color-danger-150);
-}
-
-[data-surface='site-form'] [data-slot='dropdown-trigger'][data-placeholder] {
-  color: var(--color-neutral-300);
-}
-
-[data-surface='site-form'] [data-slot='dropdown-trigger'] [data-slot='dropdown-caret'] {
+/* Nothing but the label shows until the list is open. */
+[data-surface='site-form'] .site-field [data-slot='dropdown-trigger'] [data-slot='dropdown-value'] {
   color: var(--color-white);
 }
 
-[data-surface='site-form'] [data-slot='dropdown-trigger'] [data-slot='dropdown-caret'] svg {
+[data-surface='site-form']
+  .site-field
+  [data-slot='dropdown-trigger'][data-placeholder]
+  [data-slot='dropdown-value'] {
+  color: transparent;
+}
+
+[data-surface='site-form']
+  .site-field
+  [data-slot='dropdown-trigger'][data-placeholder][data-open]
+  [data-slot='dropdown-value'] {
+  color: var(--color-neutral-300);
+}
+
+[data-surface='site-form'] .site-field [data-slot='dropdown-trigger'] [data-slot='dropdown-caret'] {
+  color: var(--color-white);
+}
+
+[data-surface='site-form']
+  .site-field
+  [data-slot='dropdown-trigger']
+  [data-slot='dropdown-caret']
+  svg {
   display: none;
 }
 
-[data-surface='site-form'] [data-slot='dropdown-trigger'] [data-slot='dropdown-caret']::before {
+[data-surface='site-form']
+  .site-field
+  [data-slot='dropdown-trigger']
+  [data-slot='dropdown-caret']::before {
   display: block;
   width: 14.42px;
   height: 8.19px;
@@ -135,30 +285,29 @@
 }
 
 [data-surface='site-form'] [data-slot='dropdown-menu'] {
-  top: calc(100% + 10px);
+  top: calc(100% + 6px);
   right: 0;
   left: 0;
   z-index: 20;
   min-width: 0;
   max-height: none;
-  border: 1px solid var(--color-primary);
-  border-radius: 20px;
-  background-color: var(--color-primary-900-a92);
-  box-shadow: 0 16px 40px var(--color-black-a34);
-  backdrop-filter: blur(24px);
+  border: 0;
+  border-radius: 16px;
+  background-color: var(--color-primary-soft);
+  box-shadow: var(--shadow-popup);
 }
 
 [data-surface='site-form'] [data-slot='dropdown-menu-list'] {
-  gap: 8px;
-  padding: 8px;
+  gap: 0;
+  padding: 6px;
 }
 
 [data-surface='site-form'] [data-slot='dropdown-item'] {
-  min-height: 40px;
-  padding: 8px;
+  min-height: 44px;
+  padding: 10px 12px;
   border-radius: 12px;
   background-image: none;
-  color: var(--color-white);
+  color: var(--color-neutral-2200);
   font-size: 16px;
   font-weight: 500;
   line-height: 24px;
@@ -167,13 +316,21 @@
 
 [data-surface='site-form'] [data-slot='dropdown-item']:hover,
 [data-surface='site-form'] [data-slot='dropdown-item'][data-highlighted] {
-  background-color: var(--color-primary-100-a10);
+  background-color: var(--color-white);
 }
 
-[data-surface='site-form'] [data-slot='dropdown-item'][aria-selected='true'] {
-  background-color: var(--color-primary);
+[data-surface='site-form'] [data-slot='dropdown-item'][data-selected] {
+  background-color: var(--color-primary-150);
 }
 
 [data-surface='site-form'] [data-slot='dropdown-item'] [data-check] {
   display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-surface='site-form'] .site-field-outline,
+  [data-surface='site-form'] .site-field-outline legend,
+  [data-surface='site-form'] .site-field-label {
+    transition: none;
+  }
 }

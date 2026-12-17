@@ -44,9 +44,8 @@ export const INDUSTRY_OPTIONS = [
 ] as const;
 
 export const INTENT_OPTIONS = [
-  { label: 'Start a new project', value: 'new-project' },
-  { label: 'Product revamp', value: 'product-revamp' },
-  { label: 'Discovery workshop', value: 'discovery-workshop' },
-  { label: 'Expand my team', value: 'expand-team' },
-  { label: 'Other', value: 'other' },
+  { label: 'Start a New Project', value: 'new-project' },
+  { label: 'Product Revamp', value: 'product-revamp' },
+  { label: 'Discovery Workshop', value: 'discovery-workshop' },
+  { label: 'Extend my Team', value: 'expand-team' },
 ] as const;

@@ -11,6 +11,7 @@ import { BorderLight } from '@/shared/motion/loop';
 import { FORM_COPY, INDUSTRY_OPTIONS, INTENT_OPTIONS } from './footer-content';
 import { FooterContactSuccess } from './FooterContactSuccess';
 import { FooterSelectField } from './FooterSelectField';
+import { SiteField } from './SiteField';
 
 const DETAILS_MAX_LENGTH = 2000;
 const SUBMIT_DELAY_MS = 900;
@@ -57,49 +58,59 @@ export function FooterContactForm() {
         >
           <p className="px-6 py-6 text-body-lg font-medium sm:px-8">{FORM_COPY.intro}</p>
           <div className="flex flex-col gap-3 px-6 sm:px-8">
-            <FormInput
-              autoComplete="name"
-              form={form}
-              label="Name"
-              name="name"
-              placeholder="Name"
-              showLabel={false}
-              validate={fullNameSchema}
-            />
-            <FormInput
-              autoComplete="email"
-              form={form}
-              label="Email"
-              name="email"
-              placeholder="Email"
-              showLabel={false}
-              type="email"
-              validate={emailSchema}
-            />
-            <FooterSelectField
-              form={form}
-              label="Which industry does your business operate in?"
-              name="industry"
-              options={INDUSTRY_OPTIONS}
-              placeholder="Which industry does your business operate in?"
-              validate={requiredText('Please choose an industry')}
-            />
-            <FooterSelectField
-              form={form}
-              label="I am looking to…"
-              name="intent"
-              options={INTENT_OPTIONS}
-              placeholder="I am looking to…"
-              validate={requiredText('Please choose an option')}
-            />
-            <FormTextarea
-              form={form}
-              label="Project Details"
-              name="details"
-              placeholder="Project Details"
-              showLabel={false}
-              validate={detailsValidator}
-            />
+            <SiteField label="Name">
+              <FormInput
+                autoComplete="name"
+                form={form}
+                label="Name"
+                name="name"
+                placeholder="Your full name"
+                showLabel={false}
+                validate={fullNameSchema}
+              />
+            </SiteField>
+            <SiteField label="Email">
+              <FormInput
+                autoComplete="email"
+                form={form}
+                label="Email"
+                name="email"
+                placeholder="you@company.com"
+                showLabel={false}
+                type="email"
+                validate={emailSchema}
+              />
+            </SiteField>
+            <SiteField label="Which industry does your business operate in?">
+              <FooterSelectField
+                form={form}
+                label="Which industry does your business operate in?"
+                name="industry"
+                options={INDUSTRY_OPTIONS}
+                placeholder="Select your industry"
+                validate={requiredText('Please choose an industry')}
+              />
+            </SiteField>
+            <SiteField label="I am looking to…">
+              <FooterSelectField
+                form={form}
+                label="I am looking to…"
+                name="intent"
+                options={INTENT_OPTIONS}
+                placeholder="Select an option"
+                validate={requiredText('Please choose an option')}
+              />
+            </SiteField>
+            <SiteField label="Project Details" tall>
+              <FormTextarea
+                form={form}
+                label="Project Details"
+                name="details"
+                placeholder="Briefly describe your project goals, workflows, or compliance needs here..."
+                showLabel={false}
+                validate={detailsValidator}
+              />
+            </SiteField>
           </div>
           <div className="mt-8 h-px bg-neutral-250-a45" />
           <div className="flex flex-col gap-4 px-6 pt-6 pb-6 sm:flex-row sm:items-center sm:gap-8 sm:px-8">
