@@ -50,19 +50,8 @@ export interface FaqEntry {
 }
 
 export interface FaqCategory {
-  copy: {
-    description?: string;
-    /** Small violet label above the title. */
-    eyebrow?: string;
-    /** Line under the questions, with a mail link. */
-    footnote?: { email: string; label: string };
-    titleAccent?: string;
-    titleLead: string;
-  };
   id: string;
   items: readonly FaqEntry[];
-  /** Open the first question on load. */
-  openFirst: boolean;
   /** DOM id of the section, used for anchors and heading ids. */
   sectionId: string;
 }

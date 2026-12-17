@@ -17,7 +17,7 @@ test.describe('Healthtech page', () => {
       'Customized for your business logic',
       'Compliance that holds up',
       'What our partners say about us',
-      'Frequently Asked Questions',
+      'Everything You’re Wondering',
     ]);
   });
 

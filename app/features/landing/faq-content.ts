@@ -1,16 +1,10 @@
 import type { FaqCategory } from './closing-types';
 
-/** Heading and description shared by every FAQ section. */
-const FAQ_COPY = {
+/** Heading and description shared by every FAQ section: the same on every page. */
+export const FAQ_COPY = {
   description: 'Answers to common questions about setup, pricing, and how everything works.',
   titleAccent: 'Wondering',
   titleLead: 'Everything You’re',
-} as const;
-
-const HEALTHTECH_FAQ_COPY = {
-  eyebrow: 'FAQs',
-  footnote: { email: 'info@staunch.com', label: 'Have a questions?' },
-  titleLead: 'Frequently Asked Questions',
 } as const;
 
 /**
@@ -19,7 +13,6 @@ const HEALTHTECH_FAQ_COPY = {
  */
 export const FAQ_CATEGORIES = [
   {
-    copy: FAQ_COPY,
     id: 'home',
     items: [
       {
@@ -65,11 +58,9 @@ export const FAQ_CATEGORIES = [
         value: 'consultation',
       },
     ],
-    openFirst: true,
     sectionId: 'faq',
   },
   {
-    copy: FAQ_COPY,
     id: 'ai',
     items: [
       {
@@ -109,11 +100,9 @@ export const FAQ_CATEGORIES = [
         value: 'models',
       },
     ],
-    openFirst: true,
     sectionId: 'ai-faq',
   },
   {
-    copy: HEALTHTECH_FAQ_COPY,
     id: 'healthtech',
     items: [
       {
@@ -147,8 +136,31 @@ export const FAQ_CATEGORIES = [
         value: 'ehr',
       },
     ],
-    openFirst: true,
     sectionId: 'healthtech-faq',
+  },
+  {
+    id: 'proptech',
+    items: [
+      {
+        answer:
+          "Our hourly rate falls between $35-$40. Full price of the project depends on the length of engagement and the resource experience required. After our no cost discovery workshop, we'll give you a fixed quote, no surprises later.",
+        question: 'How much does custom real estate software development cost?',
+        value: 'cost',
+      },
+      {
+        answer:
+          'We are spread across the globe which makes us cost effective. We provide you full coverage of whatever timezone you are in.',
+        question: 'Where is the team, and what hours do you overlap?',
+        value: 'team',
+      },
+      {
+        answer:
+          'Yes, from requirements and UX through development, testing, and launch. We prioritize essential features for a first release, then plan further development around real user feedback.',
+        question: 'Can Staunch build an MVP for a PropTech startup?',
+        value: 'mvp',
+      },
+    ],
+    sectionId: 'proptech-faq',
   },
 ] as const satisfies readonly FaqCategory[];
 

@@ -5,7 +5,7 @@ import { BasePage } from './BasePage';
 export class HealthtechPage extends BasePage {
   readonly heading = this.page.getByRole('heading', { level: 1 });
   readonly showcase = this.page.locator('#healthtech-showcase');
-  readonly faq = this.page.getByRole('region', { name: /frequently asked questions/i });
+  readonly faq = this.page.getByRole('region', { name: /everything you.re wondering/i });
 
   constructor(page: Page) {
     super(page);
