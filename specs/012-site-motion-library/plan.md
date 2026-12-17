@@ -6,16 +6,16 @@ Port each animation from `design-studio` into `app/shared/motion/<group>/`, one 
 
 ## Groups and names
 
-| Group   | Names                                                                  |
-| ------- | ---------------------------------------------------------------------- |
-| button  | `roll-button`                                                          |
-| text    | `roll-letters`, `scroll-fill-text`, `blur-in-words`                    |
-| reveal  | `appear`, `height-collapse`, `burger-morph`, `menu-drop`               |
-| loop    | `marquee`, `circle-ticker`                                             |
-| media   | `scale-slideshow`, `fan-carousel`, `float-tile`                        |
-| scroll  | `stack-cards`, `horizontal-scroll`, `scroll-stage-3d`, `smooth-scroll` |
-| pointer | `dual-cursor`                                                          |
-| gl      | `gradient-lava`, `logo-glass`                                          |
+| Group   | Names                                                                                               |
+| ------- | --------------------------------------------------------------------------------------------------- |
+| button  | `roll-button`                                                                                       |
+| text    | `roll-letters`, `scroll-fill-text`, `blur-in-words`                                                 |
+| reveal  | `appear`, `height-collapse`, `burger-morph`, `menu-drop`                                            |
+| loop    | `marquee`, `circle-ticker`                                                                          |
+| media   | `scale-slideshow`, `fan-carousel`, `float-tile`                                                     |
+| scroll  | `recede-stack` (looks `recede` and `tilt`), `horizontal-scroll`, `scroll-stage-3d`, `smooth-scroll` |
+| pointer | `dual-cursor`                                                                                       |
+| gl      | `gradient-lava`, `logo-glass`                                                                       |
 
 ## Release gates
 
@@ -36,7 +36,7 @@ Port each animation from `design-studio` into `app/shared/motion/<group>/`, one 
 - Gates: typecheck, eslint, prettier, `npm run build` clean; Playwright 20 passed (landing overflow checks passed on re-run, one parallel-run flake at 390/768); no file over 300 lines.
 - Not ported: Unicorn Studio hero background (vendored third-party runtime). `gradient-lava` replaces it.
 - Opt-in only: `smooth-scroll` and `dual-cursor` are not mounted anywhere; no landing section was changed.
-- 2026-12-11: Applied `stack-cards` to the industry case study cards (`CaseStudyStack`; Healthtech, Proptech, Edtech). `IndustryShell` clips with `overflow-clip` so `position: sticky` works. Patch/minor dependency updates applied (`npm audit fix` cleared the `cross-spawn` advisory); majors (eslint 10, typescript 7, @types/node 26, npm 12) left for later.
+- 2026-12-11: Applied `stack-cards` (now the `tilt` look of `recede-stack`) to the industry case study cards (`CaseStudyStack`; Healthtech, Proptech, Edtech). `IndustryShell` clips with `overflow-clip` so `position: sticky` works. Patch/minor dependency updates applied (`npm audit fix` cleared the `cross-spawn` advisory); majors (eslint 10, typescript 7, @types/node 26, npm 12) left for later.
 - 2026-12-11: Applied `roll-button` to the home page text buttons: hero CTAs, navbar and mobile-menu "Book a call", case study CTAs, industry CTAs, CTA banner, footer form submit and success reset. Variants, sizes and radius unchanged (`pill={false}`). Testimonials now include the old-site headshots; carousel stops at the last card.
 - 2026-12-11: Applied `height-collapse` to the home page FAQ (site-faq accordion variant): HeightCollapse panel and PlusMinusIcon chip. `PlusMinusIcon` gained a `thickness` prop.
 

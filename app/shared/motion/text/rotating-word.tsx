@@ -1,5 +1,6 @@
-import { useReducedMotion } from 'motion/react';
 import { type CSSProperties, useEffect, useLayoutEffect, useRef, useState } from 'react';
+
+import { useAutoplayInterval } from '@/shared/motion/hooks';
 
 const DWELL_MS = 2600;
 /** Long enough for the last letter's stagger plus its roll (see `.fx-swap` in motion-entrance.css). */
@@ -13,10 +14,9 @@ const useBrowserLayoutEffect = typeof window === 'undefined' ? useEffect : useLa
  * current letter with the next word's letter beneath it, and the slots roll up one after another.
  * Each slot's width is measured and eases from the current letter's width to the next one's in step
  * with its roll, so the word keeps its natural spacing the whole way through (catalog name: rotating-word).
- * Static first word under reduced motion.
+ * Static first word under reduced motion; pauses off-screen and in a hidden tab.
  */
 export function RotatingWord({ words }: { words: readonly string[] }) {
-  const reduced = useReducedMotion();
   const [index, setIndex] = useState(0);
   const [rolling, setRolling] = useState(false);
   const measureRef = useRef<HTMLSpanElement>(null);
@@ -40,23 +40,23 @@ export function RotatingWord({ words }: { words: readonly string[] }) {
     return () => observer.disconnect();
   }, [words]);
 
-  useEffect(() => {
-    if (reduced) {
-      return;
-    }
-    let settle = 0;
-    const timer = window.setInterval(() => {
+  const rootRef = useRef<HTMLSpanElement>(null);
+  const settleRef = useRef(0);
+
+  // Pauses off-screen and in a hidden tab; never runs under reduced motion (first word stays).
+  useAutoplayInterval(
+    () => {
       setRolling(true);
-      settle = window.setTimeout(() => {
+      window.clearTimeout(settleRef.current);
+      settleRef.current = window.setTimeout(() => {
         setIndex((value) => (value + 1) % words.length);
         setRolling(false);
       }, ROLL_MS);
-    }, DWELL_MS);
-    return () => {
-      window.clearInterval(timer);
-      window.clearTimeout(settle);
-    };
-  }, [reduced, words.length]);
+    },
+    { intervalMs: DWELL_MS, rootRef, startDelayMs: 0 },
+  );
+
+  useEffect(() => () => window.clearTimeout(settleRef.current), []);
 
   const nextIndex = (index + 1) % words.length;
   const current = words[index] ?? '';
@@ -75,7 +75,12 @@ export function RotatingWord({ words }: { words: readonly string[] }) {
     <>
       {/* Screen readers get the list once instead of a word that changes every few seconds. */}
       <span className="sr-only">{words.join(', ')}</span>
-      <span aria-hidden className="fx-swap inline-flex" data-rolling={rolling || undefined}>
+      <span
+        aria-hidden
+        className="fx-swap inline-flex"
+        data-rolling={rolling || undefined}
+        ref={rootRef}
+      >
         {Array.from({ length: slots }, (_, slot) => (
           <span
             className="fx-swap-slot"

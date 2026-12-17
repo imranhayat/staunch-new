@@ -54,3 +54,12 @@ Added `tick-dial` (media), `use-card-carousel` (pointer), `use-replay-counter` (
 ## Out of scope
 
 Applying animations to landing sections (done per request later, by catalog name); the Unicorn Studio hero background.
+
+## Reopened scope (2026-12-17): capabilities stage
+
+Added `scroll-pill-stage` (scroll), `screen-cycle` (media) and `use-media-query` (media hook), used by the Healthtech capabilities section (spec 020). Each has a catalog entry, README row and design-system demo.
+
+## Reopened scope (2026-12-17): button focus and duplicate cleanup
+
+1. WHEN a site CTA (`fx-cta`) has keyboard focus THE SYSTEM SHALL show the solid focus fill from the button variant and no running border light; hover keeps the border light, letter roll and 1px lift.
+2. WHEN two motion items do the same job THE SYSTEM SHALL keep one: `stack-cards` folds into `recede-stack` as a `tilt` look, and the interval-driven cyclers use `useAutoplayInterval` so they pause off-screen and on a hidden tab.

@@ -1,6 +1,7 @@
 import { useCallback, useRef, useState } from 'react';
 
 import { ComponentSection, Example } from '@/features/design-system/components/Showcase';
+import { useMediaQuery } from '@/shared/motion/hooks';
 import {
   FanCarousel,
   FloatTile,
@@ -10,6 +11,17 @@ import {
   VideoLoop,
 } from '@/shared/motion/media';
 import { Button } from '@/shared/ui/button';
+
+function MediaQueryReadout() {
+  const narrow = useMediaQuery('(max-width: 700px)');
+  const reduced = useMediaQuery('(prefers-reduced-motion: reduce)');
+  return (
+    <p className="m-0 text-body-sm text-fg-default">
+      Viewport is {narrow ? 'narrow (700px or less)' : 'wide (over 700px)'}; reduced motion is{' '}
+      {reduced ? 'on' : 'off'}.
+    </p>
+  );
+}
 
 const BASE = '/images/landing';
 
@@ -171,6 +183,13 @@ export function MotionMediaSection() {
         description="Counter driven by the hook: waits 500ms after load, then ticks every second only while visible."
       >
         <AutoplayTicker />
+      </Example>
+
+      <Example
+        title="use-media-query"
+        description="Hook: useMediaQuery(query) is true while the query matches and false on the server. Resize the window to watch it change."
+      >
+        <MediaQueryReadout />
       </Example>
 
       <Example

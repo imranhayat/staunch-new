@@ -5,6 +5,8 @@ export type { FloatTileProps } from './float-tile';
 export { FloatTile } from './float-tile';
 export type { ScaleSlideshowProps, ScaleSlideshowSlide } from './scale-slideshow';
 export { ScaleSlideshow } from './scale-slideshow';
+export type { ScreenCycleProps } from './screen-cycle';
+export { ScreenCycle } from './screen-cycle';
 export type { TickDialProps } from './tick-dial';
 export { TickDial } from './tick-dial';
 export type { VideoLoopProps } from './video-loop';

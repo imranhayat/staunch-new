@@ -1,8 +1,8 @@
-import { motion, useInView } from 'motion/react';
-import { type ReactNode, useEffect, useRef, useState } from 'react';
+import { motion } from 'motion/react';
+import { type ReactNode, useRef, useState } from 'react';
 
 import { cn } from '@/shared/lib/utils';
-import { useReducedMotion } from '@/shared/ui/motion';
+import { useAutoplayInterval } from '@/shared/motion/hooks';
 
 export type SlotCycleSlot = {
   /** Item height in px. */
@@ -36,7 +36,7 @@ const EASE = [0.65, 0, 0.35, 1] as const;
 /**
  * Items that step through a fixed set of slots, each slot with its own size and opacity, so a list
  * keeps a prominent row that changes every few seconds (catalog name: slot-cycle). The item leaving the
- * top fades back in at the bottom. Runs only while on screen; still under reduced motion.
+ * top fades back in at the bottom. Runs only while on screen and in a visible tab; still under reduced motion.
  */
 export function SlotCycle<T>({
   className,
@@ -51,18 +51,16 @@ export function SlotCycle<T>({
   slots,
 }: SlotCycleProps<T>) {
   const ref = useRef<HTMLUListElement>(null);
-  const inView = useInView(ref, { amount: 0.4 });
-  const reduced = useReducedMotion();
   // An ever-increasing tick: a wrapped item is only detectable once at least one move has happened.
   const [tick, setTick] = useState(0);
   const count = items.length;
   const step = tick % count;
 
-  useEffect(() => {
-    if (!inView || reduced) return;
-    const timer = window.setInterval(() => setTick((value) => value + 1), intervalMs);
-    return () => window.clearInterval(timer);
-  }, [inView, intervalMs, reduced]);
+  useAutoplayInterval(() => setTick((value) => value + 1), {
+    intervalMs,
+    rootRef: ref,
+    startDelayMs: 0,
+  });
 
   const tops = slots.reduce<number[]>((acc, _slot, index) => {
     const previous = slots[index - 1];

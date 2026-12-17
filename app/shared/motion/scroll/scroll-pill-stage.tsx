@@ -1,0 +1,168 @@
+import { SparkleIcon } from '@phosphor-icons/react/Sparkle';
+import { motion, type MotionValue, useScroll, useTransform } from 'motion/react';
+import { type ReactNode, useRef } from 'react';
+
+import { cn } from '@/shared/lib/utils';
+import { useMediaQuery } from '@/shared/motion/hooks';
+import { useReducedMotion } from '@/shared/ui/motion';
+
+import {
+  DEFAULT_PILL_LAYOUT,
+  narrowPose,
+  type PillLayout,
+  type PillPose,
+  widePose,
+} from './scroll-pill-math';
+
+export type ScrollPillItem = {
+  id: string;
+  /** Text on the card. */
+  label: string;
+};
+
+export type ScrollPillStageProps = {
+  /** Picture behind everything, sized and placed by its own classes (absolute). */
+  background?: ReactNode;
+  className?: string;
+  /** The device or picture the cards gather around, sized and placed by its own classes (absolute, above the cards). */
+  device?: ReactNode;
+  /** Eyebrow, title and button, centred at the top of the stage. */
+  heading: ReactNode;
+  /** Glyph in the card's icon tile. Defaults to a sparkle. */
+  icon?: ReactNode;
+  items: readonly ScrollPillItem[];
+  /** Where the cards settle on wide screens. */
+  layout?: PillLayout;
+  /** How many screen heights of scrolling the stage stays pinned for. */
+  scrollScreens?: number;
+};
+
+const NARROW_QUERY = '(max-width: 700px)';
+
+function usePillStyle(progress: MotionValue<number>, pose: (p: number) => PillPose) {
+  return {
+    left: useTransform(progress, (p) => `${pose(p).x}%`),
+    opacity: useTransform(progress, (p) => pose(p).opacity),
+    rotate: useTransform(progress, (p) => pose(p).rotate),
+    scale: useTransform(progress, (p) => pose(p).scale),
+    top: useTransform(progress, (p) => `${pose(p).y}%`),
+    visibility: useTransform(progress, (p) => (pose(p).opacity <= 0.001 ? 'hidden' : 'visible')),
+  } as const;
+}
+
+function PillChrome({ icon, label }: { icon: ReactNode; label: string }) {
+  return (
+    <>
+      <span className="grid size-8 flex-none place-items-center rounded-md bg-linear-to-br from-primary-hover to-primary text-white shadow-primary-glow md:size-9.5">
+        {icon}
+      </span>
+      <span className="text-balance">{label}</span>
+    </>
+  );
+}
+
+const PILL_CLASS =
+  'flex items-center gap-3 rounded-2xl bg-white py-2.5 pr-4 pl-2.5 font-sans text-body-base leading-snug text-neutral-1450 shadow-card md:gap-3.5 md:pr-5 md:pl-3.5 md:text-body-sm 1100:text-body-base 1440:text-body-lg';
+
+function FlyingPill({
+  count,
+  icon,
+  index,
+  item,
+  layout,
+  narrow,
+  progress,
+}: {
+  count: number;
+  icon: ReactNode;
+  index: number;
+  item: ScrollPillItem;
+  layout: PillLayout;
+  narrow: boolean;
+  progress: MotionValue<number>;
+}) {
+  const style = usePillStyle(progress, (p) =>
+    narrow ? narrowPose(p, index, count) : widePose(p, index, count, layout),
+  );
+
+  return (
+    <motion.div
+      className={cn(
+        PILL_CLASS,
+        'absolute z-3 w-[min(76vw,--spacing(80))] will-change-transform md:w-[clamp(--spacing(46),24vw,--spacing(95))] 1100:w-[clamp(--spacing(57.5),26.4vw,--spacing(95))]',
+      )}
+      style={{ ...style, x: '-50%', y: '-50%' }}
+    >
+      <PillChrome icon={icon} label={item.label} />
+    </motion.div>
+  );
+}
+
+/**
+ * Pinned scroll stage with flying cards (catalog name: scroll-pill-stage). The stage sticks for `scrollScreens` screen
+ * heights. On wide screens each card rises from the bottom centre, grows from 0.28 to 1 and straightens as it settles
+ * into a two-column list around the `device`. On phones the cards arrive one at a time, then drift up and fade.
+ * Under reduced motion everything shows at once in a plain column.
+ */
+export function ScrollPillStage({
+  background,
+  className,
+  device,
+  heading,
+  icon = <SparkleIcon aria-hidden className="size-1/2" weight="fill" />,
+  items,
+  layout = DEFAULT_PILL_LAYOUT,
+  scrollScreens = 4.2,
+}: ScrollPillStageProps) {
+  const reduced = useReducedMotion();
+  const narrow = useMediaQuery(NARROW_QUERY);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ offset: ['start start', 'end end'], target: trackRef });
+
+  if (reduced) {
+    return (
+      <div className={cn('relative isolate overflow-hidden', className)}>
+        {background}
+        <div className="relative flex flex-col items-center gap-3.5 px-5 pt-14 pb-30 md:pt-18">
+          <div className="text-center">{heading}</div>
+          <ul className="mt-4 flex w-full max-w-105 flex-col gap-3.5">
+            {items.map((item) => (
+              <li className={PILL_CLASS} key={item.id}>
+                <PillChrome icon={icon} label={item.label} />
+              </li>
+            ))}
+          </ul>
+          {device}
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div
+      className={cn('relative', className)}
+      ref={trackRef}
+      style={{ height: `${(scrollScreens + 1) * 100}svh` }}
+    >
+      <div className="sticky top-0 isolate h-svh overflow-hidden">
+        {background}
+        <div className="absolute inset-x-0 top-[clamp(--spacing(24),12svh,--spacing(32))] z-5 px-5 text-center">
+          {heading}
+        </div>
+        {items.map((item, index) => (
+          <FlyingPill
+            count={items.length}
+            icon={icon}
+            index={index}
+            item={item}
+            key={item.id}
+            layout={layout}
+            narrow={narrow}
+            progress={scrollYProgress}
+          />
+        ))}
+        {device}
+      </div>
+    </div>
+  );
+}

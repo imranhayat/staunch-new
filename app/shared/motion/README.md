@@ -72,21 +72,23 @@ Rules every item follows:
 | `fan-carousel`          | `FanCarousel`         | Five cards fanned out; hovering one lifts it and reflows the rest.                                          |
 | `float-tile`            | `FloatTile`           | Tile that springs from 0.9 to 1 in view and lifts on hover.                                                 |
 | `use-autoplay-interval` | `useAutoplayInterval` | Hook: interval that waits for load, pauses off-screen and on hidden tabs, never runs under reduced motion.  |
+| `use-media-query`       | `useMediaQuery`       | Hook: true while a media query matches; false on the server and first paint.                                |
+| `screen-cycle`          | `ScreenCycle`         | Device mockup whose screen changes by itself: next picture slides up and fades in over the previous one.    |
 | `video-loop`            | `VideoLoop`           | Muted looping background video that plays only on screen; poster under reduced motion.                      |
 | `tick-dial`             | `TickDial`            | Decorative arc of thin ticks with one long highlight tick that glides to a fractional position on a spring. |
 
 ## Scroll
 
-| Name                | Exports                            | What it does                                                                                                                           |
-| ------------------- | ---------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| `stack-cards`       | `StackCards`, `StackCard`          | Sticky stacked cards; the covered card scales down, rotates and fades as the next one slides over.                                     |
-| `horizontal-scroll` | `HorizontalScroll`                 | Pinned section where vertical scroll drives a horizontal track.                                                                        |
-| `scroll-stage-3d`   | `ScrollStage3D`                    | Sticky stage that scales and tilts in 3D with scroll, with drifting glow blobs.                                                        |
-| `smooth-scroll`     | `SmoothScroll`, `useLenis`         | Lenis smooth scrolling provider with eased hash links. Opt-in: mount once at the layout root.                                          |
-| `recede-stack`      | `RecedeStack`                      | Sticky stack where the card underneath shrinks, rises and darkens as the next one slides over it.                                      |
-| `scroll-reveal`     | `ScrollReveal`                     | Scroll-linked entrance: opacity and a 44px rise (or 70px slide from the right) follow how far the element has entered the viewport.    |
-| `scroll-rows`       | `ScrollRows`                       | Pinned list whose numbered rows fill word by word in turn while the matching picture crossfades. Stacks below 900px.                   |
-| `pinned-story`      | `PinnedStory`, `useStickyProgress` | Pinned stage: each step wipes its picture up with a 1.18 to 1 zoom, the copy swaps with a 24px lift, progress bar. Stacks below 900px. |
+| Name                | Exports                            | What it does                                                                                                                                              |
+| ------------------- | ---------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `horizontal-scroll` | `HorizontalScroll`                 | Pinned section where vertical scroll drives a horizontal track.                                                                                           |
+| `scroll-stage-3d`   | `ScrollStage3D`                    | Sticky stage that scales and tilts in 3D with scroll, with drifting glow blobs.                                                                           |
+| `smooth-scroll`     | `SmoothScroll`, `useLenis`         | Lenis smooth scrolling provider with eased hash links. Opt-in: mount once at the layout root.                                                             |
+| `recede-stack`      | `RecedeStack`                      | Sticky stack where the card underneath leaves as the next one slides over it: `recede` shrinks, rises and darkens it, `tilt` shrinks, tilts and fades it. |
+| `scroll-reveal`     | `ScrollReveal`                     | Scroll-linked entrance: opacity and a 44px rise (or 70px slide from the right) follow how far the element has entered the viewport.                       |
+| `scroll-rows`       | `ScrollRows`                       | Pinned list whose numbered rows fill word by word in turn while the matching picture crossfades. Stacks below 900px.                                      |
+| `scroll-pill-stage` | `ScrollPillStage`                  | Pinned stage: cards rise from the bottom, grow and straighten into two columns around a device; one by one on phones.                                     |
+| `pinned-story`      | `PinnedStory`, `useStickyProgress` | Pinned stage: each step wipes its picture up with a 1.18 to 1 zoom, the copy swaps with a 24px lift, progress bar. Stacks below 900px.                    |
 
 ## Pointer
 
@@ -107,4 +109,4 @@ Rules every item follows:
 - `smooth-scroll` uses Lenis. When mounted it takes over from the CSS `scroll-behavior: smooth` in `app.css` (`lenis.css` sets `html.lenis` to `auto`), so mount it or rely on the CSS, not both.
 - The design-studio hero background (Unicorn Studio, a vendored third-party script loading a remote project) was deliberately not ported. `gradient-lava` is the native replacement.
 - Shared easings and springs live in [constants.ts](./constants.ts).
-- To add a new animation: build it in its group folder, export it from the group `index.ts`, add a `MOTION_CATALOG` entry, a demo `Example` titled with the catalog name, and a row here.
+- To add a new animation: build it in its group folder, export it from the group `index.ts`, add an entry in `catalog/<group>.ts`, a demo `Example` titled with the catalog name, and a row here.

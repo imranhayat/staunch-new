@@ -6,7 +6,6 @@ import {
   RecedeStack,
   ScrollStage3D,
   SmoothScroll,
-  StackCards,
   useLenis,
 } from '@/shared/motion/scroll';
 import { Button } from '@/shared/ui/button';
@@ -19,20 +18,6 @@ const CARD_IMAGES = [
   { id: 'homebldr', src: '/images/landing/case-homebldr-bg.webp', alt: 'HomeBldr case study' },
   { id: 'sonarrx', src: '/images/landing/case-sonarrx-bg.webp', alt: 'SonarRx case study' },
 ];
-
-const STACK_ITEMS = CARD_IMAGES.map((image) => ({
-  id: image.id,
-  content: (
-    <img
-      alt={image.alt}
-      className="size-full rounded-2xl object-cover"
-      height={320}
-      loading="lazy"
-      src={image.src}
-      width={640}
-    />
-  ),
-}));
 
 const RECEDE_CARDS = [
   { id: 'brand', surface: 'bg-primary text-fg-inverse', title: 'Discover' },
@@ -113,21 +98,7 @@ export function MotionScrollSection() {
       title="Motion library: scroll"
     >
       <Example
-        description="Props: items, stickyTop, spacingClassName, cardHeightClassName, cardClassName, cardBodyClassName, covered, className. StackCard is the single-card wrapper."
-        title="stack-cards"
-        contentClassName={OPEN_FRAME}
-      >
-        <StackCards
-          cardHeightClassName="h-80"
-          className="mx-auto max-w-2xl"
-          items={STACK_ITEMS}
-          spacingClassName="mb-15"
-          stickyTop={(index) => 24 + index * 20}
-        />
-      </Example>
-
-      <Example
-        description="Props: items, stickyTop, behind, veilClassName, className. The covered card shrinks, rises and darkens as the next slides over it. Needs the window to scroll, like stack-cards."
+        description="Props: items, look (recede or tilt), stickyTop, behind (overrides), veilClassName, className. The covered card leaves as the next slides over it. Needs the window to scroll."
         title="recede-stack"
         contentClassName={OPEN_FRAME}
       >
@@ -136,6 +107,19 @@ export function MotionScrollSection() {
           items={RECEDE_ITEMS}
           stickyTop={(index) => 16 + index * 20}
           veilClassName="rounded-xl"
+        />
+      </Example>
+
+      <Example
+        description="Same component with look tilt: the covered card shrinks, tilts and fades away as the next slides over it."
+        title="recede-stack (tilt)"
+        contentClassName={OPEN_FRAME}
+      >
+        <RecedeStack
+          className="mx-auto max-w-2xl space-y-15"
+          items={RECEDE_ITEMS}
+          look="tilt"
+          stickyTop={(index) => 24 + index * 20}
         />
       </Example>
 

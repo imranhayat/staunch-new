@@ -1,10 +1,12 @@
 import { ComponentSection, Example } from '@/features/design-system/components/Showcase';
 import { ConnectedCards } from '@/shared/motion/loop/connected-cards';
+import { ScreenCycle } from '@/shared/motion/media';
 import { HoverZoom } from '@/shared/motion/reveal/hover-zoom';
 import { MobileAccordion, MobileAccordionMedia } from '@/shared/motion/reveal/mobile-accordion';
 import { PanelAccordion } from '@/shared/motion/reveal/panel-accordion';
 import { TechTile } from '@/shared/motion/reveal/tech-tile';
 import { PinnedStory } from '@/shared/motion/scroll/pinned-story';
+import { ScrollPillStage } from '@/shared/motion/scroll/scroll-pill-stage';
 import { ScrollReveal } from '@/shared/motion/scroll/scroll-reveal';
 import { ScrollRows } from '@/shared/motion/scroll/scroll-rows';
 import { TechLogoImage } from '@/shared/site/case-study';
@@ -53,6 +55,15 @@ const STEPS = [1, 2, 3].map((n) => ({
     </div>
   ),
 }));
+
+const CAPABILITIES = '/images/healthtech/capabilities';
+const PHONE_FRAME = { height: 1400, src: `${CAPABILITIES}/frame.webp`, width: 1028 };
+const PHONE_SCREENS = [1, 2, 3].map((n) => `${CAPABILITIES}/screen-${n}.webp`);
+const PILLS = [
+  'Turn data into one system',
+  'Stay compliant from day one',
+  'Automate repetitive work',
+].map((label) => ({ id: label, label }));
 
 const CARDS = ['DoseSpot', 'Surescripts', 'Stripe'].map((title) => ({
   description: 'Connected card with a sheen, a pulse badge and a travelling dot.',
@@ -169,6 +180,39 @@ export function CaseStudyMotionSection() {
       >
         <div className="bg-black px-6 py-10">
           <PinnedStory mediaAspect={1.6} scrollPerStep={300} steps={STEPS} />
+        </div>
+      </Example>
+
+      <Example
+        description="Props: frame, screens, alt, intervalMs, startDelayMs, screenInset. Starts after load, pauses off-screen and when the tab is hidden."
+        title="screen-cycle"
+      >
+        <div className="flex justify-center bg-primary-soft py-6">
+          <ScreenCycle alt="Phone" className="h-80" frame={PHONE_FRAME} screens={PHONE_SCREENS} />
+        </div>
+      </Example>
+
+      <Example
+        description="Props: heading, items (id, label), device, background, icon, layout, scrollScreens. Cards rise, grow and straighten into two columns while the stage is pinned."
+        title="scroll-pill-stage"
+        contentClassName={OPEN_FRAME}
+      >
+        <div className="w-full bg-primary-soft">
+          <ScrollPillStage
+            device={
+              <ScreenCycle
+                alt="Phone"
+                className="absolute bottom-[-2%] left-1/2 z-4 h-[60svh] -translate-x-1/2"
+                frame={PHONE_FRAME}
+                screens={PHONE_SCREENS}
+              />
+            }
+            heading={
+              <h3 className="m-0 text-display-sm font-medium text-neutral-1150">Scroll to fill</h3>
+            }
+            items={PILLS}
+            scrollScreens={1.5}
+          />
         </div>
       </Example>
     </ComponentSection>
