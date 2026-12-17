@@ -74,6 +74,21 @@ export class HealthtechPage extends BasePage {
     }
   }
 
+  allowMotion() {
+    return this.page.emulateMedia({ reducedMotion: 'no-preference' });
+  }
+
+  /** A site button rolls its label up one line (24px at the large size) on hover and back when the pointer leaves. */
+  async expectHeroButtonRolls(name: string) {
+    const button = this.page.getByRole('link', { name });
+    const stack = button.locator('[data-slot="button-label"] > span');
+    await expect(stack).toHaveCSS('transform', 'none');
+    await button.hover();
+    await expect(stack).toHaveCSS('transform', 'matrix(1, 0, 0, 1, 0, -24)');
+    await this.page.mouse.move(0, 0);
+    await expect(stack).toHaveCSS('transform', 'none');
+  }
+
   /** The title sits under the folder: out of view while the badges wait, in view once they have dropped in. */
   async expectComplianceBadgesDrop(title: string, badge: string) {
     const section = this.page.locator('#healthtech-compliance');
