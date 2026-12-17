@@ -81,12 +81,6 @@ export const PLACEHOLDER_PAGES: readonly PlaceholderPage[] = [
     'Industries We Serve - EdTech, PropTech & HealthTech - Staunch',
     'Staunch specializes in delivering cutting-edge solutions for EdTech, PropTech, and HealthTech industries.',
   ),
-  placeholder(
-    '/industries/edtech',
-    'EdTech',
-    'Education Software Development Services | Staunch',
-    'Staunch enables an e-learning platform through education software development services, empowering the EdTech industry.',
-  ),
   placeholder('/faqs', 'FAQs', 'FAQs | Staunch', GENERIC_DESCRIPTION, false),
 ];
 

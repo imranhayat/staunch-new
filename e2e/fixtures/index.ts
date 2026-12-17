@@ -3,6 +3,7 @@ import { expect, test as base } from '@playwright/test';
 import { AiPage } from '../page-object/AiPage';
 import { CaseStudyPage } from '../page-object/CaseStudyPage';
 import { DesignSystemPage } from '../page-object/DesignSystemPage';
+import { EdtechPage } from '../page-object/EdtechPage';
 import { HealthtechPage } from '../page-object/HealthtechPage';
 import { LandingPage } from '../page-object/LandingPage';
 import { NavbarPage } from '../page-object/NavbarPage';
@@ -18,6 +19,7 @@ type Pages = {
   landingPage: LandingPage;
   navbarPage: NavbarPage;
   ourWorkPage: OurWorkPage;
+  edtechPage: EdtechPage;
   proptechPage: ProptechPage;
   seoPage: SeoPage;
 };
@@ -52,6 +54,9 @@ export const test = base.extend<Pages>({
   },
   ourWorkPage: async ({ page }, use) => {
     await use(new OurWorkPage(page));
+  },
+  edtechPage: async ({ page }, use) => {
+    await use(new EdtechPage(page));
   },
   proptechPage: async ({ page }, use) => {
     await use(new ProptechPage(page));
