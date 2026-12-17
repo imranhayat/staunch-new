@@ -7,6 +7,12 @@ const FAQ_COPY = {
   titleLead: 'Everything You’re',
 } as const;
 
+const HEALTHTECH_FAQ_COPY = {
+  eyebrow: 'FAQs',
+  footnote: { email: 'info@staunch.com', label: 'Have a questions?' },
+  titleLead: 'Frequently Asked Questions',
+} as const;
+
 /**
  * Every FAQ lives in one category. A page picks its category by id: `<FaqSection category="ai" />`.
  * To add a category, append an object here and use its id on the page that should show it.
@@ -107,7 +113,7 @@ export const FAQ_CATEGORIES = [
     sectionId: 'ai-faq',
   },
   {
-    copy: FAQ_COPY,
+    copy: HEALTHTECH_FAQ_COPY,
     id: 'healthtech',
     items: [
       {

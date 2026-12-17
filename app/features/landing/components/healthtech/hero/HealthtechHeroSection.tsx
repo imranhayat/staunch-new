@@ -2,6 +2,7 @@ import { CtaButton } from '@/shared/motion/button';
 import { Entrance } from '@/shared/motion/reveal';
 
 import { HEALTHTECH_HERO_COPY } from '../../../healthtech-content';
+import { HeroPress } from './HeroPress';
 
 const { description, flag, pill, primaryCta, secondaryCta } = HEALTHTECH_HERO_COPY;
 
@@ -45,7 +46,7 @@ export function HealthtechHeroSection() {
       data-nav-tone="on-light"
       id="healthtech-hero"
     >
-      <div className="relative isolate flex min-h-175 flex-col items-center justify-center overflow-hidden rounded-5xl bg-info-soft px-6 pt-36 pb-16 text-center md:min-h-190 md:pt-30 md:pb-20">
+      <div className="relative isolate flex min-h-175 flex-col items-center justify-center overflow-hidden rounded-5xl bg-info-soft px-6 pt-36 pb-16 text-center md:min-h-218 md:pt-30 md:pb-20">
         <img
           alt=""
           aria-hidden
@@ -69,7 +70,7 @@ export function HealthtechHeroSection() {
             className="mt-3 flex flex-wrap items-stretch justify-center gap-3"
             delayMs={700}
           >
-            <CtaButton href={primaryCta.href} size="lg" variant="site-primary">
+            <CtaButton href={primaryCta.href} size="lg" variant="site-white">
               {primaryCta.label}
             </CtaButton>
             <CtaButton
@@ -82,6 +83,7 @@ export function HealthtechHeroSection() {
             </CtaButton>
           </Entrance>
         </div>
+        <HeroPress />
       </div>
     </section>
   );

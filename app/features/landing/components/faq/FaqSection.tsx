@@ -23,15 +23,21 @@ export function FaqSection({ category = 'home' }: FaqSectionProps) {
     >
       <div className="mx-auto flex max-w-238 flex-col items-center gap-11">
         <div className="flex flex-col items-center gap-4 text-center">
+          {copy.eyebrow ? (
+            <p className="font-label text-body-sm font-medium text-primary">{copy.eyebrow}</p>
+          ) : null}
           <h2
             className="font-display text-display-sm font-medium md:text-display-lg md:tracking-normal"
             id={`${id}-title`}
           >
-            {copy.titleLead} <span className="text-primary">{copy.titleAccent}</span>
+            {copy.titleLead}
+            {copy.titleAccent ? <span className="text-primary"> {copy.titleAccent}</span> : null}
           </h2>
-          <p className="max-w-108 font-display text-heading-md font-medium text-neutral-850">
-            {copy.description}
-          </p>
+          {copy.description ? (
+            <p className="max-w-108 font-display text-heading-md font-medium text-neutral-850">
+              {copy.description}
+            </p>
+          ) : null}
         </div>
         <Accordion
           aria-label="Frequently asked questions"
@@ -48,6 +54,17 @@ export function FaqSection({ category = 'home' }: FaqSectionProps) {
             </AccordionItem>
           ))}
         </Accordion>
+        {copy.footnote ? (
+          <p className="text-body-base text-neutral-850">
+            {copy.footnote.label}{' '}
+            <a
+              className="text-primary underline-offset-4 hover:underline"
+              href={`mailto:${copy.footnote.email}`}
+            >
+              {copy.footnote.email}
+            </a>
+          </p>
+        ) : null}
       </div>
     </section>
   );

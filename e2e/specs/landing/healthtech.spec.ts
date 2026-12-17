@@ -1,6 +1,6 @@
 import { test } from '../../fixtures';
 
-const WIDTHS = [390, 768, 1024, 1440];
+const WIDTHS = [320, 390, 768, 1024, 1440];
 
 test.describe('Healthtech page', () => {
   test('renders without a session', async ({ healthtechPage }) => {
@@ -17,7 +17,7 @@ test.describe('Healthtech page', () => {
       'Customized for your business logic',
       'Compliance that holds up',
       'What our partners say about us',
-      'Everything You’re Wondering',
+      'Frequently Asked Questions',
     ]);
   });
 

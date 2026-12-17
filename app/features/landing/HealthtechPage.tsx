@@ -11,8 +11,8 @@ export function HealthtechPage() {
   return (
     <>
       <HealthtechHeroSection />
-      <LogoWall compact />
       <HealthtechCapabilitiesSection />
+      <LogoWall compact />
       <HealthtechCasesSection />
       <HealthtechShowcaseSection />
       <ComplianceSection />

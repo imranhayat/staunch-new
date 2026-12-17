@@ -10,6 +10,15 @@ export const HEALTHTECH_HERO_COPY = {
     'Staunch helps healthtech teams strategize, design, build, and launch secure, HIPAA-compliant applications that connect patients, providers, and data, backed by QA automation and modern DevSecOps, with AI woven in wherever it delivers real value.',
   flag: { height: 144, src: `${IMAGES}/hero-flag.webp`, width: 234 },
   pill: { height: 170, src: `${IMAGES}/hero-pill.webp`, width: 202 },
+  press: {
+    label: 'As seen in',
+    logos: [
+      { height: 42, name: 'Forbes', src: `${IMAGES}/press-forbes.svg`, width: 156 },
+      { height: 47, name: 'Entrepreneur', src: `${IMAGES}/press-entrepreneur.svg`, width: 171 },
+      { height: 47, name: 'Reuters', src: `${IMAGES}/press-reuters.svg`, width: 171 },
+      { height: 47, name: 'Yahoo Finance', src: `${IMAGES}/press-yahoo-finance.svg`, width: 171 },
+    ],
+  },
   primaryCta: { href: BOOK_CALL_URL, label: 'Book a Discovery Call' },
   secondaryCta: { href: '#healthtech-case-studies', label: 'View Our Work' },
 } as const;
