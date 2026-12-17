@@ -24,3 +24,4 @@
 
 - 2026-12-15: built all eight sections; `/industries/healthtech` replaces the coming-soon entry; SEO spec updated. Token fallbacks: pink card tint → `primary-150` (ΔE 12.6), green → `success-soft` (8.5), peach → `warning-soft` (9.2), heading ink `#1f2937` → `neutral-1150` (5.7); 56px and 48px radii use `calc(--spacing(N))`.
 - 2026-12-15: capabilities banner now plays the supplied scroll video (`public/videos/healthtech/capabilities.{webm,mp4}`, 14 MB source → 0.75 MB webm / 0.9 MB mp4, 1920 wide, 30 fps) through `VideoLoop`; the webp is its poster. The source has a mouse cursor baked into the footage.
+- 2026-12-17: capabilities video removed (mp4, webm and poster deleted). The section now uses `ScrollPillStage` and `ScreenCycle` from the designer's HTML: pictures (background, phone frame, nine screens) extracted to `public/images/healthtech/capabilities/`. The navbar overlaps a pinned stage, so the heading sits 96 to 128px from the top.

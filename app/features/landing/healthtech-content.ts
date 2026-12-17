@@ -23,14 +23,26 @@ export const HEALTHTECH_HERO_COPY = {
   secondaryCta: { href: '#healthtech-case-studies', label: 'View Our Work' },
 } as const;
 
+const CAPABILITIES = `${IMAGES}/capabilities`;
+
 export const HEALTHTECH_CAPABILITIES_COPY = {
-  art: { height: 1140, src: `${IMAGES}/capabilities.webp`, width: 2000 },
+  background: { height: 992, src: `${CAPABILITIES}/bg.webp`, width: 1400 },
   cta: { href: BOOK_CALL_URL, label: 'Let’s Talk' },
+  deviceAlt: 'Phone showing the Bliv app and other health app screens',
   eyebrow: 'Capabilities',
-  video: [
-    { src: '/videos/healthtech/capabilities.webm', type: 'video/webm' },
-    { src: '/videos/healthtech/capabilities.mp4', type: 'video/mp4' },
+  frame: { height: 1400, src: `${CAPABILITIES}/frame.webp`, width: 1028 },
+  items: [
+    'Turn Scattered Patient Data Into One Compliant System',
+    'Bring Clinics, Pharmacies, And Patients Under One Platform',
+    'Stay HIPAA Compliant From Day One',
+    'Automate Rx Routing Across Multiple Pharmacies & States',
+    'Automate Your Operations Via HL7/FHIR Integrations',
+    'Use AI To Speed Up Repetitive Work',
+    'Cut Patient Intake Time: Days → Minutes',
+    'Scale Telehealth: Hundreds → Thousands Of Patients',
+    'Manage Multi-State Compliance Without Extra Headcount',
   ],
+  screens: [1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => `${CAPABILITIES}/screen-${n}.webp`),
   title: 'What We Help You Do',
 } as const;
 

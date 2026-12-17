@@ -62,6 +62,18 @@ test.describe('Healthtech page', () => {
     ]);
   });
 
+  test('the capability cards fly in while the stage is scrolled', async ({
+    healthtechPage,
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await healthtechPage.goto();
+    await healthtechPage.expectCapabilityCardsFlyIn(
+      'Turn Scattered Patient Data Into One Compliant System',
+      'Manage Multi-State Compliance Without Extra Headcount',
+    );
+  });
+
   test('the first FAQ question is open on load', async ({ healthtechPage }) => {
     await healthtechPage.goto();
     await healthtechPage.expectFaqOpenOnLoad('Is Staunch HIPAA compliant?');

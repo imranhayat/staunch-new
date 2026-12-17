@@ -65,3 +65,12 @@ Owner feedback on the Healthtech page:
 - The logo wall is the shared one with the one-by-one flip, bigger logos and the priority order.
 
 Waiting on the owner: the client testimonial videos for the Healthtech clients, and which section the owner means by "this card" with a hover effect and an unreadable background (and "movie serve section font size").
+
+## Reopened scope — 2026-12-17: capabilities section
+
+The designers supplied a scroll-driven version of "What We Help You Do" (the Bliv capabilities file). The looping banner video is removed (`public/videos/healthtech/capabilities.*` and its poster) and replaced with a pinned stage built from two new catalog items.
+
+1. WHEN the section is scrolled through THE SYSTEM SHALL pin the stage and send nine cards rising from the bottom centre, growing 0.28 to 1 and straightening, one after the other, into two columns around the phone (`scroll-pill-stage`).
+2. THE phone screen SHALL change every 2.3 seconds with a 0.3s slide-and-fade and pause off-screen (`screen-cycle`).
+3. WHEN the viewport is 700px wide or less THE cards SHALL arrive one at a time, drift up and fade instead of settling in columns.
+4. WHEN `prefers-reduced-motion: reduce` is set THE SECTION SHALL show the heading, all nine cards in a column and the phone, with no scroll choreography.

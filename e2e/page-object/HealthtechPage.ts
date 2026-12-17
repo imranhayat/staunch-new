@@ -4,6 +4,7 @@ import { BasePage } from './BasePage';
 
 export class HealthtechPage extends BasePage {
   readonly heading = this.page.getByRole('heading', { level: 1 });
+  readonly capabilities = this.page.locator('#healthtech-capabilities');
   readonly showcase = this.page.locator('#healthtech-showcase');
   readonly faq = this.page.getByRole('region', { name: /everything you.re wondering/i });
 
@@ -71,6 +72,25 @@ export class HealthtechPage extends BasePage {
     for (const title of titles) {
       await expect(this.page.getByRole('article').filter({ hasText: title })).toBeAttached();
     }
+  }
+
+  /** The cards fly in as the pinned stage is scrolled: none shows at the top, all nine at the bottom. */
+  async expectCapabilityCardsFlyIn(first: string, last: string) {
+    const firstCard = this.capabilities.getByText(first, { exact: true });
+    const lastCard = this.capabilities.getByText(last, { exact: true });
+    await this.capabilities.evaluate((section) => {
+      window.scrollTo(0, section.getBoundingClientRect().top + window.scrollY);
+    });
+    await expect(firstCard).toBeHidden();
+    await this.capabilities.evaluate((section) => {
+      window.scrollTo(
+        0,
+        section.getBoundingClientRect().bottom + window.scrollY - window.innerHeight,
+      );
+    });
+    await expect(firstCard).toBeVisible();
+    await expect(lastCard).toBeVisible();
+    await expect(lastCard).toHaveCSS('opacity', '1');
   }
 
   async expectFaqOpenOnLoad(question: string) {
