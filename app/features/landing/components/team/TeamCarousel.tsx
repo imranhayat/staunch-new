@@ -37,7 +37,7 @@ export function TeamCarousel() {
   return (
     <section
       aria-labelledby="team-title"
-      className="overflow-hidden border-b border-neutral-300 bg-white pt-16 lg:pt-30"
+      className="overflow-hidden bg-white pt-16 lg:pt-30"
       id="team"
     >
       <h2

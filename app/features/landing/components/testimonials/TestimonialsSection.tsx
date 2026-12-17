@@ -48,13 +48,13 @@ export function TestimonialsSection() {
       className="overflow-x-clip bg-white pt-15 pb-20 text-neutral-1400"
       id="testimonials"
     >
-      <div className="flex flex-wrap items-start justify-between gap-x-3 gap-y-6 ps-[max(--spacing(6),calc((100%---spacing(282))/2))] pe-6 1440:pe-39">
+      <div className="flex items-end justify-between gap-3 md:items-start ps-[max(--spacing(6),calc((100%---spacing(282))/2))] pe-6 1440:pe-39">
         <div>
           <p className="font-display text-body-base leading-4 tracking-wider uppercase">
             {TESTIMONIALS_COPY.label}
           </p>
           <h2
-            className="pt-2 font-display text-display-sm font-medium md:text-display-lg md:tracking-normal"
+            className="pt-2 font-display text-heading-lg font-medium sm:text-display-sm md:text-display-lg md:tracking-normal"
             id="testimonials-title"
           >
             {TESTIMONIALS_COPY.titleLead}

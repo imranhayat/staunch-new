@@ -60,11 +60,17 @@ const LOGO_WALL_LOGOS: readonly LogoItem[] = [
   wallLogo('WriteNow', CLIENT_LOGOS.writenow),
 ];
 
+function dealIntoSlots(slotCount: number): readonly LogoSlot[] {
+  return Array.from({ length: slotCount }, (_, slot) =>
+    LOGO_WALL_LOGOS.filter((_, index) => index % slotCount === slot),
+  );
+}
+
 /** Logos dealt round-robin into the reel slots, so each slot cycles through its own share. */
-export const LOGO_WALL_SLOTS: readonly LogoSlot[] = Array.from(
-  { length: LOGO_SLOT_COUNT },
-  (_, slot) => LOGO_WALL_LOGOS.filter((_, index) => index % LOGO_SLOT_COUNT === slot),
-);
+export const LOGO_WALL_SLOTS: readonly LogoSlot[] = dealIntoSlots(LOGO_SLOT_COUNT);
+
+/** Phones stack the slots one above the other, so they get three slots instead of five. */
+export const LOGO_WALL_SLOTS_PHONE: readonly LogoSlot[] = dealIntoSlots(3);
 
 export const REEL = {
   durationSeconds: 0.64,

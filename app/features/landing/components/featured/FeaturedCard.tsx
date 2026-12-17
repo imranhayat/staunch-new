@@ -14,7 +14,7 @@ function Logo({ className, logo }: { className?: string; logo: 'payoneer' | 'yah
   );
 }
 
-function HoverLayer({ hover }: { hover: FeaturedHover }) {
+function HoverLayer({ hover, href, name }: { hover: FeaturedHover; href: string; name: string }) {
   const large = hover.size === 'lg';
 
   return (
@@ -38,8 +38,8 @@ function HoverLayer({ hover }: { hover: FeaturedHover }) {
           className={cn(
             'relative font-display text-fg-inverse text-shadow-soft',
             large
-              ? 'max-w-137 p-6 text-heading-lg font-semibold md:p-10'
-              : 'max-w-104 p-5 text-heading-md font-medium md:p-6',
+              ? 'max-w-137 p-5 text-heading-sm font-semibold md:p-10 md:text-heading-lg'
+              : 'max-w-104 p-4 text-body-lg font-medium md:p-6 md:text-heading-md',
           )}
         >
           {hover.quote}
@@ -54,10 +54,18 @@ function HoverLayer({ hover }: { hover: FeaturedHover }) {
           )}
           from="bottom"
         >
-          <SiteIcon
-            className={large ? 'size-5 md:size-icon-lg' : 'size-4 md:size-icon-md'}
-            icon={UI_ICONS.moveUpRight}
-          />
+          <a
+            aria-label={`Read the ${name} feature (opens in a new tab)`}
+            className="flex size-full items-center justify-center rounded-full outline-none focus-visible:[box-shadow:var(--shadow-focus)]"
+            href={href}
+            rel="noopener noreferrer"
+            target="_blank"
+          >
+            <SiteIcon
+              className={large ? 'size-5 md:size-icon-lg' : 'size-4 md:size-icon-md'}
+              icon={UI_ICONS.moveUpRight}
+            />
+          </a>
         </HoverSlide>
       </div>
     </>
@@ -99,7 +107,11 @@ export function FeaturedCard({ className, item }: FeaturedCardProps) {
       ) : null}
       {/* The resting logo sits under the hover blur, so it softens away with the photo. */}
       {item.logo ? <Logo className={item.logoClassName} logo={item.logo} /> : null}
-      <HoverLayer hover={item.hover} />
+      <HoverLayer
+        hover={item.hover}
+        href={item.href}
+        name={item.id === 'yahoo' ? 'Yahoo Finance' : item.alt}
+      />
     </li>
   );
 }

@@ -3,8 +3,9 @@ import { useRef } from 'react';
 
 import { cn } from '@/shared/lib/utils';
 
-import { LOGO_WALL_SLOTS, REEL } from '../constants';
+import { LOGO_WALL_SLOTS, LOGO_WALL_SLOTS_PHONE, REEL } from '../constants';
 import { useReelTick } from '../hooks/useReelTick';
+import type { LogoSlot } from '../types';
 import { LogoReelSlot } from './LogoReelSlot';
 
 interface LogoWallProps {
@@ -14,31 +15,41 @@ interface LogoWallProps {
   className?: string;
 }
 
-export function LogoWall({ className, compact = false }: LogoWallProps) {
+function LogoReel({ className, slots }: { className: string; slots: readonly LogoSlot[] }) {
   const ref = useRef<HTMLUListElement>(null);
   const inView = useInView(ref);
   const reduced = useReducedMotion();
   const tick = useReelTick(REEL.gapMs, !inView || Boolean(reduced));
 
   return (
+    <ul className={className} ref={ref}>
+      {slots.map((slot, index) => (
+        <LogoReelSlot
+          index={index}
+          key={slot.map((logo) => logo.name).join('|')}
+          slot={slot}
+          slotCount={slots.length}
+          tick={tick}
+        />
+      ))}
+    </ul>
+  );
+}
+
+export function LogoWall({ className, compact = false }: LogoWallProps) {
+  return (
     <section
       aria-label="Clients"
       className={cn('bg-white px-6', compact ? 'py-7' : 'py-25', className)}
     >
-      <ul
-        className="mx-auto flex max-w-338 flex-wrap items-center justify-center gap-x-12 gap-y-8 1400:flex-nowrap 1400:justify-between"
-        ref={ref}
-      >
-        {LOGO_WALL_SLOTS.map((slot, index) => (
-          <LogoReelSlot
-            index={index}
-            key={slot.map((logo) => logo.name).join('|')}
-            slot={slot}
-            slotCount={LOGO_WALL_SLOTS.length}
-            tick={tick}
-          />
-        ))}
-      </ul>
+      <LogoReel
+        className="mx-auto flex max-w-338 flex-col items-center gap-y-2 md:hidden"
+        slots={LOGO_WALL_SLOTS_PHONE}
+      />
+      <LogoReel
+        className="mx-auto hidden max-w-338 flex-wrap items-center justify-center gap-x-12 gap-y-8 md:flex 1400:flex-nowrap 1400:justify-between"
+        slots={LOGO_WALL_SLOTS}
+      />
     </section>
   );
 }

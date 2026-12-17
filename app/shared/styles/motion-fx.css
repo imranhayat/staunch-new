@@ -63,7 +63,7 @@
 .fx-cta:hover::before,
 .fx-cta:focus-visible::before {
   opacity: 1;
-  animation: fx-spin 1.6s linear infinite;
+  animation: fx-spin 3.6s linear infinite;
 }
 
 .fx-cta:hover,
