@@ -135,6 +135,8 @@ export const pageActionsLiftClass: Record<ButtonDsVariant, string> = {
   'site-primary': '',
   'site-glass': '',
   'site-white': '',
+  'site-outline': '',
+  'site-soft': '',
 };
 
 export const busyClass = [

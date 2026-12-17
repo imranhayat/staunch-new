@@ -99,3 +99,10 @@ Baseline recorded on 2026-12-15 with the script (whole app, nothing changed sinc
 ## Notes
 
 Those files no longer exist. The old `sync-tokens.mjs` script is gone from the repo (its `saas-ds-port` skill folder is not present), so nothing writes `ds-tokens.css` or `ds-theme.css` any more.
+
+## Reopened scope: 2026-12-17: site button states
+
+1. WHEN the site primary button is hovered THE SYSTEM SHALL fill it with `primary-hover` (an alias of `primary-600`, `#7b4dff`; the drawn `#8350fc` is ΔE 1.4 away, so no second colour was added), and WHEN it has keyboard focus THE SYSTEM SHALL fill it with `primary-focus` (`#4a1fb8`, `primary-750`) with a white label and no stroke or ring.
+2. WHEN any other site button has keyboard focus THE SYSTEM SHALL fill it with `neutral-1900` and a white label and no stroke or ring.
+3. The Dark button is `site-glass` (white 14% over the surface, which reads `#333333` on `#111111`; hover adds white 10%), Light is `site-outline` and On light is `site-soft` (black 3% fill, black 7% on hover). No further colour was added for them: `#333333`, `#4a4a4a`, `#ebe9f1` and `#dddae3` all resolve to existing tokens or overlays within ΔE 3.
+4. The one new palette step is `primary-750` (`#4a1fb8`), between `primary-700` and `primary-800`. The old `primary-750-a22` tint (`#503ca0`, used once by `shadow-glass`) became `primary-focus-a22` on the new colour, so the glass shadow is a touch more saturated.

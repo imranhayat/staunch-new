@@ -11,6 +11,8 @@ export type ButtonVariant =
   | 'site-primary'
   | 'site-glass'
   | 'site-white'
+  | 'site-outline'
+  | 'site-soft'
   /** Same look as "primary"; the default variant. */
   | 'default'
   /** Same look as "secondary". */
@@ -35,7 +37,8 @@ export type ButtonIconSize =
 export type ButtonSizeValue = ButtonSize | ButtonIconSize;
 
 /** Variants and sizes after legacy names are mapped to the Design System look. */
-export type ButtonSiteVariant = 'site-primary' | 'site-glass' | 'site-white';
+export type ButtonSiteVariant =
+  'site-primary' | 'site-glass' | 'site-white' | 'site-outline' | 'site-soft';
 export type ButtonDsVariant =
   'primary' | 'secondary' | 'tonal' | 'ghost' | 'danger' | 'tertiary' | ButtonSiteVariant;
 export type ButtonDsSize = 'sm' | 'md' | 'lg';

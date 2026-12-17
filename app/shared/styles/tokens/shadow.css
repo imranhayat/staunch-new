@@ -6,7 +6,7 @@
   --shadow-primary-glow: 0 8px 24px color-mix(in srgb, var(--color-primary) 40%, transparent);
   --shadow-inset-ring: inset 0 0 0 1px var(--color-neutral-1400-a16);
   --shadow-ring: 0 0 0 1px var(--color-white-a25);
-  --shadow-glass: 0 20px 60px var(--color-primary-750-a22), inset 0 1px 0 var(--color-white-a75);
+  --shadow-glass: 0 20px 60px var(--color-primary-focus-a22), inset 0 1px 0 var(--color-white-a75);
   --shadow-float: 0 24px 32px var(--color-black-a24);
   --shadow-float-sm: 0 6px 20px -6px var(--color-neutral-1700-a22);
   --shadow-halo: 0 8px 56px 6px var(--color-black-a40);

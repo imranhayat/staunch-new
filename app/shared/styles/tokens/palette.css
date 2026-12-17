@@ -118,6 +118,8 @@
   --color-primary-light: var(--color-primary-350);
   --color-primary: var(--color-primary-650);
   --color-primary-pressed: var(--color-primary-700);
+  --color-primary-hover: var(--color-primary-600);
+  --color-primary-focus: var(--color-primary-750);
 
   --color-primary-50: #f5f0ff;
   --color-primary-100: #dfd8fd;
@@ -131,6 +133,7 @@
   --color-primary-600: #7b4dff;
   --color-primary-650: #7137fb;
   --color-primary-700: #5d2dce;
+  --color-primary-750: #4a1fb8;
   --color-primary-800: #4c1d95;
   --color-primary-850: #3a2f57;
   --color-primary-950: #170035;
@@ -156,7 +159,7 @@
   --color-primary-pressed-a28: #5d2dce47;
   --color-primary-pressed-a40: #5d2dce66;
   --color-primary-pressed-a55: #5d2dce8c;
-  --color-primary-750-a22: #503ca038;
+  --color-primary-focus-a22: #4a1fb838;
   --color-primary-800-a04: #4c1d950a;
   --color-primary-900-a92: #2e1c5ceb;
 

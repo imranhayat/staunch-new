@@ -60,10 +60,14 @@
   transition: opacity 200ms var(--fx-ease);
 }
 
-.fx-cta:hover::before,
-.fx-cta:focus-visible::before {
+.fx-cta:hover::before {
   opacity: 1;
   animation: fx-spin 3.6s linear infinite;
+}
+
+/* Focus is a solid fill with no stroke (set by the site button variants), so no light runs around it. */
+.fx-cta:focus-visible::before {
+  opacity: 0;
 }
 
 .fx-cta:hover,
