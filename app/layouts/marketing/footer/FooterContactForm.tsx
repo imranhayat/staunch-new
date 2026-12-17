@@ -75,7 +75,7 @@ export function FooterContactForm() {
                 form={form}
                 label="Email"
                 name="email"
-                placeholder="you@company.com"
+                placeholder="name@company.com"
                 showLabel={false}
                 type="email"
                 validate={emailSchema}
