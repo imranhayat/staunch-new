@@ -41,3 +41,14 @@ export interface IndustryHeaderContent {
   id: string;
   title: string;
 }
+
+/** One photo panel of a "Who We Serve" accordion. */
+export interface ServePanel {
+  alt: string;
+  description?: string;
+  id: string;
+  /** Closed-strip label. */
+  label: string;
+  photo: { height: number; src: string; width: number };
+  title: string;
+}

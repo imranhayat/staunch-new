@@ -1,7 +1,7 @@
 import { BOOK_CALL_URL } from '@/shared/site';
 
 import { PROPTECH_CASES } from './industry-content';
-import type { CaseStudy } from './industry-types';
+import type { CaseStudy, ServePanel } from './industry-types';
 
 const IMAGES = '/images/proptech';
 
@@ -156,16 +156,6 @@ export const PROPTECH_SOLUTIONS_COPY = {
   description: 'Recognized by leading platforms across the software development industry.',
   title: 'PropTech Solutions We Build',
 } as const;
-
-export interface ServePanel {
-  alt: string;
-  description?: string;
-  id: string;
-  /** Closed-strip label. */
-  label: string;
-  photo: { height: number; src: string; width: number };
-  title: string;
-}
 
 const serve = (name: string, alt: string, height = 1133, width = 1700) => ({
   alt,
