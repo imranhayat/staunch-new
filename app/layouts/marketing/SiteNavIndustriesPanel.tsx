@@ -1,7 +1,7 @@
 import { motion } from 'motion/react';
+import type { CSSProperties } from 'react';
 
 import type { NavIndustryItem } from '@/shared/site';
-import { SiteIcon } from '@/shared/site';
 import { useReducedMotion } from '@/shared/ui/motion';
 
 import { moveNavFocus, NAV_ITEM_ATTR } from './nav-panel-focus';
@@ -45,7 +45,10 @@ export function SiteNavIndustriesPanel({
               onClick={onNavigate}
               {...{ [NAV_ITEM_ATTR]: '' }}
             >
-              <span className="flex aspect-[8/5] items-center justify-center overflow-hidden rounded-2xl bg-neutral-2050">
+              <span
+                className="flex aspect-[8/5] items-center justify-center overflow-hidden rounded-2xl bg-neutral-2050 bg-radial-glow [--radial-glow-rx:--spacing(52)] [--radial-glow-ry:--spacing(44)] [--radial-glow-y:--spacing(14)]"
+                style={{ '--radial-glow-color': item.glow } as CSSProperties}
+              >
                 <img
                   alt={item.image.alt}
                   className="size-full object-contain p-2 transition-transform duration-slow ease-standard group-hover:scale-105"
@@ -55,8 +58,7 @@ export function SiteNavIndustriesPanel({
                   width={item.image.width}
                 />
               </span>
-              <span className="flex items-center gap-2 font-display text-heading-md font-medium text-neutral-1950 transition-colors duration-base ease-standard group-hover:text-primary">
-                {item.icon ? <SiteIcon icon={item.icon} /> : null}
+              <span className="font-display text-heading-md font-medium text-neutral-1950 transition-colors duration-base ease-standard group-hover:text-primary">
                 {item.label}
               </span>
               <span className="text-body-base text-neutral-600">{item.description}</span>

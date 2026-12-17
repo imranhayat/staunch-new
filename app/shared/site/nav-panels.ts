@@ -19,6 +19,8 @@ export interface NavServiceItem extends SiteNavLink {
 
 export interface NavIndustryItem extends SiteNavLink {
   description: string;
+  /** Colour of the soft glow behind the picture (a CSS colour, as on the industry sections of the home page). */
+  glow: string;
   image: NavPanelImage;
 }
 
@@ -37,10 +39,10 @@ export const NAV_PANELS: Readonly<Record<string, NavPanelContent>> = {
         href: '/services/web-app-development',
         icon: SERVICE_ICONS.globeOutline,
         image: {
-          alt: 'A web app dashboard',
-          height: 1026,
-          src: '/images/case-studies/instashowing/screen-dashboard.webp',
-          width: 850,
+          alt: 'A patient referral dashboard on a tablet',
+          height: 1254,
+          src: '/images/nav/nav-web-app.webp',
+          width: 1254,
         },
         label: 'Web App Development',
         tags: ['React', 'Next.js', 'Node'],
@@ -65,10 +67,10 @@ export const NAV_PANELS: Readonly<Record<string, NavPanelContent>> = {
         href: '/services/ai-development-services',
         icon: SERVICE_ICONS.sparklesOutline,
         image: {
-          alt: 'An AI writing assistant',
-          height: 941,
-          src: '/images/ai/case-writenow-bg.webp',
-          width: 1672,
+          alt: 'An AI assistant answering a governance question with suggested actions',
+          height: 1254,
+          src: '/images/nav/nav-ai.webp',
+          width: 1254,
         },
         label: 'AI Development',
         tags: ['LLM apps', 'Agents', 'RAG'],
@@ -110,6 +112,7 @@ export const NAV_PANELS: Readonly<Record<string, NavPanelContent>> = {
       {
         description:
           'Telehealth, GLP-1/HRT, chronic care and pharmacy platforms, with compliance built in from day one.',
+        glow: 'var(--color-success-450)',
         href: '/industries/healthtech',
         icon: SERVICE_ICONS.clinicOutline,
         image: { alt: '', height: 1024, src: '/images/landing/health-lungs.webp', width: 1024 },
@@ -118,6 +121,7 @@ export const NAV_PANELS: Readonly<Record<string, NavPanelContent>> = {
       {
         description:
           'Showing platforms, brokerage tools and investment analysis engines our clients grow on.',
+        glow: 'var(--color-info-1100)',
         href: '/industries/proptech',
         icon: SERVICE_ICONS.enterpriseOutline,
         image: { alt: '', height: 1254, src: '/images/landing/prop-house.webp', width: 1254 },
@@ -126,6 +130,7 @@ export const NAV_PANELS: Readonly<Record<string, NavPanelContent>> = {
       {
         description:
           'Learners, instructors and institutions in one system, built to the same standard as regulated work.',
+        glow: 'var(--color-warning-800)',
         href: '/industries/edtech',
         icon: SERVICE_ICONS.bookOutline,
         image: { alt: '', height: 1254, src: '/images/landing/edu-folder.webp', width: 1254 },
