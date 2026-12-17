@@ -27,6 +27,10 @@ export type PanelAccordionProps = {
   shadeClassName?: string;
   /** Extra classes for the open panel's description (size, line height). */
   textClassName?: string;
+  /** Replaces the closed strip's width (a `basis-*` class); the default is 96px. */
+  stripClassName?: string;
+  /** Replaces the closed strip's vertical label type (size and weight). */
+  labelClassName?: string;
   /** Index of the panel that is open on load. */
   defaultOpen?: number;
   /** Pinned scroll that steps through all panels, px. Use 0 to skip the pin: panels then open on click only. */
@@ -45,7 +49,9 @@ function Panel({
   onOpen,
   open,
   panel,
+  labelClassName,
   shadeClassName,
+  stripClassName,
   textClassName,
 }: {
   buttonLabel: (panel: AccordionPanel) => string;
@@ -53,7 +59,9 @@ function Panel({
   onOpen: (index: number) => void;
   open: boolean;
   panel: AccordionPanel;
+  labelClassName: string;
   shadeClassName: string;
+  stripClassName: string;
   textClassName?: string;
 }) {
   return (
@@ -61,7 +69,7 @@ function Panel({
       className={cn(
         'group/panel relative min-w-0 overflow-hidden rounded-3xl bg-neutral-2050 transition-[flex-basis] duration-[900ms]',
         EASE,
-        open ? '900:flex-[1_1_0]' : '900:grow-0 shrink-0 basis-24',
+        open ? '900:flex-[1_1_0]' : cn('900:grow-0 shrink-0', stripClassName),
       )}
     >
       <div
@@ -100,7 +108,12 @@ function Panel({
           open && 'opacity-0',
         )}
       >
-        <span className="absolute top-8 left-1/2 -translate-x-1/2 rotate-180 font-display text-heading-sm leading-none tracking-[-0.01em] whitespace-nowrap text-white [writing-mode:vertical-rl]">
+        <span
+          className={cn(
+            'absolute top-8 left-1/2 -translate-x-1/2 rotate-180 font-display leading-none tracking-[-0.01em] whitespace-nowrap text-white [writing-mode:vertical-rl]',
+            labelClassName,
+          )}
+        >
           {panel.label}
         </span>
       </div>
@@ -157,7 +170,9 @@ export function PanelAccordion({
   defaultOpen = 0,
   heading,
   panels,
+  labelClassName = 'text-heading-sm',
   shadeClassName = DEFAULT_SHADE,
+  stripClassName = 'basis-24',
   textClassName,
   scrollLength = 2000,
 }: PanelAccordionProps) {
@@ -191,7 +206,9 @@ export function PanelAccordion({
               onOpen={setActive}
               open={index === active}
               panel={panel}
+              labelClassName={labelClassName}
               shadeClassName={shadeClassName}
+              stripClassName={stripClassName}
               textClassName={textClassName}
             />
           ))}
