@@ -17,7 +17,7 @@ function CardCarouselDemo() {
       <div
         aria-label="Steps"
         aria-roledescription="carousel"
-        className="cursor-grab touch-pan-y overflow-hidden outline-none select-none focus-visible:outline-2 focus-visible:outline-primary data-[dragging=true]:cursor-grabbing"
+        className="cursor-grab touch-pan-y overflow-hidden outline-none select-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-primary data-[dragging=true]:cursor-grabbing"
         ref={viewportRef}
         role="region"
         // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex

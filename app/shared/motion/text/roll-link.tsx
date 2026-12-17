@@ -40,7 +40,7 @@ export function RollLink({
       {...props}
       href={href}
       className={cn(
-        'inline-flex cursor-pointer no-underline outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current',
+        'inline-flex cursor-pointer no-underline outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-4 focus-visible:outline-current',
         className,
       )}
       onBlur={(event) => {

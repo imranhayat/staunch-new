@@ -42,7 +42,7 @@ export function RelatedCaseStudies({
           </p>
         </div>
         <a
-          className="mt-3 inline-flex items-center gap-1 text-body-lg text-neutral-650 transition-colors hover:text-neutral-2200"
+          className="mt-3 inline-flex items-center gap-1 rounded-sm text-body-lg text-neutral-650 transition-colors outline-none hover:text-neutral-2200 focus-visible:text-neutral-2200 focus-visible:shadow-focus"
           href={allHref}
         >
           View All
@@ -53,7 +53,10 @@ export function RelatedCaseStudies({
         {cases.map((item) => (
           <li className="min-w-0 grow shrink basis-105" key={item.href}>
             <ScrollReveal>
-              <a className="block" href={item.href}>
+              <a
+                className="block rounded-3xl outline-none focus-visible:shadow-focus"
+                href={item.href}
+              >
                 <HoverZoom className="relative aspect-[1.12] rounded-3xl">
                   <CaseImg className="size-full object-cover" image={item.cover} />
                   <span className="absolute top-5 left-5 rounded-full bg-white/40 px-2.5 py-1.5 text-body-base text-neutral-2050">

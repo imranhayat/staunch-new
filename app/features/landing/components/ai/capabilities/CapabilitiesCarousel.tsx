@@ -27,7 +27,7 @@ export function CapabilitiesCarousel({ className, onActiveChange }: Capabilities
       <div
         aria-label={AI_CAPABILITIES_COPY.carouselLabel}
         aria-roledescription="carousel"
-        className="cursor-grab touch-pan-y overflow-hidden pt-3 pb-11 outline-none select-none focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-primary data-[dragging=true]:cursor-grabbing"
+        className="cursor-grab touch-pan-y overflow-hidden pt-3 pb-11 outline-none select-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:-outline-offset-4 focus-visible:outline-primary data-[dragging=true]:cursor-grabbing"
         ref={viewportRef}
         role="region"
         // Focusable so ArrowLeft/ArrowRight page the carousel from the keyboard.

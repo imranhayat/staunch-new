@@ -14,9 +14,11 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Every focusable part draws its own ring (box-shadow). Low specificity so components can override. */
-:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
-  outline: 0;
+/* Every focusable part draws its own ring. Layered and low specificity so a component's focus utilities win. */
+@layer base {
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 0;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

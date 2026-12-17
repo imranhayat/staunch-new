@@ -131,7 +131,7 @@ export function OpportunityCard({
         aria-labelledby={`${id}-title`}
         className={cn(
           'group @container relative isolate ml-auto mr-auto w-full overflow-hidden rounded-3xl border border-white-a10 bg-neutral-1900 text-fg-inverse outline-none',
-          'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-light',
+          'focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-primary-light',
           WIDTH_CLASS[shape],
           SHAPE_CLASS[shape],
           articleClassName,

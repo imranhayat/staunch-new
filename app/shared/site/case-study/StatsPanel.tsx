@@ -75,7 +75,7 @@ function AboutLink({ href, tiles }: { href: string; tiles: boolean }) {
   return (
     <a
       className={cn(
-        'group/about flex items-center justify-between bg-neutral-1900 text-white',
+        'group/about flex items-center justify-between bg-neutral-1900 text-white outline-none focus-visible:shadow-focus',
         tiles
           ? 'h-18 rounded-2xl px-6 text-heading-sm font-medium'
           : 'm-2.5 rounded-2xl px-5 py-4 text-body-lg',
