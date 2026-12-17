@@ -144,3 +144,13 @@ The designers replaced Homebldr's top sections so they follow Bliv and Instashow
 - Assets: pictures as webp in `public/images/case-studies/karpa/`, five videos (muted, no audio, 2.2 MB) in `public/videos/case-studies/karpa/`. The merchant-of-record, provider-matching and messaging steps and the provider map are still frames captured from the HTML's animated CSS mockups, so they do not animate.
 - Colour: Karpa blue `#0c50ec` had no palette match within ΔE 3 (nearest `info-1050`, ΔE 9.9), so the owner approved a new client colour `brand-karpa` (`palette.css`), used for the highlight and stat accents.
 - SEO: `caseStudyKarpa` entry and `og/case-study-karpa.jpg`; in the sitemap. e2e: Karpa renders its sections, overflow at four widths, the coming soon checks now use BackOps.
+
+## Reopened scope 2026-12-17: review feedback batch (home, AI, Healthtech)
+
+Feedback from "Staunch Website.pdf" applied across the marketing pages.
+
+- Home: slower hero button stroke; "Featured in" arrows link out to the articles and the quote text is smaller on phones; Sparrowell case card follows the Figma layout (new `case-sparrowell-bg.webp`, overlay uses `neutral-1500` as the nearest palette step to the design brown); team carousel bottom stroke removed; testimonials heading and arrows share one row on phones; logo wall shows three flipping logos on phones; case cards are fully clickable (stretched link) so overlapping sticky cards no longer hide the button; mobile card and industry intro typography and gaps tightened.
+- Footer: form restyled to the Figma outlined fields (placeholders instead of labels, terms text left, button right); link columns drop below the form on phones; "What we do" and "Expertise" open the navbar mega panels on large screens; poster replaced by the new video's first frame so the old video no longer flashes.
+- Navbar: Web App and AI Development previews use the supplied pictures (mapping of picture to service is an assumption); Core industries tiles use radial glows and drop the heading icon; the light-surface bar is more opaque with a soft shadow.
+- AI: industry photos no longer sit under a dark overlay on desktop (phones keep a light scrim for text contrast); logo band spacing above "Engineered AI"; funding stat unified to `$50M+`; capabilities reduced to the seven documented cards with the dial range re-tuned and more space before the cards; Supply Chain opportunity card animates (counters, scan sweep, live dot).
+- Healthtech: tablet photo strip fixed in the home section.
