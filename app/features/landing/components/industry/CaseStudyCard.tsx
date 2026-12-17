@@ -22,6 +22,7 @@ export function CaseStudyCard({ study }: CaseStudyCardProps) {
     <article
       ref={ref}
       aria-labelledby={`case-${study.id}`}
+      data-nav-tone={dark ? 'on-light' : undefined}
       className={cn(
         'group relative isolate flex h-full min-h-150 flex-col justify-between overflow-hidden rounded-5xl px-5 pt-6 pb-6 md:min-h-206 md:px-10 md:pt-12 md:pb-14 lg:px-16 lg:pt-16 lg:pb-20 transition-shadow duration-300 focus-within:shadow-focus motion-reduce:transition-none',
         study.surfaceClassName ?? 'bg-neutral-2050',

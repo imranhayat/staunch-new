@@ -1,6 +1,6 @@
 import { test } from '../../fixtures';
 
-const WIDTHS = [390, 768, 1024, 1440];
+const WIDTHS = [320, 390, 768, 1024, 1440];
 
 test.describe('Case study pages', () => {
   test('Bliv renders its sections', async ({ caseStudyPage }) => {

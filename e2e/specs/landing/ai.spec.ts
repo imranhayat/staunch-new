@@ -1,6 +1,6 @@
 import { test } from '../../fixtures';
 
-const WIDTHS = [390, 768, 1024, 1440];
+const WIDTHS = [320, 390, 768, 1024, 1440];
 
 test.describe('AI services page', () => {
   test('renders without a session', async ({ aiPage }) => {
@@ -15,7 +15,7 @@ test.describe('AI services page', () => {
       'Engineered AI Measurable Outcomes',
       'AI Opportunities in Your Business',
       'Engineering AI for Real-World Impact',
-      'Our Capabilities',
+      'Our AI Capabilities',
       'AI in Your Industry',
       'What our partners say about us',
       'Everything You’re Wondering',

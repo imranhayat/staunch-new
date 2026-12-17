@@ -29,7 +29,7 @@ export function IndustryBackdrop({ activeId, armed }: IndustryBackdropProps) {
                 'absolute inset-0 size-full object-cover transition-opacity duration-[600ms] ease-out motion-reduce:transition-none',
                 photo.className,
                 id === activeId
-                  ? 'z-10 opacity-100'
+                  ? 'z-10 opacity-[0.93]'
                   : 'z-0 opacity-0 delay-[600ms] motion-reduce:delay-0',
               )}
               height={photo.height}
@@ -43,7 +43,7 @@ export function IndustryBackdrop({ activeId, armed }: IndustryBackdropProps) {
           ) : null,
         )}
       </div>
-      <span aria-hidden className="absolute inset-0 -z-20 bg-neutral-2200-a35 md:hidden" />
+      <span aria-hidden className="absolute inset-0 -z-20 bg-neutral-2200-a35" />
       <span aria-hidden className="absolute inset-x-0 top-26 bottom-0 -z-10 bg-fade-up" />
     </>
   );
