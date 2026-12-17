@@ -1,3 +1,5 @@
+import type { FolderDropItem } from '@/shared/motion/scroll';
+
 const IMAGES = '/images/healthtech';
 
 export const COMPLIANCE_COPY = {
@@ -5,26 +7,45 @@ export const COMPLIANCE_COPY = {
   title: 'Compliance that holds up',
 } as const;
 
-export interface ComplianceBadge {
-  alt: string;
-  id: string;
-  src: string;
-}
-
-/** Badge art is 560px wide at 2x; glow included. */
-export const COMPLIANCE_BADGES: readonly ComplianceBadge[] = [
-  { alt: 'HIPAA compliant', id: 'hipaa', src: `${IMAGES}/badge-hipaa.webp` },
-  { alt: 'HITRUST certified', id: 'hitrust', src: `${IMAGES}/badge-hitrust.webp` },
-  { alt: 'HL7 and FHIR proficient', id: 'hl7', src: `${IMAGES}/badge-hl7.webp` },
-  { alt: 'AICPA SOC', id: 'soc', src: `${IMAGES}/badge-soc.webp` },
+/** Badge art (glow included) is 560px wide at 2x. Poses are in the 1440 x 1660 drawing the folder drop is built on. */
+export const COMPLIANCE_BADGES: readonly FolderDropItem[] = [
+  {
+    alt: 'AICPA SOC',
+    delay: 0,
+    from: { rotate: 0, x: 773, y: 574 },
+    id: 'soc',
+    size: 452,
+    src: `${IMAGES}/badge-soc.webp`,
+    to: { rotate: 0, x: 720, y: 1374 },
+  },
+  {
+    alt: 'HIPAA compliant',
+    delay: 0.07,
+    from: { rotate: -15, x: 418, y: 384 },
+    id: 'hipaa',
+    size: 491,
+    src: `${IMAGES}/badge-hipaa.webp`,
+    to: { rotate: -9, x: 647, y: 1258 },
+  },
+  {
+    alt: 'HL7 and FHIR proficient',
+    delay: 0.14,
+    from: { rotate: 23.15, x: 1088, y: 390 },
+    id: 'hl7',
+    size: 506,
+    src: `${IMAGES}/badge-hl7.webp`,
+    to: { rotate: 9, x: 791, y: 1293 },
+  },
+  {
+    alt: 'DirectTrust and HITRUST',
+    delay: 0.21,
+    from: { rotate: 0, x: 745, y: 232 },
+    id: 'hitrust',
+    size: 452,
+    src: `${IMAGES}/badge-hitrust.webp`,
+    to: { rotate: 0, x: 719, y: 1278 },
+  },
 ];
-
-export const COMPLIANCE_FOLDER = {
-  alt: '',
-  height: 478,
-  src: `${IMAGES}/folder.webp`,
-  width: 567,
-} as const;
 
 export type ComplianceCardId = 'audit' | 'baa' | 'phi' | 'rbac' | 'routing';
 

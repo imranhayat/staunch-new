@@ -74,3 +74,13 @@ The designers supplied a scroll-driven version of "What We Help You Do" (the Bli
 2. THE phone screen SHALL change every 2.3 seconds with a 0.3s slide-and-fade and pause off-screen (`screen-cycle`).
 3. WHEN the viewport is 700px wide or less THE cards SHALL arrive one at a time, drift up and fade instead of settling in columns.
 4. WHEN `prefers-reduced-motion: reduce` is set THE SECTION SHALL show the heading, all nine cards in a column and the phone, with no scroll choreography.
+
+## Reopened scope — 2026-12-17: compliance folder drop
+
+The designers supplied a scroll-driven version of "Compliance that holds up" (`Compliance scroll into folder.html`). It replaces the earlier badge animation (`ComplianceStage`, the folder picture `folder.webp`); the badge pictures stay the same files, because the HTML's own pictures were lower quality.
+
+1. WHEN the section is scrolled through THE SYSTEM SHALL pin the stage and send the four badges, one after the other, down and into the folder: they curve in from above, turn to their resting angle and shrink as they slip behind the folder's glass front, which dips on each landing (`scroll-folder-drop`).
+2. WHILE the badges move THE CAMERA SHALL follow them down the stage until the folder is centred and the title and copy have risen under it.
+3. WHILE a badge waits THE SYSTEM SHALL bob it gently, only while the section is on screen.
+4. WHEN the viewport is narrow THE STAGE SHALL scale down (never below 0.36) and the title and copy keep their normal responsive size.
+5. WHEN `prefers-reduced-motion: reduce` is set THE SECTION SHALL not pin: the badges rest in their starting places above the folder and the title and copy follow in the flow.
