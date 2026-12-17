@@ -48,6 +48,13 @@ export const SCROLL_ENTRIES = {
       'Pinned stage with flying cards: each rises from the bottom centre, grows 0.28 to 1 and straightens into two columns around a device; on phones they arrive one by one, drift up and fade.',
     title: 'Scroll pill stage',
   },
+  'scroll-folder-drop': {
+    exports: ['ScrollFolderDrop'],
+    group: 'scroll',
+    summary:
+      'Pinned stage where badges leave one after another, curve into a glass folder turning and shrinking behind its front panel (which dips on each landing), while the camera follows down to the title. Static under reduced motion.',
+    title: 'Scroll folder drop',
+  },
   'pinned-story': {
     exports: ['PinnedStory', 'useStickyProgress'],
     group: 'scroll',

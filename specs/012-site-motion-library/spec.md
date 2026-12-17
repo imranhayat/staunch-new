@@ -63,3 +63,7 @@ Added `scroll-pill-stage` (scroll), `screen-cycle` (media) and `use-media-query`
 
 1. WHEN a site CTA (`fx-cta`) has keyboard focus THE SYSTEM SHALL show the solid focus fill from the button variant and no running border light; hover keeps the border light, letter roll and 1px lift.
 2. WHEN two motion items do the same job THE SYSTEM SHALL keep one: `stack-cards` folds into `recede-stack` as a `tilt` look, and the interval-driven cyclers use `useAutoplayInterval` so they pause off-screen and on a hidden tab.
+
+## Reopened scope (2026-12-17): folder drop
+
+Added `scroll-folder-drop` (scroll), used by the Healthtech compliance section (spec 020). It has a catalog entry, README row and design-system demo. The glass folder front is drawn in code (SVG path with a backdrop blur), so no folder picture is needed.

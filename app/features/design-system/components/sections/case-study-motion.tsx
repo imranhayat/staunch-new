@@ -5,7 +5,9 @@ import { HoverZoom } from '@/shared/motion/reveal/hover-zoom';
 import { MobileAccordion, MobileAccordionMedia } from '@/shared/motion/reveal/mobile-accordion';
 import { PanelAccordion } from '@/shared/motion/reveal/panel-accordion';
 import { TechTile } from '@/shared/motion/reveal/tech-tile';
+import type { FolderDropItem } from '@/shared/motion/scroll/folder-drop-math';
 import { PinnedStory } from '@/shared/motion/scroll/pinned-story';
+import { ScrollFolderDrop } from '@/shared/motion/scroll/scroll-folder-drop';
 import { ScrollPillStage } from '@/shared/motion/scroll/scroll-pill-stage';
 import { ScrollReveal } from '@/shared/motion/scroll/scroll-reveal';
 import { ScrollRows } from '@/shared/motion/scroll/scroll-rows';
@@ -13,6 +15,45 @@ import { TechLogoImage } from '@/shared/site/case-study';
 import { TECH_LOGOS } from '@/shared/site/logos';
 
 const OPEN_FRAME = 'overflow-visible';
+
+const DROP_BADGES: readonly FolderDropItem[] = [
+  {
+    alt: 'SOC',
+    delay: 0,
+    from: { rotate: 0, x: 773, y: 574 },
+    id: 'soc',
+    size: 452,
+    src: '/images/healthtech/badge-soc.webp',
+    to: { rotate: 0, x: 720, y: 1374 },
+  },
+  {
+    alt: 'HIPAA',
+    delay: 0.07,
+    from: { rotate: -15, x: 418, y: 384 },
+    id: 'hipaa',
+    size: 491,
+    src: '/images/healthtech/badge-hipaa.webp',
+    to: { rotate: -9, x: 647, y: 1258 },
+  },
+  {
+    alt: 'HL7',
+    delay: 0.14,
+    from: { rotate: 23.15, x: 1088, y: 390 },
+    id: 'hl7',
+    size: 506,
+    src: '/images/healthtech/badge-hl7.webp',
+    to: { rotate: 9, x: 791, y: 1293 },
+  },
+  {
+    alt: 'HITRUST',
+    delay: 0.21,
+    from: { rotate: 0, x: 745, y: 232 },
+    id: 'hitrust',
+    size: 452,
+    src: '/images/healthtech/badge-hitrust.webp',
+    to: { rotate: 0, x: 719, y: 1278 },
+  },
+];
 const ROOT = '/images/case-studies';
 
 function Picture({ name, className }: { className?: string; name: string }) {
@@ -213,6 +254,20 @@ export function CaseStudyMotionSection() {
             items={PILLS}
             scrollScreens={1.5}
           />
+        </div>
+      </Example>
+
+      <Example
+        description="Props: items (id, src, alt, size, delay, from and to poses), children (title and copy), scrollScreens, camera, folder, headingTop, stage. Badges drop into the glass folder while the stage is pinned."
+        title="scroll-folder-drop"
+        contentClassName={OPEN_FRAME}
+      >
+        <div className="w-full">
+          <ScrollFolderDrop items={DROP_BADGES} scrollScreens={1.5}>
+            <h3 className="m-0 font-display text-display-sm font-medium text-white">
+              Everything lands in one place
+            </h3>
+          </ScrollFolderDrop>
         </div>
       </Example>
     </ComponentSection>

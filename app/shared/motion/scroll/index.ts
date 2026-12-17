@@ -1,3 +1,4 @@
+export type { FolderDropItem, FolderDropPose } from './folder-drop-math';
 export type { HorizontalScrollPadding, HorizontalScrollProps } from './horizontal-scroll';
 export { HorizontalScroll } from './horizontal-scroll';
 export { useLenis } from './lenis-context';
@@ -5,6 +6,8 @@ export type { PinnedStoryProps, PinnedStoryStep } from './pinned-story';
 export { PinnedStory } from './pinned-story';
 export type { RecedeBehind, RecedeLook, RecedeStackItem, RecedeStackProps } from './recede-stack';
 export { RecedeStack } from './recede-stack';
+export type { ScrollFolderDropProps } from './scroll-folder-drop';
+export { ScrollFolderDrop } from './scroll-folder-drop';
 export type { PillLayout } from './scroll-pill-math';
 export type { ScrollPillItem, ScrollPillStageProps } from './scroll-pill-stage';
 export { ScrollPillStage } from './scroll-pill-stage';
