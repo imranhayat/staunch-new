@@ -74,6 +74,25 @@ export class HealthtechPage extends BasePage {
     }
   }
 
+  /** The title sits under the folder: out of view while the badges wait, in view once they have dropped in. */
+  async expectComplianceBadgesDrop(title: string, badge: string) {
+    const section = this.page.locator('#healthtech-compliance');
+    const heading = section.getByRole('heading', { level: 2, name: title });
+    await expect(section.getByRole('img', { name: badge })).toBeAttached();
+    await section.evaluate((node) => {
+      window.scrollTo(0, node.getBoundingClientRect().top + window.scrollY);
+    });
+    await expect(heading).not.toBeInViewport();
+    await section.evaluate((node) => {
+      const track = node.firstElementChild as HTMLElement;
+      window.scrollTo(
+        0,
+        track.getBoundingClientRect().bottom + window.scrollY - window.innerHeight,
+      );
+    });
+    await expect(heading).toBeInViewport();
+  }
+
   /** The cards fly in as the pinned stage is scrolled: none shows at the top, all nine at the bottom. */
   async expectCapabilityCardsFlyIn(first: string, last: string) {
     const firstCard = this.capabilities.getByText(first, { exact: true });

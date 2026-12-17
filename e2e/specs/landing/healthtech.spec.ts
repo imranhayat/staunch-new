@@ -62,6 +62,15 @@ test.describe('Healthtech page', () => {
     ]);
   });
 
+  test('the compliance badges drop into the folder while the stage is scrolled', async ({
+    healthtechPage,
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await healthtechPage.goto();
+    await healthtechPage.expectComplianceBadgesDrop('Compliance that holds up', 'AICPA SOC');
+  });
+
   test('the capability cards fly in while the stage is scrolled', async ({
     healthtechPage,
     page,
