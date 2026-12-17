@@ -10,6 +10,8 @@ type FormTextareaProps = {
   optional?: boolean;
   placeholder?: string;
   required?: boolean;
+  /** Hide the visible label (it still names the field for assistive tech). */
+  showLabel?: boolean;
   size?: TextareaSize;
   validate: FormFieldValidator;
 };
@@ -21,6 +23,7 @@ export function FormTextarea({
   optional = false,
   placeholder,
   required = false,
+  showLabel = true,
   size = 'lg',
   validate,
 }: FormTextareaProps) {
@@ -32,10 +35,12 @@ export function FormTextarea({
       optional={optional}
       required={required}
       showError={false}
+      showLabel={showLabel}
       validate={validate}
     >
       {({ error, handleBlur, handleChange, id, name: fieldName, value }) => (
         <Textarea
+          aria-label={showLabel ? undefined : label}
           error={Boolean(error)}
           helperText={error}
           id={id}

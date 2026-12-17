@@ -37,9 +37,49 @@
   letter-spacing: 0;
 }
 
+/* Outlined fields: a clear fill, a 1px grey stroke and 16px corners; the label sits inside as the placeholder. */
+[data-surface='site-form'] [data-slot='input-container'],
+[data-surface='site-form'] :has(> textarea) {
+  border: 1px solid var(--color-neutral-550);
+  border-radius: 16px;
+  background-color: transparent;
+  transition: border-color 150ms ease;
+}
+
+[data-surface='site-form'] [data-slot='input-container'] {
+  height: 56px;
+}
+
 [data-surface='site-form'] :has(> textarea) {
   height: 162px;
-  border-radius: 8px;
+}
+
+[data-surface='site-form'] [data-slot='input-container']:hover,
+[data-surface='site-form'] :has(> textarea):hover {
+  border-color: var(--color-white-a70);
+}
+
+[data-surface='site-form'] [data-slot='input-container']:focus-within,
+[data-surface='site-form'] :has(> textarea):focus-within {
+  border-color: var(--color-primary-light);
+}
+
+[data-surface='site-form'] [data-slot='input-container'][data-invalid],
+[data-surface='site-form'] :has(> textarea[aria-invalid='true']) {
+  border-color: var(--color-danger-150);
+}
+
+[data-surface='site-form'] input::placeholder,
+[data-surface='site-form'] textarea::placeholder {
+  color: var(--color-neutral-300);
+  opacity: 1;
+}
+
+[data-surface='site-form'] input,
+[data-surface='site-form'] textarea {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
 }
 
 [data-surface='site-form'] textarea {
@@ -48,10 +88,11 @@
 
 /* Platform / timeline dropdown: trigger, open panel, hover row and selected row. */
 [data-surface='site-form'] [data-slot='dropdown-trigger'] {
-  height: 52px;
+  height: 56px;
   padding: 16px;
-  border-radius: 8px;
-  background-color: var(--color-white-a20);
+  border: 1px solid var(--color-neutral-550);
+  border-radius: 16px;
+  background-color: transparent;
   font-family: var(--font-sans);
   font-size: 16px;
   font-weight: 500;
@@ -59,11 +100,21 @@
 }
 
 [data-surface='site-form'] [data-slot='dropdown-trigger']:hover:not(:disabled) {
-  background-color: var(--color-white-a25);
+  border-color: var(--color-white-a70);
+  background-color: transparent;
 }
 
 [data-surface='site-form'] [data-slot='dropdown-trigger'][data-open] {
-  background-color: var(--color-white-a20);
+  border-color: var(--color-primary-light);
+  background-color: transparent;
+}
+
+[data-surface='site-form'] [data-slot='dropdown-trigger'][data-invalid] {
+  border-color: var(--color-danger-150);
+}
+
+[data-surface='site-form'] [data-slot='dropdown-trigger'][data-placeholder] {
+  color: var(--color-neutral-300);
 }
 
 [data-surface='site-form'] [data-slot='dropdown-trigger'] [data-slot='dropdown-caret'] {

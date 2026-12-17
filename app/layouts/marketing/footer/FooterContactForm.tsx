@@ -18,8 +18,8 @@ const SUBMIT_DELAY_MS = 900;
 const defaultValues = {
   details: '',
   email: '',
-  industry: INDUSTRY_OPTIONS[0].value as string,
-  intent: INTENT_OPTIONS[0].value as string,
+  industry: '',
+  intent: '',
   name: '',
 };
 
@@ -55,16 +55,15 @@ export function FooterContactForm() {
             void form.handleSubmit();
           }}
         >
-          <p className="px-6 py-6 font-display text-heading-lg font-semibold sm:px-8">
-            {FORM_COPY.intro}
-          </p>
-          <div className="flex flex-col gap-5 px-6 sm:px-8">
+          <p className="px-6 py-6 text-body-lg font-medium sm:px-8">{FORM_COPY.intro}</p>
+          <div className="flex flex-col gap-3 px-6 sm:px-8">
             <FormInput
               autoComplete="name"
               form={form}
               label="Name"
               name="name"
-              placeholder="Your full name"
+              placeholder="Name"
+              showLabel={false}
               validate={fullNameSchema}
             />
             <FormInput
@@ -72,7 +71,8 @@ export function FooterContactForm() {
               form={form}
               label="Email"
               name="email"
-              placeholder="name@company.com"
+              placeholder="Email"
+              showLabel={false}
               type="email"
               validate={emailSchema}
             />
@@ -81,6 +81,7 @@ export function FooterContactForm() {
               label="Which industry does your business operate in?"
               name="industry"
               options={INDUSTRY_OPTIONS}
+              placeholder="Which industry does your business operate in?"
               validate={requiredText('Please choose an industry')}
             />
             <FooterSelectField
@@ -88,16 +89,21 @@ export function FooterContactForm() {
               label="I am looking to…"
               name="intent"
               options={INTENT_OPTIONS}
+              placeholder="I am looking to…"
               validate={requiredText('Please choose an option')}
             />
             <FormTextarea
               form={form}
               label="Project Details"
               name="details"
-              placeholder={FORM_COPY.detailsPlaceholder}
+              placeholder="Project Details"
+              showLabel={false}
               validate={detailsValidator}
             />
-            <p className="text-body-lg text-neutral-300">
+          </div>
+          <div className="mt-8 h-px bg-neutral-250-a45" />
+          <div className="flex flex-col gap-4 px-6 pt-6 pb-6 sm:flex-row sm:items-center sm:gap-8 sm:px-8">
+            <p className="flex-1 text-body-lg">
               {FORM_COPY.terms.lead}{' '}
               <Link
                 className="rounded-xs text-fg-inverse underline underline-offset-4 outline-none focus-visible:[box-shadow:var(--shadow-focus)]"
@@ -107,10 +113,6 @@ export function FooterContactForm() {
               </Link>
               .
             </p>
-          </div>
-          <div className="mt-8 h-px bg-neutral-250-a45" />
-          <div className="flex flex-col gap-4 px-6 pt-8 pb-8 sm:flex-row sm:items-center sm:gap-8 sm:px-8">
-            <p className="flex-1 text-body-lg font-medium">{FORM_COPY.followUp}</p>
             <form.Subscribe selector={(state) => state.isSubmitting}>
               {(isSubmitting) => (
                 <CtaButton

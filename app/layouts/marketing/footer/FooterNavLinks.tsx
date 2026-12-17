@@ -1,11 +1,13 @@
 import { useState } from 'react';
 
 import { cn } from '@/shared/lib/utils';
-import { isNavGroup, SITE_NAV, SiteIcon, UI_ICONS } from '@/shared/site';
+import { isNavGroup, NAV_PANELS, SITE_NAV, SiteIcon, UI_ICONS } from '@/shared/site';
 import { Popover, PopoverContent, PopoverTrigger } from '@/shared/ui/popover';
 
 import { NAV_PANEL_SURFACE_CLASS, navPanelWidth } from '../nav-styles';
+import { SiteNavIndustriesPanel } from '../SiteNavIndustriesPanel';
 import { SiteNavPanel } from '../SiteNavPanel';
+import { SiteNavServicesPanel } from '../SiteNavServicesPanel';
 import { FOOTER_LINK_CLASS } from './footer-content';
 
 function FooterNavGroup({
@@ -14,6 +16,8 @@ function FooterNavGroup({
   group: Extract<(typeof SITE_NAV)[number], { links: unknown }>;
 }) {
   const [open, setOpen] = useState(false);
+  const content = NAV_PANELS[group.label];
+  const close = () => setOpen(false);
 
   return (
     <Popover onOpenChange={setOpen} open={open}>
@@ -39,11 +43,36 @@ function FooterNavGroup({
           NAV_PANEL_SURFACE_CLASS,
           navPanelWidth(group),
           'z-(--z-dropdown) border shadow-none',
+          // From 1024px up the footer opens the same panels as the navbar.
+          content?.kind === 'services' &&
+            'lg:w-240 lg:max-w-[calc(100vw-4rem)] lg:rounded-3xl lg:bg-neutral-2050/98 lg:p-2.5 lg:shadow-float',
+          content?.kind === 'industries' &&
+            'lg:w-275 lg:max-w-[calc(100vw-4rem)] lg:rounded-3xl lg:border-0 lg:bg-white lg:p-0 lg:text-neutral-1950 lg:shadow-float',
         )}
         collisionPadding={16}
         sideOffset={12}
       >
-        <SiteNavPanel group={group} onNavigate={() => setOpen(false)} />
+        <div className={cn(content && 'lg:hidden')}>
+          <SiteNavPanel group={group} onNavigate={close} />
+        </div>
+        {content?.kind === 'services' ? (
+          <div className="hidden lg:block">
+            <SiteNavServicesPanel
+              heading={content.heading}
+              items={content.items}
+              onNavigate={close}
+            />
+          </div>
+        ) : null}
+        {content?.kind === 'industries' ? (
+          <div className="hidden lg:block">
+            <SiteNavIndustriesPanel
+              heading={content.heading}
+              items={content.items}
+              onNavigate={close}
+            />
+          </div>
+        ) : null}
       </PopoverContent>
     </Popover>
   );

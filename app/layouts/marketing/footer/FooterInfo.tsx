@@ -2,7 +2,6 @@ import { IconPop } from '@/shared/motion/button';
 import { SiteIcon, UI_ICONS } from '@/shared/site';
 
 import { FOOTER_COPY, SOCIAL_LINKS } from './footer-content';
-import { FooterNavLinks } from './FooterNavLinks';
 
 const socialIcons = {
   facebook: UI_ICONS.facebook,
@@ -48,7 +47,6 @@ export function FooterInfo() {
           ))}
         </address>
       </div>
-      <FooterNavLinks label={FOOTER_COPY.linksLabel} />
     </div>
   );
 }

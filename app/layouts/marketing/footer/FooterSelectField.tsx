@@ -10,6 +10,7 @@ type FooterSelectFieldProps = {
   label: string;
   name: string;
   options: readonly Option[];
+  placeholder: string;
   validate: FormFieldValidator;
 };
 
@@ -20,10 +21,17 @@ export function FooterSelectField({
   label,
   name,
   options,
+  placeholder,
   validate,
 }: FooterSelectFieldProps) {
   return (
-    <FormControlField<string> form={form} label={label} name={name} validate={validate}>
+    <FormControlField<string>
+      form={form}
+      label={label}
+      name={name}
+      showLabel={false}
+      validate={validate}
+    >
       {({ error, handleBlur, handleChange, id, value }) => (
         <Dropdown
           aria-invalid={Boolean(error)}
@@ -32,6 +40,8 @@ export function FooterSelectField({
           id={id}
           onBlur={handleBlur}
           onValueChange={handleChange}
+          aria-label={label}
+          placeholder={placeholder}
           portal={false}
           size="lg"
           value={value || undefined}

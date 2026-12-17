@@ -136,21 +136,21 @@ test.describe('footer links', () => {
 
   test('clicking What we do opens a popover with every service', async ({ navbarPage }) => {
     await navbarPage.openFooterGroup('What we do');
-    await navbarPage.expectFooterPopoverLinks(SERVICES);
+    await navbarPage.expectFooterPopoverLinks(DESKTOP_SERVICES);
   });
 
   test('clicking Expertise opens a popover with every industry and Escape closes it', async ({
     navbarPage,
   }) => {
     await navbarPage.openFooterGroup('Expertise');
-    await navbarPage.expectFooterPopoverLinks(INDUSTRIES);
+    await navbarPage.expectFooterPopoverLinks(DESKTOP_INDUSTRIES);
     await navbarPage.pressKey('Escape');
     await navbarPage.expectFooterPopoverClosed();
   });
 
   test('a popover link opens its page', async ({ navbarPage }) => {
     await navbarPage.openFooterGroup('Expertise');
-    await navbarPage.clickFooterPopoverLink('Health Tech');
+    await navbarPage.clickFooterPopoverLink('Healthtech');
     await navbarPage.expectPath('/industries/healthtech');
   });
 });

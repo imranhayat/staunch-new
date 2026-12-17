@@ -21,8 +21,6 @@ export const SOCIAL_LINKS = [
 
 export const FORM_COPY = {
   action: 'Book Discovery Call',
-  detailsPlaceholder: 'Briefly describe your project goals, workflows, or compliance needs here...',
-  followUp: "We'll reach out within 24 hours to schedule your call.",
   intro: "No pitch decks, no pressure. Tell us where you are and we'll share how we can help.",
   success: {
     action: 'Send another message',
