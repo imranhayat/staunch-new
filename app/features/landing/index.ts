@@ -7,3 +7,4 @@ export { getFaqCategory } from './faq-content';
 export { HealthtechPage } from './HealthtechPage';
 export { LandingPage } from './LandingPage';
 export { OurWorkPage } from './OurWorkPage';
+export { ProptechPage } from './ProptechPage';

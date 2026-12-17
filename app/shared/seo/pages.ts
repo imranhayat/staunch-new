@@ -29,6 +29,14 @@ export const SEO_PAGES = {
     path: '/industries/healthtech',
     title: 'Custom Healthcare Software Development Services - Staunch',
   },
+  proptech: {
+    description:
+      'Staunch specializes in providing PropTech Software Development services that drive innovation and growth in the real estate sector.',
+    image: '/images/og/home.jpg',
+    imageAlt: 'Staunch home page: Scaling businesses with AI and domain expertise',
+    path: '/industries/proptech',
+    title: 'PropTech Software Development Services | Staunch',
+  },
   caseStudyBliv: {
     description:
       'How Staunch designed and built Bliv, an end-to-end telehealth platform for GLP-1 weight management: automated intake, provider matching, pharmacy fulfillment and a patient portal.',

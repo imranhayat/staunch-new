@@ -16,6 +16,7 @@ interface CaseStudyCardProps {
 export function CaseStudyCard({ study }: CaseStudyCardProps) {
   const dark = study.tone === 'dark';
   const external = /^https?:\/\//.test(study.href);
+  const glass = study.ctaVariant === 'glass';
   const ref = useRef<HTMLElement>(null);
 
   return (
@@ -123,13 +124,16 @@ export function CaseStudyCard({ study }: CaseStudyCardProps) {
             aria-label={`${CASE_STUDY_CTA_LABEL}: ${study.title}`}
             className={cn(
               'text-body-lg [--_h:var(--size-control-lg)] [--_px:--spacing(6)]',
-              dark && '[--_bd:color-mix(in_srgb,var(--color-neutral-2200)_15%,transparent)]',
+              glass && '[--_bd:transparent] [--_bg:var(--color-white-a20)]',
+              !glass &&
+                dark &&
+                '[--_bd:color-mix(in_srgb,var(--color-neutral-2200)_15%,transparent)]',
             )}
             href={study.href}
             rel={external ? 'noopener noreferrer' : undefined}
             target={external ? '_blank' : undefined}
             size="md"
-            variant="site-white"
+            variant={glass ? 'site-glass' : 'site-white'}
           >
             {CASE_STUDY_CTA_LABEL}
           </CtaButton>

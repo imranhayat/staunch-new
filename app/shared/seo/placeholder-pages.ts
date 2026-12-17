@@ -87,12 +87,6 @@ export const PLACEHOLDER_PAGES: readonly PlaceholderPage[] = [
     'Education Software Development Services | Staunch',
     'Staunch enables an e-learning platform through education software development services, empowering the EdTech industry.',
   ),
-  placeholder(
-    '/industries/proptech',
-    'PropTech',
-    'PropTech Software Development Services | Staunch',
-    'Staunch specializes in providing PropTech Software Development services that drive innovation and growth in the real estate sector.',
-  ),
   placeholder('/faqs', 'FAQs', 'FAQs | Staunch', GENERIC_DESCRIPTION, false),
 ];
 

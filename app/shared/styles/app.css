@@ -28,6 +28,19 @@
 
 @custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
 
+/* Inside a `group/tile`: open while the tile is hovered or focused, and always open on screens with no hover. */
+@custom-variant tile-open {
+  @media (hover: hover) {
+    :where(.group\/tile:hover, .group\/tile:focus-within) & {
+      @slot;
+    }
+  }
+
+  @media (hover: none) {
+    @slot;
+  }
+}
+
 @custom-variant data-open {
   &:where([data-state='open']),
   &:where([data-open]:not([data-open='false'])) {

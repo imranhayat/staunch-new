@@ -7,6 +7,7 @@ import { HealthtechPage } from '../page-object/HealthtechPage';
 import { LandingPage } from '../page-object/LandingPage';
 import { NavbarPage } from '../page-object/NavbarPage';
 import { OurWorkPage } from '../page-object/OurWorkPage';
+import { ProptechPage } from '../page-object/ProptechPage';
 import { SeoPage } from '../page-object/SeoPage';
 
 type Pages = {
@@ -17,6 +18,7 @@ type Pages = {
   landingPage: LandingPage;
   navbarPage: NavbarPage;
   ourWorkPage: OurWorkPage;
+  proptechPage: ProptechPage;
   seoPage: SeoPage;
 };
 
@@ -50,6 +52,9 @@ export const test = base.extend<Pages>({
   },
   ourWorkPage: async ({ page }, use) => {
     await use(new OurWorkPage(page));
+  },
+  proptechPage: async ({ page }, use) => {
+    await use(new ProptechPage(page));
   },
   seoPage: async ({ page }, use) => {
     await use(new SeoPage(page));
