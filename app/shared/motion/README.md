@@ -1,6 +1,6 @@
 # Motion library
 
-Named animations ported from the design-studio repo, built on `motion/react`, plus CSS-driven items (cta-button, entrance, letters-in, border-light, drift, sheen, path-light, blur-sweep, hover-slide, icon-pop, rotating-word) whose styles live in `app/shared/styles/motion-fx*.css` and `motion-entrance.css`. Import from `@/shared/motion`.
+Named animations ported from the design-studio repo, built on `motion/react`, plus CSS-driven items (entrance, letters-in, border-light, drift, sheen, path-light, blur-sweep, hover-slide, icon-pop, rotating-word) whose styles live in `app/shared/styles/motion-fx*.css` and `motion-entrance.css`. Import from `@/shared/motion`.
 
 **How to use:** tell the assistant "add `<name>` to `<section>`" using a name from the table below. Every name is a key of `MOTION_CATALOG` in [catalog.ts](./catalog.ts), and each one has a live demo on `/design-system` ("Motion: ..." sections).
 
@@ -14,11 +14,11 @@ Rules every item follows:
 
 ## Buttons
 
-| Name          | Exports      | What it does                                                                                                                       |
-| ------------- | ------------ | ---------------------------------------------------------------------------------------------------------------------------------- |
-| `roll-button` | `RollButton` | Pill button: the label rolls up and the icon swaps diagonally on hover or focus. Site variants.                                    |
-| `cta-button`  | `CtaButton`  | Site CTA: a light runs around the border, the label letters roll up and the button lifts; pressing darkens it. Never changes size. |
-| `icon-pop`    | `IconPop`    | Round icon link that lifts and fills white on hover; the glyph turns violet, pops and tilts.                                       |
+| Name          | Exports      | What it does                                                                                                                   |
+| ------------- | ------------ | ------------------------------------------------------------------------------------------------------------------------------ |
+| `roll-button` | `RollButton` | Site button whose icon swaps diagonally while the label rolls, on hover or focus.                                              |
+| `cta-button`  | `CtaButton`  | Site button as a link or a button; the label roll (0.4s) and the hover gradient come from the base Button. Never changes size. |
+| `icon-pop`    | `IconPop`    | Round icon link that lifts and fills white on hover; the glyph turns violet, pops and tilts.                                   |
 
 ## Text
 

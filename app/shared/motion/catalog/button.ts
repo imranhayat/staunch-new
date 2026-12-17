@@ -5,14 +5,14 @@ export const BUTTON_ENTRIES = {
     exports: ['RollButton'],
     group: 'button',
     summary:
-      'Pill button: the label rolls up and the icon swaps diagonally on hover or focus. Site variants.',
+      'Site button whose icon swaps diagonally while the label rolls, on hover or focus. Optional pill corners.',
     title: 'Rolling button',
   },
   'cta-button': {
     exports: ['CtaButton'],
     group: 'button',
     summary:
-      'Site CTA: a light runs around the border, the label letters roll up and the button lifts; pressing darkens it. Never changes size.',
+      'Site button as a link or a button: the label rolls up (0.4s) and a light gradient fades over the fill on hover or focus; never changes size. The roll lives in the base Button.',
     title: 'CTA button',
   },
   'icon-pop': {

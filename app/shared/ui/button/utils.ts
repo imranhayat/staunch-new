@@ -45,7 +45,7 @@ export function resolveSize(size: ButtonSizeValue): ButtonDsSize {
 }
 
 /** Class-map key: `xl` and `icon-xl` keep their legacy 56px dimensions. */
-function resolveClassSize(size: ButtonSizeValue): ButtonDsSize | 'xl' {
+export function resolveClassSize(size: ButtonSizeValue): ButtonDsSize | 'xl' {
   if (size === 'xl' || size === 'icon-xl') return 'xl';
   return resolveSize(size);
 }
@@ -72,7 +72,7 @@ export function getButtonClassName({ block, busy, className, size, variant }: Cl
     hitAreaClass,
     variantClass[dsVariant],
     sizeClass[dsSize],
-    isSiteVariant(dsVariant) && siteSizeClass[dsSize],
+    isSiteVariant(dsVariant) && siteSizeClass(dsVariant, dsSize),
     iconOnly
       ? [iconOnlySizeClass[dsSize], headerLiftTransform]
       : [pageActionsLiftClass[dsVariant], emptyStateActionClass],

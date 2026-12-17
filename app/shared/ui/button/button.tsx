@@ -10,8 +10,16 @@ import {
 import { cn } from '@/shared/lib/utils';
 
 import { ButtonDone, ButtonDots, ButtonIcon } from './button-parts';
+import { ButtonRollLabel } from './button-roll-label';
+import { isSiteVariant, labelGrows } from './site-variants';
 import type { ButtonProps } from './types';
-import { getButtonClassName, isIconSize, resolveSize, resolveVariant } from './utils';
+import {
+  getButtonClassName,
+  isIconSize,
+  resolveClassSize,
+  resolveSize,
+  resolveVariant,
+} from './utils';
 
 type ChildProps = {
   children?: ReactNode;
@@ -48,8 +56,17 @@ export function Button({
   const classes = getButtonClassName({ block, busy, className, size, variant });
   const inert = Boolean(disabled) || busy;
 
-  const renderContent = (label: ReactNode) => {
+  const rollsLabel = isSiteVariant(dsVariant) && !iconOnly;
+  const grows = labelGrows(dsVariant, resolveClassSize(size));
+
+  const renderContent = (rawLabel: ReactNode) => {
     if (busy) return <ButtonDots />;
+    const label =
+      rollsLabel && (typeof rawLabel === 'string' || typeof rawLabel === 'number') ? (
+        <ButtonRollLabel grow={grows}>{rawLabel}</ButtonRollLabel>
+      ) : (
+        rawLabel
+      );
     const content = iconOnly ? (
       <ButtonIcon>{label}</ButtonIcon>
     ) : (

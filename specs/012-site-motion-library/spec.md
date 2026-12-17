@@ -67,3 +67,7 @@ Added `scroll-pill-stage` (scroll), `screen-cycle` (media) and `use-media-query`
 ## Reopened scope (2026-12-17): folder drop
 
 Added `scroll-folder-drop` (scroll), used by the Healthtech compliance section (spec 020). It has a catalog entry, README row and design-system demo. The glass folder front is drawn in code (SVG path with a backdrop blur), so no folder picture is needed.
+
+## Reopened scope (2026-12-17): site button label roll
+
+The label roll now lives in the base site Button (`ButtonRollLabel`, built on `motion/react`): on hover or keyboard focus the label slides up one line (24px, 20px at the small size) over 0.4s on `cubic-bezier(0.2, 0, 0, 1)`, and at the large size the glass and outline labels grow from 14px to 16px while the box keeps the 16px width. `cta-button` is now only the link-or-button wrapper, and its border light, lift and per-letter roll (`fx-cta`, `fx-rollbox`) are gone. `roll-button` keeps its diagonal icon swap and is no longer a pill by default.

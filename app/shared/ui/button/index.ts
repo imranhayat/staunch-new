@@ -1,4 +1,5 @@
 export { Button } from './button';
+export { BUTTON_ROLL_TRANSITION, ButtonRollLabel, useButtonRolling } from './button-roll-label';
 export type {
   ButtonDsSize,
   ButtonDsVariant,
