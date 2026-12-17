@@ -67,7 +67,7 @@ function Panel({
   return (
     <div
       className={cn(
-        'group/panel relative min-w-0 overflow-hidden rounded-3xl bg-neutral-2050 transition-[flex-basis] duration-[900ms]',
+        'group/panel relative min-w-0 overflow-hidden rounded-3xl bg-neutral-2200 transition-[flex-basis] duration-[900ms]',
         EASE,
         open ? '900:flex-[1_1_0]' : cn('900:grow-0 shrink-0', stripClassName),
       )}
@@ -161,7 +161,7 @@ function Panel({
  * vertical label whose picture is blurred and dimmed. Scrolling the pinned stage steps through the panels; clicking one opens it.
  * The open panel widens (0.9s), the picture sharpens and the copy lifts in. Below 900px it becomes a tap-to-open list (like the AI industries section) that scrolling never changes.
  */
-const DEFAULT_SHADE = 'from-neutral-2050 via-neutral-2050/15 to-neutral-2050/45';
+const DEFAULT_SHADE = 'from-neutral-2200 via-neutral-2200/15 to-neutral-2200/45';
 const challengeLabel = (panel: AccordionPanel) => `Show challenge: ${panel.label}`;
 
 export function PanelAccordion({

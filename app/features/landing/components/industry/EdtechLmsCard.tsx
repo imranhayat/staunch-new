@@ -11,7 +11,7 @@ export function EdtechLmsCard() {
   const { description, title } = EDTECH_CARDS.courseware;
 
   return (
-    <GlassCard className="1200:h-112" innerClassName="bg-neutral-1950">
+    <GlassCard className="1200:h-112" innerClassName="bg-neutral-1900">
       <img
         alt=""
         aria-hidden

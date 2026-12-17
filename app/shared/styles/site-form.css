@@ -45,7 +45,7 @@
   position: relative;
   padding-top: 8px;
   --site-field-height: 64px;
-  --shadow-focus: 0 0 var(--color-black-a03);
+  --shadow-focus: 0 0 var(--color-neutral-2200-a04);
 }
 
 [data-surface='site-form'] .site-field[data-tall] {

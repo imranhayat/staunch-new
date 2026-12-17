@@ -39,7 +39,7 @@ function StatValue({
       <span
         className={cn(
           'text-42 leading-[1.21] font-normal tracking-[-0.03em] text-neutral-1600',
-          tiles && 'font-display text-42 leading-11 font-medium tracking-normal text-neutral-1900',
+          tiles && 'font-display text-42 leading-11 font-medium tracking-normal text-neutral-1950',
         )}
       >
         {stat.value}
@@ -61,7 +61,7 @@ function StatValue({
         </span>
       ) : null}
       {stat.unit ? (
-        <span className="ml-1 font-display text-body-lg leading-5 font-medium text-neutral-1900">
+        <span className="ml-1 font-display text-body-lg leading-5 font-medium text-neutral-1950">
           {stat.unit}
         </span>
       ) : null}
@@ -75,7 +75,7 @@ function AboutLink({ href, tiles }: { href: string; tiles: boolean }) {
   return (
     <a
       className={cn(
-        'group/about flex items-center justify-between bg-neutral-1900 text-white outline-none focus-visible:shadow-focus',
+        'group/about flex items-center justify-between bg-neutral-1950 text-white outline-none focus-visible:shadow-focus',
         tiles
           ? 'h-18 rounded-2xl px-6 text-heading-sm font-medium'
           : 'm-2.5 rounded-2xl px-5 py-4 text-body-lg',

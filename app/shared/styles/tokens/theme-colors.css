@@ -131,7 +131,7 @@
   --gradient-secondary-bottom: var(--color-neutral-50);
   --gradient-track-top: var(--color-neutral-150);
   --gradient-track-bottom: var(--color-neutral-250);
-  --border-track: var(--color-black-a03);
+  --border-track: var(--color-neutral-2200-a04);
   --bg-glass: var(--color-neutral-150-a66);
   --glow: var(--color-primary-pressed);
   --bg-primary-chip: var(--color-primary-100);

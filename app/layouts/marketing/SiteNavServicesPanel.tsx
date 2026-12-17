@@ -43,7 +43,7 @@ export function SiteNavServicesPanel({ heading, items, onNavigate }: SiteNavServ
               className={cn(
                 'group flex items-center gap-3 rounded-2xl border border-transparent p-3 transition-colors duration-base ease-standard',
                 FOCUS_CLASS,
-                index === active && 'border-white-a10 bg-white-a06',
+                index === active && 'border-white-a10 bg-white-a05',
               )}
               href={item.href}
               onClick={onNavigate}
@@ -53,7 +53,7 @@ export function SiteNavServicesPanel({ heading, items, onNavigate }: SiteNavServ
             >
               <span
                 className={cn(
-                  'flex size-11 shrink-0 items-center justify-center rounded-xl border border-white-a10 bg-white-a06 text-white-a70 transition-colors duration-base ease-standard',
+                  'flex size-11 shrink-0 items-center justify-center rounded-xl border border-white-a10 bg-white-a05 text-white-a70 transition-colors duration-base ease-standard',
                   index === active && 'bg-primary-a20 text-primary-light',
                 )}
               >
@@ -123,7 +123,7 @@ export function SiteNavServicesPanel({ heading, items, onNavigate }: SiteNavServ
             <span className="mt-1 flex flex-wrap gap-2">
               {current.tags.map((tag) => (
                 <span
-                  className="rounded-full border border-white-a10 bg-white-a06 px-3 py-1 text-body-sm text-white-a70"
+                  className="rounded-full border border-white-a10 bg-white-a05 px-3 py-1 text-body-sm text-white-a70"
                   key={tag}
                 >
                   {tag}

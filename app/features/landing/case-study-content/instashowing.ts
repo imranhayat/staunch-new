@@ -55,7 +55,7 @@ export const INSTASHOWING: CaseStudyContent = {
   hero: {
     blurb:
       'We built a centralized platform for booking property showings, coordinating appointments, and managing offers, all in one place.',
-    blurbClassName: 'text-neutral-2050',
+    blurbClassName: 'text-neutral-2200',
     textClassName: '900:top-[calc(34%+--spacing(2))] 900:translate-y-0',
     chips: [{ active: true, label: 'PROPTECH' }, { label: 'Real-Time Market Visibility' }],
     image: img('hero', 2400, 1390, 'Illustrated modern house with a for-sale sign', '50% 100%'),

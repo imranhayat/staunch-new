@@ -77,7 +77,7 @@ function LiveDot({ reduced }: { reduced: boolean }) {
 
 function Stepper() {
   return (
-    <span className="flex h-control-sm w-16 items-center max-sm:hidden justify-around rounded-sm border border-white-a14 bg-white-a06 text-fg-inverse/70">
+    <span className="flex h-control-sm w-16 items-center max-sm:hidden justify-around rounded-sm border border-white-a14 bg-white-a05 text-fg-inverse/70">
       <CaretLeftIcon aria-hidden className="size-3.5" weight="bold" />
       <CaretRightIcon aria-hidden className="size-3.5" weight="bold" />
     </span>

@@ -28,7 +28,7 @@ function GhostCard({
   return (
     <div
       aria-hidden
-      className={`mx-auto flex h-12 w-93 items-center justify-between rounded-2xl border border-white-a10 bg-white-a06 px-3.5 font-display blur-2xs ${opacity}`}
+      className={`mx-auto flex h-12 w-93 items-center justify-between rounded-2xl border border-white-a10 bg-white-a05 px-3.5 font-display blur-2xs ${opacity}`}
     >
       <span className="flex items-center gap-2.5 text-body-base font-medium text-fg-inverse/80">
         {icon}

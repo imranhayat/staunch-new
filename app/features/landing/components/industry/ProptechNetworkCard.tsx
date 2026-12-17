@@ -17,7 +17,7 @@ const FLOWS = [
 
 export function ProptechNetworkCard() {
   return (
-    <GlassCard className="h-160 lg:h-187" innerClassName="bg-neutral-1950">
+    <GlassCard className="h-160 lg:h-187" innerClassName="bg-neutral-1900">
       <img
         alt=""
         aria-hidden

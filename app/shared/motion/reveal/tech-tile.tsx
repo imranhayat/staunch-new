@@ -25,7 +25,7 @@ export function TechTile({ className, glow, icon, index = 0, name, category }: T
     <ScrollReveal range={[index * 0.05, 0.55 + index * 0.05]}>
       <div
         className={cn(
-          'group/tile relative flex aspect-square flex-col items-center justify-center gap-2.5 overflow-hidden rounded-3xl border border-white-a14 bg-linear-to-br from-white-a10 to-white-a06 text-white shadow-raised backdrop-blur-sm transition-[transform,border-color,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-2 hover:border-(--glow) hover:shadow-raised-hover',
+          'group/tile relative flex aspect-square flex-col items-center justify-center gap-2.5 overflow-hidden rounded-3xl border border-white-a14 bg-linear-to-br from-white-a10 to-white-a05 text-white shadow-raised backdrop-blur-sm transition-[transform,border-color,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-2 hover:border-(--glow) hover:shadow-raised-hover',
           className,
         )}
         style={{ '--glow': glow } as CSSProperties}

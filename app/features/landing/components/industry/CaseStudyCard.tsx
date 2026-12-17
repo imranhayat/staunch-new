@@ -26,7 +26,7 @@ export function CaseStudyCard({ study }: CaseStudyCardProps) {
       data-nav-tone={dark ? 'on-light' : undefined}
       className={cn(
         'group relative isolate flex h-full min-h-150 flex-col justify-between overflow-hidden rounded-5xl px-5 pt-6 pb-6 md:min-h-206 md:px-10 md:pt-12 md:pb-14 lg:px-16 lg:pt-16 lg:pb-20 transition-shadow duration-300 focus-within:shadow-focus motion-reduce:transition-none',
-        study.surfaceClassName ?? 'bg-neutral-2050',
+        study.surfaceClassName ?? 'bg-neutral-2200',
       )}
     >
       {study.art === 'ribbons' ? <CaseRibbons /> : null}
@@ -64,7 +64,7 @@ export function CaseStudyCard({ study }: CaseStudyCardProps) {
         aria-hidden
         className={cn(
           'absolute inset-0 -z-10 bg-linear-to-t via-[55%] to-transparent to-[85%] lg:hidden',
-          dark ? 'from-white/95 via-white/85' : 'from-neutral-2050/95 via-neutral-2050/85',
+          dark ? 'from-white/95 via-white/85' : 'from-neutral-2200/95 via-neutral-2200/85',
         )}
       />
       {/* The whole card opens the case study; the button below is the named link for keyboards and screen readers. */}

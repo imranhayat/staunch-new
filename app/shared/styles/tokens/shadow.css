@@ -55,7 +55,7 @@
   --shadow-header-hover: 0 6px 16px var(--color-primary-a30);
   --shadow: var(--color-black-a07);
   --shadow-primary-hover: 0 8px 20px var(--color-primary-a30), 0 2px 6px var(--color-primary-a20);
-  --shadow-primary-pressed: inset 0 2px 6px var(--color-black-a16);
+  --shadow-primary-pressed: inset 0 2px 6px var(--color-black-a14);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -63,7 +63,7 @@
     --shadow-popup: 0 0 0 1px var(--color-white-a10), 0 16px 40px var(--color-black-a50);
     --shadow: var(--color-black-a40);
     --shadow-sm: 0 0 0 0 transparent;
-    --shadow-md: 0 0 0 1px var(--color-white-a06), 0 4px 12px var(--shadow);
+    --shadow-md: 0 0 0 1px var(--color-white-a05), 0 4px 12px var(--shadow);
     --shadow-primary-hover:
       0 8px 20px var(--color-primary-pressed-a40), 0 2px 6px var(--color-primary-pressed-a28);
     --shadow-primary-pressed: inset 0 2px 6px var(--color-black-a30);
@@ -75,7 +75,7 @@
   --shadow-popup: 0 0 0 1px var(--color-white-a10), 0 16px 40px var(--color-black-a50);
   --shadow: var(--color-black-a40);
   --shadow-sm: 0 0 0 0 transparent;
-  --shadow-md: 0 0 0 1px var(--color-white-a06), 0 4px 12px var(--shadow);
+  --shadow-md: 0 0 0 1px var(--color-white-a05), 0 4px 12px var(--shadow);
   --shadow-primary-hover:
     0 8px 20px var(--color-primary-pressed-a40), 0 2px 6px var(--color-primary-pressed-a28);
   --shadow-primary-pressed: inset 0 2px 6px var(--color-black-a30);

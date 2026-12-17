@@ -59,7 +59,7 @@ export function RelatedCaseStudies({
               >
                 <HoverZoom className="relative aspect-[1.12] rounded-3xl">
                   <CaseImg className="size-full object-cover" image={item.cover} />
-                  <span className="absolute top-5 left-5 rounded-full bg-white/40 px-2.5 py-1.5 text-body-base text-neutral-2050">
+                  <span className="absolute top-5 left-5 rounded-full bg-white/40 px-2.5 py-1.5 text-body-base text-neutral-2200">
                     {item.category}
                   </span>
                 </HoverZoom>

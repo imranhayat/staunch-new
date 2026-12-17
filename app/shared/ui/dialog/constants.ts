@@ -18,8 +18,8 @@ export const FOCUSABLE_SELECTOR = [
  */
 export const portalClass = [
   'pointer-events-auto fixed inset-0 z-(--z-modal) grid place-items-center p-4',
-  '[background:color-mix(in_srgb,var(--color-neutral-2050)_16%,transparent)] backdrop-blur-(--space-16)',
-  'data-[variant=bottom-sheet]:[place-items:end_center] data-[variant=bottom-sheet]:p-0 data-[variant=bottom-sheet]:[background:color-mix(in_srgb,var(--color-neutral-2050)_6%,transparent)] data-[variant=bottom-sheet]:[backdrop-filter:none]',
+  '[background:color-mix(in_srgb,var(--color-neutral-2200)_16%,transparent)] backdrop-blur-(--space-16)',
+  'data-[variant=bottom-sheet]:[place-items:end_center] data-[variant=bottom-sheet]:p-0 data-[variant=bottom-sheet]:[background:color-mix(in_srgb,var(--color-neutral-2200)_6%,transparent)] data-[variant=bottom-sheet]:[backdrop-filter:none]',
   'has-data-[size=full]:place-items-stretch has-data-[size=full]:p-6',
   'max-sm:[place-items:end_center] max-sm:p-0 max-sm:has-data-[size=full]:p-0',
 ].join(' ');

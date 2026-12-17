@@ -3,7 +3,7 @@ import { GlassCard } from './GlassCard';
 
 export function ProptechKeysCard() {
   return (
-    <GlassCard className="h-95" innerClassName="bg-neutral-1950">
+    <GlassCard className="h-95" innerClassName="bg-neutral-1900">
       <img
         alt=""
         aria-hidden

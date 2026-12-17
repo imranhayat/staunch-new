@@ -17,7 +17,7 @@ export function StatCard({ index, stat, total }: StatCardProps) {
   return (
     <Appear
       as="li"
-      className="flex flex-col rounded-2xl border border-white-a10 bg-white-a06 p-6 shadow-soft backdrop-blur-md"
+      className="flex flex-col rounded-2xl border border-white-a10 bg-white-a05 p-6 shadow-soft backdrop-blur-md"
       delay={index * 0.1}
       preset="lift"
       trigger="in-view"

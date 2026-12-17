@@ -14,7 +14,7 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 
 function CountPill({ filled, value }: { filled?: boolean; value: number }) {
   return (
-    <span className="flex h-control-sm items-center gap-2 rounded-lg bg-white-a06 px-3 text-body-lg text-white-a70">
+    <span className="flex h-control-sm items-center gap-2 rounded-lg bg-white-a05 px-3 text-body-lg text-white-a70">
       <span
         aria-hidden
         className={cn('size-3 rounded-full border border-white-a70', filled && 'bg-white-a70')}
@@ -66,7 +66,7 @@ export function SoapPanel() {
 
   return (
     <div
-      className="flex size-full flex-col gap-4 rounded-2xl border border-white-a14 bg-white-a06 p-6 font-display"
+      className="flex size-full flex-col gap-4 rounded-2xl border border-white-a14 bg-white-a05 p-6 font-display"
       ref={ref}
     >
       <div className="flex h-control-md items-center gap-3.5">

@@ -74,7 +74,7 @@ export function ServeSection({
           panels={accordionPanels}
           scrollLength={0}
           stripClassName={stripClassName}
-          shadeClassName="from-neutral-2050/90 via-transparent to-transparent"
+          shadeClassName="from-neutral-2200/90 via-transparent to-transparent"
           textClassName="font-sans text-heading-md leading-7 text-white"
         />
       </div>

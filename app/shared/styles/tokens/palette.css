@@ -14,7 +14,7 @@
   --color-white: #ffffff;
 
   /* white opacity tints (-aNN is NN% opacity) */
-  --color-white-a06: #ffffff0f;
+  --color-white-a05: #ffffff0d;
   --color-white-a10: #ffffff1a;
   --color-white-a14: #ffffff24;
   --color-white-a20: #ffffff33;
@@ -36,9 +36,8 @@
   --color-black: #000000;
 
   /* black opacity tints (-aNN is NN% opacity) */
-  --color-black-a03: #00000008;
   --color-black-a07: #00000012;
-  --color-black-a16: #00000029;
+  --color-black-a14: #00000024;
   --color-black-a20: #00000033;
   --color-black-a24: #0000003d;
   --color-black-a30: #0000004d;
@@ -85,11 +84,10 @@
   --color-neutral-1700: #0c1a2f;
   --color-neutral-1800: #14142b;
   --color-neutral-1850: #16141c;
-  --color-neutral-1900: #141414;
-  --color-neutral-1950: #0d131e;
-  --color-neutral-2050: #0d0d0f;
-  --color-neutral-2100: #180226;
-  --color-neutral-2200: #040404;
+  --color-neutral-1900: #0d131e;
+  --color-neutral-1950: #111111;
+  --color-neutral-2200: #0e0e0e;
+  --color-neutral-2250: #180226;
 
   /* neutral opacity tints (-aNN is NN% opacity) */
   --color-neutral-150-a66: #f4f4f6a8;
@@ -106,11 +104,13 @@
   --color-neutral-1750-a16: #17171a29;
   --color-neutral-1800-a06: #14142b0f;
   --color-neutral-1850-a55: #16141c8c;
-  --color-neutral-1900-a66: #141414a8;
+  --color-neutral-1950-a66: #111111a8;
   --color-neutral-2000-a60: #100d2a99;
   --color-neutral-2150-a50: #04031880;
   --color-neutral-2150-a60: #04031899;
-  --color-neutral-2200-a35: #04040459;
+  --color-neutral-2200-a04: #0e0e0e0a;
+  --color-neutral-2200-a10: #0e0e0e1a;
+  --color-neutral-2200-a35: #0e0e0e59;
 
   /* primary */
   /* named aliases: use these instead of the number where one exists */

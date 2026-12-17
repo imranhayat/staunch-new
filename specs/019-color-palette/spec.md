@@ -103,6 +103,15 @@ Those files no longer exist. The old `sync-tokens.mjs` script is gone from the r
 ## Reopened scope: 2026-12-17: site button states
 
 1. WHEN the site primary button is hovered THE SYSTEM SHALL fill it with `primary-hover` (an alias of `primary-600`, `#7b4dff`; the drawn `#8350fc` is ΔE 1.4 away, so no second colour was added), and WHEN it has keyboard focus THE SYSTEM SHALL fill it with `primary-focus` (`#4a1fb8`, `primary-750`) with a white label and no stroke or ring.
-2. WHEN any other site button has keyboard focus THE SYSTEM SHALL fill it with `neutral-1900` and a white label and no stroke or ring.
+2. WHEN any other site button has keyboard focus THE SYSTEM SHALL fill it with `neutral-1950` and a white label and no stroke or ring.
 3. The Dark button is `site-glass` (white 14% over the surface, which reads `#333333` on `#111111`; hover adds white 10%), Light is `site-outline` and On light is `site-soft` (black 3% fill, black 7% on hover). No further colour was added for them: `#333333`, `#4a4a4a`, `#ebe9f1` and `#dddae3` all resolve to existing tokens or overlays within ΔE 3.
 4. The one new palette step is `primary-750` (`#4a1fb8`), between `primary-700` and `primary-800`. The old `primary-750-a22` tint (`#503ca0`, used once by `shadow-glass`) became `primary-focus-a22` on the new colour, so the glass shadow is a touch more saturated.
+
+## Reopened scope: 2026-12-17: button colours from `btn.svg`
+
+The designers' button sheet (`btn.svg`: primary, glass, outline and light, each large and small, at rest, hover and focus) is the source of truth for the site button colours. Every colour in it was within ΔE 2 of an existing token, so the tokens took the sheet's values instead of adding second colours.
+
+1. THE SYSTEM SHALL use `#111111` for the focus fill of glass, outline and light (`neutral-1950`, was `#141414`; its tint `neutral-1950-a66` follows) and `#0e0e0e` for the light button's text and fill (`neutral-2200`, was `#040404`; `neutral-2200-a35` follows; new tints `neutral-2200-a04` and `-a10` are the light button's rest and hover fills).
+2. `neutral-1900` and `neutral-1950` swapped numbers (`#0d131e` is now 1900, `#111111` is 1950) so the family still runs light to dark. `neutral-2050` (`#0d0d0f`) merged into `neutral-2200` and `neutral-2100` (`#180226`) became `neutral-2250`. Every reference was updated.
+3. `white-a06` became `white-a05` (`#ffffff0d`) and `black-a16` became `black-a14` (`#00000024`), the hover gradient stop and the outline fill. `black-a03` became `neutral-2200-a04`.
+4. `neutral-1950` and `neutral-2200` stay about ΔE 0.7 apart on purpose: the sheet uses both (`#111111` focus fill, `#0e0e0e` text and fill). The audit lists them as a near-duplicate; merging them is a one-line change if the owner prefers.

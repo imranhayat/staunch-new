@@ -30,7 +30,7 @@ export function MobileAccordionMedia({
   return (
     <div
       className={cn(
-        'relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-neutral-2050 [&_img]:object-cover',
+        'relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-neutral-2200 [&_img]:object-cover',
         className,
       )}
     >

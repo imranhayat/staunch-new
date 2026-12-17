@@ -34,7 +34,7 @@ function DayStrip() {
             aria-current={selected ? 'date' : undefined}
             className={cn(
               'flex h-control-sm w-7 flex-col overflow-hidden rounded-sm',
-              selected ? 'bg-white-a95 text-neutral-1850' : 'bg-white-a06',
+              selected ? 'bg-white-a95 text-neutral-1850' : 'bg-white-a05',
             )}
             key={day.date}
           >
@@ -78,7 +78,7 @@ function MedicationRow({
       animate={play ? { opacity: 1, x: 0 } : { opacity: 0, x: 24 }}
       className={cn(
         'flex h-hit-min items-center gap-2 rounded-md border px-2',
-        low ? 'border-white-a25 bg-white-a10' : 'border-white-a10 bg-white-a06',
+        low ? 'border-white-a25 bg-white-a10' : 'border-white-a10 bg-white-a05',
       )}
       initial={reduced ? false : { opacity: 0, x: 24 }}
       transition={{ delay: reduced ? 0 : 0.2 + index * 0.18, duration: 0.6, ease: EASE }}
@@ -144,7 +144,7 @@ function MedicationPanel() {
 
   return (
     <div
-      className="flex size-full gap-5 rounded-xl border border-white-a14 bg-white-a06 p-3.5 font-display"
+      className="flex size-full gap-5 rounded-xl border border-white-a14 bg-white-a05 p-3.5 font-display"
       ref={ref}
     >
       <div className="flex w-63 shrink-0 flex-col gap-3.5">

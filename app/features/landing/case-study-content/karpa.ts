@@ -76,7 +76,7 @@ export const KARPA: CaseStudyContent = {
   },
   hero: {
     blurb: BLURB,
-    blurbClassName: 'text-neutral-2050',
+    blurbClassName: 'text-neutral-2200',
     chips: [{ active: true, label: '50 states covered' }, { label: '100% licensed providers' }],
     image: img(
       'hero',

@@ -38,7 +38,7 @@ export function PhotoCard({
   return (
     <RimCard
       className={cn('aspect-[327/348]', className)}
-      innerClassName="@container bg-neutral-1950"
+      innerClassName="@container bg-neutral-1900"
     >
       <img
         alt=""

@@ -46,7 +46,7 @@ export function SiteNavIndustriesPanel({
               {...{ [NAV_ITEM_ATTR]: '' }}
             >
               <span
-                className="flex aspect-[8/5] items-center justify-center overflow-hidden rounded-2xl bg-neutral-2050 bg-radial-glow [--radial-glow-rx:--spacing(52)] [--radial-glow-ry:--spacing(44)] [--radial-glow-y:--spacing(14)]"
+                className="flex aspect-[8/5] items-center justify-center overflow-hidden rounded-2xl bg-neutral-2200 bg-radial-glow [--radial-glow-rx:--spacing(52)] [--radial-glow-ry:--spacing(44)] [--radial-glow-y:--spacing(14)]"
                 style={{ '--radial-glow-color': item.glow } as CSSProperties}
               >
                 <img
@@ -58,7 +58,7 @@ export function SiteNavIndustriesPanel({
                   width={item.image.width}
                 />
               </span>
-              <span className="font-display text-heading-md font-medium text-neutral-1950 transition-colors duration-base ease-standard group-hover:text-primary">
+              <span className="font-display text-heading-md font-medium text-neutral-1900 transition-colors duration-base ease-standard group-hover:text-primary">
                 {item.label}
               </span>
               <span className="text-body-base text-neutral-600">{item.description}</span>
