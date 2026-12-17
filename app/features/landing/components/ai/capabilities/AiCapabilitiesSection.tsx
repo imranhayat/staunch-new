@@ -17,7 +17,7 @@ export function AiCapabilitiesSection() {
       <CapabilitiesBackdrop />
       <CapabilitiesDial active={active} />
       <CapabilitiesHeader />
-      <CapabilitiesCarousel className="mt-12 md:mt-38" onActiveChange={setActive} />
+      <CapabilitiesCarousel className="mt-12 md:mt-56" onActiveChange={setActive} />
     </section>
   );
 }

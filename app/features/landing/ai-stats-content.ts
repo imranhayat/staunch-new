@@ -49,7 +49,7 @@ export const AI_STATS: readonly AiStat[] = [
     prefix: '$',
     suffix: 'M',
     title: 'Funding',
-    value: 70,
+    value: 50,
   },
   {
     accent: 'magenta',

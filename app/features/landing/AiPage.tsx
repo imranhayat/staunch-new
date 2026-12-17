@@ -12,7 +12,7 @@ export function AiPage() {
   return (
     <>
       <AiHeroSection />
-      <LogoWall className="py-12 md:py-14" compact />
+      <LogoWall className="pt-12 pb-20 md:pt-14 md:pb-28" compact />
       <AiStatsSection />
       <AiOpportunitiesSection />
       <AiCasesSection />
