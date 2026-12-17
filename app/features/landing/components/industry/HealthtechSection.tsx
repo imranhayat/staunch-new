@@ -28,7 +28,7 @@ export function HealthtechSection() {
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <Reveal delay={0.1}>
                 <PhotoCard
-                  box={{ height: 574, left: 6, top: -168, width: 323 }}
+                  box={{ height: 585, left: 0, top: -173, width: 329 }}
                   src="/images/landing/health-tablet.webp"
                   title={HEALTHTECH_CARDS.tablet}
                 />

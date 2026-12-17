@@ -26,7 +26,8 @@ interface IndustryShellProps {
 export const caseStickyTop = (index: number) =>
   `calc(max(24px, (100vh - 825px) / 2) + ${index * 20}px)`;
 
-const ctaSizeClass = 'text-body-lg [--_h:var(--size-control-lg)] [--_px:--spacing(6)]';
+/** Phones use the small button; from 768px up it grows to the large one. */
+const ctaSizeClass = 'md:text-body-lg md:[--_h:var(--size-control-lg)] md:[--_px:--spacing(6)]';
 
 export function IndustryShell({
   art,
@@ -66,17 +67,17 @@ export function IndustryShell({
         </h2>
         <p
           className={cn(
-            'mx-auto mt-6 max-w-285 text-heading-sm md:text-lead',
+            'mx-auto mt-6 max-w-285 text-body-lg sm:text-heading-sm md:text-lead',
             descriptionClassName,
           )}
         >
           {description}
         </p>
-        <div className="mt-10 flex flex-wrap justify-center gap-4">
+        <div className="mt-8 flex flex-wrap justify-center gap-3 md:mt-10 md:gap-4">
           <CtaButton
             className={ctaSizeClass}
             href={INDUSTRY_CTAS.book.href}
-            size="md"
+            size="sm"
             variant="site-white"
           >
             {INDUSTRY_CTAS.book.label}
@@ -84,7 +85,7 @@ export function IndustryShell({
           <CtaButton
             className={cn(ctaSizeClass, 'border-transparent [--_bg:var(--color-white-a20)]')}
             href={INDUSTRY_CTAS.learn.href}
-            size="md"
+            size="sm"
             variant="site-glass"
           >
             {INDUSTRY_CTAS.learn.label}
@@ -97,7 +98,7 @@ export function IndustryShell({
       <div className="relative z-10 mx-auto w-full max-w-298 px-4">{cards}</div>
       <RecedeStack
         className={cn(
-          'relative z-10 mx-auto mt-16 flex w-full max-w-338 flex-col gap-10 px-4',
+          'relative z-10 mx-auto mt-4 flex w-full max-w-338 flex-col gap-4 px-4 md:mt-16 md:gap-10',
           casesClassName ?? 'md:mt-53',
         )}
         items={cases.map((study) => ({ content: <CaseStudyCard study={study} />, id: study.id }))}

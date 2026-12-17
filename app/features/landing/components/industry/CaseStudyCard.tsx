@@ -23,7 +23,7 @@ export function CaseStudyCard({ study }: CaseStudyCardProps) {
       ref={ref}
       aria-labelledby={`case-${study.id}`}
       className={cn(
-        'group relative isolate flex h-full min-h-170 flex-col justify-between overflow-hidden rounded-5xl px-6 pt-8 pb-8 md:min-h-206 md:px-10 md:pt-12 md:pb-14 lg:px-16 lg:pt-16 lg:pb-20 transition-shadow duration-300 focus-within:shadow-focus motion-reduce:transition-none',
+        'group relative isolate flex h-full min-h-150 flex-col justify-between overflow-hidden rounded-5xl px-5 pt-6 pb-6 md:min-h-206 md:px-10 md:pt-12 md:pb-14 lg:px-16 lg:pt-16 lg:pb-20 transition-shadow duration-300 focus-within:shadow-focus motion-reduce:transition-none',
         study.surfaceClassName ?? 'bg-neutral-2050',
       )}
     >
@@ -65,6 +65,17 @@ export function CaseStudyCard({ study }: CaseStudyCardProps) {
           dark ? 'from-white/95 via-white/85' : 'from-neutral-2050/95 via-neutral-2050/85',
         )}
       />
+      {/* The whole card opens the case study; the button below is the named link for keyboards and screen readers. */}
+      <a
+        aria-hidden
+        className="absolute inset-0"
+        href={study.href}
+        rel={external ? 'noopener noreferrer' : undefined}
+        tabIndex={-1}
+        target={external ? '_blank' : undefined}
+      >
+        <span className="sr-only">{study.title}</span>
+      </a>
       <img
         alt={study.logo.alt}
         className={cn('max-w-[60%] object-contain object-left', study.logo.className)}
@@ -76,7 +87,7 @@ export function CaseStudyCard({ study }: CaseStudyCardProps) {
       />
       <div
         className={cn(
-          'flex max-w-126 flex-col',
+          'pointer-events-none relative flex max-w-126 flex-col [&_a]:pointer-events-auto',
           dark ? 'text-neutral-2200' : 'text-fg-inverse',
           study.contentClassName,
         )}
@@ -92,7 +103,7 @@ export function CaseStudyCard({ study }: CaseStudyCardProps) {
           ))}
         </div>
         <h3
-          className="mt-8 font-display text-display-md md:mt-10 font-medium tracking-tighter md:text-display-lg md:leading-16"
+          className="mt-6 font-display text-heading-xl font-medium tracking-tighter md:mt-10 md:text-display-lg md:leading-16"
           id={`case-${study.id}`}
         >
           {study.title}
@@ -105,8 +116,8 @@ export function CaseStudyCard({ study }: CaseStudyCardProps) {
         >
           {study.subtitle}
         </p>
-        <p className="mt-5 text-lead md:mt-6">{study.description}</p>
-        <div className="mt-8 md:mt-10">
+        <p className="mt-4 text-body-lg md:mt-6 md:text-lead">{study.description}</p>
+        <div className="mt-6 md:mt-10">
           <CtaButton
             aria-label={`${CASE_STUDY_CTA_LABEL}: ${study.title}`}
             className={cn(
