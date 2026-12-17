@@ -1,4 +1,5 @@
 import { ArrowUpRightIcon } from '@phosphor-icons/react/ArrowUpRight';
+import { Link } from 'react-router';
 
 import { HoverZoom } from '@/shared/motion/reveal/hover-zoom';
 import { ScrollReveal } from '@/shared/motion/scroll/scroll-reveal';
@@ -41,21 +42,21 @@ export function RelatedCaseStudies({
             {intro}
           </p>
         </div>
-        <a
+        <Link
           className="mt-3 inline-flex items-center gap-1 rounded-sm text-body-lg text-neutral-650 transition-colors outline-none hover:text-neutral-2200 focus-visible:text-neutral-2200 focus-visible:shadow-focus"
-          href={allHref}
+          to={allHref}
         >
           View All
           <ArrowUpRightIcon aria-hidden className="size-4" />
-        </a>
+        </Link>
       </div>
       <ul className="m-0 flex list-none flex-wrap gap-6 p-0">
         {cases.map((item) => (
           <li className="min-w-0 grow shrink basis-105" key={item.href}>
             <ScrollReveal>
-              <a
+              <Link
                 className="block rounded-3xl outline-none focus-visible:shadow-focus"
-                href={item.href}
+                to={item.href}
               >
                 <HoverZoom className="relative aspect-[1.12] rounded-3xl">
                   <CaseImg className="size-full object-cover" image={item.cover} />
@@ -73,7 +74,7 @@ export function RelatedCaseStudies({
                     <div className="text-body-base text-neutral-600">{item.summary}</div>
                   </div>
                 </div>
-              </a>
+              </Link>
             </ScrollReveal>
           </li>
         ))}

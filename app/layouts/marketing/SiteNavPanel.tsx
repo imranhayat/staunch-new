@@ -1,3 +1,5 @@
+import { Link } from 'react-router';
+
 import { cn } from '@/shared/lib/utils';
 import { SiteIcon, type SiteNavGroup } from '@/shared/site';
 
@@ -19,9 +21,9 @@ export function SiteNavPanel({ group, onNavigate }: SiteNavPanelProps) {
       <ul className={cn('grid gap-1', wide && 'sm:grid-cols-2')}>
         {group.links.map((link) => (
           <li key={link.href}>
-            <a
+            <Link
               className="flex items-center gap-3 rounded-xl p-2 text-body-lg text-fg-inverse outline-none transition-colors duration-base ease-standard hover:bg-white-a10 focus-visible:bg-white-a10 focus-visible:[box-shadow:var(--shadow-focus)]"
-              href={link.href}
+              to={link.href}
               onClick={onNavigate}
             >
               {link.icon ? (
@@ -30,18 +32,18 @@ export function SiteNavPanel({ group, onNavigate }: SiteNavPanelProps) {
                 </span>
               ) : null}
               {link.label}
-            </a>
+            </Link>
           </li>
         ))}
       </ul>
-      <a
+      <Link
         className="mt-2 flex items-center justify-between border-t border-white-a10 px-3 pt-4 pb-2 font-label text-body-base font-medium text-primary-light uppercase outline-none transition-colors duration-base ease-standard hover:text-fg-inverse focus-visible:[box-shadow:var(--shadow-focus)]"
-        href={group.viewAll.href}
+        to={group.viewAll.href}
         onClick={onNavigate}
       >
         {group.viewAll.label}
         <span aria-hidden>→</span>
-      </a>
+      </Link>
     </>
   );
 }

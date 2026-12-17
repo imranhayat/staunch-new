@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { Link } from 'react-router';
 
 import type { NavTone } from '@/shared/layout';
 import { cn } from '@/shared/lib/utils';
@@ -42,13 +43,13 @@ export function SiteNavLinks({ onPanelOpenChange, tone = 'on-dark' }: SiteNavLin
             />
           ) : (
             <li key={item.label}>
-              <a
+              <Link
                 className={cn(NAV_LABEL_CLASS, tone === 'on-light' && NAV_LABEL_ON_LIGHT_CLASS)}
-                href={item.href}
+                to={item.href}
                 {...(item.external ? { rel: 'noopener noreferrer', target: '_blank' } : {})}
               >
                 {item.label}
-              </a>
+              </Link>
             </li>
           ),
         )}

@@ -1,5 +1,6 @@
 import { motion, type Variants } from 'motion/react';
 import { type ReactNode, useRef } from 'react';
+import { Link } from 'react-router';
 
 import { cn } from '@/shared/lib/utils';
 import {
@@ -93,9 +94,9 @@ export function RollButton({
   if (href) {
     return (
       <Button {...buttonProps} asChild>
-        <a href={href} rel={rel} target={target}>
+        <Link to={href} rel={rel} target={target}>
           {content}
-        </a>
+        </Link>
       </Button>
     );
   }

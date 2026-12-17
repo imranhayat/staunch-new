@@ -1,5 +1,6 @@
 import { ArrowUpRightIcon } from '@phosphor-icons/react/ArrowUpRight';
 import { useState } from 'react';
+import { Link } from 'react-router';
 
 import { cn } from '@/shared/lib/utils';
 import { HoverZoom } from '@/shared/motion/reveal/hover-zoom';
@@ -73,14 +74,14 @@ function AboutLink({ href, tiles }: { href: string; tiles: boolean }) {
   const [hovered, setHovered] = useState(false);
 
   return (
-    <a
+    <Link
       className={cn(
         'group/about flex items-center justify-between bg-neutral-1950 text-white outline-none focus-visible:shadow-focus',
         tiles
           ? 'h-18 rounded-2xl px-6 text-heading-sm font-medium'
           : 'm-2.5 rounded-2xl px-5 py-4 text-body-lg',
       )}
-      href={href}
+      to={href}
       onBlur={() => setHovered(false)}
       onFocus={() => setHovered(true)}
       onPointerEnter={() => setHovered(true)}
@@ -91,7 +92,7 @@ function AboutLink({ href, tiles }: { href: string; tiles: boolean }) {
         aria-hidden
         className="size-icon-md transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/about:translate-x-1 group-hover/about:-translate-y-1"
       />
-    </a>
+    </Link>
   );
 }
 

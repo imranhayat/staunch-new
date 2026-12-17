@@ -1,3 +1,5 @@
+import { Link } from 'react-router';
+
 import { DsCase } from '@/features/design-system/components/DsCase';
 import { ComponentSection, Example } from '@/features/design-system/components/Showcase';
 import { Avatar } from '@/shared/ui/avatar';
@@ -32,10 +34,10 @@ function Actions() {
 
 function BackLink() {
   return (
-    <a href="#page-layout">
+    <Link to="#page-layout">
       <ChevronLeftIcon />
       Patients
-    </a>
+    </Link>
   );
 }
 

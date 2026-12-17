@@ -1,5 +1,6 @@
 import { motion } from 'motion/react';
 import { useState } from 'react';
+import { Link } from 'react-router';
 
 import { ComponentSection, Example } from '@/features/design-system/components/Showcase';
 import { DualCursor, useCardCarousel } from '@/shared/motion/pointer';
@@ -67,9 +68,9 @@ export function MotionPointerSection() {
           <Button size="sm" variant="tonal">
             Hover me
           </Button>
-          <a className="text-body-sm underline" href="#motion-pointer">
+          <Link className="text-body-sm underline" to="#motion-pointer">
             A link
-          </a>
+          </Link>
           <input
             aria-label="Text field (native cursor stays)"
             className="h-9 rounded-md border border-subtle px-3 text-body-sm"

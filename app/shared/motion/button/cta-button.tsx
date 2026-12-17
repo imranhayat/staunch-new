@@ -1,3 +1,5 @@
+import { Link } from 'react-router';
+
 import { Button, type ButtonProps } from '@/shared/ui/button';
 
 export type CtaButtonProps = Omit<
@@ -29,9 +31,9 @@ export function CtaButton({
   if (href) {
     return (
       <Button {...props} asChild size={size} variant={variant}>
-        <a href={href} rel={rel} target={target}>
+        <Link to={href} rel={rel} target={target}>
           {children}
-        </a>
+        </Link>
       </Button>
     );
   }

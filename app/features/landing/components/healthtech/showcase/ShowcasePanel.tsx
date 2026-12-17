@@ -1,3 +1,5 @@
+import { Link } from 'react-router';
+
 import { cn } from '@/shared/lib/utils';
 
 import type { ShowcaseTab } from '../../../healthtech-content';
@@ -38,12 +40,12 @@ export function ShowcasePanel({ active, labelledBy, panelId, tab }: ShowcasePane
             {tab.description}
           </p>
         </div>
-        <a
+        <Link
           className="w-fit border-b border-primary pb-1 text-body-lg font-medium text-primary transition-colors duration-200 hover:text-primary-pressed focus-visible:outline-none focus-visible:shadow-focus motion-reduce:transition-none"
-          href={tab.href}
+          to={tab.href}
         >
           {tab.linkLabel}
-        </a>
+        </Link>
       </div>
       <img
         alt={tab.visual.alt}

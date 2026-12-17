@@ -65,19 +65,19 @@ export function SidebarNav() {
                     </Typography>
                   </Link>
                 ) : (
-                  <a
+                  <Link
                     className={cn(
                       'block rounded-md px-2 py-1 transition-colors',
                       activeId === item.id
                         ? 'bg-bg-muted font-medium text-fg-default'
                         : 'text-fg-secondary hover:bg-[image:linear-gradient(var(--state-hover),var(--state-hover))] hover:text-fg-default',
                     )}
-                    href={`#${item.id}`}
+                    to={`#${item.id}`}
                   >
                     <Typography as="span" variant="body3">
                       {item.label}
                     </Typography>
-                  </a>
+                  </Link>
                 )}
               </li>
             ))}

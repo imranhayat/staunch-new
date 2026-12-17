@@ -1,4 +1,5 @@
 import { cloneElement, isValidElement, type ReactElement } from 'react';
+import { Link as RouterLink } from 'react-router';
 
 import { cn } from '@/shared/lib/utils';
 
@@ -10,6 +11,7 @@ export function Link({
   children,
   className,
   disabled,
+  href = '',
   tone = 'primary',
   ...props
 }: LinkProps) {
@@ -27,14 +29,15 @@ export function Link({
   }
 
   return (
-    <a
+    <RouterLink
       {...props}
       aria-disabled={disabled || undefined}
       className={classes}
       data-slot="link"
       data-tone={tone === 'inherit' ? tone : undefined}
+      to={href}
     >
       {children}
-    </a>
+    </RouterLink>
   );
 }

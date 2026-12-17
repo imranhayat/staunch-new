@@ -1,4 +1,5 @@
 import { useId } from 'react';
+import { Link } from 'react-router';
 
 import { cn } from '@/shared/lib/utils';
 import { HeightCollapse } from '@/shared/motion/reveal';
@@ -36,9 +37,9 @@ export function SiteMobileNavGroup({ group, onNavigate, onToggle, open }: SiteMo
         <ul className="flex flex-col gap-1 pt-3 pb-1">
           {group.links.map((link) => (
             <li key={link.href}>
-              <a
+              <Link
                 className="flex items-center gap-3 rounded-xl p-2 text-body-lg text-fg-inverse outline-none hover:bg-white-a10 focus-visible:[box-shadow:var(--shadow-focus)]"
-                href={link.href}
+                to={link.href}
                 onClick={onNavigate}
               >
                 {link.icon ? (
@@ -47,18 +48,18 @@ export function SiteMobileNavGroup({ group, onNavigate, onToggle, open }: SiteMo
                   </span>
                 ) : null}
                 {link.label}
-              </a>
+              </Link>
             </li>
           ))}
           <li>
-            <a
+            <Link
               className="flex items-center justify-between rounded-xl px-2 py-2 font-label text-body-base font-medium text-primary-light uppercase outline-none focus-visible:[box-shadow:var(--shadow-focus)]"
-              href={group.viewAll.href}
+              to={group.viewAll.href}
               onClick={onNavigate}
             >
               {group.viewAll.label}
               <span aria-hidden>→</span>
-            </a>
+            </Link>
           </li>
         </ul>
       </HeightCollapse>

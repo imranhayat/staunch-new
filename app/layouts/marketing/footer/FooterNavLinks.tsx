@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router';
 
 import { cn } from '@/shared/lib/utils';
 import { isNavGroup, NAV_PANELS, SITE_NAV, SiteIcon, UI_ICONS } from '@/shared/site';
@@ -88,13 +89,13 @@ export function FooterNavLinks({ label }: { label: string }) {
             {isNavGroup(item) ? (
               <FooterNavGroup group={item} />
             ) : (
-              <a
+              <Link
                 className={FOOTER_LINK_CLASS}
-                href={item.href}
+                to={item.href}
                 {...(item.external ? { rel: 'noopener noreferrer', target: '_blank' } : {})}
               >
                 {item.label}
-              </a>
+              </Link>
             )}
           </li>
         ))}

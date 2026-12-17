@@ -1,3 +1,5 @@
+import { Link as RouterLink } from 'react-router';
+
 import { DsCase } from '@/features/design-system/components/DsCase';
 import { ComponentSection, Example } from '@/features/design-system/components/Showcase';
 import { Avatar } from '@/shared/ui/avatar';
@@ -120,10 +122,10 @@ export function CardSection() {
       >
         <DsCase id="Card-link">
           <Card asChild className={W} interactive>
-            <a href="#projects">
+            <RouterLink to="#projects">
               <Small description="12 tasks, 3 owners" title="Quarterly planning" />
               <PlanningBody />
-            </a>
+            </RouterLink>
           </Card>
         </DsCase>
         <DsCase id="Card-button">

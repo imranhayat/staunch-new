@@ -1,4 +1,5 @@
 import { useRef } from 'react';
+import { Link } from 'react-router';
 
 import { cn } from '@/shared/lib/utils';
 import { CtaButton } from '@/shared/motion/button';
@@ -68,16 +69,16 @@ export function CaseStudyCard({ study }: CaseStudyCardProps) {
         )}
       />
       {/* The whole card opens the case study; the button below is the named link for keyboards and screen readers. */}
-      <a
+      <Link
         aria-hidden
         className="absolute inset-0"
-        href={study.href}
+        to={study.href}
         rel={external ? 'noopener noreferrer' : undefined}
         tabIndex={-1}
         target={external ? '_blank' : undefined}
       >
         <span className="sr-only">{study.title}</span>
-      </a>
+      </Link>
       <img
         alt={study.logo.alt}
         className={cn('max-w-[60%] object-contain object-left', study.logo.className)}

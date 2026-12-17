@@ -1,5 +1,6 @@
 import { motion } from 'motion/react';
 import type { CSSProperties } from 'react';
+import { Link } from 'react-router';
 
 import type { NavIndustryItem } from '@/shared/site';
 import { useReducedMotion } from '@/shared/ui/motion';
@@ -39,9 +40,9 @@ export function SiteNavIndustriesPanel({
             {index > 0 ? (
               <span aria-hidden className="absolute inset-y-0 -left-8 w-px bg-neutral-250" />
             ) : null}
-            <a
+            <Link
               className="group flex flex-col gap-4 rounded-xl outline-none focus-visible:[box-shadow:var(--shadow-focus)]"
-              href={item.href}
+              to={item.href}
               onClick={onNavigate}
               {...{ [NAV_ITEM_ATTR]: '' }}
             >
@@ -62,7 +63,7 @@ export function SiteNavIndustriesPanel({
                 {item.label}
               </span>
               <span className="text-body-base text-neutral-600">{item.description}</span>
-            </a>
+            </Link>
           </motion.li>
         ))}
       </ul>

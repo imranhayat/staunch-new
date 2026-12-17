@@ -1,3 +1,5 @@
+import { Link } from 'react-router';
+
 import { cn } from '@/shared/lib/utils';
 import { BlurSweep, HoverSlide } from '@/shared/motion/reveal';
 import { SiteIcon, UI_ICONS } from '@/shared/site';
@@ -54,10 +56,10 @@ function HoverLayer({ hover, href, name }: { hover: FeaturedHover; href: string;
           )}
           from="bottom"
         >
-          <a
+          <Link
             aria-label={`Read the ${name} feature (opens in a new tab)`}
             className="flex size-full items-center justify-center rounded-full outline-none focus-visible:[box-shadow:var(--shadow-focus)]"
-            href={href}
+            to={href}
             rel="noopener noreferrer"
             target="_blank"
           >
@@ -65,7 +67,7 @@ function HoverLayer({ hover, href, name }: { hover: FeaturedHover; href: string;
               className={large ? 'size-5 md:size-icon-lg' : 'size-4 md:size-icon-md'}
               icon={UI_ICONS.moveUpRight}
             />
-          </a>
+          </Link>
         </HoverSlide>
       </div>
     </>

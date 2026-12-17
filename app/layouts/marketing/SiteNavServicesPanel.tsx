@@ -2,6 +2,7 @@ import { ArrowRightIcon } from '@phosphor-icons/react/ArrowRight';
 import { ArrowUpRightIcon } from '@phosphor-icons/react/ArrowUpRight';
 import { motion } from 'motion/react';
 import { useState } from 'react';
+import { Link } from 'react-router';
 
 import { cn } from '@/shared/lib/utils';
 import type { NavServiceItem } from '@/shared/site';
@@ -39,13 +40,13 @@ export function SiteNavServicesPanel({ heading, items, onNavigate }: SiteNavServ
             key={item.href}
             transition={{ delay: reduced ? 0 : 0.07 + index * 0.045, duration: reduced ? 0 : 0.4 }}
           >
-            <a
+            <Link
               className={cn(
                 'group flex items-center gap-3 rounded-2xl border border-transparent p-3 transition-colors duration-base ease-standard',
                 FOCUS_CLASS,
                 index === active && 'border-white-a10 bg-white-a05',
               )}
-              href={item.href}
+              to={item.href}
               onClick={onNavigate}
               onFocus={() => setActive(index)}
               onPointerEnter={() => setActive(index)}
@@ -74,18 +75,18 @@ export function SiteNavServicesPanel({ heading, items, onNavigate }: SiteNavServ
                 size={16}
                 weight="bold"
               />
-            </a>
+            </Link>
           </motion.li>
         ))}
       </ul>
-      <a
+      <Link
         className={cn(
           'group relative flex min-h-100 flex-col justify-end overflow-hidden rounded-2xl bg-neutral-1850',
           FOCUS_CLASS,
         )}
         aria-hidden
         data-testid="nav-preview"
-        href={current.href}
+        to={current.href}
         onClick={onNavigate}
         tabIndex={-1}
       >
@@ -135,7 +136,7 @@ export function SiteNavServicesPanel({ heading, items, onNavigate }: SiteNavServ
             <ArrowUpRightIcon aria-hidden size={20} weight="bold" />
           </span>
         </motion.span>
-      </a>
+      </Link>
     </div>
   );
 }

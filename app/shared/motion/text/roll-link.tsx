@@ -1,4 +1,5 @@
 import { type AnchorHTMLAttributes, type MouseEvent, useState } from 'react';
+import { Link } from 'react-router';
 
 import { cn } from '@/shared/lib/utils';
 
@@ -36,9 +37,9 @@ export function RollLink({
   const [focused, setFocused] = useState(false);
 
   return (
-    <a
+    <Link
       {...props}
-      href={href}
+      to={href}
       className={cn(
         'inline-flex cursor-pointer no-underline outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-4 focus-visible:outline-current',
         className,
@@ -67,6 +68,6 @@ export function RollLink({
         hovered={hovered || focused}
         label={label}
       />
-    </a>
+    </Link>
   );
 }

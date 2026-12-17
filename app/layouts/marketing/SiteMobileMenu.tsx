@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router';
 
 import type { NavTone } from '@/shared/layout';
 import { cn } from '@/shared/lib/utils';
@@ -86,15 +87,15 @@ export function SiteMobileMenu({ onClose, open }: SiteMobileMenuProps) {
             open={expanded === item.label}
           />
         ) : (
-          <a
+          <Link
             className={cn(NAV_LABEL_CLASS, 'block w-full py-1 text-body-lg')}
-            href={item.href}
+            to={item.href}
             key={item.label}
             onClick={onClose}
             {...(item.external ? { rel: 'noopener noreferrer', target: '_blank' } : {})}
           >
             {item.label}
-          </a>
+          </Link>
         ),
       )}
       onClose={onClose}

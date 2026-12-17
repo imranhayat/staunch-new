@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react';
+import { Link } from 'react-router';
 
 import { ComponentSection, Example } from '@/features/design-system/components/Showcase';
 import {
@@ -80,9 +81,9 @@ function SmoothScrollDemo() {
       <div className="flex flex-wrap items-center gap-4">
         {toggle}
         <LenisStatus />
-        <a className="text-body-sm underline" href="#motion-scroll">
+        <Link className="text-body-sm underline" to="#motion-scroll">
           Eased hash link to the top of this section
-        </a>
+        </Link>
       </div>
     </SmoothScroll>
   );

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router';
 
 import { DsCase } from '@/features/design-system/components/DsCase';
 import { ComponentSection, Example } from '@/features/design-system/components/Showcase';
@@ -124,7 +125,7 @@ export function AlertSection() {
           <div className="w-120">
             <Alert role={catalogRole} variant="info">
               <AlertDescription>
-                Read the <a href="#top">billing guide</a> before you change plans.
+                Read the <Link to="#top">billing guide</Link> before you change plans.
               </AlertDescription>
             </Alert>
           </div>

@@ -1,3 +1,5 @@
+import { Link } from 'react-router';
+
 import { cn } from '@/shared/lib/utils';
 
 import { CaseImg } from './CaseImg';
@@ -61,12 +63,12 @@ export function StoryFlowDiagram({ className, steps }: StoryFlowDiagramProps) {
                 {step.title}
               </div>
               <p className="m-0 mb-5 text-body-base leading-[1.6] text-neutral-400">{step.text}</p>
-              <a
+              <Link
                 className="inline-block rounded-md bg-white px-5 py-3 text-body-base font-medium text-neutral-2200 transition-transform duration-300 hover:-translate-y-0.5"
-                href={step.ctaHref}
+                to={step.ctaHref}
               >
                 {step.ctaLabel}
-              </a>
+              </Link>
             </div>
             <CaseImg
               className={cn(
