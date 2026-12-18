@@ -45,9 +45,10 @@ const TITLE_CLASS = {
   soap: 'text-[length:clamp(1.125rem,4.44cqw,1.5rem)]',
 } as const;
 
+/** The full-width card has no scaled stage, so its visual needs its own layer for the scrim's backdrop blur to reach it. */
 const VISUAL_CLASS = {
   banner: 'mt-[3.19cqw]',
-  full: 'mt-5 md:mt-6',
+  full: 'mt-5 transform-gpu md:mt-6',
   half: 'mt-[3.72cqw]',
   soap: 'mt-[4.81cqw]',
 } as const;
@@ -159,7 +160,7 @@ export function OpportunityCard({
             <div
               aria-hidden
               className={cn(
-                'pointer-events-none absolute inset-0 z-10 bg-neutral-1850-a55 opacity-0 backdrop-blur-xl',
+                'pointer-events-none absolute inset-0 z-10 bg-neutral-1850-a55 opacity-0 backdrop-blur-md',
                 FADE,
                 'group-data-[open=true]:opacity-100',
               )}

@@ -24,12 +24,12 @@ export function CapabilityCard({ active, capability, index, total }: CapabilityC
       trigger="in-view"
     >
       <div
-        className="group relative flex min-h-88 w-full flex-col rounded-4xl px-7 pt-8 pb-6 opacity-90 transition-opacity duration-300 ease-out hover:opacity-100 data-[active=true]:opacity-100"
+        className="group relative flex min-h-88 w-full flex-col rounded-4xl pr-6 pl-6.5 pt-8 pb-6 opacity-90 transition-opacity duration-300 ease-out hover:opacity-100 data-[active=true]:opacity-100"
         data-active={active}
       >
         <div
           aria-hidden
-          className="absolute inset-0 -z-10 rounded-4xl border border-white-a90 bg-white-a70 shadow-white-a70 backdrop-blur-2xl"
+          className="absolute inset-0 -z-10 rounded-4xl border border-white-a90 bg-white-a70 shadow-white-a70 backdrop-blur-md"
         />
         <div
           aria-hidden
@@ -41,7 +41,7 @@ export function CapabilityCard({ active, capability, index, total }: CapabilityC
         <h3
           className={cn(
             'mt-5 font-display font-medium text-neutral-1700',
-            capability.compactTitle ? 'text-heading-lg' : 'text-heading-lg',
+            capability.compactTitle ? 'text-heading-lg tracking-tighter' : 'text-heading-lg',
           )}
         >
           {capability.title}

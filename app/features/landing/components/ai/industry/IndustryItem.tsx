@@ -55,7 +55,7 @@ export function IndustryItem({
         {industry.title}
       </button>
       <HeightCollapse aria-labelledby={buttonId} id={panelId} open={active} role="region">
-        <p className="px-6 pt-3 pb-4 text-body-base md:w-144 md:max-w-full md:px-7 md:pb-0">
+        <p className="px-6 pt-3 pb-4 text-body-base md:w-144 md:max-w-none md:px-7 md:pb-0">
           {industry.description}
         </p>
       </HeightCollapse>
