@@ -25,4 +25,4 @@ export const siteFaqChipClass = [
 ].join(' ');
 
 export const siteFaqContentClass =
-  'flex flex-col gap-2 px-6 pt-2 pr-22 pb-6 text-body-lg font-medium text-neutral-850';
+  'flex flex-col gap-2 px-6 pt-2 pr-6 pb-6 text-body-lg md:pr-22 font-medium text-neutral-850';
