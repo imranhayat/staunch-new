@@ -84,6 +84,7 @@ test.describe('Healthtech page', () => {
     page,
   }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
+    await healthtechPage.allowMotion();
     await healthtechPage.goto();
     await healthtechPage.expectCapabilityCardsFlyIn(
       'Turn Scattered Patient Data Into One Compliant System',

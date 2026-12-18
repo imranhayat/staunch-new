@@ -46,6 +46,8 @@ const START_SIZE = 220;
 const REST_SIZE = 94;
 /** Bottom of the folder's front panel in the default drawing; the static layout ends just below it. */
 const STATIC_HEIGHT = 1480;
+/** Width of stage the side badges need to stay whole; on narrower screens their x spread is pulled in to fit. */
+const SPREAD_FIT_WIDTH = 1250;
 
 /** Keeps `fit` (stage scale) and `viewHeight` up to date from the size of `ref`. */
 function useFit(
@@ -55,6 +57,7 @@ function useFit(
 ) {
   const fit = useMotionValue(1);
   const viewHeight = useMotionValue<number>(stage.viewport.height);
+  const spread = useMotionValue(1);
 
   useEffect(() => {
     const node = ref.current;
@@ -67,14 +70,15 @@ function useFit(
         pinned ? Math.max(MIN_FIT, Math.min(byWidth, height / stage.viewport.height)) : byWidth,
       );
       viewHeight.set(height);
+      spread.set(Math.min(1, width / fit.get() / SPREAD_FIT_WIDTH));
     };
     const observer = new ResizeObserver(measure);
     observer.observe(node);
     measure();
     return () => observer.disconnect();
-  }, [fit, pinned, ref, stage.viewport.height, stage.width, viewHeight]);
+  }, [fit, pinned, ref, spread, stage.viewport.height, stage.width, viewHeight]);
 
-  return { fit, viewHeight };
+  return { fit, spread, viewHeight };
 }
 
 /** Milliseconds clock that only runs while `ref` is on screen; drives the idle bob of the waiting badges. */
@@ -103,13 +107,24 @@ type DropStageProps = {
   folder: NonNullable<ScrollFolderDropProps['folder']>;
   items: readonly FolderDropItem[];
   progress: MotionValue<number>;
+  spread: MotionValue<number>;
   stage: NonNullable<ScrollFolderDropProps['stage']>;
   time: MotionValue<number>;
   y: MotionValue<number>;
 };
 
 /** The drawing itself: soft glow, the badges and the folder front, all placed in stage units and scaled by `fit`. */
-function DropStage({ endScale, fit, folder, items, progress, stage, time, y }: DropStageProps) {
+function DropStage({
+  endScale,
+  fit,
+  folder,
+  items,
+  progress,
+  spread,
+  stage,
+  time,
+  y,
+}: DropStageProps) {
   return (
     <motion.div
       className="absolute top-0 left-1/2 will-change-transform"
@@ -135,6 +150,8 @@ function DropStage({ endScale, fit, folder, items, progress, stage, time, y }: D
           item={item}
           key={item.id}
           progress={progress}
+          spread={spread}
+          stageWidth={stage.width}
           time={time}
         />
       ))}
@@ -165,7 +182,7 @@ export function ScrollFolderDrop({
   const pinned = !reduced;
   const trackRef = useRef<HTMLDivElement>(null);
   const viewRef = useRef<HTMLDivElement>(null);
-  const { fit, viewHeight } = useFit(viewRef, stage, pinned);
+  const { fit, spread, viewHeight } = useFit(viewRef, stage, pinned);
   const time = useBobClock(trackRef, pinned);
   const { scrollYProgress } = useScroll({ offset: ['start start', 'end end'], target: trackRef });
   const eased = useSpring(scrollYProgress, { damping: 24, restDelta: 0.0005, stiffness: 140 });
@@ -199,6 +216,7 @@ export function ScrollFolderDrop({
             folder={folder}
             items={items}
             progress={progress}
+            spread={spread}
             stage={stage}
             time={time}
             y={stageY}
@@ -226,6 +244,7 @@ export function ScrollFolderDrop({
           folder={folder}
           items={items}
           progress={progress}
+          spread={spread}
           stage={stage}
           time={time}
           y={stageY}

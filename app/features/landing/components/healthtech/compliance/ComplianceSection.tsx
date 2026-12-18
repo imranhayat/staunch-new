@@ -1,18 +1,23 @@
+import { useMediaQuery } from '@/shared/motion/hooks';
 import { ScrollFolderDrop } from '@/shared/motion/scroll';
 
 import { COMPLIANCE_BADGES, COMPLIANCE_COPY } from '../../../healthtech-compliance-content';
 import { ComplianceCards } from './ComplianceCards';
 
 const TITLE_ID = 'healthtech-compliance-title';
+/** On phones the badges are small and sit near the top, so the camera starts lower on the drawing and the empty sky above them is trimmed. */
+const PHONE_CAMERA = { end: 1400, start: 800 } as const;
 
 export function ComplianceSection() {
+  const phone = useMediaQuery('(max-width: 700px)');
+
   return (
     <section
       aria-labelledby={TITLE_ID}
       className="relative isolate overflow-x-clip bg-primary-950 pb-20 text-fg-inverse md:pb-38"
       id="healthtech-compliance"
     >
-      <ScrollFolderDrop items={COMPLIANCE_BADGES}>
+      <ScrollFolderDrop camera={phone ? PHONE_CAMERA : undefined} items={COMPLIANCE_BADGES}>
         <div className="mx-auto flex max-w-165 flex-col items-center gap-3">
           <h2
             className="m-0 font-display text-display-sm font-medium text-balance md:text-display-lg"

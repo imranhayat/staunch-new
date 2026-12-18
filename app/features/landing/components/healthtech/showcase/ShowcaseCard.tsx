@@ -9,10 +9,10 @@ import { ShowcaseTabButton } from './ShowcaseTabButton';
 const COUNT = HEALTHTECH_SHOWCASE_TABS.length;
 // Stem x-offset under each tab: tab centres sit 1.5 and 0.5 pitches either side of the card centre.
 const STEM_OFFSET = [
-  '-translate-x-[calc(50%+--spacing(27))] md:-translate-x-[calc(50%+--spacing(36))]',
-  '-translate-x-[calc(50%+--spacing(9))] md:-translate-x-[calc(50%+--spacing(12))]',
-  'translate-x-[calc(--spacing(9)-50%)] md:translate-x-[calc(--spacing(12)-50%)]',
-  'translate-x-[calc(--spacing(27)-50%)] md:translate-x-[calc(--spacing(36)-50%)]',
+  '-translate-x-[calc(50%+--spacing(21))] md:-translate-x-[calc(50%+--spacing(36))]',
+  '-translate-x-[calc(50%+--spacing(7))] md:-translate-x-[calc(50%+--spacing(12))]',
+  'translate-x-[calc(--spacing(7)-50%)] md:translate-x-[calc(--spacing(12)-50%)]',
+  'translate-x-[calc(--spacing(21)-50%)] md:translate-x-[calc(--spacing(36)-50%)]',
 ] as const;
 const tabId = (id: string) => `healthtech-tab-${id}`;
 const panelId = (id: string) => `healthtech-panel-${id}`;

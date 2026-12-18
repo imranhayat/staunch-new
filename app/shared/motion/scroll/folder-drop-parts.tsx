@@ -20,19 +20,32 @@ type DropBadgeProps = {
   index: number;
   item: FolderDropItem;
   progress: MotionValue<number>;
+  /** 1 on wide screens; below 1 the badge's distance from the stage centre is multiplied by it. */
+  spread: MotionValue<number>;
+  stageWidth: number;
   time: MotionValue<number>;
 };
 
 /** One badge: waits and bobs, then sets off and curves into the folder, turning and shrinking on the way. */
-export function DropBadge({ endScale, index, item, progress, time }: DropBadgeProps) {
-  const pose = useTransform([progress, time], ([p, ms]: number[]) =>
-    dropPose(
+export function DropBadge({
+  endScale,
+  index,
+  item,
+  progress,
+  spread,
+  stageWidth,
+  time,
+}: DropBadgeProps) {
+  const pose = useTransform([progress, time, spread], ([p, ms, share]: number[]) => {
+    const frame = dropPose(
       item,
       dropRaw(p ?? 0, item.delay),
       Math.sin((ms ?? 0) / 1100 + index * 1.7) * BOB_AMPLITUDE,
       endScale,
-    ),
-  );
+    );
+    const centre = stageWidth / 2;
+    return { ...frame, x: centre + (frame.x - centre) * (share ?? 1) };
+  });
   const x = useTransform(pose, (value) => value.x);
   const y = useTransform(pose, (value) => value.y);
   const rotate = useTransform(pose, (value) => value.rotate);
