@@ -67,3 +67,8 @@ Decisions: What we do uses the dark glass "mega" panel; Expertise uses the light
 ### Must Not Change
 
 Mobile menu, footer popover and its panel component, `SITE_NAV` data, navbar pill at rest, logo, Book a call button.
+
+## Reopened scope 2026-12-18 (website feedback PDF)
+
+- The "What we do" preview shows the WriteNow mockup for AI Development again, and the governance-insights picture (`nav-ai.webp`) for UI UX Design.
+- 2026-12-18 (mega menu HTML, "Staunch — Hero (Final · A Mega menu)"): the five "What we do" previews now use that file's pictures (`nav-web.webp`, `nav-software.webp`, `nav-ai.webp`, `nav-mobile.webp`, `nav-design.webp`, all 1440 wide). This replaces the earlier choice above: AI Development shows the governance-insights picture and UI UX Design shows the tablet prototype, as in the HTML.
