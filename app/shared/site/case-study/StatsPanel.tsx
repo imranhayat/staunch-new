@@ -120,7 +120,7 @@ export function StatsPanel({
             'flex min-w-0 flex-col',
             tiles
               ? 'min-w-70 grow-0 shrink basis-105 gap-1.5'
-              : 'max-w-85 grow shrink basis-65 rounded-3xl bg-white p-2.5 shadow-ring-soft',
+              : 'max-md:max-w-none md:max-w-85 grow shrink basis-65 rounded-3xl bg-white p-2.5 shadow-ring-soft',
           )}
         >
           {stats.map((stat, index) => (

@@ -103,7 +103,7 @@ function StepCopy({
       )}
       <h3
         className={cn(
-          'm-0 text-[clamp(--spacing(8),3.2vw,--spacing(12))] leading-[1.12] font-normal tracking-[-0.035em] text-white',
+          'm-0 text-3xl md:text-[clamp(--spacing(8),3.2vw,--spacing(12))] leading-[1.12] font-normal tracking-[-0.035em] text-white',
           titleClassName,
         )}
       >

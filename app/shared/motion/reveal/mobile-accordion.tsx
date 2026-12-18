@@ -61,7 +61,7 @@ export function MobileAccordion({ buttonLabel, className, items }: MobileAccordi
               aria-expanded={active}
               aria-label={buttonLabel?.(item)}
               className={cn(
-                'flex w-full cursor-pointer items-start justify-between gap-4 py-4 text-left font-display text-3xl font-medium text-white outline-none focus-visible:shadow-focus-inset',
+                'flex w-full cursor-pointer items-start justify-between gap-4 py-4 text-left font-display text-2xl font-medium text-white outline-none focus-visible:shadow-focus-inset',
                 !active && 'opacity-60',
               )}
               id={buttonId}

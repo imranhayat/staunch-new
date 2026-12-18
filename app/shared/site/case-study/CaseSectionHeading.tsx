@@ -19,13 +19,13 @@ export function CaseSectionHeading({
     <div className={cn('text-center', className)}>
       <h2
         className={cn(
-          'm-0 text-5xl leading-[1.21] font-normal tracking-[-0.03em] text-white',
+          'm-0 text-4xl leading-[1.21] md:text-5xl font-normal tracking-[-0.03em] text-white',
           titleClassName,
         )}
       >
         {title}
       </h2>
-      <p className="mx-auto mt-3.5 mb-0 max-w-190 text-heading-md leading-[1.21] text-neutral-300">
+      <p className="mx-auto mt-3.5 mb-0 max-w-190 text-body-lg leading-[1.3] md:text-heading-md md:leading-[1.21] text-neutral-300">
         {intro}
       </p>
     </div>

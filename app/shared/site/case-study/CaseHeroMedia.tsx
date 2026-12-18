@@ -23,7 +23,12 @@ export function CaseHeroMedia({ className, frameClassName, image, video }: CaseH
         className={cn('relative aspect-[3/2] w-full bg-primary-soft', frameClassName, className)}
         role="img"
       >
-        <VideoLoop poster={video.poster} preload="none" src={video.src} />
+        <VideoLoop
+          className="object-[50%_55%]"
+          poster={video.poster}
+          preload="none"
+          src={video.src}
+        />
       </div>
     );
   }

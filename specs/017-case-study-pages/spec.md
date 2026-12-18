@@ -160,3 +160,9 @@ Feedback from "Staunch Website.pdf" applied across the marketing pages.
 - Footer contact form fields follow the Figma outlined floating-label states: default, hover, focused (violet stroke and label, hint shown), filled (grey floating label, white value), open dropdown (violet, light option panel), selected, invalid. "I am looking to" lists the four Figma options.
 - AI services capabilities section shows the "Our AI Capabilities" title again, as drawn in Figma.
 - Overflow e2e checks for AI, Healthtech and case study pages now include 320px.
+
+## Reopened scope 2026-12-18 (mobile feedback)
+
+- Under 768px the key-numbers card fills the content width.
+- On phones the Challenge and Solution headings, intros, step titles and accordion labels are smaller (heading 36px, intro 16px, step title 30px, accordion label 24px).
+- The Instashowing hero video is the updated laptop recording from the designers' `Final Instashowing case study` (1440x1080, re-encoded to 1.9 MB, no audio), with its new first-frame poster.
