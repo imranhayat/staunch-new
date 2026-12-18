@@ -83,7 +83,7 @@ export function IndustryShell({
             {INDUSTRY_CTAS.book.label}
           </CtaButton>
           <CtaButton
-            className={cn(ctaSizeClass, 'border-transparent [--_bg:var(--color-white-a20)]')}
+            className={ctaSizeClass}
             href={INDUSTRY_CTAS.learn.href}
             size="sm"
             variant="site-glass"

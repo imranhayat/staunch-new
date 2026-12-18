@@ -10,6 +10,13 @@ import type { CaseStudy } from '../../industry-types';
 import { CaseRibbons } from './CaseRibbons';
 import { TagPill } from './TagPill';
 
+const CTA_VARIANTS = {
+  glass: 'site-glass',
+  primary: 'site-primary',
+  soft: 'site-soft',
+  white: 'site-white',
+} as const;
+
 interface CaseStudyCardProps {
   study: CaseStudy;
 }
@@ -17,7 +24,7 @@ interface CaseStudyCardProps {
 export function CaseStudyCard({ study }: CaseStudyCardProps) {
   const dark = study.tone === 'dark';
   const external = /^https?:\/\//.test(study.href);
-  const glass = study.ctaVariant === 'glass';
+  const cta = CTA_VARIANTS[study.ctaVariant ?? 'white'];
   const ref = useRef<HTMLElement>(null);
 
   return (
@@ -124,17 +131,15 @@ export function CaseStudyCard({ study }: CaseStudyCardProps) {
           <CtaButton
             aria-label={`${CASE_STUDY_CTA_LABEL}: ${study.title}`}
             className={cn(
-              'text-body-lg [--_h:var(--size-control-lg)] [--_px:--spacing(6)]',
-              glass && '[--_bd:transparent] [--_bg:var(--color-white-a20)]',
-              !glass &&
+              study.ctaVariant === undefined &&
                 dark &&
                 '[--_bd:color-mix(in_srgb,var(--color-neutral-2200)_15%,transparent)]',
             )}
             href={study.href}
             rel={external ? 'noopener noreferrer' : undefined}
             target={external ? '_blank' : undefined}
-            size="md"
-            variant={glass ? 'site-glass' : 'site-white'}
+            size="lg"
+            variant={cta}
           >
             {CASE_STUDY_CTA_LABEL}
           </CtaButton>

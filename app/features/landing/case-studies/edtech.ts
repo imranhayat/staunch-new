@@ -31,6 +31,8 @@ export const EDTECH_CASE_STUDIES = [
     bgWidth: 1586,
     description:
       'Built a digital experience that makes academic preparation, university applications, and scholarship guidance more accessible and manageable for students.',
+    contentClassName: 'md:max-w-100',
+    ctaVariant: 'soft',
     href: CASE_STUDY_PAGE_PATHS.scholarden,
     id: 'scholarden',
     industry: 'Edtech',

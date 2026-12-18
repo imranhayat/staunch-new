@@ -16,8 +16,8 @@ export interface CaseStudy {
   blurClassName?: string;
   /** Extra classes for the text column (e.g. a width that matches the design's text frame). */
   contentClassName?: string;
-  /** `glass` draws the button as a translucent pill with white text; the default is the white button. */
-  ctaVariant?: 'glass' | 'white';
+  /** `glass` is a translucent pill with white text, `soft` a faint dark pill for light cards; the default is the white button. */
+  ctaVariant?: 'glass' | 'primary' | 'soft' | 'white';
   description: string;
   href: string;
   id: string;

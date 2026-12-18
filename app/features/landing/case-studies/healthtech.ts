@@ -29,6 +29,7 @@ export const HEALTHTECH_CASE_STUDIES = [
     bgWidth: 1600,
     description:
       'A customizable healthcare platform empowering businesses to launch their own telehealth brands with connected patient, provider, prescription, and pharmacy workflows.',
+    ctaVariant: 'primary',
     href: CASE_STUDY_PAGE_PATHS.karpa,
     id: 'karpa',
     industry: 'White-Label Telehealth Solution',
@@ -61,7 +62,7 @@ export const HEALTHTECH_CASE_STUDIES = [
     tone: 'light',
   },
   {
-    bgClassName: 'md:inset-auto md:-top-11 md:left-0 md:h-228 md:w-329.5 md:max-w-none',
+    bgClassName: 'md:inset-auto md:-top-11 md:left-0 md:h-228 md:w-330 md:max-w-none',
     bgHeight: 1043,
     bgSrc: '/images/landing/case-sparrowell-bg.webp',
     bgWidth: 1508,

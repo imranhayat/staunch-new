@@ -84,3 +84,7 @@ The designers supplied a scroll-driven version of "Compliance that holds up" (`C
 3. WHILE a badge waits THE SYSTEM SHALL bob it gently, only while the section is on screen.
 4. WHEN the viewport is narrow THE STAGE SHALL scale down (never below 0.36) and the title and copy keep their normal responsive size.
 5. WHEN `prefers-reduced-motion: reduce` is set THE SECTION SHALL not pin: the badges rest in their starting places above the folder and the title and copy follow in the flow.
+
+## Reopened scope 2026-12-18 (Figma audit fixes)
+
+- Hero primary is the violet button and the secondary the soft button; the capabilities CTA is the large violet button; Karpa's case button is violet; capabilities heading uses the display font; the Sparrowell photo fills the full card width.

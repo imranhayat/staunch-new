@@ -52,7 +52,7 @@ export function HealthtechCapabilitiesSection() {
             </Appear>
             <Appear
               as="h2"
-              className="mt-3 font-sans text-display-sm font-medium tracking-tighter text-neutral-1150 md:text-display-md"
+              className="mt-3 font-display text-display-sm font-medium tracking-tighter text-neutral-1150 md:text-display-md"
               delay={0.08}
               id={TITLE_ID}
               preset="lift"
@@ -61,12 +61,7 @@ export function HealthtechCapabilitiesSection() {
               {title}
             </Appear>
             <Appear className="mt-6" delay={0.16} preset="lift" trigger="in-view">
-              <CtaButton
-                className="text-body-lg [--_bg:var(--color-white)] [--_fg:var(--color-neutral-2200)] [--_h:var(--size-control-lg)] [--_px:--spacing(6)]"
-                href={cta.href}
-                size="md"
-                variant="site-white"
-              >
+              <CtaButton href={cta.href} size="lg" variant="site-primary">
                 {cta.label}
               </CtaButton>
             </Appear>

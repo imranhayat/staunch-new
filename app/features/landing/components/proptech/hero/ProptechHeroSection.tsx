@@ -47,12 +47,7 @@ export function ProptechHeroSection() {
             <CtaButton href={primaryCta.href} size="lg" variant="site-primary">
               {primaryCta.label}
             </CtaButton>
-            <CtaButton
-              className="[--_bd:transparent] [--_bg:var(--color-white-a20)]"
-              href={secondaryCta.href}
-              size="lg"
-              variant="site-glass"
-            >
+            <CtaButton href={secondaryCta.href} size="lg" variant="site-glass">
               {secondaryCta.label}
             </CtaButton>
           </Entrance>

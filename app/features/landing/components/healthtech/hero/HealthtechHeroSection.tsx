@@ -70,15 +70,10 @@ export function HealthtechHeroSection() {
             className="mt-3 flex flex-wrap items-stretch justify-center gap-3"
             delayMs={700}
           >
-            <CtaButton href={primaryCta.href} size="lg" variant="site-white">
+            <CtaButton href={primaryCta.href} size="lg" variant="site-primary">
               {primaryCta.label}
             </CtaButton>
-            <CtaButton
-              className="[--_bd:transparent] [--_bg:var(--color-white-a20)] [--_fg:var(--color-neutral-2200)]"
-              href={secondaryCta.href}
-              size="lg"
-              variant="site-glass"
-            >
+            <CtaButton href={secondaryCta.href} size="lg" variant="site-soft">
               {secondaryCta.label}
             </CtaButton>
           </Entrance>

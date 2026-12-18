@@ -70,3 +70,9 @@ The Figma REST output carries prototype `interactions` (an earlier note that the
 - Solutions: "What we build" chip, full-colour icons, centred hover layout, real hover copy for all ten cards, "Document & transaction management".
 - Who We Serve: short strip labels, full panel titles and descriptions for all five panels, 20px description.
 - Open questions for the owner: FAQ heading and eight questions (conflicts with the shared FAQ rule), footer redesign, testimonials label colour, Repair Pricer logo, Who We Serve panel height.
+
+## Reopened scope 2026-12-18 (Figma audit fixes)
+
+- Solution tiles use 32px corners and a 1px black-a07 border; only the CRM and property-management tiles carry the card shadow; the hover lift and violet shadow are gone and the hover copy is medium weight.
+- Who We Serve panels (shared `PanelAccordion`) also open when a mouse pointer enters a closed strip; touch, keyboard and click are unchanged.
+- Case-study and hero glass buttons use the palette glass fill (`white-a14`) instead of a page override.

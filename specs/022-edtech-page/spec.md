@@ -47,3 +47,8 @@ branch: main
 - THE page SHALL have no horizontal overflow from 320px to 1440px.
 - THE first Who We Serve panel and the first FAQ question SHALL be open on load.
 - THE sitemap SHALL list `/industries/edtech` and the coming-soon placeholder SHALL be gone.
+
+## Reopened scope 2026-12-18 (Figma audit fixes)
+
+- Case-study buttons are the 52px large size; ScholarDen uses the soft button on its light card and a 400px text column so the copy clears the phone art.
+- Hero secondary button uses the palette glass fill; Who We Serve panels open on mouse hover as well as click.
