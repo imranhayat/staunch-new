@@ -23,7 +23,7 @@ export function TestimonialCard({ item, onPlay, tabbable = true }: TestimonialCa
   return (
     <figure
       className={cn(
-        'flex h-100 flex-col rounded-2xl p-6 text-neutral-2200 transition-shadow duration-base ease-standard hover:shadow-inset-ring motion-reduce:transition-none',
+        'flex h-100 flex-col rounded-lg p-6 text-neutral-2200 transition-shadow duration-base ease-standard hover:shadow-inset-ring motion-reduce:transition-none',
         toneClass[item.tone],
       )}
     >

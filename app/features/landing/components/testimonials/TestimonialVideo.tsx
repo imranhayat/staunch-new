@@ -12,7 +12,7 @@ interface TestimonialVideoProps {
 /** Poster card; the play button opens the video in a lightbox. */
 export function TestimonialVideo({ item, onPlay, tabbable = true }: TestimonialVideoProps) {
   return (
-    <figure className="group relative h-100 overflow-hidden rounded-2xl bg-black text-fg-inverse transition-shadow duration-base ease-standard hover:shadow-inset-ring motion-reduce:transition-none">
+    <figure className="group relative h-100 overflow-hidden rounded-lg bg-black text-fg-inverse transition-shadow duration-base ease-standard hover:shadow-inset-ring motion-reduce:transition-none">
       <img
         alt={`${item.name}, ${item.role}`}
         className="size-full object-cover object-[50%_20%] transition-transform duration-700 ease-out group-hover:scale-105 motion-reduce:transition-none"

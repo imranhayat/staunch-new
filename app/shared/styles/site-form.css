@@ -149,9 +149,9 @@
   color: var(--color-neutral-300);
 }
 
-/* Hover (not drawn in the design): a lighter stroke. */
+/* Hover: a lighter stroke. */
 [data-surface='site-form'] .site-field:hover .site-field-outline {
-  border-color: var(--color-white-a70);
+  border-color: var(--color-neutral-300);
 }
 
 /* Focused, open, or filled: the label floats into the notch. */
@@ -197,6 +197,7 @@
   )
   .site-field-outline {
   border-color: var(--color-primary-light);
+  box-shadow: inset 0 0 0 1px var(--color-primary-light);
 }
 
 [data-surface='site-form']
