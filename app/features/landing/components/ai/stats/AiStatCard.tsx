@@ -46,7 +46,7 @@ export function AiStatCard({ index, stat, total }: AiStatCardProps) {
   return (
     <Appear
       as="li"
-      className="w-full max-w-77 justify-self-center rounded-4xl bg-white p-6 shadow-card sm:p-7"
+      className="w-full max-w-77 justify-self-center rounded-4xl max-sm:w-72 max-sm:shrink-0 max-sm:snap-start bg-white p-6 shadow-card sm:p-7"
       delay={delay}
       preset="lift"
       trigger="in-view"

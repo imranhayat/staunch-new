@@ -85,8 +85,8 @@ export function TickDial({
   position,
   radius = 458,
   spring = SPRING,
-  startAngle = 3,
-  stepAngle = 3.75,
+  startAngle = 14.2,
+  stepAngle = 3.79,
   width = 2,
 }: TickDialProps) {
   const reduced = useReducedMotion();

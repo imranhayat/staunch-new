@@ -13,7 +13,6 @@ export interface Capability {
 export const AI_CAPABILITIES_COPY = {
   carouselLabel: 'Capabilities',
   cta: { href: BOOK_CALL_URL, label: 'Book Discovery Call' },
-  eyebrow: 'Our Capabilities',
   next: 'Next capability',
   previous: 'Previous capability',
   title: 'Our AI Capabilities',
@@ -24,7 +23,7 @@ export const CAPABILITY_METER_TICKS = 41;
 
 /**
  * The dial's highlighted tick starts at the far left tick and steps this many ticks per card, ending on the
- * second tick from the right: the outermost right ticks sit above the section's top edge and would be clipped.
+ * third tick from the right.
  */
 export const DIAL_START_TICK = 40;
 export const DIAL_TICKS_PER_CARD = 6.3;

@@ -72,3 +72,10 @@ Owner feedback on the AI services page:
 - The footer form changes from the home page apply here through the shared footer.
 
 Waiting on the owner: client testimonial videos for all clients, and the article links for the logos.
+
+## Reopened scope 2026-12-18 (website feedback PDF)
+
+- Supply Chain Operations follows the design's motion: the figures and bars are still, and only the last filled bar blinks (opacity 1 to 0.25, once a second) while the card is on screen. The count-ups, bar grow-in, sweep and live dot are removed.
+- On phones the four outcome stat cards swipe sideways in order (scroll snap); from 640px they stay in a grid.
+- The "Our Capabilities" eyebrow (icon and label) above the capabilities heading is removed; the "Our AI Capabilities" heading stays.
+- The capabilities dial follows the updated design: a symmetric arc (first tick 14.2° and last tick 165.8° below the horizontal, 3.79° apart, the middle tick straight down), so every tick sits inside the section and the left end rises as high as the right.

@@ -1,3 +1,6 @@
+import { scrollbarHiddenClass } from '@/shared/lib/scrollbar';
+import { cn } from '@/shared/lib/utils';
+
 import { AI_STATS, AI_STATS_COPY } from '../../../ai-stats-content';
 import { AiStatCard } from './AiStatCard';
 
@@ -20,7 +23,13 @@ export function AiStatsSection() {
           <br />
           <span className="text-primary">{AI_STATS_COPY.accent}</span>
         </h2>
-        <ul className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 md:mt-21 xl:grid-cols-4">
+        {/* Phones swipe through the cards left to right; from 640px they sit in a grid. */}
+        <ul
+          className={cn(
+            '-mx-6 mt-12 flex snap-x snap-mandatory scroll-px-6 gap-4 overflow-x-auto px-6 pt-2 pb-8 sm:mx-0 sm:grid sm:snap-none sm:grid-cols-2 sm:gap-6 sm:overflow-visible sm:px-0 sm:pt-0 sm:pb-0 md:mt-21 xl:grid-cols-4',
+            scrollbarHiddenClass,
+          )}
+        >
           {AI_STATS.map((stat, index) => (
             <AiStatCard index={index} key={stat.title} stat={stat} total={AI_STATS.length} />
           ))}
