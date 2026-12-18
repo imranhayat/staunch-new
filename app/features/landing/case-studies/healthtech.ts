@@ -8,6 +8,8 @@ export const HEALTHTECH_CASE_STUDIES = [
     bgHeight: 941,
     bgSrc: '/images/landing/case-bliv-bg.webp',
     bgWidth: 1671,
+    mobileBgClassName:
+      'max-md:inset-x-0 max-md:inset-y-auto max-md:top-0 max-md:h-110 max-md:mask-b-from-60% max-md:object-[62%_50%]',
     description:
       'Automated clinical intake, intelligent provider matching, multistate pharmacy fulfillment, and a seamless patient portal.',
     href: CASE_STUDY_PAGE_PATHS.bliv,

@@ -30,7 +30,8 @@ export function ComplianceSection() {
           </p>
         </div>
       </ScrollFolderDrop>
-      <div className="mt-12 md:mt-22">
+      {/* On phones the pinned stage is a full screen tall but its text ends near the top, so the cards are pulled up under the empty part. */}
+      <div className="relative max-md:mt-[calc(--spacing(140)-100svh)] md:mt-22">
         <ComplianceCards />
       </div>
     </section>

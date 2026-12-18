@@ -32,7 +32,7 @@ export function ShowcaseTabButton({
         aria-controls={panelId}
         aria-label={tab.label}
         aria-selected={active}
-        className="group grid size-12 place-items-center rounded-2xl bg-white p-1.5 focus-visible:outline-none focus-visible:shadow-focus md:size-20 md:rounded-3xl md:p-2"
+        className="group grid size-12 place-items-center rounded-md bg-white p-1.5 focus-visible:outline-none focus-visible:shadow-focus md:size-20 md:rounded-3xl md:p-2"
         id={tabId}
         onClick={onSelect}
         onKeyDown={onKeyDown}
@@ -43,7 +43,7 @@ export function ShowcaseTabButton({
       >
         <span
           className={cn(
-            'grid size-full place-items-center rounded-xl transition-colors duration-300 motion-reduce:transition-none',
+            'grid size-full place-items-center rounded-sm transition-colors md:rounded-xl duration-300 motion-reduce:transition-none',
             active
               ? 'bg-primary text-white'
               : 'bg-neutral-250 text-neutral-850 group-hover:bg-primary-100',

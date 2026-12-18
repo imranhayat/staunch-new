@@ -52,3 +52,7 @@ branch: main
 
 - Case-study buttons are the 52px large size; ScholarDen uses the soft button on its light card and a 400px text column so the copy clears the phone art.
 - Hero secondary button uses the palette glass fill; Who We Serve panels open on mouse hover as well as click.
+
+## Reopened scope 2026-12-18 (website feedback PDF)
+
+- On phones the StellarGRE case card shows the phone-in-hands mockup above the text, on a taller card.

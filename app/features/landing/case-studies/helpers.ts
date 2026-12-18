@@ -10,6 +10,7 @@ export const CASE_STUDY_PAGE_PATHS = {
   repairpricer: '/case-studies/repairpricer',
   saferhealth: '/case-studies/saferhealth',
   scholarden: '/case-studies/scholarden',
+  sonarrx: '/case-studies/sonarrx',
   sparrowell: '/case-studies/sparrowell',
   stellargre: '/case-studies/stellargre',
   writenow: '/case-studies/writenow',

@@ -88,3 +88,11 @@ The designers supplied a scroll-driven version of "Compliance that holds up" (`C
 ## Reopened scope 2026-12-18 (Figma audit fixes)
 
 - Hero primary is the violet button and the secondary the soft button; the capabilities CTA is the large violet button; Karpa's case button is violet; capabilities heading uses the display font; the Sparrowell photo fills the full card width.
+
+## Reopened scope 2026-12-18 (website feedback PDF)
+
+- The Secure Rx & patient-data card's photo reaches the card's right edge, with a deeper scrim and brighter description text.
+- The showcase's bottom gap on phones equals its side gap; the "See SonarRx" tab links to its own case-study page (coming soon) instead of the portfolio.
+- On phones the compliance cards are pulled up under the empty lower part of the pinned stage.
+- On phones the Bliv case card shows its vials above the text (`mobileBgClassName`), on a taller card.
+- On phones the showcase tabs are 48px squares with 12px corners (the token nearest 10px) instead of full circles.

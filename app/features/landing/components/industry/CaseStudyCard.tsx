@@ -35,6 +35,7 @@ export function CaseStudyCard({ study }: CaseStudyCardProps) {
       className={cn(
         'group relative isolate flex h-full min-h-150 flex-col justify-between overflow-hidden rounded-5xl px-5 pt-6 pb-6 md:min-h-206 md:px-10 md:pt-12 md:pb-14 lg:px-16 lg:pt-16 lg:pb-20 transition-shadow duration-300 focus-within:shadow-focus motion-reduce:transition-none',
         study.surfaceClassName ?? 'bg-neutral-2200',
+        study.mobileBgClassName && 'max-md:min-h-170',
       )}
     >
       {study.art === 'ribbons' ? <CaseRibbons /> : null}
@@ -44,6 +45,7 @@ export function CaseStudyCard({ study }: CaseStudyCardProps) {
         className={cn(
           'absolute inset-0 -z-20 size-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.02] motion-reduce:transition-none',
           study.bgClassName,
+          study.mobileBgClassName,
         )}
         height={study.bgHeight}
         loading="lazy"
@@ -59,6 +61,7 @@ export function CaseStudyCard({ study }: CaseStudyCardProps) {
         className={cn(
           'absolute inset-0 -z-10 origin-bottom-left',
           !study.overlayGradient && 'bg-linear-to-r to-transparent to-[58%]',
+          study.mobileBgClassName && 'max-md:hidden',
           study.overlayClassName,
         )}
         duration={1.4}

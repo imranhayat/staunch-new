@@ -119,7 +119,7 @@ export const HEALTHTECH_SHOWCASE_TABS: readonly ShowcaseTab[] = [
   },
   {
     description: 'One platform for providers, patients, and healthcare services.',
-    href: '/our-work',
+    href: CASE_STUDY_PAGE_PATHS.sonarrx,
     icon: 'marketplace',
     id: 'marketplace',
     label: 'Healthcare Marketplaces',

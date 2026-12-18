@@ -95,7 +95,7 @@ export function ComplianceCardArt({ id }: { id: ComplianceCardId }) {
           <img
             alt=""
             aria-hidden
-            className="absolute bottom-0 left-[8%] w-[88%] max-w-none"
+            className="absolute right-0 bottom-0 w-full max-w-none"
             decoding="async"
             height={754}
             loading="lazy"

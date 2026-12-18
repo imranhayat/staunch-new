@@ -7,6 +7,8 @@ interface ComplianceCardProps {
   art: ReactNode;
   className?: string;
   description: string;
+  /** A photo card gets a deeper fade and brighter copy so the text stays readable over the people. */
+  photo?: boolean;
   /** Dark text on a light card, or white text on a photo. */
   tone: 'dark' | 'light';
   surfaceClassName: string;
@@ -18,6 +20,7 @@ export function ComplianceCard({
   art,
   className,
   description,
+  photo = false,
   surfaceClassName,
   title,
   tone,
@@ -36,7 +39,9 @@ export function ComplianceCard({
             'absolute inset-0',
             light
               ? 'bg-linear-to-b from-transparent from-50% to-white-a80 to-75%'
-              : 'bg-linear-to-b from-transparent from-50% to-black-a60 to-85%',
+              : photo
+                ? 'bg-linear-to-b from-transparent from-40% to-black-a75 to-90%'
+                : 'bg-linear-to-b from-transparent from-50% to-black-a60 to-85%',
           )}
         />
         <div
@@ -49,7 +54,7 @@ export function ComplianceCard({
           <p
             className={cn(
               'text-body-base font-medium',
-              light ? 'text-neutral-850' : 'text-white-a60',
+              light ? 'text-neutral-850' : photo ? 'text-white-a85' : 'text-white-a60',
             )}
           >
             {description}

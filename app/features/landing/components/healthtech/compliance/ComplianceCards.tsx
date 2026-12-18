@@ -10,6 +10,7 @@ import { ComplianceCardArt } from './ComplianceCardArt';
 
 interface CardStyle {
   className: string;
+  photo?: boolean;
   surfaceClassName: string;
   tone: 'dark' | 'light';
 }
@@ -38,6 +39,7 @@ const STYLES: Record<ComplianceCardId, CardStyle> = {
   },
   routing: {
     className: 'lg:col-start-3 lg:row-start-2',
+    photo: true,
     surfaceClassName: 'bg-success-soft',
     tone: 'dark',
   },
@@ -58,6 +60,7 @@ function Card({ card, index }: { card: ComplianceCardContent; index: number }) {
         art={<ComplianceCardArt id={card.id} />}
         className="h-full"
         description={card.description}
+        photo={style.photo}
         surfaceClassName={style.surfaceClassName}
         title={card.title}
         tone={style.tone}
