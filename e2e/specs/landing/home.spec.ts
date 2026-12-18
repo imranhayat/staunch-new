@@ -43,6 +43,7 @@ test.describe('home page', () => {
   }) => {
     await landingPage.goto();
     await landingPage.openVideoTestimonial();
+    await landingPage.expectVimeoPlayer();
     await landingPage.closeVideoTestimonial();
   });
 

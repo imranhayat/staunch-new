@@ -7,6 +7,7 @@ import { TESTIMONIALS, TESTIMONIALS_COPY } from '../../closing-content';
 import type { VideoTestimonial } from '../../closing-types';
 import { TestimonialArrow } from './TestimonialArrow';
 import { TestimonialCard } from './TestimonialCard';
+import { vimeoEmbedUrl } from './vimeo';
 
 /** Card width plus its right gap; one arrow press moves the track by this much. */
 const CARD_STEP_PX = 344;
@@ -94,6 +95,19 @@ export function TestimonialsSection() {
 }
 
 function TestimonialPlayer({ item }: { item: VideoTestimonial }) {
+  const embedUrl = item.vimeo ? vimeoEmbedUrl(item.vimeo) : null;
+
+  if (embedUrl) {
+    return (
+      <iframe
+        allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
+        className="aspect-video w-full bg-bg-scrim"
+        src={embedUrl}
+        title={`${item.name}, ${item.role}`}
+      />
+    );
+  }
+
   if (item.video) {
     return (
       // eslint-disable-next-line jsx-a11y/media-has-caption -- testimonial captions not supplied yet

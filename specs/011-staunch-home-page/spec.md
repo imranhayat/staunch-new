@@ -242,3 +242,10 @@ Waiting on the owner:
 - The article links for the logo wall.
 - The new description copy for the line the owner said they would send.
 - The video testimonials.
+
+## Reopened scope — 2026-12-18
+
+- The testimonials strip follows the new Figma frame: Scott Jones, William Schoefller, Anthony Cipperoni (Function Rx), a Learner Pass video, Orion Taraban, a Momentum video, a Wizardbid video and Amrita Ghosh come first. The other written testimonials stay after them.
+- The four new video cards use the separate photos from the design's editable strip, with the same play button, name and role as the Scott Jones card.
+- The video cards read: Scott Jones (Bliv, Founder), Anthony Cipperoni (Function Rx, Co-Founder), Scott Applebee (Learner Pass, Founder & CEO), Matt Minkus (Momentum, Founder) and Benjamin Cawood (Wizardbid, Founder).
+- Video testimonials play from Vimeo. A card's `vimeo` field takes a Vimeo link (page, unlisted or player link) and the lightbox embeds it; the five video cards all hold Vimeo's own public demo video until the real ones are uploaded.

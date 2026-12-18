@@ -76,9 +76,17 @@ export class LandingPage extends BasePage {
       // The row drifts on its own, so the slide can be off screen or moving; dispatch the click instead of aiming at it.
       await this.testimonials
         .getByRole('button', { name: /^Play .*testimonial/ })
+        .first()
         .dispatchEvent('click');
       await expect(this.videoLightbox).toBeVisible({ timeout: 1000 });
     }).toPass();
+  }
+
+  async expectVimeoPlayer() {
+    await expect(this.videoLightbox.locator('iframe')).toHaveAttribute(
+      'src',
+      /^https:\/\/player\.vimeo\.com\/video\/\d+\?/,
+    );
   }
 
   async closeVideoTestimonial() {
