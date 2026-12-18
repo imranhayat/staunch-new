@@ -66,6 +66,12 @@ function Panel({
 }) {
   return (
     <div
+      // A mouse opens a strip on hover; touch and keyboard still use the button below.
+      onPointerEnter={(event) => {
+        if (open || event.pointerType !== 'mouse' || !window.matchMedia(DESKTOP_QUERY).matches)
+          return;
+        onOpen(index);
+      }}
       className={cn(
         'group/panel relative min-w-0 overflow-hidden rounded-3xl bg-neutral-2200 transition-[flex-basis] duration-[900ms]',
         EASE,

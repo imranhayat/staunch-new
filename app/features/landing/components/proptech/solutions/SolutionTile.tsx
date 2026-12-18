@@ -18,6 +18,9 @@ const SPAN_CLASS: Record<Solution['span'], string> = {
   twoThirds: 'md:col-span-2',
 };
 
+/** The CRM and property-management tiles are the two that sit raised off the page. */
+const RAISED_TILES = new Set([1, 7]);
+
 interface SolutionTileProps {
   index: number;
   solution: Solution;
@@ -42,8 +45,9 @@ export function SolutionTile({ index, solution }: SolutionTileProps) {
     >
       <div
         className={cn(
-          'group/tile relative isolate min-h-72 w-full overflow-hidden rounded-2xl text-center shadow-card transition-[box-shadow,translate,background-color] duration-300 ease-out outline-none hover:-translate-y-1 hover:shadow-card-hover focus-visible:shadow-focus motion-reduce:transition-none motion-reduce:hover:translate-y-0',
+          'group/tile relative isolate min-h-72 w-full overflow-hidden rounded-4xl border border-black-a07 text-center transition-[box-shadow,background-color] duration-300 ease-out outline-none focus-visible:shadow-focus motion-reduce:transition-none',
           index < 3 ? 'bg-white' : 'bg-neutral-150',
+          RAISED_TILES.has(index) && 'shadow-card',
         )}
         // Keyboard users reach the revealed copy by focusing the tile, as hover does for a pointer.
         // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex
@@ -79,7 +83,7 @@ export function SolutionTile({ index, solution }: SolutionTileProps) {
             {solution.title}
           </h3>
           <div className="grid grid-rows-[0fr] opacity-0 transition-[grid-template-rows,opacity] duration-300 ease-out motion-reduce:transition-none tile-open:grid-rows-[1fr] tile-open:opacity-100">
-            <p className="min-h-0 overflow-hidden pt-3 font-sans text-body-lg text-neutral-1000">
+            <p className="min-h-0 overflow-hidden pt-3 font-sans text-body-lg font-medium text-neutral-1000">
               {solution.description}
             </p>
           </div>
