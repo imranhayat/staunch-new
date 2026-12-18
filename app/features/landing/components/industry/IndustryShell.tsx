@@ -98,7 +98,7 @@ export function IndustryShell({
       <div className="relative z-10 mx-auto w-full max-w-298 px-4">{cards}</div>
       <RecedeStack
         className={cn(
-          'relative z-10 mx-auto mt-4 flex w-full max-w-338 flex-col gap-4 px-4 md:mt-16 md:gap-10',
+          'relative z-10 mx-auto mt-12 flex w-full max-w-338 flex-col gap-4 px-4 md:mt-16 md:gap-10',
           casesClassName ?? 'md:mt-53',
         )}
         items={cases.map((study) => ({ content: <CaseStudyCard study={study} />, id: study.id }))}

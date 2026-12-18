@@ -187,7 +187,7 @@
   line-height: 16px;
 }
 
-/* Focused or open: violet stroke and label. */
+/* Focused or open: a 2px violet stroke (a real border, so the label's notch cuts it) and a violet label. */
 [data-surface='site-form']
   .site-field:has(
     input:focus,
@@ -196,8 +196,10 @@
     [data-slot='dropdown-trigger']:focus-visible
   )
   .site-field-outline {
+  inset: -1px -1px auto;
+  height: calc(var(--site-field-height) + 2px);
+  border-width: 2px;
   border-color: var(--color-primary-light);
-  box-shadow: inset 0 0 0 1px var(--color-primary-light);
 }
 
 [data-surface='site-form']
@@ -209,6 +211,13 @@
   )
   .site-field-label {
   color: var(--color-primary-light);
+}
+
+/* The 2px stroke sits 1px higher, so the floated label follows it. */
+[data-surface='site-form']
+  .site-field:has(input:focus, textarea:focus, [data-slot='dropdown-trigger'][data-open])
+  .site-field-label {
+  top: -1px;
 }
 
 /* Invalid: red stroke and label. */

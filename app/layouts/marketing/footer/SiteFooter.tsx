@@ -20,7 +20,7 @@ export function SiteFooter() {
           src="/videos/landing/footer-sphere.mp4"
         />
       </div>
-      {/* One column on phones (title, info, form, links); from 1024px the form fills the right column. */}
+      {/* One column on phones (title, form, info, links); from 1024px the form fills the right column. */}
       <div className="mx-auto grid max-w-282 grid-cols-[minmax(0,1fr)] gap-12 lg:grid-cols-[1fr_--spacing(138)] lg:grid-rows-[auto_1fr_auto] lg:gap-x-8 lg:gap-y-10">
         <h2
           className="font-display text-display-sm font-medium md:text-display-lg md:leading-16 lg:col-start-1 lg:row-start-1"
@@ -32,13 +32,13 @@ export function SiteFooter() {
           <br />
           {FOOTER_COPY.titleTail}
         </h2>
-        <div className="lg:col-start-1 lg:row-start-2 lg:self-end">
+        <div className="max-lg:order-3 lg:col-start-1 lg:row-start-2 lg:self-end">
           <FooterInfo />
         </div>
-        <div className="lg:col-start-2 lg:row-span-3 lg:row-start-1">
+        <div className="max-lg:order-2 lg:col-start-2 lg:row-span-3 lg:row-start-1">
           <FooterContactForm />
         </div>
-        <div className="lg:col-start-1 lg:row-start-3">
+        <div className="max-lg:order-4 lg:col-start-1 lg:row-start-3">
           <FooterNavLinks label={FOOTER_COPY.linksLabel} />
         </div>
       </div>

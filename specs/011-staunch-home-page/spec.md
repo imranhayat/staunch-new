@@ -249,3 +249,9 @@ Waiting on the owner:
 - The four new video cards use the separate photos from the design's editable strip, with the same play button, name and role as the Scott Jones card.
 - The video cards read: Scott Jones (Bliv, Founder), Anthony Cipperoni (Function Rx, Co-Founder), Scott Applebee (Learner Pass, Founder & CEO), Matt Minkus (Momentum, Founder) and Benjamin Cawood (Wizardbid, Founder).
 - Video testimonials play from Vimeo. A card's `vimeo` field takes a Vimeo link (page, unlisted or player link) and the lightbox embeds it; the five video cards all hold Vimeo's own public demo video until the real ones are uploaded.
+
+## Reopened scope 2026-12-18 (website feedback PDF)
+
+- The client logo wall lists the 20 logos from the feedback in its order (SaferHealth to ScholarDen) and nothing else; the five older logos (Wizard Bid, LearnerPass, Homebldr, Repair Pricer, WriteNow) are removed from the wall and stay in `CLIENT_LOGOS` for the pages that use them.
+- The footer form's focused or open field draws a real 2px stroke, so the floating label's notch cuts it cleanly. On phones the form comes before the social links, address and page links.
+- On phones the industry cards sit 48px above the case-study stack instead of 16px.
