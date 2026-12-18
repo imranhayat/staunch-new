@@ -94,5 +94,6 @@ The designers supplied a scroll-driven version of "Compliance that holds up" (`C
 - The Secure Rx & patient-data card's photo reaches the card's right edge, with a deeper scrim and brighter description text.
 - The showcase's bottom gap on phones equals its side gap; the "See SonarRx" tab links to its own case-study page (coming soon) instead of the portfolio.
 - On phones the compliance cards are pulled up under the empty lower part of the pinned stage.
+- 2026-12-18: the phone pull-up is `spacing(57) - 50svh` (was `spacing(140) - 100svh`). The stage text ends a fixed distance below the middle of the screen, so the old value let the cards cover the description on taller phones (390x844, 412x780). The cards now stay at least 26px under the text from 320 to 600 wide.
 - On phones the Bliv case card shows its vials above the text (`mobileBgClassName`), on a taller card.
 - On phones the showcase tabs are 48px squares with 12px corners (the token nearest 10px) instead of full circles.
