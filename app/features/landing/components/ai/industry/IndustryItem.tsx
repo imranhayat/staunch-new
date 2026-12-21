@@ -45,7 +45,7 @@ export function IndustryItem({
           'w-full cursor-pointer border-t border-white-a25 px-6 py-4 text-left font-display text-3xl font-medium outline-none focus-visible:shadow-focus-inset md:w-auto md:border-t-0 md:py-0',
           active
             ? 'md:px-7 md:whitespace-nowrap'
-            : 'max-md:opacity-60 md:mr-auto md:ml-auto md:px-0 md:text-body-lg/5 md:[writing-mode:vertical-rl] md:rotate-180',
+            : 'max-md:opacity-60 md:mr-auto md:ml-auto md:px-0 md:max-1440:text-body-lg/5 1440:text-heading-md 1920:text-heading-lg md:[writing-mode:vertical-rl] md:rotate-180',
         )}
         id={buttonId}
         onKeyDown={onKeyDown}
@@ -55,7 +55,7 @@ export function IndustryItem({
         {industry.title}
       </button>
       <HeightCollapse aria-labelledby={buttonId} id={panelId} open={active} role="region">
-        <p className="px-6 pt-3 pb-4 text-body-base md:w-144 md:max-w-none md:px-7 md:pb-0">
+        <p className="px-6 pt-3 pb-4 text-body-base md:max-w-none md:px-7 md:pb-0 md:max-1440:w-144 md:max-1440:text-body-lg 1440:w-176 1440:text-heading-sm 1920:w-192 1920:text-heading-md">
           {industry.description}
         </p>
       </HeightCollapse>
