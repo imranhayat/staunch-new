@@ -139,12 +139,4 @@ export const REPAIR_ESTIMATE = {
   total: 3850,
 } as const;
 
-export const SUPPLY_CHAIN = {
-  barCount: 80,
-  claims: { delta: '+3.2%', value: '45 claims' },
-  details: 'Details',
-  filledBars: 46,
-  label: 'Exception recovery',
-  stat: { delta: '+2.1%', note: 'vs last week', value: '58%' },
-  stepper: 'Short-ships',
-} as const;
+export const ORDER_FLOW_STEPS = ['Claim received', 'BackOps processes', 'Claim processed'] as const;

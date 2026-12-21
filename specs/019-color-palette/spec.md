@@ -119,3 +119,7 @@ The designers' button sheet (`btn.svg`: primary, glass, outline and light, each 
 ## Reopened scope 2026-12-21 (card-relative spacing)
 
 - New spacing tokens `--size-card-sm|md|lg` (3.72cqw, 4.33cqw, 5.19cqw) with aliases `--spacing-card-*` in `tokens/spacing.css`, for padding and gaps that scale with a card's own width (the card is a size container). Registered in `extendTailwindMerge`, and shown in the Tokens group through the existing size list. Used by the AI Opportunities cards (`p-card-md`, `inset-x-card-lg`, `mt-card-sm`). Two margins moved a few pixels to reach a step: the banner card's visual margin (3.19cqw to `card-sm`) and the SOAP card's (4.81cqw to `card-lg`).
+
+## Reopened scope 2026-12-21 (inset glow)
+
+- New shadow token `--inset-shadow-glow` in `tokens/shadow.css` (`inset 0 0 22px 2px` in the colour of `--glow` at 55%), used as `inset-shadow-glow` with `[--glow:var(--color-primary-light)]` or `var(--color-success-350)` for the lit tiles of the Supply Chain order flow. It shows in the Tokens group through the existing `--inset-shadow-` handling.
