@@ -1,8 +1,9 @@
-import { type FocusEvent, type PointerEvent, type ReactNode, useId, useRef, useState } from 'react';
+import { type ReactNode, useId } from 'react';
 
 import { cn } from '@/shared/lib/utils';
 import { Appear } from '@/shared/motion/reveal';
 
+import { useCardReveal } from '../../../hooks/useCardReveal';
 import { CardOpenContext } from './card-open-context';
 
 export type OpportunityShape = 'banner' | 'full' | 'half' | 'soap';
@@ -48,7 +49,7 @@ const TITLE_CLASS = {
 /** The full-width card has no scaled stage, so its visual needs its own layer for the scrim's backdrop blur to reach it. */
 const VISUAL_CLASS = {
   banner: 'mt-card-sm',
-  full: 'mt-5 transform-gpu md:mt-6',
+  full: 'mt-5 flex flex-1 items-center transform-gpu md:mt-0',
   half: 'mt-card-sm',
   soap: 'mt-card-lg',
 } as const;
@@ -69,7 +70,7 @@ const GRID_CLASS = {
 
 const SHAPE_CLASS = {
   banner: 'aspect-752/340',
-  full: 'md:min-h-75',
+  full: 'flex flex-col md:min-h-75',
   half: 'aspect-4/3 sm:aspect-646/447',
   soap: 'aspect-540/700 max-400:aspect-540/800 1100:aspect-auto 1100:h-full',
 } as const;
@@ -91,33 +92,7 @@ export function OpportunityCard({
   visual,
 }: OpportunityCardProps) {
   const id = useId();
-  const [hovered, setHovered] = useState(false);
-  const [focused, setFocused] = useState(false);
-  const [tapped, setTapped] = useState(false);
-  const open = hovered || focused || tapped;
-
-  const onPointerEnter = (event: PointerEvent) => {
-    if (event.pointerType !== 'touch') setHovered(true);
-  };
-  const onPointerLeave = (event: PointerEvent) => {
-    if (event.pointerType !== 'touch') setHovered(false);
-  };
-  // A tap, not a press: scrolling the page with a finger that started on a card must not open it. The browser
-  // only sends `click` for a tap, so the pointer type is remembered from `pointerdown` and acted on at `click`.
-  const pointerType = useRef('mouse');
-  const onPointerDown = (event: PointerEvent) => {
-    pointerType.current = event.pointerType;
-  };
-  const onClick = () => {
-    if (pointerType.current === 'touch') setTapped((value) => !value);
-  };
-  const onFocus = (event: FocusEvent<HTMLElement>) => {
-    if (event.currentTarget.matches(':focus-visible')) setFocused(true);
-  };
-  const onBlur = () => {
-    setFocused(false);
-    setTapped(false);
-  };
+  const { handlers, open } = useCardReveal();
 
   return (
     <Appear
@@ -126,7 +101,6 @@ export function OpportunityCard({
       preset="lift"
       trigger="in-view"
     >
-      {/* eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-noninteractive-element-interactions -- touch-only toggle; keyboard users open the card by focusing it */}
       <article
         aria-describedby={`${id}-description`}
         aria-labelledby={`${id}-title`}
@@ -138,12 +112,7 @@ export function OpportunityCard({
           articleClassName,
         )}
         data-open={open}
-        onBlur={onBlur}
-        onClick={onClick}
-        onFocus={onFocus}
-        onPointerDown={onPointerDown}
-        onPointerEnter={onPointerEnter}
-        onPointerLeave={onPointerLeave}
+        {...handlers}
         // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- keyboard users need focus to open the scrim
         tabIndex={0}
       >
@@ -152,7 +121,7 @@ export function OpportunityCard({
           <div
             className={cn(
               'z-10 flex flex-col',
-              shape === 'full' ? 'relative' : 'absolute inset-0',
+              shape === 'full' ? 'relative flex-1' : 'absolute inset-0',
               PADDING_CLASS[shape],
             )}
           >
