@@ -70,4 +70,5 @@ export const CLIENT_LOGOS = {
   whirpul: { height: 32.2, src: '/logos/clients/whirpul.svg', width: 125.2 },
   wizardbid: { height: 141, src: '/logos/clients/wizardbid.webp', width: 600 },
   writenow: { height: 36, src: '/logos/clients/writenow.svg', width: 74 },
+  writenowWhite: { height: 36, src: '/logos/clients/writenow-white.svg', width: 74 },
 } as const satisfies Record<string, SiteAsset>;
