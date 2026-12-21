@@ -26,34 +26,34 @@ export const CAPABILITY_METER_TICKS = 41;
  * third tick from the right.
  */
 export const DIAL_START_TICK = 40;
-export const DIAL_TICKS_PER_CARD = 6.3;
+export const DIAL_TICKS_PER_CARD = 4.725;
 
 export const AI_CAPABILITIES: readonly Capability[] = [
   {
     description:
       'Coordinate specialized AI agents, APIs, and business systems to execute complex workflows through intelligent task routing, handoffs, and conditional actions.',
-    filled: 6,
+    filled: 5,
     id: 'agentic-orchestration',
     title: 'Agentic Orchestration Systems',
   },
   {
     description:
       'Equip AI agents with tool access, persistent context, execution controls, and recovery mechanisms for reliable production performance.',
-    filled: 12,
+    filled: 9,
     id: 'agentic-harness',
     title: 'Agentic Harness Engineering',
   },
   {
     description:
       'Integrate and customize LLMs with business-specific context, structured outputs, and performance optimization to power intelligent software applications.',
-    filled: 18,
+    filled: 14,
     id: 'applied-llm',
     title: 'Applied LLM Engineering',
   },
   {
     description:
       'Extract, interpret, validate, and structure information from complex documents using vision models and custom-trained ML. Reduce manual review and produce consistent, decision-ready outputs.',
-    filled: 24,
+    filled: 18,
     id: 'document-processing',
     title: 'Intelligent Document Processing',
     compactTitle: true,
@@ -61,7 +61,7 @@ export const AI_CAPABILITIES: readonly Capability[] = [
   {
     description:
       'Domain-specific ML models trained on real business data to interpret unstructured information, identify patterns, and generate localized estimates. Deliver greater accuracy on specialized tasks than generic, off-the-shelf models.',
-    filled: 30,
+    filled: 23,
     id: 'machine-learning',
     title: 'Machine Learning Solutions',
     compactTitle: true,
@@ -69,7 +69,7 @@ export const AI_CAPABILITIES: readonly Capability[] = [
   {
     description:
       'Connected AI workflows that handle multi-step tasks, validate outputs, manage exceptions, and route decisions for human review. Reduce operational bottlenecks and increase capacity without proportionally increasing manual effort.',
-    filled: 36,
+    filled: 27,
     id: 'process-automation',
     title: 'Intelligent Process Automation',
     compactTitle: true,
@@ -77,9 +77,25 @@ export const AI_CAPABILITIES: readonly Capability[] = [
   {
     description:
       "AI-powered replicas that learn from a person's knowledge, communication patterns, and content to generate consistent, personalized interactions. Extend individual expertise and maintain consistent communication without requiring their involvement in every interaction.",
-    filled: 41,
+    filled: 32,
     id: 'digital-twins',
     title: 'AI Clones & Digital Twins',
+    compactTitle: true,
+  },
+  {
+    description:
+      'AI applications that generate reports, business documents, estimates, and content using LLMs and specialized model pipelines. Accelerate content and document production while maintaining consistent output quality.',
+    filled: 36,
+    id: 'generative-ai',
+    title: 'Generative AI Development',
+    compactTitle: true,
+  },
+  {
+    description:
+      'Knowledge-grounded AI systems that retrieve relevant information from internal documents, databases, and connected knowledge sources before generating responses. Give teams faster access to reliable business information without manually searching multiple systems.',
+    filled: 41,
+    id: 'rag-knowledge',
+    title: 'RAG & Knowledge-Based AI',
     compactTitle: true,
   },
 ];
