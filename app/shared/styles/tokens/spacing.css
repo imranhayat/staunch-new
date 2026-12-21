@@ -15,6 +15,10 @@
   --size-page: 1200px;
   --size-search: 320px;
   --size-search-expanded: 420px;
+  /* Relative to the card's own width (the card is a size container), so padding and gaps scale with it. */
+  --size-card-sm: 3.72cqw;
+  --size-card-md: 4.33cqw;
+  --size-card-lg: 5.19cqw;
 
   /* Tailwind aliases */
   --spacing-control-sm: var(--size-control-sm);
@@ -30,6 +34,9 @@
   --container-page: var(--size-page);
   --spacing-search: var(--size-search);
   --spacing-search-expanded: var(--size-search-expanded);
+  --spacing-card-sm: var(--size-card-sm);
+  --spacing-card-md: var(--size-card-md);
+  --spacing-card-lg: var(--size-card-lg);
 
   /* Wide layouts */
   --spacing-control-xl: 52px;

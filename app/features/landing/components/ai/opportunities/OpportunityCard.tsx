@@ -24,33 +24,33 @@ interface OpportunityCardProps {
 }
 
 const PADDING_CLASS = {
-  banner: 'p-[3.72cqw]',
+  banner: 'p-card-sm',
   full: 'p-5 md:p-7',
-  half: 'p-[4.33cqw]',
-  soap: 'p-[5.19cqw]',
+  half: 'p-card-md',
+  soap: 'p-card-lg',
 } as const;
 
 const DESCRIPTION_CLASS = {
   banner:
-    'inset-x-[3.72cqw] bottom-[3.72cqw] text-[length:clamp(0.875rem,2.39cqw,1.125rem)]/[1.44]',
-  full: 'inset-x-5 bottom-5 max-w-190 text-body-base/[1.42] md:inset-x-7 md:bottom-7 md:text-[1.1875rem]/[1.42]',
-  half: 'inset-x-[4.33cqw] bottom-[4.33cqw] text-[length:clamp(0.875rem,2.79cqw,1.125rem)]/[1.44]',
-  soap: 'inset-x-[5.19cqw] bottom-[5.19cqw] text-[length:clamp(0.9375rem,3.7cqw,1.25rem)]/[1.4]',
+    'inset-x-card-sm bottom-card-sm text-[length:clamp(var(--text-body-base),2.39cqw,var(--text-heading-sm))] leading-snug',
+  full: 'inset-x-5 bottom-5 max-w-190 text-body-base md:inset-x-7 md:bottom-7 md:text-heading-sm',
+  half: 'inset-x-card-md bottom-card-md text-[length:clamp(var(--text-body-base),2.79cqw,var(--text-heading-sm))] leading-snug',
+  soap: 'inset-x-card-lg bottom-card-lg text-[length:clamp(var(--text-body-base),3.34cqw,var(--text-heading-sm))] leading-snug',
 } as const;
 
 const TITLE_CLASS = {
-  banner: 'text-[length:clamp(1.125rem,3.19cqw,1.5rem)]',
+  banner: 'text-[length:clamp(var(--text-heading-sm),3.19cqw,var(--text-heading-lg))]',
   full: 'text-heading-sm md:text-heading-lg',
-  half: 'text-[length:clamp(1.125rem,3.72cqw,1.5rem)]',
-  soap: 'text-[length:clamp(1.125rem,4.44cqw,1.5rem)]',
+  half: 'text-[length:clamp(var(--text-heading-sm),3.72cqw,var(--text-heading-lg))]',
+  soap: 'text-[length:clamp(var(--text-heading-sm),4.44cqw,var(--text-heading-lg))]',
 } as const;
 
 /** The full-width card has no scaled stage, so its visual needs its own layer for the scrim's backdrop blur to reach it. */
 const VISUAL_CLASS = {
-  banner: 'mt-[3.19cqw]',
+  banner: 'mt-card-sm',
   full: 'mt-5 transform-gpu md:mt-6',
-  half: 'mt-[3.72cqw]',
-  soap: 'mt-[4.81cqw]',
+  half: 'mt-card-sm',
+  soap: 'mt-card-lg',
 } as const;
 
 const WIDTH_CLASS = {
@@ -68,10 +68,10 @@ const GRID_CLASS = {
 } as const;
 
 const SHAPE_CLASS = {
-  banner: 'aspect-[752/340]',
+  banner: 'aspect-752/340',
   full: 'md:min-h-75',
-  half: 'aspect-[4/3] sm:aspect-[646/447]',
-  soap: 'aspect-[540/700] max-400:aspect-[540/800] 1100:aspect-auto 1100:h-full',
+  half: 'aspect-4/3 sm:aspect-646/447',
+  soap: 'aspect-540/700 max-400:aspect-540/800 1100:aspect-auto 1100:h-full',
 } as const;
 
 const FADE = 'transition-opacity duration-300 ease-out motion-reduce:transition-none';
@@ -169,7 +169,7 @@ export function OpportunityCard({
               className={cn(
                 'relative z-20 order-1 font-display font-semibold text-fg-inverse',
                 TITLE_CLASS[shape],
-                'leading-[1.25]',
+                'leading-tight',
               )}
               id={`${id}-title`}
             >

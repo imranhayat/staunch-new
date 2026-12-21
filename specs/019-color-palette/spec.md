@@ -115,3 +115,7 @@ The designers' button sheet (`btn.svg`: primary, glass, outline and light, each 
 2. `neutral-1900` and `neutral-1950` swapped numbers (`#0d131e` is now 1900, `#111111` is 1950) so the family still runs light to dark. `neutral-2050` (`#0d0d0f`) merged into `neutral-2200` and `neutral-2100` (`#180226`) became `neutral-2250`. Every reference was updated.
 3. `white-a06` became `white-a05` (`#ffffff0d`) and `black-a16` became `black-a14` (`#00000024`), the hover gradient stop and the outline fill. `black-a03` became `neutral-2200-a04`.
 4. `neutral-1950` and `neutral-2200` stay about ΔE 0.7 apart on purpose: the sheet uses both (`#111111` focus fill, `#0e0e0e` text and fill). The audit lists them as a near-duplicate; merging them is a one-line change if the owner prefers.
+
+## Reopened scope 2026-12-21 (card-relative spacing)
+
+- New spacing tokens `--size-card-sm|md|lg` (3.72cqw, 4.33cqw, 5.19cqw) with aliases `--spacing-card-*` in `tokens/spacing.css`, for padding and gaps that scale with a card's own width (the card is a size container). Registered in `extendTailwindMerge`, and shown in the Tokens group through the existing size list. Used by the AI Opportunities cards (`p-card-md`, `inset-x-card-lg`, `mt-card-sm`). Two margins moved a few pixels to reach a step: the banner card's visual margin (3.19cqw to `card-sm`) and the SOAP card's (4.81cqw to `card-lg`).
