@@ -19,7 +19,6 @@ export interface CaseStudy {
   /** Extra classes for the text column (e.g. a width that matches the design's text frame). */
   contentClassName?: string;
   /** `glass` is a translucent pill with white text, `soft` a faint dark pill for light cards; the default is the white button. */
-  ctaVariant?: 'glass' | 'primary' | 'soft' | 'white';
   description: string;
   href: string;
   id: string;
@@ -30,8 +29,6 @@ export interface CaseStudy {
   surfaceClassName?: string;
   logo: CaseStudyLogo;
   subtitle: string;
-  tagAccentClassName: string;
-  tagClassName: string;
   tags: readonly string[];
   title: string;
   tone: 'dark' | 'light';

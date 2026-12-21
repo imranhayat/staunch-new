@@ -9,6 +9,8 @@ export { CaseHeroMedia } from './CaseHeroMedia';
 export { CaseImg } from './CaseImg';
 export type { CaseSectionHeadingProps } from './CaseSectionHeading';
 export { CaseSectionHeading } from './CaseSectionHeading';
+export type { CaseTagProps } from './CaseTag';
+export { CaseTag } from './CaseTag';
 export type { ChallengePanel, ChallengePanelsProps } from './ChallengePanels';
 export { ChallengePanels } from './ChallengePanels';
 export type { ChallengeRow, ChallengeRowsProps } from './ChallengeRows';

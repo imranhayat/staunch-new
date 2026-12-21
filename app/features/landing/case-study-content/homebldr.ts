@@ -76,7 +76,6 @@ export const HOMEBLDR: CaseStudyContent = {
     blurb:
       'Helping real estate investors uncover renovation potential, evaluate rental returns, and compare opportunities with AI-powered property analysis.',
     blurbClassName: 'text-neutral-1950',
-    chipClassName: 'bg-white/35 text-neutral-1950',
     chips: [
       { active: true, label: 'Proptech' },
       { label: '30,000+ active users' },

@@ -23,8 +23,6 @@ type HeroBase = {
 export type CaseStudyHero =
   | (HeroBase & {
       blurbClassName: string;
-      /** Colours of the chips that are not highlighted. */
-      chipClassName?: string;
       kind: 'banner';
       overlayClassName?: string;
       textClassName?: string;

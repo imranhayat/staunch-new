@@ -15,15 +15,7 @@ export const EDTECH_HERO_COPY = {
   title: 'Building the next generation of learning platforms',
 } as const;
 
-/** The Edtech page shows the StellarGRE button as glass; the shared card keeps the white one. */
-const PAGE_CASE_OVERRIDES: Record<string, Partial<CaseStudy>> = {
-  stellargre: { ctaVariant: 'glass' },
-};
-
-export const EDTECH_PAGE_CASES: readonly CaseStudy[] = EDTECH_CASES.map((study) => ({
-  ...study,
-  ...PAGE_CASE_OVERRIDES[study.id],
-}));
+export const EDTECH_PAGE_CASES: readonly CaseStudy[] = EDTECH_CASES;
 
 export const EDTECH_CASES_COPY = { title: 'Our Work' } as const;
 

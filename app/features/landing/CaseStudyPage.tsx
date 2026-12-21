@@ -46,7 +46,6 @@ function Hero({ study }: { study: CaseStudyContent }) {
       <CaseHeroBanner
         blurb={hero.blurb}
         blurbClassName={hero.blurbClassName}
-        chipClassName={hero.chipClassName}
         chips={hero.chips}
         image={hero.image}
         overlayClassName={hero.overlayClassName}

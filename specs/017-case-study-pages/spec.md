@@ -166,3 +166,8 @@ Feedback from "Staunch Website.pdf" applied across the marketing pages.
 - Under 768px the key-numbers card fills the content width.
 - On phones the Challenge and Solution headings, intros, step titles and accordion labels are smaller (heading 36px, intro 16px, step title 30px, accordion label 24px).
 - The Instashowing hero video is the updated laptop recording from the designers' `Final Instashowing case study` (1440x1080, re-encoded to 1.9 MB, no audio), with its new first-frame poster.
+
+## Reopened scope 2026-12-21 (one chip style)
+
+- Every tag chip on a case study card (home, AI and industry pages) and on a case study page hero uses one component, `CaseTag`: the highlighted chip (the industry) has the primary background with white text; every other chip has a white background with black text. The per-study `tagClassName`, `tagAccentClassName` and `chipClassName` options and the card-only `TagPill` are removed.
+- The "View case study" button on every case study card is the white button with black text, on every page (the violet, soft and glass variants and the `ctaVariant` option are removed). The category label on the "More case study" cards uses the same `CaseTag` chip.

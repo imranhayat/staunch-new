@@ -4,6 +4,7 @@ import { cn } from '@/shared/lib/utils';
 import { Entrance } from '@/shared/motion/reveal/entrance';
 
 import { CaseImg } from './CaseImg';
+import { CaseTag } from './CaseTag';
 import type { CaseChip, CaseImage } from './types';
 
 export type CaseHeroCardProps = {
@@ -44,15 +45,9 @@ export function CaseHeroCard({
         <div className="relative z-[2] flex flex-col gap-10 900:absolute 900:bottom-30 900:left-16 900:w-125">
           <Entrance className="flex flex-wrap gap-2" delayMs={250}>
             {chips.map((chip) => (
-              <span
-                className={cn(
-                  'rounded-lg px-3 py-1.5 font-label text-body-base leading-5 font-medium text-white uppercase',
-                  chip.active ? 'bg-primary/80' : 'bg-black/20',
-                )}
-                key={chip.label}
-              >
+              <CaseTag active={chip.active} key={chip.label}>
                 {chip.label}
-              </span>
+              </CaseTag>
             ))}
           </Entrance>
           <Entrance className="flex flex-col gap-6 text-neutral-2200" delayMs={400}>

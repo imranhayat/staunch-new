@@ -14,7 +14,7 @@ export const PROPTECH_HERO_COPY = {
   title: 'We build the software behind modern real estate',
 } as const;
 
-/** The Proptech page tells the same three stories with its own copy, glass buttons and a dark wash on Instashowing. */
+/** The Proptech page tells the same three stories with its own copy and a dark wash on Instashowing. */
 const PAGE_CASE_OVERRIDES: Record<string, Partial<CaseStudy>> = {
   homebldr: { tags: ['30,000+ Active Users', '100+ Countries'] },
   instashowing: {
@@ -32,7 +32,6 @@ const PAGE_CASE_OVERRIDES: Record<string, Partial<CaseStudy>> = {
 
 export const PROPTECH_PAGE_CASES: readonly CaseStudy[] = PROPTECH_CASES.map((study) => ({
   ...study,
-  ctaVariant: 'glass' as const,
   ...PAGE_CASE_OVERRIDES[study.id],
 }));
 

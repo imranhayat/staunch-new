@@ -2,6 +2,7 @@ import { cn } from '@/shared/lib/utils';
 import { Entrance } from '@/shared/motion/reveal/entrance';
 
 import { CaseImg } from './CaseImg';
+import { CaseTag } from './CaseTag';
 import { GlassSummary, type GlassSummaryProps } from './GlassSummary';
 import type { CaseChip, CaseImage } from './types';
 
@@ -18,8 +19,6 @@ export type CaseHeroBannerProps = {
   blurbClassName?: string;
   /** The frosted pill under the copy; leave out for none. */
   summary?: Omit<GlassSummaryProps, 'className'> & { className?: string };
-  /** Colours of the chips that are not highlighted. */
-  chipClassName?: string;
   /** Position of the copy block on wide screens; centred vertically by default. */
   textClassName?: string;
   className?: string;
@@ -32,7 +31,6 @@ export type CaseHeroBannerProps = {
 export function CaseHeroBanner({
   blurb,
   blurbClassName,
-  chipClassName,
   chips,
   className,
   image,
@@ -64,17 +62,9 @@ export function CaseHeroBanner({
       >
         <Entrance className="flex flex-wrap gap-3" delayMs={100}>
           {chips.map((chip) => (
-            <span
-              className={cn(
-                'rounded-sm px-3.5 py-2.5 font-label text-body-base font-medium tracking-[0.02em] whitespace-nowrap uppercase',
-                chip.active
-                  ? 'bg-primary text-white'
-                  : (chipClassName ?? 'bg-white/35 text-info-1300'),
-              )}
-              key={chip.label}
-            >
+            <CaseTag active={chip.active} key={chip.label}>
               {chip.label}
-            </span>
+            </CaseTag>
           ))}
         </Entrance>
         <Entrance delayMs={200}>

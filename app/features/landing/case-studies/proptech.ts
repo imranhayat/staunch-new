@@ -1,7 +1,7 @@
 import { CLIENT_LOGOS } from '@/shared/site/logos';
 
 import type { CaseStudy } from '../industry-types';
-import { AI_TAG_ACCENT, AI_TAG_GLASS, CASE_STUDY_PAGE_PATHS, svgLogo } from './helpers';
+import { CASE_STUDY_PAGE_PATHS, svgLogo } from './helpers';
 
 export const PROPTECH_CASE_STUDIES = [
   {
@@ -18,8 +18,6 @@ export const PROPTECH_CASE_STUDIES = [
       'linear-gradient(66.5deg, color-mix(in srgb, var(--color-warning-soft) 96%, transparent) 418px, transparent 916px)',
     logo: svgLogo('Instashowing', CLIENT_LOGOS.instashowing, 180),
     subtitle: 'From Showing Chaos to Seamless Scheduling',
-    tagAccentClassName: 'bg-primary-450',
-    tagClassName: 'bg-info-550 text-fg-inverse',
     tags: ['Real-Time Market Visibility'],
     title: 'Instashowing',
     tone: 'dark',
@@ -36,8 +34,6 @@ export const PROPTECH_CASE_STUDIES = [
     overlayClassName: 'from-warning-400/50 to-[45%]',
     logo: { alt: 'Homebldr', height: 36, src: '/images/landing/logo-homebldr.png', width: 129 },
     subtitle: 'From Property Data to Smarter Investments',
-    tagAccentClassName: 'bg-primary-600',
-    tagClassName: 'bg-warning-550 text-fg-inverse',
     tags: ['30,000+ Active Users', '1M+ Listings'],
     title: 'Homebldr',
     tone: 'dark',
@@ -61,8 +57,6 @@ export const PROPTECH_CASE_STUDIES = [
     },
     overlayGradient: 'linear-gradient(35.3deg, var(--color-neutral-1150) 228px, transparent 833px)',
     subtitle: 'Turning home inspections into actionable repair estimates',
-    tagAccentClassName: AI_TAG_ACCENT,
-    tagClassName: AI_TAG_GLASS,
     tags: ['Home Inspection', 'Smarter Negotiation'],
     title: 'Resolv by Repair Pricer',
     tone: 'light',

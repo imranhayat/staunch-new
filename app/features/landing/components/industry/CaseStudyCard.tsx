@@ -4,18 +4,11 @@ import { Link } from 'react-router';
 import { cn } from '@/shared/lib/utils';
 import { CtaButton } from '@/shared/motion/button';
 import { GrowIn } from '@/shared/motion/reveal';
+import { CaseTag } from '@/shared/site/case-study';
 
 import { CASE_STUDY_CTA_LABEL } from '../../industry-content';
 import type { CaseStudy } from '../../industry-types';
 import { CaseRibbons } from './CaseRibbons';
-import { TagPill } from './TagPill';
-
-const CTA_VARIANTS = {
-  glass: 'site-glass',
-  primary: 'site-primary',
-  soft: 'site-soft',
-  white: 'site-white',
-} as const;
 
 interface CaseStudyCardProps {
   study: CaseStudy;
@@ -24,7 +17,6 @@ interface CaseStudyCardProps {
 export function CaseStudyCard({ study }: CaseStudyCardProps) {
   const dark = study.tone === 'dark';
   const external = /^https?:\/\//.test(study.href);
-  const cta = CTA_VARIANTS[study.ctaVariant ?? 'white'];
   const ref = useRef<HTMLElement>(null);
 
   return (
@@ -106,13 +98,9 @@ export function CaseStudyCard({ study }: CaseStudyCardProps) {
         )}
       >
         <div className="flex flex-wrap gap-2 md:w-max md:max-w-160">
-          <TagPill className={cn(study.tagAccentClassName, 'text-fg-inverse')}>
-            {study.industry}
-          </TagPill>
+          <CaseTag active>{study.industry}</CaseTag>
           {study.tags.map((tag, position) => (
-            <TagPill className={study.tagClassName} key={`${tag}-${position}`}>
-              {tag}
-            </TagPill>
+            <CaseTag key={`${tag}-${position}`}>{tag}</CaseTag>
           ))}
         </div>
         <h3
@@ -134,15 +122,13 @@ export function CaseStudyCard({ study }: CaseStudyCardProps) {
           <CtaButton
             aria-label={`${CASE_STUDY_CTA_LABEL}: ${study.title}`}
             className={cn(
-              study.ctaVariant === undefined &&
-                dark &&
-                '[--_bd:color-mix(in_srgb,var(--color-neutral-2200)_15%,transparent)]',
+              dark && '[--_bd:color-mix(in_srgb,var(--color-neutral-2200)_15%,transparent)]',
             )}
             href={study.href}
             rel={external ? 'noopener noreferrer' : undefined}
             target={external ? '_blank' : undefined}
             size="lg"
-            variant={cta}
+            variant="site-white"
           >
             {CASE_STUDY_CTA_LABEL}
           </CtaButton>

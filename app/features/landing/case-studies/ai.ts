@@ -1,7 +1,7 @@
 import { CLIENT_LOGOS } from '@/shared/site/logos';
 
 import type { CaseStudy } from '../industry-types';
-import { AI_TAG_ACCENT, AI_TAG_GLASS, CASE_STUDY_PAGE_PATHS } from './helpers';
+import { CASE_STUDY_PAGE_PATHS } from './helpers';
 
 /*
  * Each wash is the design's diagonal gradient, stop positions already adjusted for the 1.45x scale
@@ -30,8 +30,6 @@ export const AI_CASE_STUDIES = [
     },
     overlayGradient: 'linear-gradient(48.2deg, var(--color-warning-850) 187px, transparent 681px)',
     subtitle: 'Intelligent Supply Chain Automation',
-    tagAccentClassName: AI_TAG_ACCENT,
-    tagClassName: AI_TAG_GLASS,
     tags: ['Autonomous Operations'],
     title: 'BackOps',
     tone: 'light',
@@ -52,8 +50,6 @@ export const AI_CASE_STUDIES = [
     logo: { alt: 'Write Now', height: 45.4, src: CLIENT_LOGOS.writenow.src, width: 93.2 },
     overlayGradient: 'linear-gradient(58.4deg, var(--color-info-1600) 48px, transparent 575px)',
     subtitle: 'From property inspections to carrier-ready reports',
-    tagAccentClassName: AI_TAG_ACCENT,
-    tagClassName: AI_TAG_GLASS,
     tags: ['Generative AI', 'Claims Automation'],
     title: 'Write Now AI',
     tone: 'light',
@@ -79,8 +75,6 @@ export const AI_CASE_STUDIES = [
     overlayGradient:
       'linear-gradient(54.7deg, color-mix(in srgb, var(--color-neutral-1150) 50%, transparent) 162px, transparent 589px)',
     subtitle: 'Turning social content into monetized blog posts',
-    tagAccentClassName: AI_TAG_ACCENT,
-    tagClassName: AI_TAG_GLASS,
     tags: ['AI Automation'],
     title: 'Fiverr AI Tool',
     tone: 'light',
