@@ -1,6 +1,6 @@
 import type { ButtonDsSize, ButtonSiteVariant } from './types';
 
-const siteShared = 'rounded-lg font-label uppercase';
+const siteShared = 'rounded-lg font-display uppercase tracking-tight';
 
 const siteDisabledClass = [
   'disabled:hover:[--_ov:transparent] aria-disabled:hover:[--_ov:transparent]',
