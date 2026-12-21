@@ -104,6 +104,8 @@
 
 .fx-swap-slot > span {
   display: block;
+  /* Never shrink: an empty line (a word that is shorter than the next) would collapse to nothing and the incoming letter would slide out of view until the roll ended. */
+  flex: none;
   height: 1lh;
   white-space: pre;
 }
