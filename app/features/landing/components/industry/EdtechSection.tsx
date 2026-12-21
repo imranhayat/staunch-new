@@ -4,6 +4,8 @@ import { EdtechLmsCard } from './EdtechLmsCard';
 import { IndustryShell } from './IndustryShell';
 import { Reveal } from './Reveal';
 
+const [firstLine, secondLine] = EDTECH_COPY.description;
+
 export function EdtechSection() {
   return (
     <IndustryShell
@@ -30,7 +32,12 @@ export function EdtechSection() {
       }
       cases={EDTECH_CASES}
       casesClassName="md:mt-50"
-      description={EDTECH_COPY.description}
+      description={
+        <>
+          {firstLine} <br className="hidden md:inline" />
+          {secondLine}
+        </>
+      }
       glowClassName="[--radial-glow-ry:--spacing(190)] [--radial-glow-rx:--spacing(275)] [--radial-glow-y:--spacing(0)] [--radial-glow-color:var(--color-warning-800)]"
       id="edtech"
       title={EDTECH_COPY.title}

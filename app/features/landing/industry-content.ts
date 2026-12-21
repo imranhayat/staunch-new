@@ -24,8 +24,10 @@ export const PROPTECH_COPY = {
 } as const;
 
 export const EDTECH_COPY = {
-  description:
-    'Learners, instructors and institutions in one system, with progress, assessment and records that have to reconcile. Built to the same standard as the regulated work.',
+  description: [
+    'Learners, instructors and institutions in one system, with progress, assessment and records that have to reconcile.',
+    'Built to the same standard as the regulated work.',
+  ],
   title: 'Edtech',
 } as const;
 
