@@ -91,10 +91,10 @@ export function FooterContactForm() {
                 validate={requiredText('Please choose an industry')}
               />
             </SiteField>
-            <SiteField label="I am looking to…">
+            <SiteField label="What are you looking for…">
               <FooterSelectField
                 form={form}
-                label="I am looking to…"
+                label="What are you looking for…"
                 name="intent"
                 options={INTENT_OPTIONS}
                 placeholder="Select an option"

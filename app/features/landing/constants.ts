@@ -43,17 +43,18 @@ function wallLogo(name: string, asset: SiteAsset): LogoItem {
  * and every slot has more than one logo so each one flips. Other logos stay in `CLIENT_LOGOS` for the pages that use them.
  */
 const LOGO_WALL_LOGOS: readonly LogoItem[] = [
-  wallLogo('SaferHealth', CLIENT_LOGOS.saferhealth),
-  wallLogo('FunctionRx', CLIENT_LOGOS.functionrx),
+  wallLogo('Bliv', CLIENT_LOGOS.bliv),
+  wallLogo('Fiverr', CLIENT_LOGOS.fiverr),
   wallLogo('Karpa Health', CLIENT_LOGOS.karpa),
   wallLogo('BackOps AI', CLIENT_LOGOS.backops),
   wallLogo('Sparrowell', CLIENT_LOGOS.sparrowell),
-  wallLogo('Bliv', CLIENT_LOGOS.bliv),
-  wallLogo('Fiverr', CLIENT_LOGOS.fiverr),
+  wallLogo('SaferHealth', CLIENT_LOGOS.saferhealth),
+  wallLogo('FunctionRx', CLIENT_LOGOS.functionrx),
+  wallLogo('WizardBid', CLIENT_LOGOS.wizardbid),
+  wallLogo('LearnerPass', CLIENT_LOGOS.learnerpass),
   wallLogo('Instashowing', CLIENT_LOGOS.instashowing),
   wallLogo('MacroHive', CLIENT_LOGOS.macrohive),
   wallLogo('StellarGRE', CLIENT_LOGOS.stellargre),
-  wallLogo('Cliniloop', CLIENT_LOGOS.cliniloop),
   wallLogo('Animetics', CLIENT_LOGOS.animetics),
   wallLogo('Service Raider', CLIENT_LOGOS.serviceraider),
   wallLogo('Bam Leads', CLIENT_LOGOS.bamleads),

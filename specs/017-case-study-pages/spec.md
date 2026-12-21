@@ -157,7 +157,7 @@ Feedback from "Staunch Website.pdf" applied across the marketing pages.
 
 ## Reopened scope (2026-12-17, form states and headings)
 
-- Footer contact form fields follow the Figma outlined floating-label states: default, hover, focused (violet stroke and label, hint shown), filled (grey floating label, white value), open dropdown (violet, light option panel), selected, invalid. "I am looking to" lists the four Figma options.
+- Footer contact form fields follow the Figma outlined floating-label states: default, hover, focused (violet stroke and label, hint shown), filled (grey floating label, white value), open dropdown (violet, light option panel), selected, invalid. "What are you looking for" lists the four Figma options.
 - AI services capabilities section shows the "Our AI Capabilities" title again, as drawn in Figma.
 - Overflow e2e checks for AI, Healthtech and case study pages now include 320px.
 

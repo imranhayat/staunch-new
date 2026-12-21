@@ -230,7 +230,7 @@ Done:
 
 - The logo wall flips one slot at a time (one flip every 1.6 seconds, first to last slot, then again). Every slot has several logos, so the last slot flips too. Logos are larger (48px tall, 190px at most, in a 208 x 72 cell). Extra logos are the case study clients (Instashowing, Homebldr, Repair Pricer, StellarGRE, Scholarden, WriteNow).
 - The first EdTech card has the new test prep description. The em dash in the second EdTech card is removed.
-- The footer form's second question is now "I am looking to…", a dropdown with Start a new project, Product revamp, Discovery workshop, Expand my team and Other. It replaces "Target Launch Timeline". The field is named `intent`.
+- The footer form's second question is now "What are you looking for…", a dropdown with Start a new project, Product revamp, Discovery workshop, Expand my team and Other. It replaces "Target Launch Timeline". The field is named `intent`.
 - The Repair Pricer logo on the wall uses the yellow-text file, and Sparrowell uses the logo supplied by the owner.
 - The footer form asks "Which industry does your business operate in?" with Healthcare, Real Estate, Education, Supply Chain and Logistics, Information Technology and Other. The field is named `industry`.
 - "Resolve by Repair Pricer" is spelled "Resolv by Repair Pricer".
