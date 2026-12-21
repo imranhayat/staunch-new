@@ -126,7 +126,7 @@ export const FAQ_CATEGORIES = [
       },
       {
         answer:
-          'Yes. Bliv is a GLP-1 telehealth platform we built end-to-end — from dynamic patient intake questionnaires to provider consultation and compounding pharmacy fulfillment — now generating 7-figure monthly sales.',
+          'Yes. Bliv is a GLP-1 telehealth platform we built end-to-end, from dynamic patient intake questionnaires to provider consultation and compounding pharmacy fulfillment. It is now generating 7-figure monthly sales.',
         question: 'Does Staunch build GLP-1 and telehealth platforms?',
         value: 'telehealth',
       },
