@@ -3,7 +3,7 @@ import type { FolderDropItem } from '@/shared/motion/scroll';
 const IMAGES = '/images/healthtech';
 
 export const COMPLIANCE_COPY = {
-  description: 'Every safeguard HIPAA requires, built-in before we write a line of code',
+  description: 'Every safeguard HIPAA requires, built-in before we write a line of code.',
   title: 'Compliance that holds up',
 } as const;
 
