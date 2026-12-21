@@ -14,10 +14,8 @@ export const AI_CASE_STUDIES = [
     bgSrc: '/images/ai/case-backops-bg.webp',
     bgWidth: 1618,
     description:
-      'An AI-powered platform helping logistics, manufacturing, and distribution businesses automate shipment management, carrier coordination, claims processing, and streamline supply chain management.',
+      'AI-powered platform helping logistics, manufacturing, and distribution businesses automate claims processing, shipment tracking, status updates, and customer support across their operations.',
     href: CASE_STUDY_PAGE_PATHS.backops,
-    blurClassName:
-      'backdrop-blur-2xs mask-[linear-gradient(48.2deg,black_--spacing(150),transparent_--spacing(238))]',
     id: 'backops',
     contentClassName: 'md:max-w-124',
     industry: 'AI-Powered Supply Chain',
@@ -42,8 +40,6 @@ export const AI_CASE_STUDIES = [
     description:
       'A platform simplifying insurance reporting, generating carrier-ready GLRs from inspection photos and claim documents in just 4 minutes.',
     href: CASE_STUDY_PAGE_PATHS.writenow,
-    blurClassName:
-      'backdrop-blur-2xs mask-[linear-gradient(58.4deg,black_--spacing(50),transparent_--spacing(175))]',
     id: 'writenow',
     contentClassName: 'md:max-w-111',
     industry: 'InsurTech',

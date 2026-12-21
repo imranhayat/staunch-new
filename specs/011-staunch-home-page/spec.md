@@ -255,3 +255,4 @@ Waiting on the owner:
 - The client logo wall lists the 20 logos from the feedback in its order (SaferHealth to ScholarDen) and nothing else; the five older logos (Wizard Bid, LearnerPass, Homebldr, Repair Pricer, WriteNow) are removed from the wall and stay in `CLIENT_LOGOS` for the pages that use them.
 - The footer form's focused or open field draws a real 2px stroke, so the floating label's notch cuts it cleanly. On phones the form comes before the social links, address and page links.
 - On phones the industry cards sit 48px above the case-study stack instead of 16px.
+- 2026-12-21: every case study card has the same frosted layer over its photo (`backdrop-blur-lg`, masked to fade out away from the text: left to right on wide screens, bottom to top below 1024px), so the copy reads on every cover. The per-card `blurClassName` option (used only by BackOps and WriteNow, with a 1.5px blur) is removed.

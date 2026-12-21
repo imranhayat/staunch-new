@@ -44,9 +44,11 @@ export function CaseStudyCard({ study }: CaseStudyCardProps) {
         src={study.bgSrc}
         width={study.bgWidth}
       />
-      {study.blurClassName ? (
-        <span aria-hidden className={cn('absolute inset-0 -z-10', study.blurClassName)} />
-      ) : null}
+      {/* Frosted layer over the photo, strongest behind the text (left on wide screens, bottom on narrow ones), so the copy reads on every cover. */}
+      <span
+        aria-hidden
+        className="absolute inset-0 -z-10 backdrop-blur-lg mask-[linear-gradient(to_top,black_45%,transparent_85%)] lg:mask-[linear-gradient(to_right,black_40%,transparent_75%)]"
+      />
       <GrowIn
         aria-hidden
         amount={0.55}

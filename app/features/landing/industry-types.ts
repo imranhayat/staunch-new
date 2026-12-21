@@ -14,8 +14,6 @@ export interface CaseStudy {
   bgWidth: number;
   /** Phone-width placement of the art (the default is a full-bleed cover); the colour wash is dropped below `md` when set. */
   mobileBgClassName?: string;
-  /** Frosted-glass layer over the photo (backdrop blur plus a mask that fades it out). */
-  blurClassName?: string;
   /** Extra classes for the text column (e.g. a width that matches the design's text frame). */
   contentClassName?: string;
   /** `glass` is a translucent pill with white text, `soft` a faint dark pill for light cards; the default is the white button. */
