@@ -17,14 +17,14 @@ export const OPPORTUNITY_TITLES = {
 /** Shown over the frosted scrim of each card. */
 export const OPPORTUNITY_DESCRIPTIONS = {
   buyBox:
-    'Evaluate properties against your criteria; price, location, yield; surfacing high-potential deals before competitors do',
+    'Evaluate properties against your criteria; price, location, yield; surfacing high-potential deals before competitors do.',
   medication:
-    'Predict when a patient is due for their next refill based on treatment cycle, prompting timely reorders and reducing missed doses',
+    'Predict when a patient is due for their next refill based on treatment cycle, prompting timely reorders and reducing missed doses.',
   provider:
-    'Automatically assigns each patient to the right provider based on location, specialty, and availability, so intakes get routed for clinical review within hours',
+    'Automatically assigns each patient to the right provider based on location, specialty, and availability, so intakes get routed for clinical review within hours.',
   repair:
     'Turn a home inspection report into an itemized, priced repair estimate within 24 hours, giving buyers real numbers to negotiate with instead of guesses.',
-  soap: 'Convert patient-provider conversations into structured SOAP notes, helping clinicians reduce documentation time and focus more on patient care',
+  soap: 'Convert patient-provider conversations into structured SOAP notes, helping clinicians reduce documentation time and focus more on patient care.',
   supplyChain:
     'Help manufacturers, distributors, and 3PL providers manage bulk orders and claims while reducing errors, delays, and costly exceptions across the order lifecycle.',
 } as const;
