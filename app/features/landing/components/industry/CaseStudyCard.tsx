@@ -1,9 +1,7 @@
-import { useRef } from 'react';
 import { Link } from 'react-router';
 
 import { cn } from '@/shared/lib/utils';
 import { CtaButton } from '@/shared/motion/button';
-import { GrowIn } from '@/shared/motion/reveal';
 import { CaseTag } from '@/shared/site/case-study';
 
 import { CASE_STUDY_CTA_LABEL } from '../../industry-content';
@@ -17,16 +15,14 @@ interface CaseStudyCardProps {
 export function CaseStudyCard({ study }: CaseStudyCardProps) {
   const dark = study.tone === 'dark';
   const external = /^https?:\/\//.test(study.href);
-  const ref = useRef<HTMLElement>(null);
 
   return (
     <article
-      ref={ref}
       aria-labelledby={`case-${study.id}`}
       data-nav-tone={dark ? 'on-light' : undefined}
       className={cn(
         'group relative isolate flex h-full min-h-150 flex-col justify-between overflow-hidden rounded-5xl px-5 pt-6 pb-6 md:min-h-206 md:px-10 md:pt-12 md:pb-14 lg:px-16 lg:pt-16 lg:pb-20 transition-shadow duration-300 focus-within:shadow-focus motion-reduce:transition-none',
-        study.surfaceClassName ?? 'bg-neutral-2200',
+        dark ? 'bg-white' : 'bg-neutral-2200',
         study.mobileBgClassName && 'max-md:min-h-170',
       )}
     >
@@ -47,23 +43,15 @@ export function CaseStudyCard({ study }: CaseStudyCardProps) {
       {/* Frosted layer over the photo, strongest behind the text (left on wide screens, bottom on narrow ones), so the copy reads on every cover. */}
       <span
         aria-hidden
-        className="absolute inset-0 -z-10 backdrop-blur-lg mask-[linear-gradient(to_top,black_45%,transparent_85%)] lg:mask-[linear-gradient(to_right,black_40%,transparent_75%)]"
+        className="absolute inset-0 -z-10 backdrop-blur-md mask-[linear-gradient(to_top,black_45%,transparent_85%)] lg:mask-[linear-gradient(to_right,black_30%,transparent_75%)]"
       />
-      <GrowIn
+      <span
         aria-hidden
-        amount={0.55}
         className={cn(
-          'absolute inset-0 -z-10 origin-bottom-left',
-          !study.overlayGradient && 'bg-linear-to-r to-transparent to-[58%]',
+          'absolute inset-0 -z-10 origin-bottom-left scale-145 bg-linear-to-r to-transparent to-[58%]',
+          dark ? 'from-white/40' : 'from-neutral-2200/75',
           study.mobileBgClassName && 'max-md:hidden',
-          study.overlayClassName,
         )}
-        duration={1.4}
-        from={{ opacity: 0.2, scale: 0.75 }}
-        once={false}
-        style={study.overlayGradient ? { backgroundImage: study.overlayGradient } : undefined}
-        to={{ opacity: 1, scale: 1.45 }}
-        watch={ref}
       />
       <span
         aria-hidden

@@ -21,10 +21,6 @@ export interface CaseStudy {
   href: string;
   id: string;
   industry: string;
-  /** Full CSS gradient for the diagonal colour wash; replaces `overlayClassName` when set. */
-  overlayGradient?: string;
-  overlayClassName?: string;
-  surfaceClassName?: string;
   logo: CaseStudyLogo;
   subtitle: string;
   tags: readonly string[];

@@ -14,14 +14,9 @@ export const PROPTECH_HERO_COPY = {
   title: 'We build the software behind modern real estate',
 } as const;
 
-/** The Proptech page tells the same three stories with its own copy and a dark wash on Instashowing. */
+/** The Proptech page tells the same three stories with its own copy. */
 const PAGE_CASE_OVERRIDES: Record<string, Partial<CaseStudy>> = {
   homebldr: { tags: ['30,000+ Active Users', '100+ Countries'] },
-  instashowing: {
-    overlayGradient:
-      'linear-gradient(66.5deg, color-mix(in srgb, var(--color-black) 32%, transparent) 418px, transparent 916px)',
-    tone: 'light',
-  },
   repairpricer: {
     description:
       'Simplifying repair cost estimation with itemized pricing and location-specific insights, helping buyers and agents negotiate with confidence.',

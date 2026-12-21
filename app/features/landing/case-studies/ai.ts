@@ -3,10 +3,6 @@ import { CLIENT_LOGOS } from '@/shared/site/logos';
 import type { CaseStudy } from '../industry-types';
 import { CASE_STUDY_PAGE_PATHS } from './helpers';
 
-/*
- * Each wash is the design's diagonal gradient, stop positions already adjusted for the 1.45x scale
- * the wash layer rests at once it has grown in.
- */
 export const AI_CASE_STUDIES = [
   {
     bgClassName: 'md:object-left',
@@ -21,12 +17,11 @@ export const AI_CASE_STUDIES = [
     industry: 'AI-Powered Supply Chain',
     logo: {
       alt: 'BackOps',
-      className: 'mt-3 ml-1.5',
+      className: 'mt-3 ml-1.5 brightness-0 invert',
       height: 25.1,
       src: CLIENT_LOGOS.backops.src,
       width: 108,
     },
-    overlayGradient: 'linear-gradient(48.2deg, var(--color-warning-850) 187px, transparent 681px)',
     subtitle: 'Intelligent Supply Chain Automation',
     tags: ['Autonomous Operations'],
     title: 'BackOps',
@@ -43,8 +38,12 @@ export const AI_CASE_STUDIES = [
     id: 'writenow',
     contentClassName: 'md:max-w-111',
     industry: 'InsurTech',
-    logo: { alt: 'Write Now', height: 45.4, src: CLIENT_LOGOS.writenow.src, width: 93.2 },
-    overlayGradient: 'linear-gradient(58.4deg, var(--color-info-1600) 48px, transparent 575px)',
+    logo: {
+      alt: 'Write Now',
+      height: 45.4,
+      src: CLIENT_LOGOS.writenowWhite.src,
+      width: 93.2,
+    },
     subtitle: 'From property inspections to carrier-ready reports',
     tags: ['Generative AI', 'Claims Automation'],
     title: 'Write Now AI',
@@ -68,8 +67,6 @@ export const AI_CASE_STUDIES = [
       src: CLIENT_LOGOS.fiverrWhite.src,
       width: 128.2,
     },
-    overlayGradient:
-      'linear-gradient(54.7deg, color-mix(in srgb, var(--color-neutral-1150) 50%, transparent) 162px, transparent 589px)',
     subtitle: 'Turning social content into monetized blog posts',
     tags: ['AI Automation'],
     title: 'Fiverr AI Tool',

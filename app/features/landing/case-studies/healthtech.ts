@@ -15,12 +15,11 @@ export const HEALTHTECH_CASE_STUDIES = [
     href: CASE_STUDY_PAGE_PATHS.bliv,
     id: 'bliv',
     industry: 'Healthtech',
-    overlayGradient: 'linear-gradient(63.4deg, var(--color-info-750) 192px, transparent 944px)',
     logo: { ...svgLogo('Bliv', CLIENT_LOGOS.bliv, 90), className: 'mt-1.5 ml-1' },
     subtitle: 'GLP-1 & obesity care platform',
     tags: ['7-Figure Monthly Sales', '50+ Care Providers'],
     title: 'Bliv',
-    tone: 'light',
+    tone: 'dark',
   },
   {
     bgClassName: 'md:inset-auto md:-top-5 md:-left-21 md:h-219 md:w-364 md:max-w-none',
@@ -48,8 +47,6 @@ export const HEALTHTECH_CASE_STUDIES = [
     href: CASE_STUDY_PAGE_PATHS.saferhealth,
     id: 'saferhealth',
     industry: 'Healthtech',
-    overlayGradient:
-      'linear-gradient(64.9deg, var(--color-info-1650-a90) 382px, transparent 739px)',
     logo: svgLogo('Safer Health', CLIENT_LOGOS.saferhealthReverse, 206),
     subtitle: 'Pharmacy partner',
     tags: ['Increased Pharmacy Sales'],
@@ -57,7 +54,7 @@ export const HEALTHTECH_CASE_STUDIES = [
     tone: 'light',
   },
   {
-    bgClassName: 'md:inset-auto md:-top-11 md:left-0 md:h-228 md:w-330 md:max-w-none',
+    bgClassName: 'md:inset-auto md:-top-11 md:left-0 md:h-228 md:w-full md:min-w-330 md:max-w-none',
     bgHeight: 1043,
     bgSrc: '/images/landing/case-sparrowell-bg.webp',
     bgWidth: 1508,
@@ -67,11 +64,9 @@ export const HEALTHTECH_CASE_STUDIES = [
     id: 'sparrowell',
     industry: 'Healthtech',
     logo: svgLogo('Sparrowell', CLIENT_LOGOS.sparrowell, 202),
-    overlayGradient:
-      'linear-gradient(63deg, color-mix(in srgb, var(--color-neutral-1500) 45%, transparent) 190px, transparent 760px)',
     subtitle: 'Chronic Care Management (CCM) & Value-Based Care',
     tags: ['30,000+ Patients Managed Yearly', '100+ Location'],
     title: 'Sparrowell',
-    tone: 'light',
+    tone: 'dark',
   },
 ] as const satisfies readonly CaseStudy[];
