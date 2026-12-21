@@ -56,7 +56,7 @@ export function CaseHeroBanner({
       ) : null}
       <div
         className={cn(
-          'relative z-[2] mx-5 mt-33 mb-8 flex max-w-140 flex-col items-start 900:absolute 900:inset-x-auto 900:top-1/2 900:m-0 900:left-[clamp(--spacing(5),4.6vw,--spacing(17))] 900:-translate-y-1/2',
+          'relative z-2 mx-5 mt-33 mb-8 flex max-w-140 flex-col items-start 900:absolute 900:inset-x-auto 900:top-1/2 900:m-0 900:left-[clamp(--spacing(5),4.6vw,--spacing(17))] 900:-translate-y-1/2',
           textClassName,
         )}
       >

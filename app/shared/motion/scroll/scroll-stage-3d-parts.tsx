@@ -41,7 +41,7 @@ export function StageFrame({
     : undefined;
 
   return (
-    <div className={cn('pointer-events-none z-[1] flex justify-center', className)}>
+    <div className={cn('pointer-events-none z-1 flex justify-center', className)}>
       <div
         className={cn('relative shrink-0 bg-transparent', stageClassName)}
         style={values ? { perspective: '1100px' } : undefined}
@@ -80,7 +80,7 @@ export function StageFrame({
             </motion.div>
           </div>
 
-          <div className="relative z-[1] h-full w-full">{children}</div>
+          <div className="relative z-1 h-full w-full">{children}</div>
         </motion.div>
       </div>
     </div>

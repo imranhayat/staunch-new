@@ -50,7 +50,7 @@ export function AiHeroSection() {
           </div>
         </div>
       </div>
-      <HeroRobot className="relative z-[2] -mt-10 h-[min(70vw,--spacing(110))] min-h-75 w-full lg:absolute lg:w-auto lg:top-24 lg:bottom-21 lg:mt-0 lg:h-auto lg:min-h-0 lg:max-1286:inset-x-6 1286:inset-x-[calc(50%---spacing(155))]" />
+      <HeroRobot className="relative z-2 -mt-10 h-[min(70vw,--spacing(110))] min-h-75 w-full lg:absolute lg:w-auto lg:top-24 lg:bottom-21 lg:mt-0 lg:h-auto lg:min-h-0 lg:max-1286:inset-x-6 1286:inset-x-[calc(50%---spacing(155))]" />
     </section>
   );
 }

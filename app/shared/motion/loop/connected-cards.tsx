@@ -76,7 +76,7 @@ function Badge({
 
   return (
     <motion.div
-      className="absolute top-1/2 left-[calc(var(--s)*-31)] z-[3] -mt-[calc(var(--s)*23)] grid size-[calc(var(--s)*46)] place-items-center rounded-full bg-info-650 font-display text-[calc(var(--s)*17)] font-medium text-white transition-[background,transform,color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/card:scale-[1.12] group-hover/card:-rotate-6 group-hover/card:bg-success-150 group-hover/card:text-info-1700"
+      className="absolute top-1/2 left-[calc(var(--s)*-31)] z-3 -mt-[calc(var(--s)*23)] grid size-[calc(var(--s)*46)] place-items-center rounded-full bg-info-650 font-display text-[calc(var(--s)*17)] font-medium text-white transition-[background,transform,color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/card:scale-[1.12] group-hover/card:-rotate-6 group-hover/card:bg-success-150 group-hover/card:text-info-1700"
       style={{ boxShadow: shadow }}
     >
       <motion.span
@@ -97,7 +97,7 @@ function Dot({ pulse }: { pulse: MotionValue<number> }) {
   return (
     <motion.i
       aria-hidden
-      className="absolute top-[calc(50%+var(--s)*23)] left-[calc(var(--s)*-13)] z-[2] -mt-[calc(var(--s)*5)] size-[calc(var(--s)*10)] rounded-full bg-success-150 shadow-[0_0_calc(var(--s)*12)_var(--color-success-150)]"
+      className="absolute top-[calc(50%+var(--s)*23)] left-[calc(var(--s)*-13)] z-2 -mt-[calc(var(--s)*5)] size-[calc(var(--s)*10)] rounded-full bg-success-150 shadow-[0_0_calc(var(--s)*12)_var(--color-success-150)]"
       style={{ opacity, transform }}
     />
   );
@@ -135,7 +135,7 @@ function Card({
       >
         <span
           aria-hidden
-          className="pointer-events-none absolute inset-0 z-[1] overflow-hidden rounded-[inherit]"
+          className="pointer-events-none absolute inset-0 z-1 overflow-hidden rounded-[inherit]"
         >
           {reduced ? null : (
             <motion.span
@@ -154,11 +154,11 @@ function Card({
             {reduced ? null : <Dot pulse={pulse} />}
           </>
         )}
-        <div className="relative z-[2] font-sans text-[calc(var(--s)*21)] leading-[1.22] font-medium">
+        <div className="relative z-2 font-sans text-[calc(var(--s)*21)] leading-[1.22] font-medium">
           {item.title}
         </div>
-        <div className="relative z-[2] hidden self-stretch bg-white/40 900:block" />
-        <p className="relative z-[2] m-0 text-[calc(var(--s)*16)] leading-[1.55] text-white/86 900:col-auto max-900:col-span-full">
+        <div className="relative z-2 hidden self-stretch bg-white/40 900:block" />
+        <p className="relative z-2 m-0 text-[calc(var(--s)*16)] leading-[1.55] text-white/86 900:col-auto max-900:col-span-full">
           {item.description}
         </p>
         <motion.i

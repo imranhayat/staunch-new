@@ -27,7 +27,7 @@ export function GlassSummary({
   return (
     <Entrance
       className={cn(
-        'relative z-[2] mt-auto mr-auto mb-7 ml-auto w-[min(--spacing(268),calc(100%---spacing(7)))] 900:absolute 900:right-0 900:bottom-7 900:left-0 900:m-auto 900:mt-0 900:mb-0 rounded-4xl border border-white-a65 bg-linear-[135deg,var(--color-white-a50)_50%,var(--color-white-a20)_100%] px-7 pt-6 pb-5 text-center shadow-glass backdrop-blur-xl backdrop-saturate-[1.6]',
+        'relative z-2 mt-auto mr-auto mb-7 ml-auto w-[min(--spacing(268),calc(100%---spacing(7)))] 900:absolute 900:right-0 900:bottom-7 900:left-0 900:m-auto 900:mt-0 900:mb-0 rounded-4xl border border-white-a65 bg-linear-[135deg,var(--color-white-a50)_50%,var(--color-white-a20)_100%] px-7 pt-6 pb-5 text-center shadow-glass backdrop-blur-xl backdrop-saturate-[1.6]',
         className,
       )}
       delayMs={200}

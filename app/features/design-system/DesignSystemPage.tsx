@@ -135,7 +135,7 @@ function DesignSystemSections() {
         <aside className="hidden w-56 shrink-0 lg:block">
           <div
             className={[
-              'sticky top-10 max-h-[calc(100vh-5rem)] overflow-y-auto pb-10',
+              'sticky top-10 max-h-[calc(100vh-(--spacing(20)))] overflow-y-auto pb-10',
               scrollbarClass,
             ].join(' ')}
           >

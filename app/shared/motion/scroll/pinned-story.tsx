@@ -213,7 +213,7 @@ export function PinnedStory({
           ))}
           <div
             aria-hidden
-            className="absolute bottom-0 left-0 z-[5] hidden h-0.5 overflow-hidden rounded-full bg-white-a14 900:block"
+            className="absolute bottom-0 left-0 z-5 hidden h-0.5 overflow-hidden rounded-full bg-white-a14 900:block"
             style={{ width: `calc(${100 - mediaShare}% - 56px)` }}
           >
             <motion.i className="block h-full origin-left bg-white" style={{ scaleX: bar }} />

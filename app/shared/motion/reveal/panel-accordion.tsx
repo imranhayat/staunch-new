@@ -101,7 +101,7 @@ function Panel({
         aria-expanded={open}
         aria-label={buttonLabel(panel)}
         className={cn(
-          'absolute inset-0 z-[3] size-full cursor-pointer border-0 bg-transparent p-0 focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-white',
+          'absolute inset-0 z-3 size-full cursor-pointer border-0 bg-transparent p-0 focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-white',
           open && 'pointer-events-none cursor-default',
         )}
         onClick={() => onOpen(index)}
@@ -125,7 +125,7 @@ function Panel({
       </div>
       <div
         className={cn(
-          'pointer-events-none absolute inset-0 z-[2] transition-opacity',
+          'pointer-events-none absolute inset-0 z-2 transition-opacity',
           open ? 'opacity-100 delay-[350ms] duration-[600ms]' : 'opacity-0 duration-[250ms]',
         )}
       >

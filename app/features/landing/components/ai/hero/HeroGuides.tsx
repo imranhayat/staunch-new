@@ -7,7 +7,7 @@ export function HeroGuides() {
   return (
     <div
       aria-hidden
-      className="pointer-events-none absolute inset-x-0 top-24 bottom-2.5 z-[1] hidden lg:block"
+      className="pointer-events-none absolute inset-x-0 top-24 bottom-2.5 z-1 hidden lg:block"
     >
       <div className="absolute inset-x-0 top-0 h-px bg-white-a10" />
       <div className="absolute inset-x-0 bottom-19 h-px bg-white-a10" />

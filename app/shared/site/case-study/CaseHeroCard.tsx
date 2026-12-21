@@ -39,10 +39,10 @@ export function CaseHeroCard({
           aria-hidden
           className="pointer-events-none absolute inset-x-0 bottom-0 h-[78%] bg-linear-to-t from-white/90 via-white/75 to-transparent 900:hidden"
         />
-        <Entrance className="absolute top-7 left-6 z-[2] 900:top-16 900:left-16" delayMs={100}>
+        <Entrance className="absolute top-7 left-6 z-2 900:top-16 900:left-16" delayMs={100}>
           {logo}
         </Entrance>
-        <div className="relative z-[2] flex flex-col gap-10 900:absolute 900:bottom-30 900:left-16 900:w-125">
+        <div className="relative z-2 flex flex-col gap-10 900:absolute 900:bottom-30 900:left-16 900:w-125">
           <Entrance className="flex flex-wrap gap-2" delayMs={250}>
             {chips.map((chip) => (
               <CaseTag active={chip.active} key={chip.label}>

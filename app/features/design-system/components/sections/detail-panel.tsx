@@ -19,7 +19,7 @@ import { EllipsisIcon, PencilIcon, XIcon } from '@/shared/ui/icons';
 function Canvas({ children }: { children: React.ReactNode }) {
   return (
     <div
-      className="relative isolate block overflow-clip [--_vh:40rem] [background-image:linear-gradient(120deg,var(--canvas-1),var(--canvas-2),var(--canvas-3),var(--canvas-4),var(--canvas-1))] [background-size:300%_300%]"
+      className="relative isolate block overflow-clip [--_vh:--spacing(160)] [background-image:linear-gradient(120deg,var(--canvas-1),var(--canvas-2),var(--canvas-3),var(--canvas-4),var(--canvas-1))] [background-size:300%_300%]"
       data-detail="open"
     >
       {children}

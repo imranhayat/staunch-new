@@ -200,7 +200,7 @@ export function DualCursorLayer({
     <motion.div
       aria-hidden="true"
       className={cn(
-        'pointer-events-none fixed inset-0 z-[10000] text-white mix-blend-difference transition-opacity duration-150',
+        'pointer-events-none fixed inset-0 z-10000 text-white mix-blend-difference transition-opacity duration-150',
         className,
       )}
       style={{ opacity }}

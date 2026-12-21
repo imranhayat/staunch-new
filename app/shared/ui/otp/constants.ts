@@ -20,7 +20,7 @@ export const slotClass = [
   fieldBoxBaseClass,
   inputBoxChainClass,
   'relative box-border flex min-w-0 cursor-text items-center justify-center overflow-hidden',
-  'focus-within:z-[1]',
+  'focus-within:z-1',
   'has-[:disabled]:pointer-events-none has-[:disabled]:cursor-not-allowed has-[:disabled]:bg-bg-muted has-[:disabled]:text-fg-muted has-[:disabled]:[--bd-disabled:transparent] has-[:disabled]:[--sh-off:none]',
   'hover:bg-bg-primary-hover',
   'data-[invalid]:[--bd-invalid:var(--dot-danger)]',

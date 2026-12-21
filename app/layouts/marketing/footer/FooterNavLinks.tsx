@@ -46,9 +46,9 @@ function FooterNavGroup({
           'z-(--z-dropdown) border shadow-none',
           // From 1024px up the footer opens the same panels as the navbar.
           content?.kind === 'services' &&
-            'lg:w-240 lg:max-w-[calc(100vw-4rem)] lg:rounded-3xl lg:bg-neutral-2200/98 lg:p-2.5 lg:shadow-float',
+            'lg:w-240 lg:max-w-[calc(100vw-(--spacing(16)))] lg:rounded-3xl lg:bg-neutral-2200/98 lg:p-2.5 lg:shadow-float',
           content?.kind === 'industries' &&
-            'lg:w-275 lg:max-w-[calc(100vw-4rem)] lg:rounded-3xl lg:border-0 lg:bg-white lg:p-0 lg:text-neutral-1900 lg:shadow-float',
+            'lg:w-275 lg:max-w-[calc(100vw-(--spacing(16)))] lg:rounded-3xl lg:border-0 lg:bg-white lg:p-0 lg:text-neutral-1900 lg:shadow-float',
         )}
         collisionPadding={16}
         sideOffset={12}

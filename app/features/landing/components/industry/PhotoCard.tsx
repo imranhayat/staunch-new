@@ -55,7 +55,7 @@ export function PhotoCard({
       />
       <h3
         className={cn(
-          'absolute top-5 max-w-68 font-display text-[length:clamp(1.125rem,7.57cqw,1.5rem)] leading-tight font-semibold text-neutral-2200',
+          'absolute top-5 max-w-68 font-display text-[length:clamp(var(--text-heading-sm),7.57cqw,var(--text-heading-lg))] leading-tight font-semibold text-neutral-2200',
           titleClassName ?? 'left-6',
         )}
       >

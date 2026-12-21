@@ -63,7 +63,7 @@ export const COLUMNS: CrudColumn<Post>[] = [
     icon: FileTextIcon,
     sortable: true,
     pairWith: 'status',
-    className: 'max-w-[14rem] truncate font-medium',
+    className: 'max-w-56 truncate font-medium',
   },
   {
     key: 'body',

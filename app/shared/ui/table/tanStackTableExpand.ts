@@ -6,7 +6,7 @@ import type { PinColumnMeta } from './tanStackTableTypes';
  */
 export function expandAccentTdClasses(accent: 'primary' | 'danger'): string {
   const bg = accent === 'danger' ? '[&>td]:before:bg-bg-danger' : '[&>td]:before:bg-bg-primary';
-  return `[&>td]:relative [&>td]:isolate [&>td]:overflow-visible [&>td]:before:pointer-events-none [&>td]:before:absolute [&>td]:before:left-0 [&>td]:before:-top-3 [&>td]:before:bottom-0 [&>td]:before:z-[100] [&>td]:before:w-0.5 [&>td]:before:content-[''] [&>td]:before:will-change-transform ${bg}`;
+  return `[&>td]:relative [&>td]:isolate [&>td]:overflow-visible [&>td]:before:pointer-events-none [&>td]:before:absolute [&>td]:before:left-0 [&>td]:before:-top-3 [&>td]:before:bottom-0 [&>td]:before:z-100 [&>td]:before:w-0.5 [&>td]:before:content-[''] [&>td]:before:will-change-transform ${bg}`;
 }
 
 export function expandAccentParentRowClasses(accent: 'primary' | 'danger'): string {
@@ -14,7 +14,7 @@ export function expandAccentParentRowClasses(accent: 'primary' | 'danger'): stri
     accent === 'danger'
       ? '[&>td:first-child]:before:bg-bg-danger'
       : '[&>td:first-child]:before:bg-bg-primary';
-  return `[&>td:first-child]:relative [&>td:first-child]:isolate [&>td:first-child]:overflow-visible [&>td:first-child]:before:pointer-events-none [&>td:first-child]:before:absolute [&>td:first-child]:before:left-0 [&>td:first-child]:before:top-0 [&>td:first-child]:before:-bottom-1 [&>td:first-child]:before:z-[100] [&>td:first-child]:before:w-0.5 [&>td:first-child]:before:content-[''] [&>td:first-child]:before:will-change-transform ${bg}`;
+  return `[&>td:first-child]:relative [&>td:first-child]:isolate [&>td:first-child]:overflow-visible [&>td:first-child]:before:pointer-events-none [&>td:first-child]:before:absolute [&>td:first-child]:before:left-0 [&>td:first-child]:before:top-0 [&>td:first-child]:before:-bottom-1 [&>td:first-child]:before:z-100 [&>td:first-child]:before:w-0.5 [&>td:first-child]:before:content-[''] [&>td:first-child]:before:will-change-transform ${bg}`;
 }
 
 /** Parent data row while expanded: hide the cell bottom border (seam to the detail row). */
