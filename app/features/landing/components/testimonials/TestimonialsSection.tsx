@@ -46,7 +46,7 @@ export function TestimonialsSection() {
   return (
     <section
       aria-labelledby="testimonials-title"
-      className="overflow-x-clip bg-white pt-15 pb-20 text-neutral-1400"
+      className="overflow-x-clip bg-white pt-15 pb-20 text-neutral-1400 dark:bg-neutral-2200 dark:text-white"
       id="testimonials"
     >
       <div className="flex items-end justify-between gap-3 md:items-start ps-[max(--spacing(6),calc((100%---spacing(282))/2))] pe-6 1440:pe-39">

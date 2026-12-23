@@ -20,7 +20,13 @@ export function CaseHeroMedia({ className, frameClassName, image, video }: CaseH
     return (
       <div
         aria-label={video.label}
-        className={cn('relative aspect-[3/2] w-full bg-primary-soft', frameClassName, className)}
+        className={cn(
+          'relative aspect-[3/2] w-full bg-primary-soft dark:bg-neutral-1850',
+          frameClassName,
+          className,
+        )}
+        data-nav-tone="on-light"
+        data-nav-tone-stays-light
         role="img"
       >
         <VideoLoop
@@ -36,7 +42,11 @@ export function CaseHeroMedia({ className, frameClassName, image, video }: CaseH
 
   return (
     <ScrollReveal className={className}>
-      <div className={cn('aspect-[1440/966] w-full overflow-hidden', frameClassName)}>
+      <div
+        className={cn('aspect-[1440/966] w-full overflow-hidden', frameClassName)}
+        data-nav-tone="on-light"
+        data-nav-tone-stays-light
+      >
         <CaseImg className="size-full object-cover" image={image} />
       </div>
     </ScrollReveal>

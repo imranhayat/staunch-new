@@ -14,7 +14,7 @@ export function ComplianceSection() {
   return (
     <section
       aria-labelledby={TITLE_ID}
-      className="relative isolate overflow-x-clip bg-primary-950 pb-20 text-fg-inverse md:pb-38"
+      className="relative isolate overflow-x-clip bg-primary-950 pb-20 text-white md:pb-38"
       id="healthtech-compliance"
     >
       <ScrollFolderDrop camera={phone ? PHONE_CAMERA : undefined} items={COMPLIANCE_BADGES}>

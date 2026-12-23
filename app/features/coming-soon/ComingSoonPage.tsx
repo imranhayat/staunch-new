@@ -15,7 +15,7 @@ export function ComingSoonPage({ description, heading }: ComingSoonPageProps) {
       </SubpageHeader>
       <section
         aria-labelledby="coming-soon-title"
-        className="bg-white px-6 py-16 text-neutral-2200 lg:py-25"
+        className="bg-white px-6 py-16 text-neutral-2200 dark:bg-neutral-2200 dark:text-white lg:py-25"
       >
         <div className="mx-auto flex max-w-238 flex-col items-center gap-8 text-center">
           <img
@@ -32,7 +32,9 @@ export function ComingSoonPage({ description, heading }: ComingSoonPageProps) {
             >
               This page is coming soon
             </h2>
-            <p className="text-heading-sm text-neutral-850">We will be back with it shortly.</p>
+            <p className="text-heading-sm text-neutral-850 dark:text-neutral-300">
+              We will be back with it shortly.
+            </p>
           </div>
         </div>
       </section>

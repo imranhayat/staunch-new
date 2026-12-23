@@ -19,7 +19,7 @@ export function AiHeroSection() {
       <div className="relative mx-auto flex w-full max-w-310 flex-1 flex-col lg:flex-row lg:items-center lg:px-6 1286:px-0">
         <div className="relative z-10 px-6 pt-12 pb-10 lg:pt-0 lg:pb-1 lg:pl-8">
           <h1
-            className="font-display text-display font-medium text-fg-inverse sm:text-display-sm"
+            className="font-display text-display font-medium text-white sm:text-display-sm"
             id="ai-hero-title"
           >
             <Entrance as="span" className="block" kind="rise">

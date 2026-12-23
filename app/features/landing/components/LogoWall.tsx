@@ -40,7 +40,7 @@ export function LogoWall({ className, compact = false }: LogoWallProps) {
   return (
     <section
       aria-label="Clients"
-      className={cn('bg-white px-6', compact ? 'py-7' : 'py-25', className)}
+      className={cn('bg-white px-6 dark:bg-neutral-2200', compact ? 'py-7' : 'py-25', className)}
     >
       <LogoReel
         className="mx-auto flex max-w-338 flex-col items-center gap-y-2 md:hidden"

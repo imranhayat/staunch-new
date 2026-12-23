@@ -46,7 +46,7 @@ export function IndustryShell({
   return (
     <section
       aria-labelledby={`${id}-title`}
-      className="relative isolate overflow-x-clip bg-neutral-2200 pb-16 text-fg-inverse md:pb-25"
+      className="relative isolate overflow-x-clip bg-neutral-2200 pb-16 text-white md:pb-25"
       id={id}
       ref={sectionRef}
     >

@@ -95,7 +95,7 @@ export function CaseStudyPage({ study }: { study: CaseStudyContent }) {
   const { integrations, overview, screens, solution, stats } = study;
 
   return (
-    <main className="bg-white">
+    <main className="bg-white dark:bg-neutral-2200">
       <Hero study={study} />
       <OverviewIntro
         headline={overview.headline}

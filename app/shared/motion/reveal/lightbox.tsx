@@ -60,7 +60,7 @@ export function Lightbox({ children, closeLabel = 'Close', label, onClose, open 
             {children}
             <button
               aria-label={closeLabel}
-              className="absolute top-3 right-3 grid size-11 cursor-pointer place-items-center rounded-full bg-bg-scrim text-fg-inverse backdrop-blur-sm transition-colors outline-none hover:bg-white-a20 focus-visible:[box-shadow:var(--shadow-focus)]"
+              className="absolute top-3 right-3 grid size-11 cursor-pointer place-items-center rounded-full bg-bg-scrim text-white backdrop-blur-sm transition-colors outline-none hover:bg-white-a20 focus-visible:[box-shadow:var(--shadow-focus)]"
               onClick={onClose}
               type="button"
             >

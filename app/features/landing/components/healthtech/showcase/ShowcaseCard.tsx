@@ -71,11 +71,11 @@ export function ShowcaseCard() {
           />
         ))}
       </ul>
-      <div className="relative mt-6 grid w-full max-w-250 rounded-[calc(--spacing(8))] bg-white p-6 text-neutral-2200 md:rounded-[calc(--spacing(12))] md:p-12">
+      <div className="relative mt-6 grid w-full max-w-250 rounded-[calc(--spacing(8))] bg-white p-6 text-neutral-2200 dark:bg-neutral-1850 dark:text-white md:rounded-[calc(--spacing(12))] md:p-12">
         <svg
           aria-hidden
           className={cn(
-            'absolute -top-6 left-1/2 h-6 w-6.75 fill-white transition-transform duration-400 ease-out motion-reduce:transition-none',
+            'absolute -top-6 left-1/2 h-6 w-6.75 fill-white transition-transform dark:fill-neutral-1850 duration-400 ease-out motion-reduce:transition-none',
             STEM_OFFSET[index],
           )}
           fill="none"

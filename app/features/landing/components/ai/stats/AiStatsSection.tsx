@@ -8,7 +8,7 @@ export function AiStatsSection() {
   return (
     <section
       aria-labelledby="ai-outcomes-title"
-      className="bg-white px-6 pt-0 pb-24 md:pb-34"
+      className="bg-white px-6 pt-0 pb-24 dark:bg-neutral-2200 md:pb-34"
       id={AI_STATS_COPY.id}
     >
       <noscript>
@@ -16,7 +16,7 @@ export function AiStatsSection() {
       </noscript>
       <div className="mx-auto w-full max-w-324">
         <h2
-          className="text-center font-display text-display font-medium text-neutral-1800 sm:text-5xl lg:text-display-xl"
+          className="text-center font-display text-display font-medium text-neutral-1800 dark:text-white sm:text-5xl lg:text-display-xl"
           id="ai-outcomes-title"
         >
           {AI_STATS_COPY.lead} <br />

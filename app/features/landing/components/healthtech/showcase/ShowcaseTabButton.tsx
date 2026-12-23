@@ -32,7 +32,7 @@ export function ShowcaseTabButton({
         aria-controls={panelId}
         aria-label={tab.label}
         aria-selected={active}
-        className="group grid size-12 place-items-center rounded-md bg-white p-1.5 focus-visible:outline-none focus-visible:shadow-focus md:size-20 md:rounded-3xl md:p-2"
+        className="group grid size-12 place-items-center rounded-md bg-white p-1.5 dark:bg-neutral-1850 focus-visible:outline-none focus-visible:shadow-focus md:size-20 md:rounded-3xl md:p-2"
         id={tabId}
         onClick={onSelect}
         onKeyDown={onKeyDown}
@@ -46,7 +46,7 @@ export function ShowcaseTabButton({
             'grid size-full place-items-center rounded-sm transition-colors md:rounded-xl duration-300 motion-reduce:transition-none',
             active
               ? 'bg-primary text-white'
-              : 'bg-neutral-250 text-neutral-850 group-hover:bg-primary-100',
+              : 'bg-neutral-250 text-neutral-850 group-hover:bg-primary-100 dark:bg-neutral-1600 dark:text-neutral-300 dark:group-hover:bg-primary-a20',
           )}
         >
           <TabIcon className="size-5 md:size-8" />

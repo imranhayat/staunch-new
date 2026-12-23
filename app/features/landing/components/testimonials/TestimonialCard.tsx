@@ -4,9 +4,9 @@ import type { Testimonial, TestimonialTone, VideoTestimonial } from '../../closi
 import { TestimonialVideo } from './TestimonialVideo';
 
 const toneClass: Record<TestimonialTone, string> = {
-  cream: 'bg-warning-soft',
-  lilac: 'bg-primary-soft',
-  teal: 'bg-neutral-200',
+  cream: 'bg-warning-soft dark:bg-neutral-1600',
+  lilac: 'bg-primary-soft dark:bg-primary-a20',
+  teal: 'bg-neutral-200 dark:bg-neutral-1550',
 };
 
 interface TestimonialCardProps {
@@ -23,7 +23,7 @@ export function TestimonialCard({ item, onPlay, tabbable = true }: TestimonialCa
   return (
     <figure
       className={cn(
-        'flex h-100 flex-col rounded-lg p-6 text-neutral-2200 transition-shadow duration-base ease-standard hover:shadow-inset-ring motion-reduce:transition-none',
+        'flex h-100 flex-col rounded-lg p-6 text-neutral-2200 dark:text-white transition-shadow duration-base ease-standard hover:shadow-inset-ring motion-reduce:transition-none',
         toneClass[item.tone],
       )}
     >

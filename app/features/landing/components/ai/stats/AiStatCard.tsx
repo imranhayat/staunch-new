@@ -46,19 +46,21 @@ export function AiStatCard({ index, stat, total }: AiStatCardProps) {
   return (
     <Appear
       as="li"
-      className="w-full max-w-77 justify-self-center rounded-4xl max-sm:w-72 max-sm:shrink-0 max-sm:snap-start bg-white p-6 shadow-card sm:p-7"
+      className="w-full max-w-77 justify-self-center rounded-4xl max-sm:w-72 max-sm:shrink-0 max-sm:snap-start bg-white p-6 shadow-card dark:bg-neutral-1850 sm:p-7"
       delay={delay}
       preset="lift"
       trigger="in-view"
     >
       <div className="flex h-full flex-col" data-breathing={inView} ref={ref}>
-        <h3 className="text-heading-md font-display font-medium text-neutral-1800">{stat.title}</h3>
+        <h3 className="text-heading-md font-display font-medium text-neutral-1800 dark:text-white">
+          {stat.title}
+        </h3>
         <p className="mt-6 min-h-hit-min sm:mt-10 font-display text-body-lg text-info-800">
           {stat.label}
         </p>
         <p
           aria-label={`${stat.prefix ?? ''}${stat.value}${stat.suffix ?? ''}+`}
-          className="font-label text-display-3xl font-medium text-neutral-1800"
+          className="font-label text-display-3xl font-medium text-neutral-1800 dark:text-white"
         >
           <span aria-hidden>
             <CountUp
@@ -79,7 +81,9 @@ export function AiStatCard({ index, stat, total }: AiStatCardProps) {
             <span
               className={cn(
                 'h-1 w-icon-sm rounded-xs',
-                dash === index ? 'bg-neutral-1800' : 'bg-neutral-250',
+                dash === index
+                  ? 'bg-neutral-1800 dark:bg-white'
+                  : 'bg-neutral-250 dark:bg-white-a20',
               )}
               key={dash}
             />

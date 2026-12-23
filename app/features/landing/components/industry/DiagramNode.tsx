@@ -15,7 +15,7 @@ export function DiagramNode({ className, icon, label, variant = 'tile' }: Diagra
   return (
     <div
       className={cn(
-        'group/node flex items-center justify-center gap-2 border border-white-a14 bg-black-a20 px-6 py-4 text-body-base text-fg-inverse backdrop-blur-md transition-[transform,background-color,border-color,box-shadow] duration-300 ease-out outline-none hover:border-white-a40 hover:bg-black-a34 focus-visible:border-white-a40 focus-visible:shadow-focus motion-safe:hover:-translate-y-0.5',
+        'group/node flex items-center justify-center gap-2 border border-white-a14 bg-black-a20 px-6 py-4 text-body-base text-white backdrop-blur-md transition-[transform,background-color,border-color,box-shadow] duration-300 ease-out outline-none hover:border-white-a40 hover:bg-black-a34 focus-visible:border-white-a40 focus-visible:shadow-focus motion-safe:hover:-translate-y-0.5',
         variant === 'tile' && 'flex-col rounded-2xl shadow-lift hover:shadow-lift-hover',
         variant === 'chip' && 'rounded-full shadow-halo',
         variant === 'rail' &&

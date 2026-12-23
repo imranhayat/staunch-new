@@ -22,7 +22,7 @@ export function CaseStudyCard({ study }: CaseStudyCardProps) {
       data-nav-tone={dark ? 'on-light' : undefined}
       className={cn(
         'group relative isolate flex h-full min-h-150 flex-col justify-between overflow-hidden rounded-5xl px-5 pt-6 pb-6 md:min-h-170 lg:min-h-206 md:px-10 md:pt-12 md:pb-14 lg:px-16 lg:pt-16 lg:pb-20 transition-shadow duration-300 focus-within:shadow-focus motion-reduce:transition-none',
-        dark ? 'bg-white' : 'bg-neutral-2200',
+        dark ? 'bg-white dark:bg-neutral-2200' : 'bg-neutral-2200',
         study.mobileBgClassName && 'max-md:min-h-170',
       )}
     >
@@ -49,7 +49,7 @@ export function CaseStudyCard({ study }: CaseStudyCardProps) {
         aria-hidden
         className={cn(
           'absolute inset-0 -z-10 origin-bottom-left scale-145 bg-linear-to-r to-transparent to-[58%]',
-          dark ? 'from-white/40' : 'from-neutral-2200/75',
+          dark ? 'from-white/40 dark:from-neutral-2200/75' : 'from-neutral-2200/75',
           study.mobileBgClassName && 'max-md:hidden',
         )}
       />
@@ -57,7 +57,9 @@ export function CaseStudyCard({ study }: CaseStudyCardProps) {
         aria-hidden
         className={cn(
           'absolute inset-0 -z-10 bg-linear-to-t via-[55%] to-transparent to-[85%] lg:hidden',
-          dark ? 'from-white/95 via-white/85' : 'from-neutral-2200/95 via-neutral-2200/85',
+          dark
+            ? 'from-white/95 via-white/85 dark:from-neutral-2200/95 dark:via-neutral-2200/85'
+            : 'from-neutral-2200/95 via-neutral-2200/85',
         )}
       />
       {/* The whole card opens the case study; the button below is the named link for keyboards and screen readers. */}
@@ -73,7 +75,11 @@ export function CaseStudyCard({ study }: CaseStudyCardProps) {
       </Link>
       <img
         alt={study.logo.alt}
-        className={cn('max-w-[60%] object-contain object-left', study.logo.className)}
+        className={cn(
+          'max-w-[60%] object-contain object-left',
+          dark && 'dark:invert dark:hue-rotate-180',
+          study.logo.className,
+        )}
         height={study.logo.height}
         loading="lazy"
         src={study.logo.src}
@@ -83,7 +89,7 @@ export function CaseStudyCard({ study }: CaseStudyCardProps) {
       <div
         className={cn(
           'pointer-events-none relative flex max-w-126 flex-col [&_a]:pointer-events-auto',
-          dark ? 'text-neutral-2200' : 'text-fg-inverse',
+          dark ? 'text-neutral-2200 dark:text-white' : 'text-white',
           study.contentClassName,
         )}
       >
@@ -102,7 +108,7 @@ export function CaseStudyCard({ study }: CaseStudyCardProps) {
         <p
           className={cn(
             'mt-2 font-display text-heading-lg tracking-tight max-sm:text-heading-md max-sm:leading-7 md:leading-8',
-            dark ? 'text-neutral-2200/70' : 'text-fg-inverse/70',
+            dark ? 'text-neutral-2200/70 dark:text-white/70' : 'text-white/70',
           )}
         >
           {study.subtitle}

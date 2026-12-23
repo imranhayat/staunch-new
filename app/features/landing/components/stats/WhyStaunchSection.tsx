@@ -8,7 +8,7 @@ export function WhyStaunchSection() {
   return (
     <section
       aria-labelledby="why-staunch-title"
-      className="relative isolate overflow-hidden bg-neutral-2200 px-6 py-16 text-fg-inverse md:py-25 1344:px-0"
+      className="relative isolate overflow-hidden bg-neutral-2200 px-6 py-16 text-white md:py-25 1344:px-0"
       id="why-staunch"
     >
       <div

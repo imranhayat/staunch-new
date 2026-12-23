@@ -45,8 +45,9 @@ export function CaseHeroBanner({
   return (
     <header
       data-nav-tone="on-light"
+      data-nav-tone-stays-light
       className={cn(
-        'relative flex min-h-155 w-full flex-col overflow-hidden bg-primary-soft 900:block 900:aspect-[2520/1460] 900:min-h-170',
+        'relative flex min-h-155 w-full flex-col overflow-hidden bg-primary-soft dark:bg-neutral-1850 900:block 900:aspect-[2520/1460] 900:min-h-170',
         className,
       )}
     >

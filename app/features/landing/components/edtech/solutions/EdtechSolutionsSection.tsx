@@ -12,7 +12,7 @@ export function EdtechSolutionsSection() {
   return (
     <section
       aria-labelledby={TITLE_ID}
-      className="bg-black px-4 py-16 text-fg-inverse md:px-6 md:py-20"
+      className="bg-black px-4 py-16 text-white md:px-6 md:py-20"
       id="edtech-solutions"
     >
       <div className="mx-auto flex max-w-290 flex-col items-center gap-14 md:gap-16">

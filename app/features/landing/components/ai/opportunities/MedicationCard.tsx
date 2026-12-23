@@ -130,7 +130,7 @@ function ReorderBar({ active, reduced }: { active: boolean; reduced: boolean }) 
             transition={{ duration: 1.8, ease: 'easeOut', repeat: Infinity, repeatDelay: 0.8 }}
           />
         )}
-        <span className="relative flex h-7 items-center rounded-md bg-gradient-to-b from-primary-light to-primary px-3 text-xxs/3.5 font-semibold text-fg-inverse">
+        <span className="relative flex h-7 items-center rounded-md bg-gradient-to-b from-primary-light to-primary px-3 text-xxs/3.5 font-semibold text-white">
           {cta}
         </span>
       </div>

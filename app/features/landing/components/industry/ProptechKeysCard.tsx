@@ -17,7 +17,7 @@ export function ProptechKeysCard() {
         aria-hidden
         className="absolute inset-0 bg-linear-to-t from-black/70 to-transparent lg:hidden"
       />
-      <h3 className="absolute bottom-12 left-12 w-77 max-w-[calc(100%---spacing(24))] font-display text-heading-xl font-medium text-fg-inverse">
+      <h3 className="absolute bottom-12 left-12 w-77 max-w-[calc(100%---spacing(24))] font-display text-heading-xl font-medium text-white">
         {PROPTECH_CARDS.keys}
       </h3>
     </GlassCard>

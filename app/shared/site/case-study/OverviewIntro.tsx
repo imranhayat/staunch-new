@@ -1,3 +1,4 @@
+import { useResolvedTheme } from '@/shared/lib/theme';
 import { cn } from '@/shared/lib/utils';
 import { ScrollReveal } from '@/shared/motion/scroll/scroll-reveal';
 import { ScrollFillText } from '@/shared/motion/text/scroll-fill-text';
@@ -24,14 +25,29 @@ export function OverviewIntro({
   variant = 'editorial',
 }: OverviewIntroProps) {
   const compact = variant === 'compact';
+  const dark = useResolvedTheme() === 'dark';
+  const fill = dark
+    ? {
+        active: 'var(--color-white)',
+        rest: 'var(--color-neutral-950)',
+        soft: 'var(--color-neutral-400)',
+      }
+    : {
+        active: compact ? 'var(--color-neutral-1600)' : 'var(--color-neutral-2200)',
+        rest: 'var(--color-neutral-300)',
+        soft: 'var(--color-neutral-650)',
+      };
 
   return (
     <CaseContainer
-      className={cn('bg-white text-neutral-1600', compact ? 'pt-33 pb-10' : 'pt-33 pb-20')}
+      className={cn(
+        'bg-white text-neutral-1600 dark:bg-neutral-2200 dark:text-white',
+        compact ? 'pt-33 pb-10' : 'pt-33 pb-20',
+      )}
       width={compact ? 1130 : 1360}
     >
       <ScrollFillText
-        activeColor={compact ? 'var(--color-neutral-1600)' : 'var(--color-neutral-2200)'}
+        activeColor={fill.active}
         as="h2"
         className={cn(
           'm-0 font-normal',
@@ -41,9 +57,9 @@ export function OverviewIntro({
         )}
         fillEnd={0.85}
         overlap={0}
-        restColor="var(--color-neutral-300)"
+        restColor={fill.rest}
         scrollOffset={['0.25 end', '0.5 0.5']}
-        softColor="var(--color-neutral-650)"
+        softColor={fill.soft}
         softFrom={softFrom}
         text={headline}
       />
@@ -57,7 +73,7 @@ export function OverviewIntro({
       >
         <div
           className={cn(
-            'font-label text-body-sm text-neutral-2200 uppercase',
+            'font-label text-body-sm text-neutral-2200 uppercase dark:text-white',
             compact
               ? 'pt-1 text-body-sm'
               : 'box-border basis-full pt-1 900:basis-[51.8%] 900:pl-[38%]',
@@ -70,7 +86,7 @@ export function OverviewIntro({
             'flex min-w-0 flex-col',
             compact
               ? 'grow-0 shrink basis-136 gap-6 font-display text-heading-sm leading-6'
-              : 'max-w-135 grow shrink basis-75 gap-6 text-body-lg leading-[1.5] tracking-[-0.01em] text-neutral-2200',
+              : 'max-w-135 grow shrink basis-75 gap-6 text-body-lg leading-[1.5] tracking-[-0.01em] text-neutral-2200 dark:text-white',
           )}
         >
           {paragraphs.map((text) => (

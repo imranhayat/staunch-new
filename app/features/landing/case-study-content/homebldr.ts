@@ -96,7 +96,8 @@ export const HOMEBLDR: CaseStudyContent = {
       '100% 50%',
     ),
     kind: 'banner',
-    overlayClassName: 'bg-linear-to-b from-transparent via-white/80 via-20% to-white/60 900:hidden',
+    overlayClassName:
+      'bg-linear-to-b from-transparent via-white/80 via-20% to-white/60 dark:via-neutral-2200/80 dark:to-neutral-2200/60 900:hidden',
     subtitle: 'From Property Data to Smarter Investments',
     subtitleClassName: 'text-neutral-1500',
     summary: {

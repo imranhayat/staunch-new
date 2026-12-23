@@ -127,3 +127,15 @@ The designers' button sheet (`btn.svg`: primary, glass, outline and light, each 
 ## Reopened scope 2026-12-23 (Edtech hero)
 
 - New blur step `--blur-22` (22px) in `tokens/blur.css` and new radius step `--radius-30` (30px) in `tokens/radius.css`, used as `backdrop-blur-22` and `rounded-30` by the Edtech hero. Both show in the Tokens group because those pages read the token files. The hero's 15px border uses the numeric scale (`border-15`) and its colour stays `black-a14` (the design has 16%; `black-a16` was merged into `black-a14` earlier).
+
+## Reopened scope 2026-12-23 (marketing dark mode)
+
+- The marketing site follows the theme. Sections that are dark in light mode stay dark in dark mode; sections that are light (logo wall, hero summaries, testimonials, FAQ, case-study overviews, legal pages) switch to dark surfaces with light text, written as `dark:` variants next to the light classes so light mode does not change.
+- "White on a fixed dark surface" is now `text-white` (was `text-fg-inverse`, which turns dark in the dark theme and is only for the app UI such as tooltips and toasts).
+- `tokens/theme-colors.css` maps its roles with `@theme static inline`, so a utility reads `var(--fg-...)` at the element instead of a value resolved once on `:root`. `base.css` autofill rules read `--fg-default`, `--bg-raised`, `--fg-muted` and `--bg-muted` directly.
+- `scripts/screenshot-pages.mjs` takes `--theme light|dark` for the dark-mode audit.
+- The theme preference defaults to `system` (the OS setting) instead of `light`, and `app/shared/lib/theme.ts` also follows the `storage` event so a theme change in one tab updates the others.
+- The navbar keeps its light bar over a marked section only while that section stays a bright picture (`data-nav-tone-stays-light`, used by the case-study heroes); every other marked section turns dark in the dark theme, so the bar switches to its light-on-dark look there.
+- Dark surfaces use `neutral-2200` (off-black) for page sections and `neutral-1850`/`neutral-1600` for raised cards; text is `white` for headings and `neutral-300` for secondary copy; logo images use `dark:brightness-0 dark:invert`; bright photos and heroes stay as designed, with the healthtech and AI capabilities backdrops dimmed.
+- Logo images use `dark:invert dark:hue-rotate-180` (dark marks turn light, colours keep their hue). Cards whose artwork is light behind white copy get a dark scrim in the dark theme (`CardScrim` in `GlassCard.tsx`, and a gradient layer in `EdtechSolutionCard`).
+- A small sun/moon button at the right of the marketing navbar (`SiteThemeToggle`) switches between light and dark on every page and stores the choice as the `light`/`dark` preference. `useResolvedTheme()` in `app/shared/lib/theme.ts` gives components the theme in use. The case-study overview headline reads it to pick its fill colours (white and grey steps in dark), and the hero video and picture frames carry `data-nav-tone-stays-light` so the navbar keeps its dark-text bar over them.

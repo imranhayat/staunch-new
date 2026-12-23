@@ -26,7 +26,7 @@ function CountPill({ filled, value }: { filled?: boolean; value: number }) {
 
 function StatusCircle({ done }: { done: boolean }) {
   return done ? (
-    <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-gradient-to-b from-primary-light to-primary text-fg-inverse shadow-glow">
+    <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-gradient-to-b from-primary-light to-primary text-white shadow-glow">
       <CheckIcon aria-hidden className="size-icon-xs" weight="bold" />
     </span>
   ) : (

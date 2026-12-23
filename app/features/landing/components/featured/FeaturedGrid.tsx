@@ -10,7 +10,7 @@ export function FeaturedGrid() {
   return (
     <section
       aria-labelledby="featured-title"
-      className="bg-neutral-2200 px-4 py-16 text-fg-inverse md:py-25"
+      className="bg-neutral-2200 px-4 py-16 text-white md:py-25"
       id="featured"
     >
       <h2

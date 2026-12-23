@@ -27,7 +27,7 @@ function FooterNavGroup({
           className={cn(
             FOOTER_LINK_CLASS,
             'flex cursor-pointer items-center gap-2',
-            open && 'text-fg-inverse',
+            open && 'text-white',
           )}
           type="button"
         >
@@ -48,7 +48,7 @@ function FooterNavGroup({
           content?.kind === 'services' &&
             'lg:w-240 lg:max-w-[calc(100vw-(--spacing(16)))] lg:rounded-3xl lg:bg-neutral-2200/98 lg:p-2.5 lg:shadow-float',
           content?.kind === 'industries' &&
-            'lg:w-275 lg:max-w-[calc(100vw-(--spacing(16)))] lg:rounded-3xl lg:border-0 lg:bg-white lg:p-0 lg:text-neutral-1900 lg:shadow-float',
+            'lg:w-275 lg:max-w-[calc(100vw-(--spacing(16)))] lg:rounded-3xl lg:border-0 lg:bg-white lg:p-0 lg:text-neutral-1900 lg:shadow-float dark:lg:border dark:lg:border-white-a10 dark:lg:bg-neutral-2200 dark:lg:text-white',
         )}
         collisionPadding={16}
         sideOffset={12}

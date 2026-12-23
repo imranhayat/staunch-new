@@ -22,7 +22,7 @@ export function EdtechLmsCard() {
         width={373}
       />
       <div className="relative flex flex-col px-6 pt-10 pb-8 1200:block 1200:h-full 1200:p-0">
-        <div className="flex max-w-66 flex-col gap-3 text-fg-inverse 1200:absolute 1200:top-11 1200:left-11">
+        <div className="flex max-w-66 flex-col gap-3 text-white 1200:absolute 1200:top-11 1200:left-11">
           <h3 className="font-display text-heading-xl font-medium">{title}</h3>
           <p className="text-body-lg">{description}</p>
         </div>

@@ -11,7 +11,7 @@ export function AiCapabilitiesSection() {
   return (
     <section
       aria-labelledby={CAPABILITIES_TITLE_ID}
-      className="relative isolate overflow-hidden bg-white pt-16 pb-12 text-neutral-1700 md:pt-17 md:pb-18"
+      className="relative isolate overflow-hidden bg-white pt-16 pb-12 text-neutral-1700 dark:bg-neutral-2200 dark:text-white md:pt-17 md:pb-18"
       id="ai-capabilities"
     >
       <CapabilitiesBackdrop />

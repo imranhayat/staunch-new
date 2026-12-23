@@ -12,7 +12,7 @@ interface TestimonialVideoProps {
 /** Poster card; the play button opens the video in a lightbox. */
 export function TestimonialVideo({ item, onPlay, tabbable = true }: TestimonialVideoProps) {
   return (
-    <figure className="group relative h-100 overflow-hidden rounded-lg bg-black text-fg-inverse transition-shadow duration-base ease-standard hover:shadow-inset-ring motion-reduce:transition-none">
+    <figure className="group relative h-100 overflow-hidden rounded-lg bg-black text-white transition-shadow duration-base ease-standard hover:shadow-inset-ring motion-reduce:transition-none">
       <img
         alt={`${item.name}, ${item.role}`}
         className="size-full object-cover object-[50%_20%] transition-transform duration-700 ease-out group-hover:scale-105 motion-reduce:transition-none"
@@ -29,7 +29,7 @@ export function TestimonialVideo({ item, onPlay, tabbable = true }: TestimonialV
       <button
         aria-haspopup="dialog"
         aria-label={`Play ${item.name}'s testimonial`}
-        className="absolute top-1/2 left-1/2 flex size-21 -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white-a60 bg-white-a20 text-fg-inverse backdrop-blur-lg transition-transform duration-base ease-standard outline-none hover:scale-110 focus-visible:[box-shadow:var(--shadow-focus)] active:scale-95 motion-reduce:transition-none"
+        className="absolute top-1/2 left-1/2 flex size-21 -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white-a60 bg-white-a20 text-white backdrop-blur-lg transition-transform duration-base ease-standard outline-none hover:scale-110 focus-visible:[box-shadow:var(--shadow-focus)] active:scale-95 motion-reduce:transition-none"
         onClick={onPlay}
         tabIndex={tabbable ? undefined : -1}
         type="button"

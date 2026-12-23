@@ -33,7 +33,7 @@ export function RelatedCaseStudies({
   title = 'More Case Study.',
 }: RelatedCaseStudiesProps) {
   return (
-    <CaseContainer className="bg-white py-28 text-neutral-2200">
+    <CaseContainer className="bg-white py-28 text-neutral-2200 dark:bg-neutral-2200 dark:text-white">
       <div className="mb-11 flex flex-wrap items-start justify-between gap-4">
         <div className="max-w-full">
           <h2 className="m-0 text-display-lg leading-[1.21] font-normal tracking-[-0.04em]">
@@ -44,7 +44,7 @@ export function RelatedCaseStudies({
           </p>
         </div>
         <Link
-          className="mt-3 inline-flex items-center gap-1 rounded-sm text-body-lg text-neutral-650 transition-colors outline-none hover:text-neutral-2200 focus-visible:text-neutral-2200 focus-visible:shadow-focus"
+          className="mt-3 inline-flex items-center gap-1 rounded-sm text-body-lg text-neutral-650 transition-colors outline-none hover:text-neutral-2200 focus-visible:text-neutral-2200 focus-visible:shadow-focus dark:hover:text-white dark:focus-visible:text-white"
           to={allHref}
         >
           View All

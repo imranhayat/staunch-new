@@ -10,7 +10,7 @@ export const FOOTER_COPY = {
 } as const;
 
 export const FOOTER_LINK_CLASS =
-  'rounded-xs font-label text-body-base font-medium text-neutral-300 uppercase outline-none transition-colors duration-base ease-standard underline decoration-transparent underline-offset-4 hover:text-fg-inverse hover:decoration-current focus-visible:[box-shadow:var(--shadow-focus)] motion-reduce:transition-none';
+  'rounded-xs font-label text-body-base font-medium text-neutral-300 uppercase outline-none transition-colors duration-base ease-standard underline decoration-transparent underline-offset-4 hover:text-white hover:decoration-current focus-visible:[box-shadow:var(--shadow-focus)] motion-reduce:transition-none';
 
 export const SOCIAL_LINKS = [
   { href: 'https://www.facebook.com/staunchllc', label: 'Facebook', name: 'facebook' },

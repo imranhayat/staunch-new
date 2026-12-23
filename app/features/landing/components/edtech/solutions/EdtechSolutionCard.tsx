@@ -46,8 +46,8 @@ export function EdtechSolutionCard({ className, delay = 0, solution }: EdtechSol
         >
           <div
             className={cn(
-              'relative z-10 p-6 transition-colors duration-300 ease-out group-data-[open=true]:text-fg-inverse motion-reduce:transition-none xl:absolute xl:p-0',
-              dark ? 'text-fg-inverse' : 'text-neutral-2200',
+              'relative z-10 p-6 transition-colors duration-300 ease-out group-data-[open=true]:text-white motion-reduce:transition-none xl:absolute xl:p-0',
+              dark ? 'text-white' : 'text-neutral-2200 dark:text-white',
               solution.textClassName,
             )}
           >
@@ -64,8 +64,8 @@ export function EdtechSolutionCard({ className, delay = 0, solution }: EdtechSol
             {solution.description ? (
               <p
                 className={cn(
-                  'mt-3 font-display text-body-lg font-medium transition-colors duration-300 ease-out group-data-[open=true]:text-fg-inverse motion-reduce:transition-none',
-                  dark ? 'text-fg-inverse' : 'text-neutral-850',
+                  'mt-3 font-display text-body-lg font-medium transition-colors duration-300 ease-out group-data-[open=true]:text-white motion-reduce:transition-none',
+                  dark ? 'text-white' : 'text-neutral-850 dark:text-neutral-300',
                 )}
               >
                 {solution.description}
@@ -88,6 +88,10 @@ export function EdtechSolutionCard({ className, delay = 0, solution }: EdtechSol
               width={solution.art.width}
             />
           </div>
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-0 hidden bg-linear-to-b from-neutral-1850/90 via-neutral-1850/50 to-transparent to-60% dark:block xl:bg-linear-to-br xl:to-70%"
+          />
           <div
             aria-hidden
             className="pointer-events-none absolute inset-0 bg-neutral-1850-a55 opacity-0 backdrop-blur-md transition-opacity duration-300 ease-out group-data-[open=true]:opacity-100 motion-reduce:transition-none"

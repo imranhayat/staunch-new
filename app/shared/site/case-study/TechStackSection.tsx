@@ -20,7 +20,7 @@ export type TechStackSectionProps = {
 /** Rounded dark panel with a row of glowing tech tiles (4 across, 2 below 700px). */
 export function TechStackSection({ items, label = 'Tech stack' }: TechStackSectionProps) {
   return (
-    <CaseContainer className="max-w-340 bg-white pt-23 pb-10" width={1384}>
+    <CaseContainer className="max-w-340 bg-white pt-23 pb-10 dark:bg-neutral-2200" width={1384}>
       <div className="relative overflow-hidden rounded-5xl bg-neutral-2200 p-[clamp(--spacing(7),4vw,--spacing(14))] text-white">
         <div
           aria-hidden

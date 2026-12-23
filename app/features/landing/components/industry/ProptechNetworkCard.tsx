@@ -36,7 +36,7 @@ export function ProptechNetworkCard() {
         src="/images/landing/prop-lattice.webp"
         width={930}
       />
-      <h3 className="absolute top-11 left-10 w-83 max-w-[calc(100%---spacing(20))] font-display text-heading-xl font-medium text-fg-inverse">
+      <h3 className="absolute top-11 left-10 w-83 max-w-[calc(100%---spacing(20))] font-display text-heading-xl font-medium text-white">
         {PROPTECH_CARDS.network}
       </h3>
       <div

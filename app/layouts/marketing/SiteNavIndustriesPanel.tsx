@@ -27,7 +27,9 @@ export function SiteNavIndustriesPanel({
       className="flex flex-col gap-6 px-11 pt-7.5 pb-9"
       onKeyDown={(event) => moveNavFocus(event, 'horizontal')}
     >
-      <p className="font-label text-body-sm text-neutral-700 uppercase">{heading}</p>
+      <p className="font-label text-body-sm text-neutral-700 uppercase dark:text-neutral-300">
+        {heading}
+      </p>
       <ul aria-label={heading} className="grid grid-cols-3 gap-16">
         {items.map((item, index) => (
           <motion.li
@@ -38,7 +40,10 @@ export function SiteNavIndustriesPanel({
             transition={{ delay: reduced ? 0 : 0.08 + index * 0.07, duration: reduced ? 0 : 0.4 }}
           >
             {index > 0 ? (
-              <span aria-hidden className="absolute inset-y-0 -left-8 w-px bg-neutral-250" />
+              <span
+                aria-hidden
+                className="absolute inset-y-0 -left-8 w-px bg-neutral-250 dark:bg-white-a10"
+              />
             ) : null}
             <Link
               className="group flex flex-col gap-4 rounded-xl outline-none focus-visible:[box-shadow:var(--shadow-focus)]"
@@ -59,7 +64,7 @@ export function SiteNavIndustriesPanel({
                   width={item.image.width}
                 />
               </span>
-              <span className="font-display text-heading-md font-medium text-neutral-1900 transition-colors duration-base ease-standard group-hover:text-primary">
+              <span className="font-display text-heading-md font-medium text-neutral-1900 dark:text-white transition-colors duration-base ease-standard group-hover:text-primary">
                 {item.label}
               </span>
               <span className="text-body-base text-neutral-600">{item.description}</span>

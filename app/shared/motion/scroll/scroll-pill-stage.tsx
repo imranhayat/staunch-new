@@ -70,7 +70,7 @@ function PillChrome({ icon, label, own }: { icon: ReactNode; label: string; own:
 }
 
 const PILL_CLASS =
-  'flex items-center gap-3 rounded-2xl bg-white py-2.5 pr-4 pl-2.5 font-sans text-body-lg leading-snug text-neutral-1450 shadow-card 700:gap-3.5 700:pr-5 700:pl-3.5 700:max-1100:text-body-base 1100:text-body-lg';
+  'flex items-center gap-3 rounded-2xl bg-white py-2.5 pr-4 pl-2.5 font-sans text-body-lg leading-snug text-neutral-1450 shadow-card dark:bg-neutral-1850 dark:text-white dark:shadow-none dark:ring-1 dark:ring-white-a10 700:gap-3.5 700:pr-5 700:pl-3.5 700:max-1100:text-body-base 1100:text-body-lg';
 
 function FlyingPill({
   count,

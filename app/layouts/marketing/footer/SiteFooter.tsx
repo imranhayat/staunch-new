@@ -10,7 +10,7 @@ export function SiteFooter() {
   return (
     <footer
       aria-labelledby="contact-title"
-      className="relative isolate overflow-hidden bg-black px-6 py-16 text-fg-inverse lg:py-30 1176:px-0"
+      className="relative isolate overflow-hidden bg-black px-6 py-16 text-white lg:py-30 1176:px-0"
       id="contact"
     >
       <div aria-hidden className="absolute inset-0 -z-10 overflow-hidden">

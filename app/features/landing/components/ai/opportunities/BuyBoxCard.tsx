@@ -77,7 +77,7 @@ export function BuyBoxCard({ delay }: { delay?: number }) {
             currentSlot={HIGHLIGHT_SLOT}
             gap={4.67}
             getKey={(check) => check.label}
-            itemClassName="flex items-center overflow-hidden border border-white-a14 bg-white-a10 font-display font-medium whitespace-nowrap text-fg-inverse transition-[width,height,padding,gap,font-size,border-radius,filter]"
+            itemClassName="flex items-center overflow-hidden border border-white-a14 bg-white-a10 font-display font-medium whitespace-nowrap text-white transition-[width,height,padding,gap,font-size,border-radius,filter]"
             items={BUY_BOX_CHECKS}
             label="Buy Box checks"
             renderItem={(check) => {
@@ -86,7 +86,7 @@ export function BuyBoxCard({ delay }: { delay?: number }) {
                 <>
                   <span
                     className={cn(
-                      'flex shrink-0 items-center justify-center text-fg-inverse transition-[width,height,border-radius] duration-700 ease-[cubic-bezier(0.65,0,0.35,1)] motion-reduce:transition-none',
+                      'flex shrink-0 items-center justify-center text-white transition-[width,height,border-radius] duration-700 ease-[cubic-bezier(0.65,0,0.35,1)] motion-reduce:transition-none',
                       TILE_CLASS[check.icon],
                     )}
                     data-tile

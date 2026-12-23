@@ -84,12 +84,12 @@ html[data-theme='dark']
     [data-slot='textarea'],
     [data-slot='otp-input']
   ):is(:-webkit-autofill, :autofill):is(:hover, :focus, :active) {
-  caret-color: var(--color-fg-default);
-  -webkit-text-fill-color: var(--color-fg-default);
+  caret-color: var(--fg-default);
+  -webkit-text-fill-color: var(--fg-default);
   background-color: transparent !important;
   background-image: none !important;
-  box-shadow: inset 0 0 0 1000px var(--color-bg-raised) !important;
-  -webkit-box-shadow: inset 0 0 0 1000px var(--color-bg-raised) !important;
+  box-shadow: inset 0 0 0 1000px var(--bg-raised) !important;
+  -webkit-box-shadow: inset 0 0 0 1000px var(--bg-raised) !important;
   transition: background-color 99999s ease-out 0s;
 }
 
@@ -99,10 +99,10 @@ html[data-theme='dark']
     [data-slot='textarea'],
     [data-slot='otp-input']
   ):disabled:is(:-webkit-autofill, :autofill) {
-  caret-color: var(--color-fg-muted);
-  -webkit-text-fill-color: var(--color-fg-muted);
-  box-shadow: inset 0 0 0 1000px var(--color-bg-muted) !important;
-  -webkit-box-shadow: inset 0 0 0 1000px var(--color-bg-muted) !important;
+  caret-color: var(--fg-muted);
+  -webkit-text-fill-color: var(--fg-muted);
+  box-shadow: inset 0 0 0 1000px var(--bg-muted) !important;
+  -webkit-box-shadow: inset 0 0 0 1000px var(--bg-muted) !important;
 }
 
 @keyframes pricing-tree-child-in {

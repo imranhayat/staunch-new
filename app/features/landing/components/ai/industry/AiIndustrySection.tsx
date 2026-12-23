@@ -60,7 +60,7 @@ export function AiIndustrySection() {
   return (
     <section
       aria-labelledby={TITLE_ID}
-      className="relative isolate flex min-h-190 flex-col overflow-hidden bg-black text-fg-inverse md:h-215"
+      className="relative isolate flex min-h-190 flex-col overflow-hidden bg-black text-white md:h-215"
       id="ai-industries"
       ref={sectionRef}
     >

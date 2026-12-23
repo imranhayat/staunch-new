@@ -11,7 +11,7 @@ export function HealthtechCasesSection() {
   return (
     <section
       aria-labelledby={TITLE_ID}
-      className="relative isolate overflow-x-clip bg-white px-4 pt-12 pb-16 md:pt-25 md:pb-20"
+      className="relative isolate overflow-x-clip bg-white px-4 pt-12 pb-16 dark:bg-neutral-2200 md:pt-25 md:pb-20"
       id="healthtech-case-studies"
     >
       <h2 className="sr-only" id={TITLE_ID}>

@@ -14,7 +14,7 @@ export function AiOpportunitiesSection() {
   return (
     <section
       aria-labelledby={TITLE_ID}
-      className="bg-black px-4 py-16 text-fg-inverse sm:max-1440:px-8 md:py-25 1440:px-16"
+      className="bg-black px-4 py-16 text-white sm:max-1440:px-8 md:py-25 1440:px-16"
       id={OPPORTUNITIES_COPY.id}
     >
       <div className="mx-auto flex max-w-328 flex-col items-center gap-10 md:gap-16">
@@ -29,7 +29,7 @@ export function AiOpportunitiesSection() {
           >
             {OPPORTUNITIES_COPY.title}
           </h2>
-          <p className="max-w-170 text-heading-sm font-medium text-fg-inverse/60">
+          <p className="max-w-170 text-heading-sm font-medium text-white/60">
             {OPPORTUNITIES_COPY.description}
           </p>
         </Appear>

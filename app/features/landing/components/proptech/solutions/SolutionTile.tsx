@@ -45,8 +45,8 @@ export function SolutionTile({ index, solution }: SolutionTileProps) {
     >
       <div
         className={cn(
-          'group/tile relative isolate min-h-72 w-full overflow-hidden rounded-4xl border border-black-a07 text-center transition-[box-shadow,background-color] duration-300 ease-out outline-none focus-visible:shadow-focus motion-reduce:transition-none',
-          index < 3 ? 'bg-white' : 'bg-neutral-150',
+          'group/tile relative isolate min-h-72 w-full overflow-hidden rounded-4xl border border-black-a07 text-center dark:border-white-a10 transition-[box-shadow,background-color] duration-300 ease-out outline-none focus-visible:shadow-focus motion-reduce:transition-none',
+          index < 3 ? 'bg-white dark:bg-neutral-1850' : 'bg-neutral-150 dark:bg-neutral-1950',
           RAISED_TILES.has(index) && 'shadow-card',
         )}
         // Keyboard users reach the revealed copy by focusing the tile, as hover does for a pointer.
@@ -79,11 +79,11 @@ export function SolutionTile({ index, solution }: SolutionTileProps) {
         </div>
         <div className="absolute inset-x-6 top-1/2 -translate-y-1/2 text-center transition-[top,translate] duration-300 ease-out motion-reduce:transition-none tile-open:top-4.5 tile-open:translate-y-0">
           <img alt="" aria-hidden className="mx-auto block" loading="lazy" src={solution.icon} />
-          <h3 className="mt-3 font-display text-heading-lg font-medium text-neutral-2200">
+          <h3 className="mt-3 font-display text-heading-lg font-medium text-neutral-2200 dark:text-white">
             {solution.title}
           </h3>
           <div className="grid grid-rows-[0fr] opacity-0 transition-[grid-template-rows,opacity] duration-300 ease-out motion-reduce:transition-none tile-open:grid-rows-[1fr] tile-open:opacity-100">
-            <p className="min-h-0 overflow-hidden pt-3 font-sans text-body-lg font-medium text-neutral-1000">
+            <p className="min-h-0 overflow-hidden pt-3 font-sans text-body-lg font-medium text-neutral-1000 dark:text-neutral-300">
               {solution.description}
             </p>
           </div>

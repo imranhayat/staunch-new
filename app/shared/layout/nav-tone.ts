@@ -11,6 +11,12 @@ export type NavToneHandle = {
 /** Marks a section whose surface the colour test cannot read (a picture, a gradient). */
 export const NAV_TONE_ATTRIBUTE = 'data-nav-tone';
 
+/**
+ * Set on a marked section that stays a bright picture in the dark theme. A marked section without it
+ * turns dark there, so the bar keeps its light-on-dark look.
+ */
+export const NAV_TONE_STAYS_LIGHT_ATTRIBUTE = 'data-nav-tone-stays-light';
+
 /** Contrast with white equals contrast with near-black at this relative luminance. */
 const LIGHT_SURFACE_LUMINANCE = 0.18;
 const MIN_OPAQUE_ALPHA = 0.6;
@@ -66,7 +72,11 @@ function toneAt(x: number, y: number, header: HTMLElement): NavTone | null {
     if (header.contains(element)) continue;
 
     const marked = element.getAttribute(NAV_TONE_ATTRIBUTE);
-    if (marked === 'on-light' || marked === 'on-dark') return marked;
+    if (marked === 'on-light' || marked === 'on-dark') {
+      const dark = document.documentElement.dataset.theme === 'dark';
+
+      return dark && !element.hasAttribute(NAV_TONE_STAYS_LIGHT_ATTRIBUTE) ? 'on-dark' : marked;
+    }
 
     const colour = readColour(getComputedStyle(element).backgroundColor);
     if (colour && colour[3] >= MIN_OPAQUE_ALPHA) {

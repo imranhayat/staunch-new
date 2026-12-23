@@ -19,7 +19,7 @@ export function EdtechHeroSection() {
   return (
     <section
       aria-labelledby="edtech-hero-title"
-      className="relative isolate flex flex-col items-center overflow-hidden bg-black text-fg-inverse"
+      className="relative isolate flex flex-col items-center overflow-hidden bg-black text-white"
       id="edtech-hero"
     >
       <img

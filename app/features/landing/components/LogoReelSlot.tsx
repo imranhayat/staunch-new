@@ -9,14 +9,14 @@ function LogoMark({ logo }: { logo: LogoItem }) {
       {logo.src ? (
         <img
           alt={logo.name}
-          className="h-auto max-h-full max-w-full object-contain"
+          className="h-auto max-h-full max-w-full object-contain dark:invert dark:hue-rotate-180"
           height={logo.height}
           src={logo.src}
           style={{ width: logo.width }}
           width={logo.width}
         />
       ) : (
-        <span className="truncate font-display text-heading-md font-medium text-neutral-2200">
+        <span className="truncate font-display text-heading-md font-medium text-neutral-2200 dark:text-white">
           {logo.name}
         </span>
       )}

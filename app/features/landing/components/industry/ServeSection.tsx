@@ -44,7 +44,7 @@ export function ServeSection({
   return (
     <section
       aria-labelledby={titleId}
-      className="bg-black px-4 py-16 text-fg-inverse md:px-6 md:py-25"
+      className="bg-black px-4 py-16 text-white md:px-6 md:py-25"
       id={id}
     >
       <div className="mx-auto flex max-w-338 flex-col gap-10 md:gap-14">

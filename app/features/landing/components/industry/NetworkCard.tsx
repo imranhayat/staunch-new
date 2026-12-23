@@ -42,7 +42,7 @@ export function NetworkCard() {
       />
       <div aria-hidden className="absolute top-26 left-1/2 h-89 w-72 -translate-x-1/2">
         <svg className="absolute inset-0 size-full" fill="none" viewBox="0 0 288 355.5">
-          <g className="stroke-fg-inverse/40" strokeLinejoin="round" strokeWidth="2">
+          <g className="stroke-white/40" strokeLinejoin="round" strokeWidth="2">
             {LINES.map((path) => (
               <path d={path} key={path} />
             ))}
@@ -50,7 +50,7 @@ export function NetworkCard() {
         </svg>
         {TILES.map(({ icon: tileIcon, left, top }) => (
           <span
-            className="absolute flex size-12 items-center justify-center rounded-lg bg-white-a10 text-fg-inverse shadow-soft inset-shadow-glass backdrop-blur-md"
+            className="absolute flex size-12 items-center justify-center rounded-lg bg-white-a10 text-white shadow-soft inset-shadow-glass backdrop-blur-md"
             key={left}
             style={{ left, top }}
           >
@@ -65,7 +65,7 @@ export function NetworkCard() {
           width={96}
         />
       </div>
-      <h3 className="absolute bottom-10 left-10 max-w-101 font-display text-heading-lg font-semibold text-fg-inverse">
+      <h3 className="absolute bottom-10 left-10 max-w-101 font-display text-heading-lg font-semibold text-white">
         {HEALTHTECH_CARDS.network}
       </h3>
     </RimCard>

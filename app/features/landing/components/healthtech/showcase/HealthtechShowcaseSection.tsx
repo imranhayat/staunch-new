@@ -11,12 +11,12 @@ export function HealthtechShowcaseSection() {
   return (
     <section
       aria-labelledby={TITLE_ID}
-      className="bg-linear-to-b from-white via-neutral-150 via-45% to-black px-4 pt-16 pb-4 md:px-10 md:pt-20 md:pb-20"
+      className="bg-linear-to-b from-white via-neutral-150 via-45% to-black dark:from-neutral-2200 dark:via-neutral-1850 px-4 pt-16 pb-4 md:px-10 md:pt-20 md:pb-20"
       id="healthtech-showcase"
     >
       <Appear
         as="h2"
-        className="mx-auto max-w-229 text-center font-display text-display-sm font-medium text-neutral-2200 md:text-display-lg"
+        className="mx-auto max-w-229 text-center font-display text-display-sm font-medium text-neutral-2200 dark:text-white md:text-display-lg"
         id={TITLE_ID}
         preset="lift"
         trigger="in-view"

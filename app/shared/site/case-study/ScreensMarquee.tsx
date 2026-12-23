@@ -28,7 +28,7 @@ export function ScreensMarquee({
   radiusClassName = 'rounded-3xl',
 }: ScreensMarqueeProps) {
   return (
-    <div className={cn('bg-white', className)}>
+    <div className={cn('bg-white dark:bg-neutral-2200', className)}>
       <Marquee durationSeconds={durationSeconds} fade={false} gapPx={24} pauseOnHover>
         {images.map((image) => (
           <li className="shrink-0" key={image.src}>

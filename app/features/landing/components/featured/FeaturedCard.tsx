@@ -38,7 +38,7 @@ function HoverLayer({ hover, href, name }: { hover: FeaturedHover; href: string;
         <HoverSlide
           as="p"
           className={cn(
-            'relative font-display text-fg-inverse text-shadow-soft',
+            'relative font-display text-white text-shadow-soft',
             large
               ? 'max-w-137 p-5 text-heading-sm font-semibold md:p-10 md:text-heading-lg'
               : 'max-w-104 p-4 text-body-lg font-medium md:p-6 md:text-heading-md',
@@ -49,7 +49,7 @@ function HoverLayer({ hover, href, name }: { hover: FeaturedHover; href: string;
         <HoverSlide
           as="span"
           className={cn(
-            'absolute flex items-center justify-center rounded-full border border-white-a60 bg-white-a20 text-fg-inverse',
+            'absolute flex items-center justify-center rounded-full border border-white-a60 bg-white-a20 text-white',
             large
               ? 'right-4 bottom-4 size-14 backdrop-blur-lg md:right-8 md:bottom-8 md:size-21'
               : 'right-4 bottom-4 size-12 backdrop-blur-md md:right-6 md:bottom-6 md:size-15',

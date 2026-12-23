@@ -37,11 +37,11 @@ export function TeamCarousel() {
   return (
     <section
       aria-labelledby="team-title"
-      className="overflow-hidden bg-white pt-16 lg:pt-30"
+      className="overflow-hidden bg-white pt-16 dark:bg-neutral-2200 lg:pt-30"
       id="team"
     >
       <h2
-        className="mx-auto max-w-page px-6 font-display text-display-sm font-medium text-neutral-2200 1248:px-0 md:text-display-lg md:tracking-normal"
+        className="mx-auto max-w-page px-6 font-display text-display-sm font-medium text-neutral-2200 dark:text-white 1248:px-0 md:text-display-lg md:tracking-normal"
         id="team-title"
       >
         {TEAM_COPY.lines.map((line) => (

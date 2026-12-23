@@ -49,7 +49,10 @@ export function CapabilitiesCarousel({ className, onActiveChange }: Capabilities
       <div className="flex justify-center gap-3">
         <button
           aria-label={AI_CAPABILITIES_COPY.previous}
-          className={cn(arrowClass, 'bg-white text-neutral-1700')}
+          className={cn(
+            arrowClass,
+            'bg-white text-neutral-1700 dark:bg-neutral-1600 dark:text-white',
+          )}
           disabled={!canPrev}
           onClick={prev}
           type="button"

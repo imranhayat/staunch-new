@@ -18,7 +18,7 @@ export function FaqSection({ category = 'home' }: FaqSectionProps) {
   return (
     <section
       aria-labelledby={`${id}-title`}
-      className="bg-white px-6 py-16 text-neutral-2200 lg:py-25"
+      className="bg-white px-6 py-16 text-neutral-2200 dark:bg-neutral-2200 dark:text-white lg:py-25"
       id={id}
     >
       <div className="mx-auto flex max-w-238 flex-col items-center gap-11">
@@ -30,7 +30,7 @@ export function FaqSection({ category = 'home' }: FaqSectionProps) {
             {FAQ_COPY.titleLead}
             <span className="text-primary"> {FAQ_COPY.titleAccent}</span>
           </h2>
-          <p className="max-w-108 font-display text-heading-md font-medium text-neutral-850">
+          <p className="max-w-108 font-display text-heading-md font-medium text-neutral-850 dark:text-neutral-300">
             {FAQ_COPY.description}
           </p>
         </div>

@@ -5,9 +5,9 @@ import { SiteNavbar } from './SiteNavbar';
 
 export function MarketingLayout() {
   return (
-    <div className="relative min-h-dvh bg-black font-body text-fg-inverse" data-site="staunch">
+    <div className="relative min-h-dvh bg-black font-body text-white" data-site="staunch">
       <Link
-        className="sr-only rounded-sm bg-primary px-4 py-2 font-label text-body-base text-fg-inverse uppercase focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-(--z-modal) focus:outline-none focus:[box-shadow:var(--shadow-focus)]"
+        className="sr-only rounded-sm bg-primary px-4 py-2 font-label text-body-base text-white uppercase focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-(--z-modal) focus:outline-none focus:[box-shadow:var(--shadow-focus)]"
         to="#main"
       >
         Skip to content

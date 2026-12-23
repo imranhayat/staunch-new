@@ -11,7 +11,7 @@ export function AiCasesSection() {
   return (
     <section
       aria-labelledby={TITLE_ID}
-      className="relative isolate overflow-x-clip bg-black pt-16 pb-16 text-fg-inverse md:pt-20 md:pb-20"
+      className="relative isolate overflow-x-clip bg-black pt-16 pb-16 text-white md:pt-20 md:pb-20"
       id="ai-case-studies"
     >
       <div className="mx-auto flex max-w-224 flex-col items-center gap-4 px-4 text-center">

@@ -28,7 +28,7 @@ export function ShowcasePanel({ active, labelledBy, panelId, tab }: ShowcasePane
         <div>
           <img
             alt={tab.logo.alt}
-            className="max-w-none object-contain object-left"
+            className="max-w-none object-contain object-left dark:invert dark:hue-rotate-180"
             height={tab.logo.height}
             src={tab.logo.src}
             width={tab.logo.width}
@@ -36,12 +36,12 @@ export function ShowcasePanel({ active, labelledBy, panelId, tab }: ShowcasePane
           <h3 className="mt-6 font-sans text-heading-xl font-normal md:mt-10 md:text-4xl md:leading-9.5">
             {tab.title}
           </h3>
-          <p className="mt-4 max-w-96 md:mt-4.5 text-body-lg text-neutral-850 md:text-heading-sm">
+          <p className="mt-4 max-w-96 md:mt-4.5 text-body-lg text-neutral-850 dark:text-neutral-300 md:text-heading-sm">
             {tab.description}
           </p>
         </div>
         <Link
-          className="w-fit border-b border-primary pb-1 text-body-lg font-medium text-primary transition-colors duration-200 hover:text-primary-pressed focus-visible:outline-none focus-visible:shadow-focus motion-reduce:transition-none"
+          className="w-fit border-b border-primary pb-1 text-body-lg font-medium text-primary dark:border-primary-light dark:text-primary-light transition-colors duration-200 hover:text-primary-pressed focus-visible:outline-none focus-visible:shadow-focus motion-reduce:transition-none"
           to={tab.href}
         >
           {tab.linkLabel}

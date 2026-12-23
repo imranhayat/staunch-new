@@ -8,13 +8,13 @@ const { press } = HEALTHTECH_HERO_COPY;
 export function HeroPress() {
   return (
     <div className="mt-12 flex w-full flex-col items-center gap-4 md:absolute md:inset-x-0 md:bottom-6 md:mt-0">
-      <p className="text-body-lg font-medium text-neutral-2200">{press.label}</p>
+      <p className="text-body-lg font-medium text-neutral-2200 dark:text-white">{press.label}</p>
       <Marquee className="w-full" durationSeconds={32} gapPx={72}>
         {press.logos.map((logo) => (
           <li className="flex shrink-0 items-center" key={logo.name}>
             <img
               alt={logo.name}
-              className="h-12 w-auto md:h-14"
+              className="h-12 w-auto md:h-14 dark:invert dark:hue-rotate-180"
               height={logo.height}
               loading="lazy"
               src={logo.src}

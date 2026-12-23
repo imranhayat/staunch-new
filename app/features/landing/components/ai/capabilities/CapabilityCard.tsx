@@ -29,29 +29,29 @@ export function CapabilityCard({ active, capability, index, total }: CapabilityC
       >
         <div
           aria-hidden
-          className="absolute inset-0 -z-10 rounded-4xl border border-white-a90 bg-white-a70 shadow-white-a70 backdrop-blur-md"
+          className="absolute inset-0 -z-10 rounded-4xl border border-white-a90 bg-white-a70 shadow-white-a70 backdrop-blur-md dark:border-white-a10 dark:bg-white-a05 dark:shadow-none"
         />
         <div
           aria-hidden
           className="absolute inset-0 -z-10 rounded-4xl border-2 border-primary bg-(image:--gradient-card-highlight) opacity-0 shadow-card-hover transition-opacity duration-300 ease-out group-hover:opacity-100 motion-reduce:transition-none"
         />
-        <p className="w-fit px-3 py-1.5 font-label text-body-base font-medium text-neutral-1700">
+        <p className="w-fit px-3 py-1.5 font-label text-body-base font-medium text-neutral-1700 dark:text-white">
           {String(index + 1).padStart(2, '0')}
         </p>
         <h3
           className={cn(
-            'mt-5 font-display font-medium text-neutral-1700',
+            'mt-5 font-display font-medium text-neutral-1700 dark:text-white',
             capability.compactTitle ? 'text-heading-lg tracking-tighter' : 'text-heading-lg',
           )}
         >
           {capability.title}
         </h3>
         {/* Tight tracking keeps the line breaks of the design, whose copy sits right on the 328px measure. */}
-        <p className="mt-5 font-display text-body-lg tracking-[-0.007em] text-neutral-1000">
+        <p className="mt-5 font-display text-body-lg tracking-[-0.007em] text-neutral-1000 dark:text-neutral-300">
           {capability.description}
         </p>
         <div className="mt-auto pt-6">
-          <div className="rounded-lg bg-neutral-1700-a05 p-3.5">
+          <div className="rounded-lg bg-neutral-1700-a05 p-3.5 dark:bg-white-a05">
             <TickMeter active={active} filled={capability.filled} total={CAPABILITY_METER_TICKS} />
           </div>
         </div>

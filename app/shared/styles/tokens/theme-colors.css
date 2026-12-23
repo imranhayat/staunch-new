@@ -1,5 +1,5 @@
 /* Theme colours: roles that switch between light and dark. Components use these, not palette names, in the dashboard UI. */
-@theme static {
+@theme static inline {
   --color-fg-default: var(--fg-default);
   --color-fg-secondary: var(--fg-secondary);
   --color-fg-muted: var(--fg-muted);

@@ -28,7 +28,7 @@ export function StatCard({ decorative = false, index, stat, total }: StatCardPro
         aria-label={
           decorative ? undefined : `${stat.prefix ?? ''}${stat.value}${stat.suffix ?? ''}+`
         }
-        className="mt-2 font-label text-42 leading-16 font-medium tracking-tighter text-fg-inverse 1200:text-display-lg"
+        className="mt-2 font-label text-42 leading-16 font-medium tracking-tighter text-white 1200:text-display-lg"
       >
         <span aria-hidden>
           <CountUp

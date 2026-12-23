@@ -5,8 +5,8 @@ import { CTA_COPY } from '../../closing-content';
 
 export function CtaBanner() {
   return (
-    <section aria-labelledby="cta-title" className="bg-white px-6" id="cta">
-      <div className="relative isolate mx-auto flex min-h-92 max-w-288 flex-col items-start justify-center overflow-hidden rounded-4xl bg-neutral-2250 p-8 text-fg-inverse md:p-16">
+    <section aria-labelledby="cta-title" className="bg-white px-6 dark:bg-neutral-2200" id="cta">
+      <div className="relative isolate mx-auto flex min-h-92 max-w-288 flex-col items-start justify-center overflow-hidden rounded-4xl bg-neutral-2250 p-8 text-white md:p-16">
         <Drift className="absolute inset-x-0 -top-6 -z-10 h-102 w-full">
           <img
             alt=""

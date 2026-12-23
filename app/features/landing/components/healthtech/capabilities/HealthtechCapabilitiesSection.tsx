@@ -19,7 +19,7 @@ export function HealthtechCapabilitiesSection() {
   return (
     <section
       aria-labelledby={TITLE_ID}
-      className="bg-primary-soft"
+      className="bg-primary-soft dark:bg-neutral-1850"
       data-nav-tone="on-light"
       id="healthtech-capabilities"
     >
@@ -56,7 +56,7 @@ export function HealthtechCapabilitiesSection() {
             </Appear>
             <Appear
               as="h2"
-              className="mt-3 font-display text-display-sm font-medium tracking-tighter text-neutral-1150 md:text-display-md"
+              className="mt-3 font-display text-display-sm font-medium tracking-tighter text-neutral-1150 dark:text-white md:text-display-md"
               delay={0.08}
               id={TITLE_ID}
               preset="lift"

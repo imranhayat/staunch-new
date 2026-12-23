@@ -25,7 +25,7 @@ export function FooterInfo() {
               <li key={social.name}>
                 <IconPop
                   aria-label={social.label}
-                  className="flex size-12 items-center justify-center rounded-full bg-white-a20 text-fg-inverse outline-none focus-visible:[box-shadow:var(--shadow-focus)]"
+                  className="flex size-12 items-center justify-center rounded-full bg-white-a20 text-white outline-none focus-visible:[box-shadow:var(--shadow-focus)]"
                   href={social.href}
                   rel="noopener noreferrer"
                   target="_blank"

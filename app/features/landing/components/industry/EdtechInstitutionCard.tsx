@@ -1,11 +1,11 @@
 import { EDTECH_CARDS } from '../../industry-content';
-import { GlassCard } from './GlassCard';
+import { CardScrim, GlassCard } from './GlassCard';
 
 export function EdtechInstitutionCard() {
   const { description, title } = EDTECH_CARDS.institution;
 
   return (
-    <GlassCard className="1200:h-112" innerClassName="bg-neutral-250">
+    <GlassCard className="1200:h-112" innerClassName="bg-neutral-250 dark:bg-neutral-1850">
       <img
         alt=""
         aria-hidden
@@ -15,11 +15,12 @@ export function EdtechInstitutionCard() {
         src="/images/landing/edu-laptop.webp"
         width={1024}
       />
+      <CardScrim className="1200:bg-linear-to-br 1200:from-neutral-1850/95 1200:via-neutral-1850/60 1200:to-transparent 1200:to-70%" />
       <div className="relative flex max-w-83 flex-col gap-2 px-6 pt-8 pb-55 md:max-1200:pt-10 md:max-1200:pb-75 1200:absolute 1200:top-7 1200:left-9 1200:p-0">
-        <h3 className="font-display text-heading-md font-medium leading-7 tracking-tight text-neutral-2200">
+        <h3 className="font-display text-heading-md font-medium leading-7 tracking-tight text-neutral-2200 dark:text-white">
           {title}
         </h3>
-        <p className="text-body-lg text-neutral-850">{description}</p>
+        <p className="text-body-lg text-neutral-850 dark:text-neutral-300">{description}</p>
       </div>
     </GlassCard>
   );

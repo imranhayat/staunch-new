@@ -16,7 +16,7 @@ export function SiteNotFoundPage() {
           {COPY.description}
         </p>
       </SubpageHeader>
-      <section className="bg-white px-6 py-16 text-neutral-2200 lg:py-25">
+      <section className="bg-white px-6 py-16 text-neutral-2200 dark:bg-neutral-2200 dark:text-white lg:py-25">
         <div className="mx-auto flex max-w-238 flex-col items-center gap-8 text-center">
           <p
             aria-hidden
@@ -24,7 +24,7 @@ export function SiteNotFoundPage() {
           >
             404
           </p>
-          <p className="text-heading-sm text-neutral-850">{COPY.message}</p>
+          <p className="text-heading-sm text-neutral-850 dark:text-neutral-300">{COPY.message}</p>
           <CtaButton
             className="[--_h:var(--size-control-lg)] [--_px:--spacing(6)]"
             href="/"

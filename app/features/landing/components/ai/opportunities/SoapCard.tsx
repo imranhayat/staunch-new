@@ -30,11 +30,11 @@ function GhostCard({
       aria-hidden
       className={`mx-auto flex h-12 w-93 items-center justify-between rounded-2xl border border-white-a10 bg-white-a05 px-3.5 font-display blur-2xs ${opacity}`}
     >
-      <span className="flex items-center gap-2.5 text-body-base font-medium text-fg-inverse/80">
+      <span className="flex items-center gap-2.5 text-body-base font-medium text-white/80">
         {icon}
         {label}
       </span>
-      <span className="text-body-base text-fg-inverse/50">{value}</span>
+      <span className="text-body-base text-white/50">{value}</span>
     </div>
   );
 }
@@ -54,7 +54,7 @@ function SignAndSend() {
         aria-hidden
         className="absolute inset-0 bg-gradient-to-r from-neutral-1850/90 via-neutral-1850/40 to-transparent"
       />
-      <span className="relative text-body-lg font-medium text-fg-inverse">
+      <span className="relative text-body-lg font-medium text-white">
         {SOAP_NOTE.actions.signAndSend}
       </span>
       <span className="relative flex size-control-md items-center justify-center rounded-full border border-white-a20 bg-white-a10">

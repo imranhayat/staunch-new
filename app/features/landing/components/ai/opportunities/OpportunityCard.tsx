@@ -105,7 +105,7 @@ export function OpportunityCard({
         aria-describedby={`${id}-description`}
         aria-labelledby={`${id}-title`}
         className={cn(
-          'group @container relative isolate ml-auto mr-auto w-full overflow-hidden rounded-3xl border border-white-a10 bg-neutral-1950 text-fg-inverse outline-none',
+          'group @container relative isolate ml-auto mr-auto w-full overflow-hidden rounded-3xl border border-white-a10 bg-neutral-1950 text-white outline-none',
           'focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-primary-light',
           WIDTH_CLASS[shape],
           SHAPE_CLASS[shape],
@@ -136,7 +136,7 @@ export function OpportunityCard({
             />
             <h3
               className={cn(
-                'relative z-20 order-1 font-display font-semibold text-fg-inverse',
+                'relative z-20 order-1 font-display font-semibold text-white',
                 TITLE_CLASS[shape],
                 'leading-tight',
               )}
@@ -146,7 +146,7 @@ export function OpportunityCard({
             </h3>
             <p
               className={cn(
-                'absolute z-20 font-medium text-fg-inverse opacity-0',
+                'absolute z-20 font-medium text-white opacity-0',
                 DESCRIPTION_CLASS[shape],
                 FADE,
                 'group-data-[open=true]:opacity-100',

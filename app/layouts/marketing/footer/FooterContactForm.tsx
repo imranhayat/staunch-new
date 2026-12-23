@@ -117,7 +117,7 @@ export function FooterContactForm() {
             <p className="flex-1 text-body-lg">
               {FORM_COPY.terms.lead}{' '}
               <Link
-                className="rounded-xs text-fg-inverse underline underline-offset-4 outline-none focus-visible:[box-shadow:var(--shadow-focus)]"
+                className="rounded-xs text-white underline underline-offset-4 outline-none focus-visible:[box-shadow:var(--shadow-focus)]"
                 to={FORM_COPY.terms.href}
               >
                 {FORM_COPY.terms.link}

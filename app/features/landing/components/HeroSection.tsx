@@ -17,13 +17,13 @@ export function HeroSection() {
       <div className="mx-auto w-full max-w-wide">
         <div className="relative max-w-157 lg:min-h-103">
           <h1
-            className="font-display text-display-sm font-medium text-fg-inverse md:text-display-lg lg:text-display-2xl"
+            className="font-display text-display-sm font-medium text-white md:text-display-lg lg:text-display-2xl"
             id="hero-title"
           >
             <LettersIn text={HERO_COPY.title} />
           </h1>
           <div className="mt-3 flex max-w-150 flex-col gap-6">
-            <Entrance as="p" className="text-lead text-fg-inverse" delayMs={900}>
+            <Entrance as="p" className="text-lead text-white" delayMs={900}>
               {HERO_COPY.description}
             </Entrance>
             <Entrance className="flex flex-wrap items-stretch gap-4" delayMs={1050}>

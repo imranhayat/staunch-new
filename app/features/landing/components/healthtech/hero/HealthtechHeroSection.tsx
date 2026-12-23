@@ -12,7 +12,7 @@ const GLYPH_CLASS = 'mx-1 inline-block h-auto align-middle md:mx-3';
 function HeroTitle() {
   return (
     <h1
-      className="font-display text-display font-semibold text-neutral-2200 sm:text-display-sm md:text-display-xl md:leading-[1.3] md:tracking-normal"
+      className="font-display text-display font-semibold text-neutral-2200 dark:text-white sm:text-display-sm md:text-display-xl md:leading-[1.3] md:tracking-normal"
       id="healthtech-hero-title"
     >
       Building{' '}
@@ -42,15 +42,15 @@ export function HealthtechHeroSection() {
   return (
     <section
       aria-labelledby="healthtech-hero-title"
-      className="bg-white px-3 pt-3 pb-6 md:px-6 md:pt-6 md:pb-0"
+      className="bg-white px-3 pt-3 pb-6 dark:bg-neutral-2200 md:px-6 md:pt-6 md:pb-0"
       data-nav-tone="on-light"
       id="healthtech-hero"
     >
-      <div className="relative isolate flex min-h-175 flex-col items-center justify-center overflow-hidden rounded-5xl bg-info-soft px-6 pt-36 pb-16 text-center md:min-h-218 md:pt-30 md:pb-20">
+      <div className="relative isolate flex min-h-175 flex-col items-center justify-center overflow-hidden rounded-5xl bg-info-soft px-6 dark:bg-neutral-1850 pt-36 pb-16 text-center md:min-h-218 md:pt-30 md:pb-20">
         <img
           alt=""
           aria-hidden
-          className="absolute inset-0 -z-10 size-full object-cover object-top"
+          className="absolute inset-0 -z-10 size-full object-cover object-top dark:brightness-20"
           decoding="async"
           fetchPriority="high"
           height={1092}
@@ -61,7 +61,7 @@ export function HealthtechHeroSection() {
           <HeroTitle />
           <Entrance
             as="p"
-            className="max-w-236 font-sans text-heading-sm font-medium text-neutral-850"
+            className="max-w-236 font-sans text-heading-sm font-medium text-neutral-850 dark:text-neutral-300"
             delayMs={500}
           >
             {description}

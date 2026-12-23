@@ -45,7 +45,7 @@ export function SafeguardsCard() {
         width={736}
       />
       <div className="relative flex h-full flex-col items-start justify-between gap-8 px-6 py-8 sm:flex-row sm:items-center sm:py-0 sm:pr-13 sm:pl-13">
-        <h3 className="font-display text-display-md font-medium text-fg-inverse">
+        <h3 className="font-display text-display-md font-medium text-white">
           {SAFEGUARDS.title.map((line) => (
             <span className="block" key={line}>
               {line}
@@ -56,7 +56,7 @@ export function SafeguardsCard() {
           className="w-53 max-w-full shrink-0"
           currentSlot={PROMINENT_SLOT}
           getKey={(pill) => pill.label}
-          itemClassName="flex max-w-full items-center rounded-full bg-black-a20 font-medium whitespace-nowrap text-fg-inverse shadow-float inset-shadow-glass backdrop-blur-md"
+          itemClassName="flex max-w-full items-center rounded-full bg-black-a20 font-medium whitespace-nowrap text-white shadow-float inset-shadow-glass backdrop-blur-md"
           items={SAFEGUARDS.pills}
           label="Safeguards"
           renderItem={(pill) => (

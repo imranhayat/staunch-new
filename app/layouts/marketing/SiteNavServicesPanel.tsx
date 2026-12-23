@@ -61,7 +61,7 @@ export function SiteNavServicesPanel({ heading, items, onNavigate }: SiteNavServ
                 {item.icon ? <SiteIcon icon={item.icon} /> : null}
               </span>
               <span className="flex min-w-0 flex-1 flex-col">
-                <span className="font-display text-body-lg font-medium text-fg-inverse">
+                <span className="font-display text-body-lg font-medium text-white">
                   {item.label}
                 </span>
                 <span className="text-body-base text-white-a50">{item.description}</span>
@@ -117,7 +117,7 @@ export function SiteNavServicesPanel({ heading, items, onNavigate }: SiteNavServ
         >
           <span className="flex min-w-0 flex-col gap-2">
             <span className="font-label text-body-sm text-primary-light uppercase">{heading}</span>
-            <span className="font-display text-heading-lg font-medium text-fg-inverse">
+            <span className="font-display text-heading-lg font-medium text-white">
               {current.label}
             </span>
             <span className="text-body-base text-white-a70">{current.blurb}</span>

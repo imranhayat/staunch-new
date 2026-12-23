@@ -9,7 +9,7 @@ export function ProptechHeroSection() {
   return (
     <section
       aria-labelledby="proptech-hero-title"
-      className="relative isolate flex min-h-200 items-center overflow-hidden bg-neutral-2200 text-fg-inverse md:min-h-234"
+      className="relative isolate flex min-h-200 items-center overflow-hidden bg-neutral-2200 text-white md:min-h-234"
       id="proptech-hero"
     >
       <img

@@ -21,7 +21,7 @@ export function PageCasesSection({ cases, eyebrow, id, title }: PageCasesSection
   return (
     <section
       aria-labelledby={titleId}
-      className="relative isolate overflow-x-clip bg-white px-4 pt-12 pb-16 md:pt-20 md:pb-20"
+      className="relative isolate overflow-x-clip bg-white px-4 pt-12 pb-16 dark:bg-neutral-2200 md:pt-20 md:pb-20"
       data-nav-tone="on-light"
       id={id}
     >
@@ -38,7 +38,7 @@ export function PageCasesSection({ cases, eyebrow, id, title }: PageCasesSection
         ) : null}
         <Appear
           as="h2"
-          className="font-display text-display-sm font-medium text-neutral-2200 md:text-display-lg md:tracking-tighter"
+          className="font-display text-display-sm font-medium text-neutral-2200 dark:text-white md:text-display-lg md:tracking-tighter"
           delay={eyebrow ? 0.08 : 0}
           id={titleId}
           preset="lift"

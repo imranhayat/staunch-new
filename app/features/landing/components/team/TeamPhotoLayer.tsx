@@ -17,7 +17,7 @@ function cropStyle({ h, w, x, y }: NonNullable<TeamPhoto['crop']>): CSSPropertie
 export function TeamPhotoLayer({ decorative, photo }: { decorative: boolean; photo: TeamPhoto }) {
   return (
     <div
-      className="relative shrink-0 overflow-hidden rounded-2xl bg-neutral-200 lg:rounded-2xl"
+      className="relative shrink-0 overflow-hidden rounded-2xl bg-neutral-200 dark:bg-neutral-1600 lg:rounded-2xl"
       style={{
         height: photo.height ? `calc(${photo.height}px * var(--s))` : '100%',
       }}

@@ -102,6 +102,7 @@ export const siteVariantClass: Record<ButtonSiteVariant, string> = {
     'backdrop-blur-sm',
     '[--_bg:var(--color-neutral-2200-a04)] [--_fg:var(--color-neutral-2200)] [--_bd:transparent] [--_sh:none]',
     'hover:[--_bg:var(--color-neutral-2200-a10)] active:[--_ov:var(--color-black-a14)]',
+    'dark:[--_bg:var(--color-white-a10)] dark:[--_fg:var(--color-white)] dark:hover:[--_bg:var(--color-white-a20)]',
     'data-[force=hover]:[--_bg:var(--color-neutral-2200-a10)] data-[force=active]:[--_ov:var(--color-black-a14)]',
     focusDark,
     siteDisabledClass,

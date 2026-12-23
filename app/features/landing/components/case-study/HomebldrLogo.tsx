@@ -1,6 +1,6 @@
 export function HomebldrLogo() {
   return (
-    <span className="flex items-end gap-1.5 text-neutral-2200">
+    <span className="flex items-end gap-1.5 text-neutral-2200 dark:text-white">
       <svg aria-hidden className="size-9 text-brand-homebldr" fill="none" viewBox="0 0 36 36">
         <path
           d="M4 16 18 4l14 12v16H4z"

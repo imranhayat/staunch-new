@@ -14,7 +14,7 @@ export function OurWorkPage() {
       </SubpageHeader>
       <section
         aria-label="Case studies"
-        className="relative isolate overflow-x-clip bg-black pb-16 text-fg-inverse md:pb-20"
+        className="relative isolate overflow-x-clip bg-black pb-16 text-white md:pb-20"
       >
         <ul className="relative z-10 mx-auto flex w-full max-w-338 list-none flex-col gap-10 px-4">
           {ALL_CASE_STUDY_CARDS.map((study) => (
