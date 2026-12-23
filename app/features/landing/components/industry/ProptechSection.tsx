@@ -20,7 +20,7 @@ export function ProptechSection() {
           width={1254}
         />
       }
-      artClassName="h-50 md:h-109"
+      artClassName="h-40 md:h-109"
       cards={
         <div className="grid w-full grid-cols-[minmax(0,1fr)] gap-4 1200:w-290 lg:grid-cols-[475fr_670fr]">
           <Reveal>

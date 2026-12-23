@@ -1,3 +1,4 @@
+import { Marquee } from '@/shared/motion/loop';
 import { BRAND_LOGOS } from '@/shared/site';
 
 import { STATS, STATS_COPY } from '../../stats-content';
@@ -22,7 +23,18 @@ export function WhyStaunchSection() {
         >
           {STATS_COPY.lead} <span className="text-primary-light">{STATS_COPY.accent}</span>
         </h2>
-        <ul className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <Marquee
+          className="-mx-6 mt-10 w-auto max-w-none sm:hidden"
+          durationSeconds={28}
+          fade={false}
+          gapPx={16}
+          pauseOnHover
+        >
+          {STATS.map((stat, index) => (
+            <StatCard decorative index={index} key={stat.label} stat={stat} total={STATS.length} />
+          ))}
+        </Marquee>
+        <ul className="mt-10 grid-cols-2 gap-6 max-sm:sr-only sm:grid lg:grid-cols-4">
           {STATS.map((stat, index) => (
             <StatCard index={index} key={stat.label} stat={stat} total={STATS.length} />
           ))}

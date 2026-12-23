@@ -7,24 +7,27 @@ import type { Stat } from '../../stats-content';
 const STAT_REPLAY_SECONDS = 7;
 
 interface StatCardProps {
+  /** A copy for the phone marquee: no entrance, no accessible name (the grid holds the readable copy). */
+  decorative?: boolean;
   index: number;
   stat: Stat;
   total: number;
 }
 
 /** One figure with its label and a dash row showing its position among the cards. */
-export function StatCard({ index, stat, total }: StatCardProps) {
-  return (
-    <Appear
-      as="li"
-      className="flex flex-col rounded-2xl border border-white-a10 bg-white-a05 p-6 shadow-soft backdrop-blur-md"
-      delay={index * 0.1}
-      preset="lift"
-      trigger="in-view"
-    >
+export function StatCard({ decorative = false, index, stat, total }: StatCardProps) {
+  // The marquee copy skips the backdrop blur: at the clipped edge it blends in the lighter page behind and shows as a white fade.
+  const className = cn(
+    'flex w-64 shrink-0 flex-col rounded-2xl border border-white-a10 bg-white-a05 p-6 shadow-soft sm:w-auto sm:shrink',
+    !decorative && 'backdrop-blur-md',
+  );
+  const content = (
+    <>
       <p className="min-h-12 text-body-lg text-neutral-300">{stat.label}</p>
       <p
-        aria-label={`${stat.prefix ?? ''}${stat.value}${stat.suffix ?? ''}+`}
+        aria-label={
+          decorative ? undefined : `${stat.prefix ?? ''}${stat.value}${stat.suffix ?? ''}+`
+        }
         className="mt-2 font-label text-42 leading-16 font-medium tracking-tighter text-fg-inverse 1200:text-display-lg"
       >
         <span aria-hidden>
@@ -49,6 +52,14 @@ export function StatCard({ index, stat, total }: StatCardProps) {
           />
         ))}
       </div>
+    </>
+  );
+
+  if (decorative) return <li className={className}>{content}</li>;
+
+  return (
+    <Appear as="li" className={className} delay={index * 0.1} preset="lift" trigger="in-view">
+      {content}
     </Appear>
   );
 }
