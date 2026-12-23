@@ -123,3 +123,7 @@ The designers' button sheet (`btn.svg`: primary, glass, outline and light, each 
 ## Reopened scope 2026-12-21 (inset glow)
 
 - New shadow token `--inset-shadow-glow` in `tokens/shadow.css` (`inset 0 0 22px 2px` in the colour of `--glow` at 55%), used as `inset-shadow-glow` with `[--glow:var(--color-primary-light)]` or `var(--color-success-350)` for the lit tiles of the Supply Chain order flow. It shows in the Tokens group through the existing `--inset-shadow-` handling.
+
+## Reopened scope 2026-12-23 (Edtech hero)
+
+- New blur step `--blur-22` (22px) in `tokens/blur.css` and new radius step `--radius-30` (30px) in `tokens/radius.css`, used as `backdrop-blur-22` and `rounded-30` by the Edtech hero. Both show in the Tokens group because those pages read the token files. The hero's 15px border uses the numeric scale (`border-15`) and its colour stays `black-a14` (the design has 16%; `black-a16` was merged into `black-a14` earlier).

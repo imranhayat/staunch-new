@@ -35,7 +35,7 @@ export function meta({}: Route.MetaArgs) {
         { name: 'Industries', path: '/industries' },
         { name: 'EdTech', path: page.path },
       ]),
-      faqSchema(getFaqCategory('edtech').items),
+      faqSchema(getFaqCategory('home').items),
     ],
   });
 }

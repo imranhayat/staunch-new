@@ -56,3 +56,14 @@ branch: main
 ## Reopened scope 2026-12-18 (website feedback PDF)
 
 - On phones the StellarGRE case card shows the phone-in-hands mockup above the text, on a taller card.
+
+## Reopened scope 2026-12-23 (website feedback PDF)
+
+- The "Real team, real offices, real deal." photo section is removed; the FAQ section is the homepage FAQ (`#faq`), so the Edtech-only FAQ category is gone.
+- The hero dashboard gets a progressive blur toward its bottom edge and a thin translucent frame, as in Figma.
+- On phones each solution card crops its picture so the mockup shows whole and fills its frame.
+- Who We Serve has top and bottom section padding (shared `ServeSection`) and its panels open and close over 1.5s (`PanelAccordion` `slow`).
+- Headings that break with `<br />` keep a space before the break ("What our partners say", "Building the Next Healthtech").
+
+- The hero follows the design CSS: a 22px backdrop-blur band (55% of the visible dashboard, 326px from 1200px up) fading to black at 79.97%, a 107/76 dashboard frame with a 30px radius and a 15px translucent border, six vertical guides and two light-blue accent lines, and a white "View our work" button.
+- The "EdTech Solutions We Build" section follows the Figma frame: translucent 4px frames (dark or grey with a visible edge) around tinted boxes, text and art positioned as designed, two new wide cards (Student Information & Management Systems, Virtual Learning Environments), 80px section padding top and bottom, and `useCardReveal` so a tap, hover or focus turns the frame violet.

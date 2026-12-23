@@ -5,7 +5,7 @@ import { BasePage } from './BasePage';
 export class EdtechPage extends BasePage {
   readonly heading = this.page.getByRole('heading', { level: 1 });
   readonly serve = this.page.locator('#edtech-serve');
-  readonly faq = this.page.locator('#edtech-faq');
+  readonly faq = this.page.locator('#faq');
   readonly solutions = this.page.locator('#edtech-solutions');
 
   constructor(page: Page) {
