@@ -14,9 +14,9 @@ function isThemePreference(value: unknown): value is ThemePreference {
 function getStoredPreference(): ThemePreference {
   try {
     const stored = window.localStorage.getItem(THEME_STORAGE_KEY);
-    return isThemePreference(stored) ? stored : 'light';
+    return isThemePreference(stored) ? stored : 'system';
   } catch {
-    return 'light';
+    return 'system';
   }
 }
 
@@ -50,10 +50,17 @@ function subscribe(onChange: () => void) {
     if (getStoredPreference() === 'system') applyTheme(getSystemTheme());
     onChange();
   };
+  const onStorage = (event: StorageEvent) => {
+    if (event.key !== THEME_STORAGE_KEY && event.key !== null) return;
+    applyTheme(resolveTheme(getStoredPreference()));
+    onChange();
+  };
   media.addEventListener('change', onSystemChange);
+  window.addEventListener('storage', onStorage);
   return () => {
     listeners.delete(onChange);
     media.removeEventListener('change', onSystemChange);
+    window.removeEventListener('storage', onStorage);
   };
 }
 
@@ -65,6 +72,19 @@ function getSnapshot(): ThemePreference {
 // markup; the inline script in RootLayout sets the real data-theme before first paint.
 function getServerSnapshot(): ThemePreference {
   return 'light';
+}
+
+function getResolvedSnapshot(): ResolvedTheme {
+  return document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+}
+
+function getServerResolvedSnapshot(): ResolvedTheme {
+  return 'light';
+}
+
+/** The theme on screen right now ('light' | 'dark'), after resolving 'system'. */
+export function useResolvedTheme(): ResolvedTheme {
+  return useSyncExternalStore(subscribe, getResolvedSnapshot, getServerResolvedSnapshot);
 }
 
 /** Current theme preference ('light' | 'dark' | 'system') plus a setter. */
@@ -83,7 +103,7 @@ export const themeInitScript = `
 (function () {
   try {
     var stored = window.localStorage.getItem(${JSON.stringify(THEME_STORAGE_KEY)});
-    var pref = stored === 'light' || stored === 'dark' || stored === 'system' ? stored : 'light';
+    var pref = stored === 'light' || stored === 'dark' || stored === 'system' ? stored : 'system';
     var resolved = pref === 'system'
       ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
       : pref;

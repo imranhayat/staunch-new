@@ -154,3 +154,18 @@ test.describe('footer links', () => {
     await navbarPage.expectPath('/industries/healthtech');
   });
 });
+
+test.describe('theme toggle', () => {
+  test('flips the whole site between light and dark and remembers the choice', async ({
+    navbarPage,
+    page,
+  }) => {
+    await page.emulateMedia({ colorScheme: 'light' });
+    await navbarPage.goto();
+    await navbarPage.expectTheme('light');
+    await navbarPage.toggleTheme('dark');
+    await page.reload();
+    await navbarPage.expectTheme('dark');
+    await navbarPage.toggleTheme('light');
+  });
+});

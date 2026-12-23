@@ -6,6 +6,7 @@ export class NavbarPage extends BasePage {
   readonly desktopNav = this.page.getByRole('navigation', { name: 'Primary' });
   readonly menuButton = this.page.getByRole('button', { name: /menu/i });
   readonly menuDialog = this.page.getByRole('dialog');
+  readonly themeToggle = this.page.getByRole('button', { name: /switch to (dark|light) mode/i });
   readonly footerNav = this.page.getByRole('navigation', { name: 'Footer' });
   readonly ourWork = this.desktopNav.getByRole('link', { name: 'Our work' });
 
@@ -124,5 +125,17 @@ export class NavbarPage extends BasePage {
     for (const [name, href] of Object.entries(links)) {
       await expect(this.mobileLink(name)).toHaveAttribute('href', href);
     }
+  }
+
+  async expectTheme(theme: 'dark' | 'light') {
+    await expect(this.page.locator('html')).toHaveAttribute('data-theme', theme);
+  }
+
+  /** Hydration comes after the server render, so a click before it is lost; retry until the theme flips. */
+  async toggleTheme(to: 'dark' | 'light') {
+    await expect(async () => {
+      await this.themeToggle.click();
+      await this.expectTheme(to);
+    }).toPass();
   }
 }

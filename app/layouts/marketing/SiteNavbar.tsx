@@ -10,6 +10,7 @@ import { SiteLogo } from './SiteLogo';
 import { SiteMobileMenu, SiteMobileMenuToggle, useCloseOnDesktop } from './SiteMobileMenu';
 import { SiteNavLinks } from './SiteNavLinks';
 import { SiteNavVeil } from './SiteNavVeil';
+import { SiteThemeToggle } from './SiteThemeToggle';
 
 export function SiteNavbar() {
   const headerRef = useRef<HTMLElement>(null);
@@ -38,6 +39,7 @@ export function SiteNavbar() {
         <SiteLogo tone={tone} />
         <SiteNavLinks onPanelOpenChange={setPanelOpen} tone={tone} />
         <div className="flex items-center gap-2">
+          <SiteThemeToggle tone={tone} />
           <CtaButton
             className={cn(
               'hidden lg:inline-flex',
