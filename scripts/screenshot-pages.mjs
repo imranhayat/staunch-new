@@ -2,7 +2,7 @@
 /**
  * Screenshots every marketing page at every width, then lists anything that looks cut off.
  *
- *   E2E_BASE_URL=http://localhost:4180 node scripts/screenshot-pages.mjs [--pages a,b] [--widths 320,768] [--out dir]
+ *   E2E_BASE_URL=http://localhost:4180 node scripts/screenshot-pages.mjs [--pages a,b] [--widths 320,768] [--out dir] [--theme dark]
  *
  * Needs a running production build (`npm run build`, then `react-router-serve`). It never starts a server and
  * refuses to run without E2E_BASE_URL, so it cannot hit the dev server by accident.
@@ -49,6 +49,16 @@ if (!base) {
 const pageNames = arg('pages', Object.keys(PAGES).join(',')).split(',');
 const widths = arg('widths', WIDTHS.join(',')).split(',').map(Number);
 const out = path.resolve(arg('out', '.screenshots'));
+const theme = arg('theme', 'light');
+if (theme !== 'light' && theme !== 'dark') {
+  console.error('--theme must be light or dark');
+  process.exit(1);
+}
+
+/** The app reads its theme from localStorage before first paint, so set it ahead of every page script. */
+async function useTheme(context) {
+  await context.addInitScript((value) => window.localStorage.setItem('wa-theme', value), theme);
+}
 
 /** Runs inside the page: finds text that is cut off. Returns plain data. */
 function findCutOff(viewportOnly) {
@@ -189,9 +199,11 @@ for (const name of pageNames) {
 
     // Pass 1: motion off, so every section shows its final state.
     const still = await browser.newContext({
+      colorScheme: theme,
       reducedMotion: 'reduce',
       viewport: { height: HEIGHT, width },
     });
+    await useTheme(still);
     const page = await still.newPage();
     await page.goto(base + url, { waitUntil: 'networkidle' });
     await settle(page);
@@ -202,9 +214,11 @@ for (const name of pageNames) {
 
     // Pass 2: motion on, one viewport shot per pinned stage and scroll step.
     const live = await browser.newContext({
+      colorScheme: theme,
       reducedMotion: 'no-preference',
       viewport: { height: HEIGHT, width },
     });
+    await useTheme(live);
     const moving = await live.newPage();
     await moving.goto(base + url, { waitUntil: 'networkidle' });
     await settle(moving);
@@ -230,7 +244,7 @@ for (const name of pageNames) {
     }
     await live.close();
     console.log(
-      `${name} @ ${width}: ${issues.length} cut, overflow ${overflowX}px, ${stages.length} pinned`,
+      `${name} (${theme}) @ ${width}: ${issues.length} cut, overflow ${overflowX}px, ${stages.length} pinned`,
     );
   }
 }
