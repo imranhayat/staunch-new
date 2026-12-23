@@ -59,10 +59,10 @@ export function EdtechHeroSection() {
           {description}
         </Entrance>
         <Entrance className="mt-6 flex flex-wrap items-stretch justify-center gap-3" delayMs={400}>
-          <CtaButton href={primaryCta.href} size="lg" variant="site-primary">
+          <CtaButton compact href={primaryCta.href} size="lg" variant="site-primary">
             {primaryCta.label}
           </CtaButton>
-          <CtaButton href={secondaryCta.href} size="lg" variant="site-white">
+          <CtaButton compact href={secondaryCta.href} size="lg" variant="site-white">
             {secondaryCta.label}
           </CtaButton>
         </Entrance>

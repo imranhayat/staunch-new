@@ -40,10 +40,15 @@ export function AiHeroSection() {
               {AI_HERO_COPY.description}
             </Entrance>
             <Entrance className="flex flex-wrap items-stretch gap-2.5" delayMs={1050}>
-              <CtaButton href={AI_HERO_COPY.primaryCta.href} size="lg" variant="site-white">
+              <CtaButton compact href={AI_HERO_COPY.primaryCta.href} size="lg" variant="site-white">
                 {AI_HERO_COPY.primaryCta.label}
               </CtaButton>
-              <CtaButton href={AI_HERO_COPY.secondaryCta.href} size="lg" variant="site-glass">
+              <CtaButton
+                compact
+                href={AI_HERO_COPY.secondaryCta.href}
+                size="lg"
+                variant="site-glass"
+              >
                 {AI_HERO_COPY.secondaryCta.label}
               </CtaButton>
             </Entrance>

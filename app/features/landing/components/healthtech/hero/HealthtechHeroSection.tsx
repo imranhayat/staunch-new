@@ -42,7 +42,7 @@ export function HealthtechHeroSection() {
   return (
     <section
       aria-labelledby="healthtech-hero-title"
-      className="bg-white px-3 pt-3 md:px-6 md:pt-6"
+      className="bg-white px-3 pt-3 pb-6 md:px-6 md:pt-6 md:pb-0"
       data-nav-tone="on-light"
       id="healthtech-hero"
     >
@@ -70,10 +70,10 @@ export function HealthtechHeroSection() {
             className="mt-3 flex flex-wrap items-stretch justify-center gap-3"
             delayMs={700}
           >
-            <CtaButton href={primaryCta.href} size="lg" variant="site-primary">
+            <CtaButton compact href={primaryCta.href} size="lg" variant="site-primary">
               {primaryCta.label}
             </CtaButton>
-            <CtaButton href={secondaryCta.href} size="lg" variant="site-soft">
+            <CtaButton compact href={secondaryCta.href} size="lg" variant="site-soft">
               {secondaryCta.label}
             </CtaButton>
           </Entrance>

@@ -27,11 +27,12 @@ export function HeroSection() {
               {HERO_COPY.description}
             </Entrance>
             <Entrance className="flex flex-wrap items-stretch gap-4" delayMs={1050}>
-              <CtaButton href={HERO_COPY.primaryCta.href} size="lg" variant="site-primary">
+              <CtaButton compact href={HERO_COPY.primaryCta.href} size="lg" variant="site-primary">
                 {HERO_COPY.primaryCta.label}
               </CtaButton>
               <CtaButton
                 className="[--_h:var(--spacing-control-xl)]"
+                compact
                 href={HERO_COPY.secondaryCta.href}
                 size="md"
                 variant="site-glass"
