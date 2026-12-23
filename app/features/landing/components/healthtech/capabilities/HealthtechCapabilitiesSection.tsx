@@ -5,11 +5,15 @@ import { ScrollPillStage } from '@/shared/motion/scroll';
 
 import { HEALTHTECH_CAPABILITIES_COPY } from '../../../healthtech-content';
 
-const { background, cta, deviceAlt, eyebrow, frame, items, screens, title } =
+const { background, cta, deviceAlt, eyebrow, frame, icons, items, screens, title } =
   HEALTHTECH_CAPABILITIES_COPY;
 const TITLE_ID = 'healthtech-capabilities-title';
 
-const pills = items.map((label) => ({ id: label, label }));
+const pills = items.map((label, index) => ({
+  icon: <img alt="" aria-hidden className="size-full" height={64} src={icons[index]} width={64} />,
+  id: label,
+  label,
+}));
 
 export function HealthtechCapabilitiesSection() {
   return (

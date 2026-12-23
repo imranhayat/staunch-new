@@ -31,6 +31,7 @@ export const HEALTHTECH_CAPABILITIES_COPY = {
   deviceAlt: 'Phone showing the Bliv app and other health app screens',
   eyebrow: 'Capabilities',
   frame: { height: 1400, src: `${CAPABILITIES}/frame.webp`, width: 1028 },
+  icons: [1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => `${CAPABILITIES}/icon-${n}.svg`),
   items: [
     'Turn Scattered Patient Data Into One Compliant System',
     'Bring Clinics, Pharmacies, And Patients Under One Platform',

@@ -15,6 +15,8 @@ import {
 } from './scroll-pill-math';
 
 export type ScrollPillItem = {
+  /** Artwork for this card, shown as is (no tile) in place of the stage's `icon`. */
+  icon?: ReactNode;
   id: string;
   /** Text on the card. */
   label: string;
@@ -50,19 +52,25 @@ function usePillStyle(progress: MotionValue<number>, pose: (p: number) => PillPo
   } as const;
 }
 
-function PillChrome({ icon, label }: { icon: ReactNode; label: string }) {
+function PillChrome({ icon, label, own }: { icon: ReactNode; label: string; own: boolean }) {
   return (
     <>
-      <span className="grid size-8 flex-none place-items-center rounded-md bg-linear-to-br from-primary-hover to-primary text-white shadow-primary-glow md:size-9.5">
-        {icon}
-      </span>
+      {own ? (
+        <span className="-my-1 -mr-0.5 -ml-1 grid size-10 flex-none place-items-center 1100:size-13">
+          {icon}
+        </span>
+      ) : (
+        <span className="grid size-8 flex-none place-items-center rounded-md bg-linear-to-br from-primary-hover to-primary text-white shadow-primary-glow 700:size-9.5">
+          {icon}
+        </span>
+      )}
       <span className="text-balance">{label}</span>
     </>
   );
 }
 
 const PILL_CLASS =
-  'flex items-center gap-3 rounded-2xl bg-white py-2.5 pr-4 pl-2.5 font-sans text-body-lg leading-snug text-neutral-1450 shadow-card md:gap-3.5 md:pr-5 md:pl-3.5 md:max-1100:text-body-base 1100:text-body-lg';
+  'flex items-center gap-3 rounded-2xl bg-white py-2.5 pr-4 pl-2.5 font-sans text-body-lg leading-snug text-neutral-1450 shadow-card 700:gap-3.5 700:pr-5 700:pl-3.5 700:max-1100:text-body-base 1100:text-body-lg';
 
 function FlyingPill({
   count,
@@ -89,11 +97,11 @@ function FlyingPill({
     <motion.div
       className={cn(
         PILL_CLASS,
-        'absolute z-3 w-[min(76vw,--spacing(80))] will-change-transform md:w-[clamp(--spacing(46),24vw,--spacing(95))] 1100:w-[clamp(--spacing(57.5),26.4vw,--spacing(95))]',
+        'absolute z-3 w-[min(76vw,--spacing(80))] will-change-transform 700:w-[clamp(--spacing(57.5),26.4vw,--spacing(95))]',
       )}
       style={{ ...style, x: '-50%', y: '-50%' }}
     >
-      <PillChrome icon={icon} label={item.label} />
+      <PillChrome icon={item.icon ?? icon} label={item.label} own={item.icon !== undefined} />
     </motion.div>
   );
 }
@@ -128,7 +136,11 @@ export function ScrollPillStage({
           <ul className="mt-4 flex w-full max-w-105 flex-col gap-3.5">
             {items.map((item) => (
               <li className={PILL_CLASS} key={item.id}>
-                <PillChrome icon={icon} label={item.label} />
+                <PillChrome
+                  icon={item.icon ?? icon}
+                  label={item.label}
+                  own={item.icon !== undefined}
+                />
               </li>
             ))}
           </ul>
