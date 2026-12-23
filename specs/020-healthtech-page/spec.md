@@ -97,3 +97,11 @@ The designers supplied a scroll-driven version of "Compliance that holds up" (`C
 - 2026-12-18: the phone pull-up is `spacing(57) - 50svh` (was `spacing(140) - 100svh`). The stage text ends a fixed distance below the middle of the screen, so the old value let the cards cover the description on taller phones (390x844, 412x780). The cards now stay at least 26px under the text from 320 to 600 wide.
 - On phones the Bliv case card shows its vials above the text (`mobileBgClassName`), on a taller card.
 - On phones the showcase tabs are 48px squares with 12px corners (the token nearest 10px) instead of full circles.
+
+## Reopened scope 2026-12-24 (website feedback PDF 4, phones)
+
+- Hero buttons on the home, AI, Healthtech, Proptech and Edtech pages use the small (40px) size below 768px (`CtaButton` `compact`).
+- Home "Why Staunch?" stat cards run as a slow looping marquee (pauses on hover, still under reduced motion) below 640px; the grid stays from 640px up and holds the accessible copy.
+- Home Proptech cards sit higher over the house art on phones.
+- Healthtech: more white space between the hero card and Capabilities on phones; the business-logic panels show one at a time on phones so no panel is padded to the height of the tallest; the badge stage starts higher so the gap under the closing CTA is shorter.
+- Not changed: the hero flag and capsule icons. Neither the Figma hero (node 7366:6923, no motion data) nor the desktop page animates them.

@@ -11,7 +11,7 @@ export function HealthtechShowcaseSection() {
   return (
     <section
       aria-labelledby={TITLE_ID}
-      className="bg-linear-to-b from-white via-neutral-150 via-45% to-black px-4 pt-16 pb-8 md:px-10 md:pt-20 md:pb-20"
+      className="bg-linear-to-b from-white via-neutral-150 via-45% to-black px-4 pt-16 pb-4 md:px-10 md:pt-20 md:pb-20"
       id="healthtech-showcase"
     >
       <Appear

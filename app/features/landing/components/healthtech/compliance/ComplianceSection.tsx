@@ -6,7 +6,7 @@ import { ComplianceCards } from './ComplianceCards';
 
 const TITLE_ID = 'healthtech-compliance-title';
 /** On phones the badges are small and sit near the top, so the camera starts lower on the drawing and the empty sky above them is trimmed. */
-const PHONE_CAMERA = { end: 1400, start: 800 } as const;
+const PHONE_CAMERA = { end: 1400, start: 1200 } as const;
 
 export function ComplianceSection() {
   const phone = useMediaQuery('(max-width: 700px)');

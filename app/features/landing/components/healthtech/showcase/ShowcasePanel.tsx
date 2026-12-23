@@ -17,14 +17,14 @@ export function ShowcasePanel({ active, labelledBy, panelId, tab }: ShowcasePane
       aria-hidden={!active}
       aria-labelledby={labelledBy}
       className={cn(
-        'col-start-1 row-start-1 grid gap-8 transition-opacity duration-400 ease-out motion-reduce:transition-none md:grid-cols-[minmax(0,353fr)_minmax(0,519fr)] md:gap-8',
-        active ? 'opacity-100' : 'pointer-events-none opacity-0',
+        'col-start-1 row-start-1 grid gap-6 transition-opacity duration-400 ease-out motion-reduce:transition-none md:grid-cols-[minmax(0,353fr)_minmax(0,519fr)] md:gap-8',
+        active ? 'opacity-100' : 'pointer-events-none opacity-0 max-md:hidden',
       )}
       id={panelId}
       inert={!active}
       role="tabpanel"
     >
-      <div className="flex flex-col justify-between gap-8">
+      <div className="flex flex-col justify-between gap-6">
         <div>
           <img
             alt={tab.logo.alt}
@@ -33,7 +33,7 @@ export function ShowcasePanel({ active, labelledBy, panelId, tab }: ShowcasePane
             src={tab.logo.src}
             width={tab.logo.width}
           />
-          <h3 className="mt-8 font-sans text-heading-xl font-normal md:mt-10 md:text-4xl md:leading-9.5">
+          <h3 className="mt-6 font-sans text-heading-xl font-normal md:mt-10 md:text-4xl md:leading-9.5">
             {tab.title}
           </h3>
           <p className="mt-4 max-w-96 md:mt-4.5 text-body-lg text-neutral-850 md:text-heading-sm">
