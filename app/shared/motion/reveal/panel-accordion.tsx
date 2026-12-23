@@ -31,6 +31,8 @@ export type PanelAccordionProps = {
   stripClassName?: string;
   /** Replaces the closed strip's vertical label type (size and weight). */
   labelClassName?: string;
+  /** Slower open and close (1.5s instead of 0.9s) for panels that open on hover. */
+  slow?: boolean;
   /** Index of the panel that is open on load. */
   defaultOpen?: number;
   /** Pinned scroll that steps through all panels, px. Use 0 to skip the pin: panels then open on click only. */
@@ -43,6 +45,22 @@ export type PanelAccordionProps = {
 const DESKTOP_QUERY = '(min-width: 900px)';
 const EASE = 'ease-[cubic-bezier(0.22,1,0.36,1)]';
 
+/** Class sets for the two speeds; the full class names stay static so Tailwind finds them. */
+const SPEED = {
+  fast: {
+    fade: 'duration-[600ms]',
+    openText: 'opacity-100 delay-[350ms] duration-[600ms]',
+    panel: 'duration-[900ms]',
+    textLift: 'duration-[800ms]',
+  },
+  slow: {
+    fade: 'duration-[1000ms]',
+    openText: 'opacity-100 delay-[600ms] duration-[1000ms]',
+    panel: 'duration-[1500ms]',
+    textLift: 'duration-[1300ms]',
+  },
+} as const;
+
 function Panel({
   buttonLabel,
   index,
@@ -51,6 +69,7 @@ function Panel({
   panel,
   labelClassName,
   shadeClassName,
+  slow,
   stripClassName,
   textClassName,
 }: {
@@ -61,9 +80,12 @@ function Panel({
   panel: AccordionPanel;
   labelClassName: string;
   shadeClassName: string;
+  slow: boolean;
   stripClassName: string;
   textClassName?: string;
 }) {
+  const speed = SPEED[slow ? 'slow' : 'fast'];
+
   return (
     <div
       // A mouse opens a strip on hover; touch and keyboard still use the button below.
@@ -73,14 +95,16 @@ function Panel({
         onOpen(index);
       }}
       className={cn(
-        'group/panel relative min-w-0 overflow-hidden rounded-3xl bg-neutral-2200 transition-[flex-basis] duration-[900ms]',
+        'group/panel relative min-w-0 overflow-hidden rounded-3xl bg-neutral-2200 transition-[flex-basis]',
+        speed.panel,
         EASE,
         open ? '900:flex-[1_1_0]' : cn('900:grow-0 shrink-0', stripClassName),
       )}
     >
       <div
         className={cn(
-          'absolute inset-0 transition-[filter,transform] duration-[900ms] [&_img]:object-cover',
+          'absolute inset-0 transition-[filter,transform] [&_img]:object-cover',
+          speed.panel,
           EASE,
           open
             ? 'scale-100 filter-none'
@@ -92,7 +116,8 @@ function Panel({
       <div
         aria-hidden
         className={cn(
-          'absolute inset-0 bg-linear-to-t transition-opacity duration-[600ms]',
+          'absolute inset-0 bg-linear-to-t transition-opacity',
+          speed.fade,
           shadeClassName,
           open ? 'opacity-100' : 'opacity-0',
         )}
@@ -126,7 +151,7 @@ function Panel({
       <div
         className={cn(
           'pointer-events-none absolute inset-0 z-2 transition-opacity',
-          open ? 'opacity-100 delay-[350ms] duration-[600ms]' : 'opacity-0 duration-[250ms]',
+          open ? speed.openText : 'opacity-0 duration-[250ms]',
         )}
       >
         {panel.tag ? (
@@ -137,7 +162,8 @@ function Panel({
         <div className="absolute right-10 bottom-11 left-10 max-w-140">
           <h3
             className={cn(
-              'm-0 font-display text-[clamp(--spacing(7),2.5vw,--spacing(9))] leading-[1.15] font-normal tracking-[-0.03em] text-white transition-transform duration-[800ms]',
+              'm-0 font-display text-[clamp(--spacing(7),2.5vw,--spacing(9))] leading-[1.15] font-normal tracking-[-0.03em] text-white transition-transform',
+              speed.textLift,
               EASE,
               open ? 'translate-y-0' : 'translate-y-6',
             )}
@@ -147,7 +173,8 @@ function Panel({
           {panel.text ? (
             <p
               className={cn(
-                'mt-3.5 max-w-120 font-display text-body-lg leading-6 text-white/85 transition-transform delay-[60ms] duration-[800ms]',
+                'mt-3.5 max-w-120 font-display text-body-lg leading-6 text-white/85 transition-transform delay-[60ms]',
+                speed.textLift,
                 textClassName,
                 EASE,
                 open ? 'translate-y-0' : 'translate-y-6',
@@ -178,6 +205,7 @@ export function PanelAccordion({
   panels,
   labelClassName = 'text-heading-sm',
   shadeClassName = DEFAULT_SHADE,
+  slow = false,
   stripClassName = 'basis-24',
   textClassName,
   scrollLength = 2000,
@@ -214,6 +242,7 @@ export function PanelAccordion({
               panel={panel}
               labelClassName={labelClassName}
               shadeClassName={shadeClassName}
+              slow={slow}
               stripClassName={stripClassName}
               textClassName={textClassName}
             />

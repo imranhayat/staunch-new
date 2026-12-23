@@ -58,8 +58,7 @@ export function TestimonialsSection() {
             className="pt-2 font-display text-heading-lg font-medium sm:text-display-sm md:text-display-lg md:tracking-normal"
             id="testimonials-title"
           >
-            {TESTIMONIALS_COPY.titleLead}
-            <br />
+            {TESTIMONIALS_COPY.titleLead} <br />
             <span className="text-primary">{TESTIMONIALS_COPY.titleAccent}</span>{' '}
             {TESTIMONIALS_COPY.titleTail}
           </h2>

@@ -26,10 +26,8 @@ export function SiteFooter() {
           className="font-display text-display-sm font-medium md:text-display-lg md:leading-16 lg:col-start-1 lg:row-start-1"
           id="contact-title"
         >
-          {FOOTER_COPY.titleLead}
-          <br />
-          <RotatingWord words={FOOTER_COPY.titleAccent} />
-          <br />
+          {FOOTER_COPY.titleLead} <br />
+          <RotatingWord words={FOOTER_COPY.titleAccent} /> <br />
           {FOOTER_COPY.titleTail}
         </h2>
         <div className="max-lg:order-3 lg:col-start-1 lg:row-start-2 lg:self-end">

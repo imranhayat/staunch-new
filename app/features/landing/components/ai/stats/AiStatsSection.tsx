@@ -19,8 +19,7 @@ export function AiStatsSection() {
           className="text-center font-display text-display font-medium text-neutral-1800 sm:text-5xl lg:text-display-xl"
           id="ai-outcomes-title"
         >
-          {AI_STATS_COPY.lead}
-          <br />
+          {AI_STATS_COPY.lead} <br />
           <span className="text-primary">{AI_STATS_COPY.accent}</span>
         </h2>
         {/* Phones swipe through the cards left to right; from 640px they sit in a grid. */}
