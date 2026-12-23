@@ -76,3 +76,11 @@ The Figma REST output carries prototype `interactions` (an earlier note that the
 - Solution tiles use 32px corners and a 1px black-a07 border; only the CRM and property-management tiles carry the card shadow; the hover lift and violet shadow are gone and the hover copy is medium weight.
 - Who We Serve panels (shared `PanelAccordion`) also open when a mouse pointer enters a closed strip; touch, keyboard and click are unchanged.
 - Case-study and hero glass buttons use the palette glass fill (`white-a14`) instead of a page override.
+
+## Reopened scope 2026-12-23 (website feedback PDF)
+
+- The FAQ lists the seven supplied questions (software types, cost, MVP, integrations, AI, extending a platform, timeline).
+- Who We Serve panels open and close over 1.5s instead of 0.9s, and the section has top and bottom padding.
+- On phones the open solution tiles keep extra bottom padding so the copy clears the tile edge.
+- The Wizardbid and Momentum testimonial posters are cropped to remove the dark strips baked into their edges, so the cards fill edge to edge.
+- Open: the case-card tag and button font (feedback asks for a change, target font not named).

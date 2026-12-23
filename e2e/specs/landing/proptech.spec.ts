@@ -43,7 +43,7 @@ test.describe('Proptech page', () => {
   test('the first question is open on load', async ({ proptechPage }) => {
     await proptechPage.goto();
     await proptechPage.expectFaqOpenOnLoad(
-      'How much does custom real estate software development cost?',
+      'What types of real estate software does Staunch develop?',
     );
   });
 

@@ -9,7 +9,7 @@ export function ProptechSolutionsSection() {
   return (
     <section
       aria-labelledby={TITLE_ID}
-      className="bg-black px-4 py-16 text-fg-inverse md:px-12 md:py-25"
+      className="bg-black px-4 pt-16 text-fg-inverse md:px-12 md:pt-25"
       id="proptech-solutions"
     >
       <div className="mx-auto flex max-w-330 flex-col items-center gap-14 md:gap-18">

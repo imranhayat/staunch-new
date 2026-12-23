@@ -71,7 +71,7 @@ export function SolutionTile({ index, solution }: SolutionTileProps) {
         />
         <div
           aria-hidden
-          className="pointer-events-none invisible px-6 pt-4.5 pb-6 text-center select-none"
+          className="pointer-events-none invisible px-6 pt-4.5 pb-10 text-center select-none md:pb-6"
         >
           <div className="h-19" />
           <div className="mt-3 font-display text-heading-lg font-medium">{solution.title}</div>

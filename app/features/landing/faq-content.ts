@@ -7,7 +7,7 @@ export const FAQ_COPY = {
   titleLead: 'Everything You’re',
 } as const;
 
-/** The home questions; other pages reuse the ones that apply to them. */
+/** The home questions; the Edtech page shows the same ones. */
 const HOME_FAQ_ITEMS = [
   {
     answer:
@@ -52,16 +52,6 @@ const HOME_FAQ_ITEMS = [
     value: 'consultation',
   },
 ] as const satisfies FaqCategory['items'];
-
-function homeFaq(value: string) {
-  const item = HOME_FAQ_ITEMS.find((entry) => entry.value === value);
-
-  if (!item) {
-    throw new Error(`Unknown home FAQ item: ${value}`);
-  }
-
-  return item;
-}
 
 /**
  * Every FAQ lives in one category. A page picks its category by id: `<FaqSection category="ai" />`.
@@ -156,15 +146,15 @@ export const FAQ_CATEGORIES = [
     items: [
       {
         answer:
-          "Our hourly rate falls between $35-$40. Full price of the project depends on the length of engagement and the resource experience required. After our no cost discovery workshop, we'll give you a fixed quote, no surprises later.",
-        question: 'How much does custom real estate software development cost?',
-        value: 'cost',
+          'Custom real estate software across property search and listings, showing and booking systems, property management apps, investment analysis tools, inspection cost estimation, CRMs, portals, and SaaS products.',
+        question: 'What types of real estate software does Staunch develop?',
+        value: 'software-types',
       },
       {
         answer:
-          'We are spread across the globe which makes us cost effective. We provide you full coverage of whatever timezone you are in.',
-        question: 'Where is the team, and what hours do you overlap?',
-        value: 'team',
+          'Cost depends on complexity, features, integrations, and timeline. An MVP costs less than a multi-role platform with advanced analytics and integrations. We scope priorities with you before estimating.',
+        question: 'How much does custom real estate software development cost?',
+        value: 'cost',
       },
       {
         answer:
@@ -172,25 +162,33 @@ export const FAQ_CATEGORIES = [
         question: 'Can Staunch build an MVP for a PropTech startup?',
         value: 'mvp',
       },
-    ],
-    sectionId: 'proptech-faq',
-  },
-  {
-    id: 'edtech',
-    items: [
-      homeFaq('cost'),
-      { ...homeFaq('timeline'), question: 'How long does a build take?' },
-      { ...homeFaq('team'), question: 'Where is the team, and what hours do you overlap?' },
       {
         answer:
-          'You do, from day one. The repository is yours, and handover is documentation and a walkthrough rather than a negotiation.',
-        question: 'Who owns the code and the IP?',
-        value: 'ownership',
+          'Yes, depending on available APIs, access permissions, and technical requirements. We assess integration dependencies and limitations early.',
+        question:
+          'Can you integrate real estate software with MLS, CRM, and third-party platforms?',
+        value: 'integrations',
       },
-      homeFaq('engineers'),
-      homeFaq('industries'),
+      {
+        answer:
+          'Through property data analysis, investment insights, document processing, customer support, recommendations, and task automation. We identify where AI adds practical value based on your data and goals, not AI for its own sake.',
+        question: 'How can AI help real estate businesses?',
+        value: 'ai',
+      },
+      {
+        answer:
+          'Yes, building new features, redesigning UX, integrating third-party services, fixing technical limitations, or preparing a platform to scale. We assess your current architecture and codebase first to see what to keep and what to change.',
+        question: 'Can Staunch improve or extend an existing real estate platform?',
+        value: 'extend',
+      },
+      {
+        answer:
+          'Depends on scope, integrations, complexity, and team size. An MVP may take a few weeks; larger platforms take longer. We set milestones upfront and work in cycles so you can review progress along the way.',
+        question: 'How long does it take to develop custom real estate software?',
+        value: 'timeline',
+      },
     ],
-    sectionId: 'edtech-faq',
+    sectionId: 'proptech-faq',
   },
 ] as const satisfies readonly FaqCategory[];
 
