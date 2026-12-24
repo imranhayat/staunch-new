@@ -3,11 +3,10 @@ import { type ReactNode, useRef } from 'react';
 import { cn } from '@/shared/lib/utils';
 import { CtaButton } from '@/shared/motion/button';
 import { GrowIn } from '@/shared/motion/reveal';
-import { RecedeStack } from '@/shared/motion/scroll';
 
 import { INDUSTRY_CTAS } from '../../industry-content';
 import type { CaseStudy } from '../../industry-types';
-import { CaseStudyCard } from './CaseStudyCard';
+import { CaseStudyStack } from './CaseStudyStack';
 
 interface IndustryShellProps {
   art: ReactNode;
@@ -21,10 +20,6 @@ interface IndustryShellProps {
   id: string;
   title: string;
 }
-
-/** Each case pins a little lower than the one before, centred in the viewport. */
-export const caseStickyTop = (index: number) =>
-  `calc(max(24px, (100vh - 825px) / 2) + ${index * 20}px)`;
 
 /** Phones use the small button; from 768px up it grows to the large one. */
 const ctaSizeClass = 'md:text-body-lg md:[--_h:var(--size-control-lg)] md:[--_px:--spacing(6)]';
@@ -96,14 +91,12 @@ export function IndustryShell({
         {art}
       </div>
       <div className="relative z-10 mx-auto w-full max-w-298 px-4">{cards}</div>
-      <RecedeStack
+      <CaseStudyStack
+        cases={cases}
         className={cn(
           'relative z-10 mx-auto mt-12 flex w-full max-w-338 flex-col gap-4 px-4 md:mt-16 md:gap-10',
           casesClassName ?? 'md:mt-53',
         )}
-        items={cases.map((study) => ({ content: <CaseStudyCard study={study} />, id: study.id }))}
-        stickyTop={caseStickyTop}
-        veilClassName="rounded-5xl"
       />
     </section>
   );

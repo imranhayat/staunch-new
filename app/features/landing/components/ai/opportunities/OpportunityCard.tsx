@@ -4,6 +4,7 @@ import { cn } from '@/shared/lib/utils';
 import { Appear } from '@/shared/motion/reveal';
 
 import { useCardReveal } from '../../../hooks/useCardReveal';
+import { OpenScrim } from '../../industry/GlassCard';
 import { CardOpenContext } from './card-open-context';
 
 export type OpportunityShape = 'banner' | 'full' | 'half' | 'soap';
@@ -126,14 +127,7 @@ export function OpportunityCard({
             )}
           >
             {visual ? <div className={cn('order-2', VISUAL_CLASS[shape])}>{visual}</div> : null}
-            <div
-              aria-hidden
-              className={cn(
-                'pointer-events-none absolute inset-0 z-10 bg-neutral-1850-a55 opacity-0 backdrop-blur-md',
-                FADE,
-                'group-data-[open=true]:opacity-100',
-              )}
-            />
+            <OpenScrim className="z-10" />
             <h3
               className={cn(
                 'relative z-20 order-1 font-display font-semibold text-white',

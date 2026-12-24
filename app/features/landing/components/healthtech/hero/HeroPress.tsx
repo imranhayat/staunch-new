@@ -1,5 +1,7 @@
+import { cn } from '@/shared/lib/utils';
 import { Marquee } from '@/shared/motion/loop';
 
+import { DARK_LOGO_FILTER } from '../../../constants';
 import { HEALTHTECH_HERO_COPY } from '../../../healthtech-content';
 
 const { press } = HEALTHTECH_HERO_COPY;
@@ -14,7 +16,7 @@ export function HeroPress() {
           <li className="flex shrink-0 items-center" key={logo.name}>
             <img
               alt={logo.name}
-              className="h-12 w-auto md:h-14 dark:invert dark:hue-rotate-180"
+              className={cn('h-12 w-auto md:h-14', DARK_LOGO_FILTER)}
               height={logo.height}
               loading="lazy"
               src={logo.src}

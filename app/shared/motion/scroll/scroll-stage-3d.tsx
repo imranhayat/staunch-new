@@ -1,6 +1,6 @@
 import type { ReactNode, RefObject } from 'react';
-import { useSyncExternalStore } from 'react';
 
+import { useMediaQuery } from '@/shared/lib/use-media-query';
 import { useReducedMotion } from '@/shared/ui/motion';
 
 import { ScrollStage3DAnimated } from './scroll-stage-3d-animated';
@@ -26,19 +26,6 @@ const DEFAULT_WRAPPER =
 const DEFAULT_STAGE =
   'h-[min(42vh,--spacing(70))] w-[min(68vw,--spacing(63))] translate-y-4 md:h-[min(54vh,--spacing(130))] md:w-[min(46vw,--spacing(85))] md:translate-y-0';
 
-function useMinWidth(px: number) {
-  return useSyncExternalStore(
-    (onChange) => {
-      const list = window.matchMedia(`(min-width: ${px}px)`);
-      list.addEventListener('change', onChange);
-
-      return () => list.removeEventListener('change', onChange);
-    },
-    () => window.matchMedia(`(min-width: ${px}px)`).matches,
-    () => false,
-  );
-}
-
 /**
  * Sticky stage whose content scales and turns in 3D as a tall section scrolls, with two blurred glows
  * drifting behind it (catalog name: `scroll-stage-3d`). Static below the breakpoint and under reduced motion.
@@ -52,7 +39,7 @@ export function ScrollStage3D({
   enabledBreakpoint = 768,
 }: ScrollStage3DProps) {
   const reducedMotion = useReducedMotion();
-  const wideEnough = useMinWidth(enabledBreakpoint);
+  const wideEnough = useMediaQuery(`(min-width: ${enabledBreakpoint}px)`);
 
   if (reducedMotion || !wideEnough) {
     return (

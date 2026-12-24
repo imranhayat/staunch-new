@@ -107,3 +107,6 @@ export const PATIENT_BARS = [
 ] as const;
 
 export const CHART_GRID_LINES = [0, 1, 2, 3, 4, 5, 6, 7] as const;
+
+/** Turns a dark logo light in the dark theme without shifting its hues. Kept whole so Tailwind finds both classes. */
+export const DARK_LOGO_FILTER = 'dark:invert dark:hue-rotate-180';

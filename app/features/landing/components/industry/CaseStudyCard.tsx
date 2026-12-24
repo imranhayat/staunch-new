@@ -4,6 +4,7 @@ import { cn } from '@/shared/lib/utils';
 import { CtaButton } from '@/shared/motion/button';
 import { CaseTag } from '@/shared/site/case-study';
 
+import { DARK_LOGO_FILTER } from '../../constants';
 import { CASE_STUDY_CTA_LABEL } from '../../industry-content';
 import type { CaseStudy } from '../../industry-types';
 import { CaseRibbons } from './CaseRibbons';
@@ -77,7 +78,7 @@ export function CaseStudyCard({ study }: CaseStudyCardProps) {
         alt={study.logo.alt}
         className={cn(
           'max-w-[60%] object-contain object-left',
-          dark && 'dark:invert dark:hue-rotate-180',
+          dark && DARK_LOGO_FILTER,
           study.logo.className,
         )}
         height={study.logo.height}

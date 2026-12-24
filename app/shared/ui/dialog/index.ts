@@ -1,8 +1,6 @@
+export { Dialog, DialogClose, DialogContent, DialogTrigger } from './dialog';
 export {
-  Dialog,
   DialogBody,
-  DialogClose,
-  DialogContent,
   DialogDescription,
   DialogFooter,
   DialogFooterActions,
@@ -10,8 +8,7 @@ export {
   DialogHeaderText,
   DialogMedia,
   DialogTitle,
-  DialogTrigger,
-} from './dialog';
+} from './dialog-parts';
 export type {
   DialogBodyProps,
   DialogCloseProps,

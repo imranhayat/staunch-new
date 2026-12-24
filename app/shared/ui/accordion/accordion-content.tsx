@@ -1,5 +1,5 @@
 import { cn } from '@/shared/lib/utils';
-import { HeightCollapse } from '@/shared/motion/reveal';
+import { HeightCollapse } from '@/shared/ui/motion';
 
 import { useAccordionContext, useAccordionItemContext } from './accordion-context';
 import { panelInnerClass } from './constants';

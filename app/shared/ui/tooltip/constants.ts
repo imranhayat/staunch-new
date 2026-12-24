@@ -2,7 +2,6 @@ export const DEFAULT_DELAY_DURATION = 200;
 export const CLOSE_DELAY_DURATION = 100;
 export const DEFAULT_SIDE_OFFSET = 4;
 export const VIEWPORT_PADDING = 8;
-export const TOOLTIP_MAX_WIDTH = 240;
 
 /**
  * One dark pill with a 45-degree diamond for the arrow, as the DS draws it: `--_arrow` is the DS private

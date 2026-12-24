@@ -2,6 +2,23 @@ import { expect, test } from '../../fixtures';
 
 const WIDTHS = [320, 390, 768, 1024, 1440];
 
+test.describe('hero loop', () => {
+  test.use({ contextOptions: { reducedMotion: 'no-preference' } });
+
+  test('stops drawing while it is off screen and moves again on return', async ({
+    landingPage,
+  }) => {
+    await landingPage.useFakeClock();
+    await landingPage.goto();
+    await landingPage.scrollToLoop();
+    await landingPage.expectLoopMoves();
+    await landingPage.scrollToEnd();
+    await landingPage.expectLoopFrozen();
+    await landingPage.scrollToLoop();
+    await landingPage.expectLoopMoves();
+  });
+});
+
 test.describe('home page', () => {
   test('renders without a session', async ({ landingPage }) => {
     await landingPage.goto();

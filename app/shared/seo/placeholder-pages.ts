@@ -3,8 +3,6 @@ import { SEO_PAGES, type SeoPage } from './pages';
 export interface PlaceholderPage extends SeoPage {
   /** Visible H1. */
   heading: string;
-  /** The old site listed this URL in its sitemap. */
-  inSitemap: boolean;
 }
 
 function placeholder(
@@ -12,14 +10,12 @@ function placeholder(
   heading: string,
   title: string,
   description: string,
-  inSitemap = true,
 ): PlaceholderPage {
   return {
     description,
     heading,
     image: SEO_PAGES.home.image,
     imageAlt: SEO_PAGES.home.imageAlt,
-    inSitemap,
     path,
     title,
   };
@@ -81,7 +77,7 @@ export const PLACEHOLDER_PAGES: readonly PlaceholderPage[] = [
     'Industries We Serve - EdTech, PropTech & HealthTech - Staunch',
     'Staunch specializes in delivering cutting-edge solutions for EdTech, PropTech, and HealthTech industries.',
   ),
-  placeholder('/faqs', 'FAQs', 'FAQs | Staunch', GENERIC_DESCRIPTION, false),
+  placeholder('/faqs', 'FAQs', 'FAQs | Staunch', GENERIC_DESCRIPTION),
 ];
 
 export function findPlaceholderPage(pathname: string) {

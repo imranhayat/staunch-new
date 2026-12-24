@@ -1,4 +1,4 @@
-import { SubpageHeader } from '@/shared/site';
+import { SubpageHeader, SubpageSection } from '@/shared/site';
 
 import { PRIVACY_SECTIONS, PRIVACY_TITLE } from './privacy-content';
 
@@ -6,7 +6,7 @@ export function PrivacyPolicyPage() {
   return (
     <>
       <SubpageHeader title={PRIVACY_TITLE} />
-      <div className="bg-white px-6 py-16 text-neutral-2200 dark:bg-neutral-2200 dark:text-white lg:py-25">
+      <SubpageSection as="div">
         <div className="mx-auto flex max-w-200 flex-col gap-10">
           {PRIVACY_SECTIONS.map((section, index) => (
             <section
@@ -23,7 +23,7 @@ export function PrivacyPolicyPage() {
             </section>
           ))}
         </div>
-      </div>
+      </SubpageSection>
     </>
   );
 }

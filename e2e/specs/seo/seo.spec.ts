@@ -47,6 +47,9 @@ test.describe('crawler files', () => {
     expect(body).not.toContain('/case-studies/backops');
     expect(body).not.toContain('design-system');
     expect(body).not.toContain('/faqs');
+    expect(body).not.toContain('/company');
+    expect(body).not.toContain('/contact-us');
+    expect(body).not.toContain('/services/web-app-development');
   });
 });
 

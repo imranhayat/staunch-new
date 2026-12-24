@@ -127,6 +127,7 @@ function StepMedia({ media, priority }: { media: SolutionStepMedia; priority: bo
       return (
         <VideoLoop
           className="object-[50%_53%]"
+          mobileSrc={media.video.mobileSrc}
           poster={media.video.poster}
           preload="none"
           src={media.video.src}

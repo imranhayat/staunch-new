@@ -1,6 +1,6 @@
 import { scrollbarClass } from '@/shared/lib/scrollbar';
 
-import type { DialogMediaVariant, DialogSize, DialogType } from './types';
+import type { DialogMediaVariant, DialogSize } from './types';
 
 export const FOCUSABLE_SELECTOR = [
   'a[href]',
@@ -53,14 +53,6 @@ export const contentSizeClass: Record<DialogSize, string> = {
   xl: 'max-w-220',
   full: 'h-full max-w-none',
 };
-
-export const DIALOG_TYPES = [
-  'info',
-  'success',
-  'warning',
-  'danger',
-  'plain',
-] as const satisfies readonly DialogType[];
 
 /** The close button: a frosted ghost at the top right (`.panel-close` in a dialog). */
 export const closeButtonClass = [

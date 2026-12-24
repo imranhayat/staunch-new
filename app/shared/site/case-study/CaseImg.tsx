@@ -15,6 +15,7 @@ type CaseImgProps = Omit<
 export function CaseImg({ className, image, priority = false, style, ...props }: CaseImgProps) {
   return (
     <img
+      sizes={image.smallSrc ? '(max-width: 699px) 100vw, 1200px' : undefined}
       {...props}
       alt={image.alt}
       className={className}
@@ -23,6 +24,7 @@ export function CaseImg({ className, image, priority = false, style, ...props }:
       height={image.height}
       loading={priority ? 'eager' : 'lazy'}
       src={image.src}
+      srcSet={image.smallSrc ? `${image.smallSrc} 800w, ${image.src} ${image.width}w` : undefined}
       style={
         {
           objectPosition: image.position,

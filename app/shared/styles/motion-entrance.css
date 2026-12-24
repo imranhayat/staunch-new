@@ -47,7 +47,7 @@
 .fx-hero-bg {
   opacity: 0;
   transform: scale(1.08);
-  animation: fx-hero-bg 1.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: fx-hero-bg 900ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 @keyframes fx-hero-bg {

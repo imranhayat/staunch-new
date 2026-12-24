@@ -1,6 +1,5 @@
-import { Appear } from '@/shared/motion/reveal';
-
 import { EDTECH_SOLUTIONS, EDTECH_SOLUTIONS_COPY } from '../../../edtech-content';
+import { SectionIntro } from '../../industry/SectionIntro';
 import { EdtechSolutionCard } from './EdtechSolutionCard';
 
 const TITLE_ID = 'edtech-solutions-title';
@@ -17,24 +16,13 @@ export function EdtechSolutionsSection() {
     >
       <div className="mx-auto flex max-w-290 flex-col items-center gap-14 md:gap-16">
         <div className="flex w-full flex-col items-center gap-2 text-center">
-          <Appear
-            as="h2"
-            className="max-w-204 font-display text-display-sm font-medium md:text-display-lg"
-            id={TITLE_ID}
-            preset="lift"
-            trigger="in-view"
-          >
-            {EDTECH_SOLUTIONS_COPY.title}
-          </Appear>
-          <Appear
-            as="p"
-            className="max-w-162 font-sans text-body-lg font-medium text-neutral-300"
-            delay={0.08}
-            preset="lift"
-            trigger="in-view"
-          >
-            {EDTECH_SOLUTIONS_COPY.description}
-          </Appear>
+          <SectionIntro
+            description={EDTECH_SOLUTIONS_COPY.description}
+            descriptionClassName="max-w-162 font-sans text-body-lg font-medium text-neutral-300"
+            title={EDTECH_SOLUTIONS_COPY.title}
+            titleClassName="max-w-204 font-display text-display-sm font-medium md:text-display-lg"
+            titleId={TITLE_ID}
+          />
         </div>
         <div className="grid w-full grid-cols-1 gap-4 md:grid-cols-2 xl:flex xl:flex-col">
           <div className="contents xl:grid xl:grid-cols-[475fr_670fr] xl:items-start xl:gap-4">

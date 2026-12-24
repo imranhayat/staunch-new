@@ -5,7 +5,7 @@ import type { NavTone } from '@/shared/layout';
 import { cn } from '@/shared/lib/utils';
 import { CtaButton } from '@/shared/motion/button';
 import { BurgerMorph, MenuDrop } from '@/shared/motion/reveal';
-import { BOOK_CALL_URL, isNavGroup, SITE_NAME, SITE_NAV } from '@/shared/site';
+import { BOOK_CALL_URL, externalLinkProps, isNavGroup, SITE_NAME, SITE_NAV } from '@/shared/site';
 import { Button } from '@/shared/ui/button';
 
 import { NAV_LABEL_CLASS } from './nav-styles';
@@ -92,7 +92,7 @@ export function SiteMobileMenu({ onClose, open }: SiteMobileMenuProps) {
             to={item.href}
             key={item.label}
             onClick={onClose}
-            {...(item.external ? { rel: 'noopener noreferrer', target: '_blank' } : {})}
+            {...externalLinkProps(item.external)}
           >
             {item.label}
           </Link>

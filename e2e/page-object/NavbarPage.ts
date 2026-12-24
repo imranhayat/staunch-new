@@ -8,6 +8,7 @@ export class NavbarPage extends BasePage {
   readonly menuDialog = this.page.getByRole('dialog');
   readonly themeToggle = this.page.getByRole('button', { name: /switch to (dark|light) mode/i });
   readonly footerNav = this.page.getByRole('navigation', { name: 'Footer' });
+  readonly bar = this.page.getByRole('banner').locator('> div').first();
   readonly ourWork = this.desktopNav.getByRole('link', { name: 'Our work' });
 
   constructor(page: Page) {
@@ -137,5 +138,24 @@ export class NavbarPage extends BasePage {
       await this.themeToggle.click();
       await this.expectTheme(to);
     }).toPass();
+  }
+
+  /** Scrolls so the fixed bar sits over the first section that marks its own surface for the navbar. */
+  async scrollUnderMarkedSection() {
+    await this.page
+      .locator('[data-nav-tone="on-light"]')
+      .first()
+      .evaluate((section) => {
+        window.scrollTo(0, section.getBoundingClientRect().top + window.scrollY + 200);
+      });
+  }
+
+  /** The light glass bar carries dark text; the dark glass bar does not. */
+  async expectTone(tone: 'on-dark' | 'on-light') {
+    if (tone === 'on-light') {
+      await expect(this.bar).toHaveClass(/text-neutral-2200/);
+    } else {
+      await expect(this.bar).not.toHaveClass(/text-neutral-2200/);
+    }
   }
 }

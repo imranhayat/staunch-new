@@ -10,7 +10,18 @@ const { background, cta, deviceAlt, eyebrow, frame, icons, items, screens, title
 const TITLE_ID = 'healthtech-capabilities-title';
 
 const pills = items.map((label, index) => ({
-  icon: <img alt="" aria-hidden className="size-full" height={64} src={icons[index]} width={64} />,
+  icon: (
+    <img
+      alt=""
+      aria-hidden
+      className="size-full"
+      decoding="async"
+      height={64}
+      loading="lazy"
+      src={icons[index]}
+      width={64}
+    />
+  ),
   id: label,
   label,
 }));

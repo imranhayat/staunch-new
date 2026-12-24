@@ -1,5 +1,3 @@
-import { startOfDay } from '@/shared/ui/calendar';
-
 import type { DateRangeValue } from './types';
 
 export {
@@ -79,18 +77,6 @@ export function formatHiddenValue(selected: DateRangeValue, isRange: boolean) {
   }
 
   return `${formatISODate(selected.from)}/${formatISODate(selected.to)}`;
-}
-
-export function isInRange(date: Date, from?: Date, to?: Date) {
-  if (!from || !to) {
-    return false;
-  }
-
-  const time = startOfDay(date).getTime();
-  const start = startOfDay(from).getTime();
-  const end = startOfDay(to).getTime();
-
-  return time > start && time < end;
 }
 
 export function toRangeValue(

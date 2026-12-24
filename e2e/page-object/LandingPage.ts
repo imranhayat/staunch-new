@@ -13,6 +13,7 @@ export class LandingPage extends BasePage {
   readonly testimonials = this.page.getByRole('region', { name: 'Testimonials' });
   readonly nextTestimonialButton = this.page.getByRole('button', { name: 'Next testimonial' });
   readonly teamSection = this.page.getByRole('region', { name: /real team/i });
+  readonly heroLoop = this.page.getByTestId('hero-loop');
   readonly videoLightbox = this.page.getByRole('dialog', { name: /testimonial/i });
 
   constructor(page: Page) {
@@ -118,5 +119,55 @@ export class LandingPage extends BasePage {
 
   async expectTeamPhotos(count: number) {
     await expect(this.teamSection.getByRole('img')).toHaveCount(count);
+  }
+
+  /** Opacity and transform of every box in the hero loop, as one string. */
+  private loopFrame() {
+    return this.heroLoop.evaluate((root) =>
+      [...root.querySelectorAll('*')]
+        .map((node) => {
+          const style = getComputedStyle(node);
+
+          return `${style.opacity} ${style.transform}`;
+        })
+        .join('|'),
+    );
+  }
+
+  /** Time is faked so the loop only moves when the test moves it. Call before `goto`. */
+  useFakeClock() {
+    return this.page.clock.install();
+  }
+
+  async scrollToEnd() {
+    await this.page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+  }
+
+  async scrollToLoop() {
+    await this.heroLoop.scrollIntoViewIfNeeded();
+  }
+
+  /** The loop is on screen, so moving the clock changes what it draws. */
+  async expectLoopMoves() {
+    await expect
+      .poll(async () => {
+        const before = await this.loopFrame();
+        await this.page.clock.runFor(700);
+
+        return before !== (await this.loopFrame());
+      })
+      .toBe(true);
+  }
+
+  /** The loop is off screen, so moving the clock leaves it where it stopped. */
+  async expectLoopFrozen() {
+    await expect
+      .poll(async () => {
+        const before = await this.loopFrame();
+        await this.page.clock.runFor(700);
+
+        return before === (await this.loopFrame());
+      })
+      .toBe(true);
   }
 }

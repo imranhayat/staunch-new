@@ -1,5 +1,3 @@
-import { type ExternalToast, toast } from '@/shared/ui/toast';
-
 function copyWithTextarea(text: string): boolean {
   if (typeof document === 'undefined') {
     return false;
@@ -38,21 +36,4 @@ export async function copyToClipboard(text: string): Promise<boolean> {
   }
 
   return copyWithTextarea(text);
-}
-
-/** Copies `text` and shows a success toast. No-ops when `text` is empty. */
-export function copyWithToast(
-  text: string | null | undefined,
-  message: string,
-  options?: ExternalToast,
-): void {
-  if (!text) {
-    return;
-  }
-
-  void copyToClipboard(text).then((copied) => {
-    if (copied) {
-      toast.success(message, options);
-    }
-  });
 }

@@ -28,7 +28,7 @@ export function SiteNavbar() {
     >
       <Entrance
         className={cn(
-          'relative flex h-18 items-center justify-between rounded-2xl border py-4 pr-4 pl-5 backdrop-blur-8xl transition-colors duration-base ease-standard',
+          'relative flex h-18 items-center justify-between rounded-2xl border py-4 pr-4 pl-5 backdrop-blur-6xl transition-colors duration-base ease-standard',
           onLight
             ? 'border-white/85 bg-white/70 text-neutral-2200 shadow-float-sm'
             : 'border-white-a10 bg-white-a05',

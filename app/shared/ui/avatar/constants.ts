@@ -2,8 +2,6 @@ import type { TypographyVariant } from '@/shared/ui/Typography';
 
 import type { AvatarDsSize, AvatarPixelSize, AvatarTone } from './types';
 
-export const UNKNOWN_SRC = '/images/avatar/unknown.png';
-
 export const rootClass =
   'inline-flex shrink-0 items-center justify-center overflow-clip select-none';
 

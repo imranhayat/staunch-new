@@ -4,6 +4,7 @@ import { type CSSProperties, type ReactNode, useLayoutEffect, useRef, useState }
 import { cn } from '@/shared/lib/utils';
 import { useReducedMotion } from '@/shared/ui/motion';
 
+import { MarqueePauseButton } from './marquee-pause-button';
 import { useLoopActive } from './use-loop-active';
 import { useLoopingValue } from './use-looping-value';
 
@@ -20,6 +21,8 @@ export interface MarqueeProps {
   pauseOnHover?: boolean;
   /** Fade the left and right edges (default). Turn off for full-bleed strips. */
   fade?: boolean;
+  /** Show a Pause / Play button (default). A strip that moves on its own must let a visitor stop it. */
+  pausable?: boolean;
   className?: string;
 }
 
@@ -38,6 +41,7 @@ export function Marquee({
   reverse = false,
   pauseOnHover = false,
   fade = true,
+  pausable = true,
   className,
 }: MarqueeProps) {
   const reducedMotion = useReducedMotion();
@@ -46,6 +50,7 @@ export function Marquee({
   const [copies, setCopies] = useState(2);
   const [segmentWidth, setSegmentWidth] = useState(0);
   const [hovered, setHovered] = useState(false);
+  const [stopped, setStopped] = useState(false);
   const x = useMotionValue(0);
   const loopActive = useLoopActive(containerRef);
 
@@ -88,48 +93,56 @@ export function Marquee({
     to: reverse ? 0 : -segmentWidth,
     durationSeconds,
     enabled: !reducedMotion && segmentWidth > 0,
-    active: loopActive && !(pauseOnHover && hovered),
+    active: loopActive && !stopped && !(pauseOnHover && hovered),
   });
 
   const listStyle: CSSProperties = { gap: gapPx, paddingRight: gapPx };
   const renderedCopies = reducedMotion ? 1 : copies;
 
   return (
-    <div
-      className={cn(
-        'relative w-full max-w-full min-w-0 overflow-hidden',
-        fade && EDGE_MASK,
-        className,
-      )}
-      onPointerEnter={pauseOnHover ? () => setHovered(true) : undefined}
-      onPointerLeave={pauseOnHover ? () => setHovered(false) : undefined}
-      ref={containerRef}
-    >
-      {/* In-flow sizer: gives the container its height and the segment width, never widens the page. */}
-      <ul
-        aria-hidden="true"
-        className="invisible flex w-max list-none items-center"
-        ref={sizerRef}
-        style={listStyle}
+    <div className={cn('relative w-full max-w-full min-w-0', className)}>
+      <div
+        className={cn('relative w-full max-w-full min-w-0 overflow-hidden', fade && EDGE_MASK)}
+        onPointerEnter={pauseOnHover ? () => setHovered(true) : undefined}
+        onPointerLeave={pauseOnHover ? () => setHovered(false) : undefined}
+        ref={containerRef}
       >
-        {children}
-      </ul>
+        {/* In-flow sizer: gives the container its height and the segment width, never widens the page. */}
+        <ul
+          aria-hidden="true"
+          className="invisible flex w-max list-none items-center"
+          ref={sizerRef}
+          style={listStyle}
+        >
+          {children}
+        </ul>
 
-      <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        <motion.div className="absolute top-0 left-0 flex h-full w-max items-center" style={{ x }}>
-          {Array.from({ length: renderedCopies }, (_, copy) => (
-            // Copies never reorder, so the index is a stable key. Only the first copy is read by screen readers.
-            <ul
-              aria-hidden={copy > 0 ? true : undefined}
-              className="flex shrink-0 list-none items-center"
-              key={copy}
-              style={listStyle}
-            >
-              {children}
-            </ul>
-          ))}
-        </motion.div>
+        <div className="pointer-events-none absolute inset-0 overflow-hidden">
+          <motion.div
+            className="absolute top-0 left-0 flex h-full w-max items-center"
+            style={{ x }}
+          >
+            {Array.from({ length: renderedCopies }, (_, copy) => (
+              // Copies never reorder, so the index is a stable key. Only the first copy is read by screen readers.
+              <ul
+                aria-hidden={copy > 0 ? true : undefined}
+                className="flex shrink-0 list-none items-center"
+                key={copy}
+                style={listStyle}
+              >
+                {children}
+              </ul>
+            ))}
+          </motion.div>
+        </div>
       </div>
+      {pausable && !reducedMotion ? (
+        <MarqueePauseButton
+          className="absolute right-2 bottom-2 z-10 [--_bd:transparent] [--_bg:var(--color-black-a60)] [--_fg:var(--color-white)]"
+          onToggle={() => setStopped((value) => !value)}
+          paused={stopped}
+        />
+      ) : null}
     </div>
   );
 }

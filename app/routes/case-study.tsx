@@ -67,16 +67,6 @@ export function meta({ params }: Route.MetaArgs) {
   });
 }
 
-export function links() {
-  return ['inter-tight-latin-wght-normal', 'dm-mono-latin-500-normal'].map((name) => ({
-    rel: 'preload',
-    href: `/fonts/${name}.woff2`,
-    as: 'font',
-    type: 'font/woff2',
-    crossOrigin: 'anonymous' as const,
-  }));
-}
-
 export default function CaseStudy({ params }: Route.ComponentProps) {
   const study = getCaseStudy(params.slug);
 

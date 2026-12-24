@@ -1,5 +1,5 @@
 import { CtaButton } from '@/shared/motion/button';
-import { SubpageHeader } from '@/shared/site';
+import { SubpageHeader, SubpageSection } from '@/shared/site';
 
 const COPY = {
   action: 'Back to home',
@@ -16,7 +16,7 @@ export function SiteNotFoundPage() {
           {COPY.description}
         </p>
       </SubpageHeader>
-      <section className="bg-white px-6 py-16 text-neutral-2200 dark:bg-neutral-2200 dark:text-white lg:py-25">
+      <SubpageSection>
         <div className="mx-auto flex max-w-238 flex-col items-center gap-8 text-center">
           <p
             aria-hidden
@@ -33,7 +33,7 @@ export function SiteNotFoundPage() {
             {COPY.action}
           </CtaButton>
         </div>
-      </section>
+      </SubpageSection>
     </>
   );
 }

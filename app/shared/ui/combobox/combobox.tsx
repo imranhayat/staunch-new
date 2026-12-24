@@ -1,30 +1,19 @@
-import {
-  type ChangeEvent,
-  type InputHTMLAttributes,
-  type KeyboardEvent,
-  useMemo,
-  useRef,
-  useState,
-} from 'react';
+import { type InputHTMLAttributes, useMemo, useRef, useState } from 'react';
 
 import { cn } from '@/shared/lib/utils';
 import { Chip } from '@/shared/ui/chip';
 import { triggerSpinnerClass } from '@/shared/ui/dropdown/constants';
 import { DropdownContext } from '@/shared/ui/dropdown/dropdown-context';
-import { DropdownSeparator } from '@/shared/ui/dropdown/dropdown-group';
-import { DropdownMenu } from '@/shared/ui/dropdown/dropdown-menu';
 import { useDropdown } from '@/shared/ui/dropdown/use-dropdown';
-import { getItemClassName, getNodeText } from '@/shared/ui/dropdown/utils';
-import { ChevronDownIcon, LoaderIcon, PlusIcon, SearchIcon } from '@/shared/ui/icons';
-import { Typography } from '@/shared/ui/Typography';
+import { getNodeText } from '@/shared/ui/dropdown/utils';
+import { ChevronDownIcon, LoaderIcon, SearchIcon } from '@/shared/ui/icons';
 
 import { ComboboxFilterContext } from './combobox-context';
 import { ComboboxHiddenInputs } from './combobox-hidden-inputs';
+import { ComboboxMenu } from './combobox-menu';
 import {
   caretClass,
   caretMultipleClass,
-  createRowClass,
-  emptyClass,
   fieldClass,
   fieldMultipleClass,
   fieldMultipleSizeClass,
@@ -32,12 +21,12 @@ import {
   innerClass,
   inputClass,
   inputMultipleClass,
-  loadingRowClass,
   previewStateClass,
   rootClass,
   searchIconClass,
 } from './constants';
 import type { ComboboxProps } from './types';
+import { useComboboxHandlers } from './use-combobox-handlers';
 
 export function Combobox({
   autoHighlight,
@@ -160,67 +149,24 @@ export function Combobox({
     ],
   );
 
-  function create() {
-    onCreate?.(trimmed);
-    setOpen(false);
-  }
-
-  function handleChange(event: ChangeEvent<HTMLInputElement>) {
-    setQuery(event.target.value);
-    if (!isOpen) {
-      setOpen(true);
-    }
-  }
-
-  function handleKeyDown(event: KeyboardEvent<HTMLInputElement>) {
-    const lastItem = selectedItems.at(-1);
-
-    if (event.key === 'Backspace' && multiple && showSelected && query === '' && lastItem) {
-      event.preventDefault();
-      select(lastItem.value);
-      return;
-    }
-
-    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
-      event.preventDefault();
-      if (!isOpen) {
-        setOpen(true);
-        return;
-      }
-      moveHighlight(event.key === 'ArrowDown' ? 1 : -1);
-      return;
-    }
-
-    if (event.key === 'Enter' && isOpen) {
-      event.preventDefault();
-      if (highlightedValue) {
-        dropdownValue.onSelect(highlightedValue);
-      } else if (showCreate) {
-        create();
-      }
-      return;
-    }
-
-    if (event.key === 'Escape' && isOpen) {
-      event.preventDefault();
-      setOpen(false);
-    }
-  }
-
-  function handleFieldMouseDown(event: React.MouseEvent<HTMLDivElement>) {
-    if (disabled || (event.target as HTMLElement).closest('button')) {
-      return;
-    }
-
-    if (event.target !== triggerRef.current) {
-      event.preventDefault();
-      (triggerRef.current as unknown as HTMLInputElement | null)?.focus();
-    }
-
-    if (!isOpen) {
-      setOpen(true);
-    }
-  }
+  const { create, handleChange, handleFieldMouseDown, handleKeyDown } = useComboboxHandlers({
+    disabled,
+    highlightedValue,
+    isOpen,
+    moveHighlight,
+    multiple,
+    onCreate,
+    onSelect: dropdownValue.onSelect,
+    query,
+    select,
+    selectedItems,
+    setOpen,
+    setQuery,
+    showCreate,
+    showSelected,
+    triggerRef,
+    trimmed,
+  });
 
   const caret = loading ? (
     <>
@@ -315,56 +261,26 @@ export function Combobox({
             </span>
           </div>
           {isOpen ? (
-            <DropdownMenu
+            <ComboboxMenu
               anchorRef={fieldRef}
               contentWidth={contentWidth}
-              id={listId}
-              listAs="div"
+              create={create}
+              hasResults={hasResults}
+              listId={listId}
+              loading={loading}
               loadingMore={loadingMore}
               menuRef={menuRef}
               multiple={multiple}
               onBlur={handleRootBlur}
               onLoadMore={onLoadMore}
               portal={portal}
+              resolvedEmpty={resolvedEmpty}
+              showCreate={showCreate}
+              slot={slot}
+              trimmed={trimmed}
             >
-              {loading ? (
-                <div className={loadingRowClass} data-slot={`${slot}-loading`}>
-                  <LoaderIcon className={cn(triggerSpinnerClass, 'size-icon-sm')} />
-                  <span className="sr-only">Loading</span>
-                </div>
-              ) : hasResults ? (
-                children
-              ) : (
-                <div className={emptyClass} data-slot={`${slot}-empty`}>
-                  <Typography
-                    as="span"
-                    className="text-fg-secondary"
-                    fontWeight="regular"
-                    variant="body3"
-                  >
-                    {resolvedEmpty}
-                  </Typography>
-                </div>
-              )}
-              {showCreate && !loading ? (
-                <>
-                  {hasResults ? <DropdownSeparator /> : null}
-                  <div
-                    aria-selected={false}
-                    className={cn(getItemClassName(), createRowClass)}
-                    data-slot="combobox-create"
-                    onClick={create}
-                    onKeyDown={(event) => event.key === 'Enter' && create()}
-                    onMouseDown={(event) => event.preventDefault()}
-                    role="option"
-                    tabIndex={-1}
-                  >
-                    <PlusIcon />
-                    <span>Create &ldquo;{trimmed}&rdquo;</span>
-                  </div>
-                </>
-              ) : null}
-            </DropdownMenu>
+              {children}
+            </ComboboxMenu>
           ) : null}
           {name ? (
             <ComboboxHiddenInputs

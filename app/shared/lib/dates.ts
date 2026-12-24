@@ -26,22 +26,3 @@ export function parseIsoDate(value: string) {
 
   return new Date(year, month - 1, day);
 }
-
-/** True for a real calendar day written as YYYY-MM-DD ('2026-02-31' is not one). */
-export function isIsoDate(value: string) {
-  return value.length > 0 && toIsoDate(parseIsoDate(value)) === value;
-}
-
-/** A timestamp in the viewer's locale, or 'N/A' when missing or invalid. */
-export function formatDateTime(value: string | null | undefined) {
-  if (!value) {
-    return 'N/A';
-  }
-
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) {
-    return 'N/A';
-  }
-
-  return date.toLocaleString();
-}

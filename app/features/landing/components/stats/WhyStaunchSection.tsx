@@ -16,7 +16,14 @@ export function WhyStaunchSection() {
         className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_55%_90%_at_0%_0%,color-mix(in_srgb,var(--color-primary)_32%,transparent),transparent)]"
       />
       <div className="mx-auto w-full max-w-324">
-        <img alt="" height={30} src={BRAND_LOGOS.staunchWhite.src} width={126} />
+        <img
+          alt=""
+          decoding="async"
+          height={30}
+          loading="lazy"
+          src={BRAND_LOGOS.staunchWhite.src}
+          width={126}
+        />
         <h2
           className="mt-6 font-display text-display-sm font-medium md:text-display-lg"
           id="why-staunch-title"

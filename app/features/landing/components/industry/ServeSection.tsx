@@ -1,6 +1,7 @@
-import { Appear, PanelAccordion } from '@/shared/motion/reveal';
+import { PanelAccordion } from '@/shared/motion/reveal';
 
 import type { ServePanel } from '../../industry-types';
+import { SectionIntro } from './SectionIntro';
 
 interface ServeSectionProps {
   description: string;
@@ -49,24 +50,13 @@ export function ServeSection({
     >
       <div className="mx-auto flex max-w-338 flex-col gap-10 md:gap-14">
         <div className="mx-auto flex max-w-180 flex-col items-center gap-4 text-center">
-          <Appear
-            as="h2"
-            className="font-display text-display-sm font-medium md:text-display-lg"
-            id={titleId}
-            preset="lift"
-            trigger="in-view"
-          >
-            {title}
-          </Appear>
-          <Appear
-            as="p"
-            className="font-sans text-body-lg text-white-a70 md:text-heading-md"
-            delay={0.08}
-            preset="lift"
-            trigger="in-view"
-          >
-            {description}
-          </Appear>
+          <SectionIntro
+            description={description}
+            descriptionClassName="font-sans text-body-lg text-white-a70 md:text-heading-md"
+            title={title}
+            titleClassName="font-display text-display-sm font-medium md:text-display-lg"
+            titleId={titleId}
+          />
         </div>
         <PanelAccordion
           buttonLabel={(panel) => `Show ${panel.label}`}

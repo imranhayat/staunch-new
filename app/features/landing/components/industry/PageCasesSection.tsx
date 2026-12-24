@@ -1,9 +1,7 @@
 import { Appear } from '@/shared/motion/reveal';
-import { RecedeStack } from '@/shared/motion/scroll';
 
 import type { CaseStudy } from '../../industry-types';
-import { CaseStudyCard } from './CaseStudyCard';
-import { caseStickyTop } from './IndustryShell';
+import { CaseStudyStack } from './CaseStudyStack';
 
 interface PageCasesSectionProps {
   cases: readonly CaseStudy[];
@@ -47,14 +45,9 @@ export function PageCasesSection({ cases, eyebrow, id, title }: PageCasesSection
           {title}
         </Appear>
       </div>
-      <RecedeStack
+      <CaseStudyStack
+        cases={cases}
         className="relative z-10 mx-auto flex w-full max-w-338 flex-col gap-10"
-        items={cases.map((study) => ({
-          content: <CaseStudyCard study={study} />,
-          id: study.id,
-        }))}
-        stickyTop={caseStickyTop}
-        veilClassName="rounded-5xl"
       />
     </section>
   );

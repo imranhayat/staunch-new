@@ -1,9 +1,6 @@
-import { RecedeStack } from '@/shared/motion/scroll';
-
 import { HEALTHTECH_CASES_COPY } from '../../../healthtech-content';
 import { HEALTHTECH_CASES } from '../../../industry-content';
-import { CaseStudyCard } from '../../industry/CaseStudyCard';
-import { caseStickyTop } from '../../industry/IndustryShell';
+import { CaseStudyStack } from '../../industry/CaseStudyStack';
 
 const TITLE_ID = 'healthtech-case-studies-title';
 
@@ -17,14 +14,9 @@ export function HealthtechCasesSection() {
       <h2 className="sr-only" id={TITLE_ID}>
         {HEALTHTECH_CASES_COPY.title}
       </h2>
-      <RecedeStack
+      <CaseStudyStack
+        cases={HEALTHTECH_CASES}
         className="relative z-10 mx-auto flex w-full max-w-338 flex-col gap-10"
-        items={HEALTHTECH_CASES.map((study) => ({
-          content: <CaseStudyCard study={study} />,
-          id: study.id,
-        }))}
-        stickyTop={caseStickyTop}
-        veilClassName="rounded-5xl"
       />
     </section>
   );

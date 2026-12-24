@@ -1,5 +1,7 @@
-import { useInView, useReducedMotion } from 'motion/react';
+import { useInView } from 'motion/react';
 import { useRef } from 'react';
+
+import { useReducedMotion } from '@/shared/ui/motion';
 
 import type { LoopPlayback } from '../../types';
 import { MvpCard } from './MvpCard';
@@ -19,6 +21,7 @@ export function HeroLoopCard({ className }: { className?: string }) {
     <div
       aria-hidden
       className={`relative h-50 w-60 overflow-hidden rounded-2xl ${className ?? ''}`}
+      data-testid="hero-loop"
       ref={ref}
     >
       <MvpCard playback={playback} />

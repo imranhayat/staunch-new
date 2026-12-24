@@ -28,13 +28,6 @@ export interface CaseStudy {
   tone: 'dark' | 'light';
 }
 
-export interface IndustryHeaderContent {
-  descriptionClassName?: string;
-  glowClassName: string;
-  id: string;
-  title: string;
-}
-
 /** One photo panel of a "Who We Serve" accordion. */
 export interface ServePanel {
   alt: string;

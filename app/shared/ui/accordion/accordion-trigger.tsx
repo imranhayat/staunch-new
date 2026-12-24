@@ -1,5 +1,5 @@
-import { PlusMinusIcon } from '@/shared/motion/reveal';
 import { ChevronDownIcon } from '@/shared/ui/icons';
+import { PlusMinusIcon } from '@/shared/ui/motion';
 
 import { useAccordionContext, useAccordionItemContext } from './accordion-context';
 import { headerClass, iconClass } from './constants';

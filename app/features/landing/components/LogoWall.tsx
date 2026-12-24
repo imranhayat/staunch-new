@@ -1,7 +1,8 @@
-import { useInView, useReducedMotion } from 'motion/react';
+import { useInView } from 'motion/react';
 import { useRef } from 'react';
 
 import { cn } from '@/shared/lib/utils';
+import { useReducedMotion } from '@/shared/ui/motion';
 
 import { LOGO_WALL_SLOTS, LOGO_WALL_SLOTS_PHONE, REEL } from '../constants';
 import { useReelTick } from '../hooks/useReelTick';
@@ -19,7 +20,7 @@ function LogoReel({ className, slots }: { className: string; slots: readonly Log
   const ref = useRef<HTMLUListElement>(null);
   const inView = useInView(ref);
   const reduced = useReducedMotion();
-  const tick = useReelTick(REEL.gapMs, !inView || Boolean(reduced));
+  const tick = useReelTick(REEL.gapMs, !inView || reduced);
 
   return (
     <ul className={className} ref={ref}>

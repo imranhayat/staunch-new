@@ -1,6 +1,7 @@
 import { motion } from 'motion/react';
-import { useRef, useState, useSyncExternalStore } from 'react';
+import { useRef, useState } from 'react';
 
+import { useMediaQuery } from '@/shared/lib/use-media-query';
 import { cn } from '@/shared/lib/utils';
 import { FAN_EASE } from '@/shared/motion/constants';
 import { useReducedMotion } from '@/shared/ui/motion';
@@ -25,24 +26,9 @@ export type FanCarouselProps = {
   className?: string;
 };
 
-const QUERY = '(min-width: 768px)';
+const MIN_MD_QUERY = '(min-width: 768px)';
 const TRANSITION = { duration: 0.5, ease: FAN_EASE };
 const NO_TRANSITION = { duration: 0 };
-
-function subscribe(onChange: () => void) {
-  const media = window.matchMedia(QUERY);
-  media.addEventListener('change', onChange);
-
-  return () => media.removeEventListener('change', onChange);
-}
-
-function useMinMd() {
-  return useSyncExternalStore(
-    subscribe,
-    () => window.matchMedia(QUERY).matches,
-    () => false,
-  );
-}
 
 /**
  * Cards fanned out like a hand; hovering (or tapping) one lifts it and reflows the rest. Catalog name: fan-carousel.
@@ -54,7 +40,7 @@ export function FanCarousel({
   className,
 }: FanCarouselProps) {
   const reduced = useReducedMotion();
-  const isMd = useMinMd();
+  const isMd = useMediaQuery(MIN_MD_QUERY);
   const [hovered, setHovered] = useState<number | null>(null);
   const pointerType = useRef('mouse');
   const exact = isMd && images.length === REST_LAYOUT.length;

@@ -1,6 +1,8 @@
 import { type RefObject, useEffect, useState } from 'react';
 import { useLocation, useMatches } from 'react-router';
 
+import { useResolvedTheme } from '@/shared/lib/theme';
+
 /** The surface the navbar sits on: `on-dark` is the light glass bar, `on-light` the dark-text bar. */
 export type NavTone = 'on-dark' | 'on-light';
 
@@ -94,6 +96,7 @@ function toneAt(x: number, y: number, header: HTMLElement): NavTone | null {
 export function useNavTone(headerRef: RefObject<HTMLElement | null>): NavTone {
   const routeTone = useRouteNavTone();
   const { pathname } = useLocation();
+  const theme = useResolvedTheme();
   const [detected, setDetected] = useState<NavTone | null>(null);
 
   useEffect(() => {
@@ -122,7 +125,7 @@ export function useNavTone(headerRef: RefObject<HTMLElement | null>): NavTone {
       window.removeEventListener('resize', schedule);
       observer.disconnect();
     };
-  }, [headerRef, pathname]);
+  }, [headerRef, pathname, theme]);
 
   return detected ?? routeTone;
 }

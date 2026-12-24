@@ -1,6 +1,9 @@
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { AnimatePresence, motion } from 'motion/react';
 
-import { REEL } from '../constants';
+import { cn } from '@/shared/lib/utils';
+import { useReducedMotion } from '@/shared/ui/motion';
+
+import { DARK_LOGO_FILTER, REEL } from '../constants';
 import type { LogoItem, LogoSlot } from '../types';
 
 function LogoMark({ logo }: { logo: LogoItem }) {
@@ -9,8 +12,10 @@ function LogoMark({ logo }: { logo: LogoItem }) {
       {logo.src ? (
         <img
           alt={logo.name}
-          className="h-auto max-h-full max-w-full object-contain dark:invert dark:hue-rotate-180"
+          className={cn('h-auto max-h-full max-w-full object-contain', DARK_LOGO_FILTER)}
+          decoding="async"
           height={logo.height}
+          loading="lazy"
           src={logo.src}
           style={{ width: logo.width }}
           width={logo.width}

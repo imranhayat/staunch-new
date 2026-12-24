@@ -22,6 +22,8 @@ export function useOrderFlowStep(ref: RefObject<Element | null>) {
     if (!active) return;
     const timers: number[] = [];
     const run = () => {
+      // The timers of the cycle that just ended have all fired; drop them so the list stays one cycle long.
+      timers.length = 0;
       STEP_STARTS.forEach((start, index) => {
         timers.push(window.setTimeout(() => setStep(index + 1), start));
       });

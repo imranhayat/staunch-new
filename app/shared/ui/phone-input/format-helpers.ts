@@ -2,7 +2,6 @@ import {
   AsYouType,
   getCountries,
   getCountryCallingCode,
-  isValidPhoneNumber,
   parsePhoneNumberFromString,
   validatePhoneNumberLength,
 } from 'libphonenumber-js/min';
@@ -54,11 +53,6 @@ export function limitNationalDigits(country: Country, digits: string) {
   }
 
   return next;
-}
-
-export function isValidNational(country: Country, digits: string) {
-  const value = toE164(country, digits);
-  return Boolean(value && isValidPhoneNumber(value, country));
 }
 
 export function matchCallingCode(digits: string) {

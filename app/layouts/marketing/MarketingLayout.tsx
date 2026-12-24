@@ -3,6 +3,8 @@ import { Link, Outlet } from 'react-router';
 import { SiteFooter } from './footer/SiteFooter';
 import { SiteNavbar } from './SiteNavbar';
 
+export { links } from './links';
+
 export function MarketingLayout() {
   return (
     <div className="relative min-h-dvh bg-black font-body text-white" data-site="staunch">

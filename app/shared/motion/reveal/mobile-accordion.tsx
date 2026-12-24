@@ -1,7 +1,7 @@
 import { type ReactNode, useId, useState } from 'react';
 
 import { cn } from '@/shared/lib/utils';
-import { HeightCollapse } from '@/shared/motion/reveal/height-collapse';
+import { HeightCollapse } from '@/shared/ui/motion';
 
 export type MobileAccordionItem = {
   id: string;

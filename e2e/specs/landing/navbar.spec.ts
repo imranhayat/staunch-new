@@ -168,4 +168,19 @@ test.describe('theme toggle', () => {
     await navbarPage.expectTheme('dark');
     await navbarPage.toggleTheme('light');
   });
+
+  test('the bar over a white section follows the theme toggle without a scroll', async ({
+    navbarPage,
+    page,
+  }) => {
+    await page.emulateMedia({ colorScheme: 'light' });
+    await page.goto('/industries/proptech');
+    await navbarPage.expectTheme('light');
+    await navbarPage.scrollUnderMarkedSection();
+    await navbarPage.expectTone('on-light');
+    await navbarPage.toggleTheme('dark');
+    await navbarPage.expectTone('on-dark');
+    await navbarPage.toggleTheme('light');
+    await navbarPage.expectTone('on-light');
+  });
 });

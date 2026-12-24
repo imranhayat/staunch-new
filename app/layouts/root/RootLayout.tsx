@@ -2,7 +2,6 @@ import type { ReactNode } from 'react';
 import { Links, Meta, Scripts, ScrollRestoration } from 'react-router';
 
 import { themeInitScript } from '@/shared/lib/theme';
-import { Toaster } from '@/shared/ui/toast';
 
 type RootLayoutProps = {
   children: ReactNode;
@@ -20,9 +19,6 @@ export function RootLayout({ children }: RootLayoutProps) {
       </head>
       <body suppressHydrationWarning>
         {children}
-        <div data-inert-ignore>
-          <Toaster />
-        </div>
         <ScrollRestoration />
         <Scripts />
       </body>

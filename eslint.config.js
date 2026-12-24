@@ -32,6 +32,21 @@ const boundaryConfigs = [
     ]),
   },
   {
+    // Design-system UI sits below the site motion library: `shared/motion` imports `shared/ui`, never the reverse.
+    // Motion pieces that `shared/ui` needs live in `shared/ui/motion`.
+    files: ['app/shared/ui/**/*.{ts,tsx}'],
+    rules: restrict([
+      {
+        group: ['@/features/*', '@/layouts/*'],
+        message: 'shared code cannot import features or layouts.',
+      },
+      {
+        group: ['@/shared/motion', '@/shared/motion/*'],
+        message: 'shared/ui cannot import shared/motion. Put the piece in shared/ui/motion.',
+      },
+    ]),
+  },
+  {
     files: ['app/features/**/*.{ts,tsx}'],
     rules: restrict([
       {
@@ -105,6 +120,7 @@ export default tseslint.config(
       'playwright-report/**',
       'test-results/**',
       '.claude/**',
+      'design/**',
     ],
   },
   js.configs.recommended,
@@ -161,6 +177,12 @@ export default tseslint.config(
     files: ['scripts/**/*.{js,mjs}', '*.config.{js,mjs}'],
     languageOptions: {
       globals: globals.node,
+    },
+  },
+  {
+    files: ['scripts/design/*.{js,mjs}'],
+    languageOptions: {
+      globals: { ...globals.node, ...globals.browser },
     },
   },
   {

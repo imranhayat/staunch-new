@@ -1,11 +1,3 @@
-import type { z } from 'zod';
-
-export function schemaMessage(schema: z.ZodType, value: string): string | undefined {
-  const result = schema.safeParse(value);
-  if (result.success) return undefined;
-  return result.error.issues[0]?.message;
-}
-
 export function firstError(errors: unknown[]) {
   for (const error of errors) {
     if (typeof error === 'string' && error) {

@@ -41,6 +41,7 @@ export function SiteNavServicesPanel({ heading, items, onNavigate }: SiteNavServ
             transition={{ delay: reduced ? 0 : 0.07 + index * 0.045, duration: reduced ? 0 : 0.4 }}
           >
             <Link
+              prefetch="intent"
               className={cn(
                 'group flex items-center gap-3 rounded-2xl border border-transparent p-3 transition-colors duration-base ease-standard',
                 FOCUS_CLASS,
@@ -80,6 +81,7 @@ export function SiteNavServicesPanel({ heading, items, onNavigate }: SiteNavServ
         ))}
       </ul>
       <Link
+        prefetch="intent"
         className={cn(
           'group relative flex min-h-100 flex-col justify-end overflow-hidden rounded-2xl bg-neutral-1850',
           FOCUS_CLASS,

@@ -23,6 +23,9 @@ export function useMenuDropBehavior(
 
     const previouslyFocused = document.activeElement;
     const previousOverflow = document.body.style.overflow;
+    const previousGutter = document.documentElement.style.scrollbarGutter;
+    // Hiding the scrollbar would widen the page and shift it sideways; the reserved gutter keeps it still.
+    document.documentElement.style.scrollbarGutter = 'stable';
     document.body.style.overflow = 'hidden';
     const panel = panelRef.current;
     (panel?.querySelector<HTMLElement>(FOCUSABLE) ?? panel)?.focus();
@@ -56,6 +59,7 @@ export function useMenuDropBehavior(
     return () => {
       document.removeEventListener('keydown', onKeyDown);
       document.body.style.overflow = previousOverflow;
+      document.documentElement.style.scrollbarGutter = previousGutter;
       if (previouslyFocused instanceof HTMLElement && previouslyFocused.isConnected) {
         previouslyFocused.focus();
       }

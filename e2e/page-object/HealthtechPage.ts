@@ -6,6 +6,9 @@ export class HealthtechPage extends BasePage {
   readonly heading = this.page.getByRole('heading', { level: 1 });
   readonly capabilities = this.page.locator('#healthtech-capabilities');
   readonly showcase = this.page.locator('#healthtech-showcase');
+  readonly press = this.page.getByText('As seen in').locator('..');
+  readonly pressPause = this.press.getByRole('button', { name: /pause scrolling content/i });
+  readonly pressPlay = this.press.getByRole('button', { name: /play scrolling content/i });
   readonly faq = this.page.getByRole('region', { name: /everything you.re wondering/i });
 
   constructor(page: Page) {
@@ -132,5 +135,36 @@ export class HealthtechPage extends BasePage {
       'aria-expanded',
       'true',
     );
+  }
+
+  /** Time is faked so the strip only moves when the test moves it. Call before `goto`. */
+  useFakeClock() {
+    return this.page.clock.install();
+  }
+
+  private pressFrame() {
+    return this.press.evaluate((root) =>
+      [...root.querySelectorAll('*')].map((node) => getComputedStyle(node).transform).join('|'),
+    );
+  }
+
+  /** Moving the clock changes what the press strip draws. */
+  async expectPressMoves() {
+    await this.press.scrollIntoViewIfNeeded();
+    await expect
+      .poll(async () => {
+        const before = await this.pressFrame();
+        await this.page.clock.runFor(700);
+
+        return before !== (await this.pressFrame());
+      })
+      .toBe(true);
+  }
+
+  /** Moving the clock leaves the press strip where it was. */
+  async expectPressStill() {
+    const before = await this.pressFrame();
+    await this.page.clock.runFor(1500);
+    expect(await this.pressFrame()).toBe(before);
   }
 }

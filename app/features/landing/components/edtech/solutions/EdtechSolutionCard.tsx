@@ -3,6 +3,7 @@ import { Appear } from '@/shared/motion/reveal';
 
 import type { EdtechSolution } from '../../../edtech-content';
 import { useCardReveal } from '../../../hooks/useCardReveal';
+import { OpenScrim } from '../../industry/GlassCard';
 
 interface EdtechSolutionCardProps {
   className?: string;
@@ -92,10 +93,7 @@ export function EdtechSolutionCard({ className, delay = 0, solution }: EdtechSol
             aria-hidden
             className="pointer-events-none absolute inset-0 hidden bg-linear-to-b from-neutral-1850/90 via-neutral-1850/50 to-transparent to-60% dark:block xl:bg-linear-to-br xl:to-70%"
           />
-          <div
-            aria-hidden
-            className="pointer-events-none absolute inset-0 bg-neutral-1850-a55 opacity-0 backdrop-blur-md transition-opacity duration-300 ease-out group-data-[open=true]:opacity-100 motion-reduce:transition-none"
-          />
+          <OpenScrim />
         </div>
       </div>
     </Appear>

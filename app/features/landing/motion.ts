@@ -1,4 +1,4 @@
-import type { Easing, TargetAndTransition, Transition } from 'motion/react';
+import type { Easing } from 'motion/react';
 
 export const LOOP_SECONDS = 6;
 
@@ -9,33 +9,6 @@ export interface LoopTrack {
 }
 
 export type LoopTracks = Record<string, LoopTrack>;
-
-export interface LoopMotion {
-  animate: TargetAndTransition;
-  initial: Record<string, number>;
-  transition: Transition;
-}
-
-const clamp = (times: number[]) => times.map((time) => Math.min(1, +time.toFixed(4)));
-
-export function loopMotion(tracks: LoopTracks): LoopMotion {
-  const animate: Record<string, number[]> = {};
-  const initial: Record<string, number> = {};
-  const transition: Record<string, Transition> = {};
-
-  for (const [property, track] of Object.entries(tracks)) {
-    animate[property] = track.values;
-    initial[property] = track.values[0] ?? 0;
-    transition[property] = {
-      duration: LOOP_SECONDS,
-      ease: track.ease,
-      repeat: Infinity,
-      times: clamp(track.times),
-    };
-  }
-
-  return { animate, initial, transition };
-}
 
 const slideEase: Easing[] = ['linear', 'easeInOut', 'linear', 'easeInOut', 'linear'];
 

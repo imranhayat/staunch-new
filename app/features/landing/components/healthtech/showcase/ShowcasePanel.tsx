@@ -2,6 +2,7 @@ import { Link } from 'react-router';
 
 import { cn } from '@/shared/lib/utils';
 
+import { DARK_LOGO_FILTER } from '../../../constants';
 import type { ShowcaseTab } from '../../../healthtech-content';
 
 interface ShowcasePanelProps {
@@ -28,8 +29,10 @@ export function ShowcasePanel({ active, labelledBy, panelId, tab }: ShowcasePane
         <div>
           <img
             alt={tab.logo.alt}
-            className="max-w-none object-contain object-left dark:invert dark:hue-rotate-180"
+            className={cn('max-w-none object-contain object-left', DARK_LOGO_FILTER)}
+            decoding="async"
             height={tab.logo.height}
+            loading="lazy"
             src={tab.logo.src}
             width={tab.logo.width}
           />

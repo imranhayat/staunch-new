@@ -31,18 +31,3 @@ export const emailSchema = z
   .min(1, 'Email is required')
   .max(EMAIL_MAX_LENGTH, 'Please enter a valid email address')
   .pipe(z.email('Please enter a valid email address'));
-
-export const passwordSchema = z.string().min(1, 'Password is required');
-
-export const strongPasswordSchema = z
-  .string()
-  .min(1, 'Password is required')
-  .refine(
-    (value) => PASSWORD_RULES.every((rule) => rule.test(value)),
-    'Password must meet all the requirements listed below',
-  );
-
-export const otpSchema = z
-  .string()
-  .trim()
-  .regex(/^\d{6}$/, 'Please enter the 6-digit verification code');

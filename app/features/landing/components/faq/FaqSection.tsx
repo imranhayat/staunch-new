@@ -1,3 +1,4 @@
+import { SubpageSection } from '@/shared/site';
 import {
   Accordion,
   AccordionContent,
@@ -16,11 +17,7 @@ export function FaqSection({ category = 'home' }: FaqSectionProps) {
   const { items, sectionId: id } = getFaqCategory(category);
 
   return (
-    <section
-      aria-labelledby={`${id}-title`}
-      className="bg-white px-6 py-16 text-neutral-2200 dark:bg-neutral-2200 dark:text-white lg:py-25"
-      id={id}
-    >
+    <SubpageSection aria-labelledby={`${id}-title`} id={id}>
       <div className="mx-auto flex max-w-238 flex-col items-center gap-11">
         <div className="flex flex-col items-center gap-4 text-center">
           <h2
@@ -50,6 +47,6 @@ export function FaqSection({ category = 'home' }: FaqSectionProps) {
           ))}
         </Accordion>
       </div>
-    </section>
+    </SubpageSection>
   );
 }

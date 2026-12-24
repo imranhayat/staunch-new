@@ -3,7 +3,7 @@ import { Link } from 'react-router';
 
 import type { NavTone } from '@/shared/layout';
 import { cn } from '@/shared/lib/utils';
-import { isNavGroup, SITE_NAV } from '@/shared/site';
+import { externalLinkProps, isNavGroup, SITE_NAV } from '@/shared/site';
 
 import { NAV_LABEL_CLASS, NAV_LABEL_ON_LIGHT_CLASS } from './nav-styles';
 import { SiteNavDropdown } from './SiteNavDropdown';
@@ -44,9 +44,10 @@ export function SiteNavLinks({ onPanelOpenChange, tone = 'on-dark' }: SiteNavLin
           ) : (
             <li key={item.label}>
               <Link
+                prefetch="intent"
                 className={cn(NAV_LABEL_CLASS, tone === 'on-light' && NAV_LABEL_ON_LIGHT_CLASS)}
                 to={item.href}
-                {...(item.external ? { rel: 'noopener noreferrer', target: '_blank' } : {})}
+                {...externalLinkProps(item.external)}
               >
                 {item.label}
               </Link>

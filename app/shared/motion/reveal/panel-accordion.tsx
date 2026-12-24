@@ -1,6 +1,7 @@
 import { useMotionValueEvent } from 'motion/react';
 import { type ReactNode, useRef, useState } from 'react';
 
+import { useMediaQuery } from '@/shared/lib/use-media-query';
 import { cn } from '@/shared/lib/utils';
 import { MobileAccordion, MobileAccordionMedia } from '@/shared/motion/reveal/mobile-accordion';
 import { useStickyProgress } from '@/shared/motion/scroll/use-sticky-progress';
@@ -211,6 +212,7 @@ export function PanelAccordion({
   scrollLength = 2000,
 }: PanelAccordionProps) {
   const reduced = useReducedMotion();
+  const desktop = useMediaQuery(DESKTOP_QUERY);
   const trackRef = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(defaultOpen);
   const lastScrolled = useRef(0);
@@ -220,7 +222,7 @@ export function PanelAccordion({
   const pinned = !reduced && scrollLength > 0;
 
   useMotionValueEvent(px, 'change', (value) => {
-    if (!pinned || !window.matchMedia(DESKTOP_QUERY).matches) return;
+    if (!pinned || !desktop) return;
     const next = Math.min(count - 1, Math.max(0, Math.floor(value / (scrollLength / count))));
     if (next === lastScrolled.current) return;
     lastScrolled.current = next;

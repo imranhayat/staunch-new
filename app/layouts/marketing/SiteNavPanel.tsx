@@ -22,6 +22,7 @@ export function SiteNavPanel({ group, onNavigate }: SiteNavPanelProps) {
         {group.links.map((link) => (
           <li key={link.href}>
             <Link
+              prefetch="intent"
               className="flex items-center gap-3 rounded-xl p-2 text-body-lg text-white outline-none transition-colors duration-base ease-standard hover:bg-white-a10 focus-visible:bg-white-a10 focus-visible:[box-shadow:var(--shadow-focus)]"
               to={link.href}
               onClick={onNavigate}
@@ -37,6 +38,7 @@ export function SiteNavPanel({ group, onNavigate }: SiteNavPanelProps) {
         ))}
       </ul>
       <Link
+        prefetch="intent"
         className="mt-2 flex items-center justify-between border-t border-white-a10 px-3 pt-4 pb-2 font-label text-body-base font-medium text-primary-light uppercase outline-none transition-colors duration-base ease-standard hover:text-white focus-visible:[box-shadow:var(--shadow-focus)]"
         to={group.viewAll.href}
         onClick={onNavigate}

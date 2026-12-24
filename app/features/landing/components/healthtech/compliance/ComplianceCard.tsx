@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { cn } from '@/shared/lib/utils';
 
 import { useCardReveal } from '../../../hooks/useCardReveal';
+import { OpenScrim } from '../../industry/GlassCard';
 
 interface ComplianceCardProps {
   /** Positioned art that fills the card. */
@@ -56,10 +57,7 @@ export function ComplianceCard({
                 : 'bg-linear-to-b from-transparent from-50% to-black-a60 to-85%',
           )}
         />
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0 z-10 bg-neutral-1850-a55 opacity-0 backdrop-blur-md transition-opacity duration-300 ease-out group-data-[open=true]:opacity-100 motion-reduce:transition-none"
-        />
+        <OpenScrim className="z-10" />
         <div
           className={cn(
             'absolute inset-x-6 bottom-6 z-20 flex flex-col gap-2 transition-colors duration-300 ease-out group-data-[open=true]:text-white motion-reduce:transition-none',

@@ -1,6 +1,7 @@
 import { Appear } from '@/shared/motion/reveal';
 
 import { PROPTECH_SOLUTIONS, PROPTECH_SOLUTIONS_COPY } from '../../../proptech-content';
+import { SectionIntro } from '../../industry/SectionIntro';
 import { SolutionTile } from './SolutionTile';
 
 const TITLE_ID = 'proptech-solutions-title';
@@ -22,24 +23,13 @@ export function ProptechSolutionsSection() {
           >
             {PROPTECH_SOLUTIONS_COPY.eyebrow}
           </Appear>
-          <Appear
-            as="h2"
-            className="font-display text-display-sm font-medium md:text-display-lg"
-            id={TITLE_ID}
-            preset="lift"
-            trigger="in-view"
-          >
-            {PROPTECH_SOLUTIONS_COPY.title}
-          </Appear>
-          <Appear
-            as="p"
-            className="font-sans text-body-lg text-white-a70 md:text-heading-md"
-            delay={0.08}
-            preset="lift"
-            trigger="in-view"
-          >
-            {PROPTECH_SOLUTIONS_COPY.description}
-          </Appear>
+          <SectionIntro
+            description={PROPTECH_SOLUTIONS_COPY.description}
+            descriptionClassName="font-sans text-body-lg text-white-a70 md:text-heading-md"
+            title={PROPTECH_SOLUTIONS_COPY.title}
+            titleClassName="font-display text-display-sm font-medium md:text-display-lg"
+            titleId={TITLE_ID}
+          />
         </div>
         <ul className="grid w-full grid-cols-1 gap-4 md:grid-cols-3 md:gap-6">
           {PROPTECH_SOLUTIONS.map((solution, index) => (

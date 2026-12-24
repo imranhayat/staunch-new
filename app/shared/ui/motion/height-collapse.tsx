@@ -2,7 +2,8 @@ import { AnimatePresence, motion } from 'motion/react';
 import type { ComponentProps, ReactNode } from 'react';
 
 import { cn } from '@/shared/lib/utils';
-import { useReducedMotion } from '@/shared/ui/motion';
+
+import { useReducedMotion } from './use-reduced-motion';
 
 export type HeightCollapseProps = Pick<
   ComponentProps<'div'>,

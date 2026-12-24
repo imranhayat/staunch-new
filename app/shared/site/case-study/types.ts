@@ -4,6 +4,8 @@ export type CaseImage = {
   /** CSS object-position, e.g. `50% 40%`. */
   position?: string;
   src: string;
+  /** 800px-wide copy of `src` for small screens; the browser picks between the two. */
+  smallSrc?: string;
   /** CSS `object-view-box` crop applied before the picture is fitted (Chromium only; others show the whole picture). */
   viewBox?: string;
   width: number;
@@ -11,6 +13,8 @@ export type CaseImage = {
 
 export type CaseVideo = {
   label: string;
+  /** Lighter file for phones; omitted when the full one is already small. */
+  mobileSrc?: string;
   poster: string;
   src: string;
 };

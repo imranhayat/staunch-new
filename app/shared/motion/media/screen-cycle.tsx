@@ -96,7 +96,9 @@ export function ScreenCycle({
         alt=""
         aria-hidden
         className="absolute inset-0 z-10 size-full"
+        decoding="async"
         height={frame.height}
+        loading="lazy"
         src={frame.src}
         width={frame.width}
       />

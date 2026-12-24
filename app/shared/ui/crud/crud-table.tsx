@@ -8,8 +8,8 @@ import { cn } from '@/shared/lib/utils';
 import { Table, type TableSelection } from '@/shared/ui/table';
 import { toast } from '@/shared/ui/toast';
 
+import { crudCellValue } from './crud-cell-value';
 import { CrudDeleteDialog } from './crud-delete-dialog';
-import { crudCellValue } from './crud-mobile-list';
 import { CrudRowActions } from './crud-row-actions';
 import type { CrudAction, CrudColumn, CrudListMutators, CrudSortState } from './types';
 

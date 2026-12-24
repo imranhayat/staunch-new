@@ -13,7 +13,6 @@ interface SiteThemeToggleProps {
 /** Small icon button in the navbar that flips the whole site between light and dark. */
 export function SiteThemeToggle({ tone = 'on-dark' }: SiteThemeToggleProps) {
   const dark = useResolvedTheme() === 'dark';
-  const Icon = dark ? SunIcon : MoonIcon;
 
   return (
     <Button
@@ -26,7 +25,8 @@ export function SiteThemeToggle({ tone = 'on-dark' }: SiteThemeToggleProps) {
       size="icon-md"
       variant="site-glass"
     >
-      <Icon aria-hidden size={18} weight="bold" />
+      <MoonIcon aria-hidden className="dark:hidden" size={18} weight="bold" />
+      <SunIcon aria-hidden className="hidden dark:block" size={18} weight="bold" />
     </Button>
   );
 }

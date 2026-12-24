@@ -1,7 +1,6 @@
 import { BOOK_CALL_URL } from '@/shared/site';
 
-import { EDTECH_CASES } from './industry-content';
-import type { CaseStudy, ServePanel } from './industry-types';
+import type { ServePanel } from './industry-types';
 
 const IMAGES = '/images/edtech';
 
@@ -14,8 +13,6 @@ export const EDTECH_HERO_COPY = {
   secondaryCta: { href: '#edtech-case-studies', label: 'View our work' },
   title: 'Building the next generation of learning platforms',
 } as const;
-
-export const EDTECH_PAGE_CASES: readonly CaseStudy[] = EDTECH_CASES;
 
 export const EDTECH_CASES_COPY = { title: 'Our Work' } as const;
 

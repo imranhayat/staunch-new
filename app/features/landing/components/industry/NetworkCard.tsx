@@ -60,7 +60,9 @@ export function NetworkCard() {
         <img
           alt=""
           className="absolute top-38 left-24 size-24 max-w-none rounded-3xl shadow-float"
+          decoding="async"
           height={96}
+          loading="lazy"
           src={BRAND_LOGOS.staunchIconDark.src}
           width={96}
         />

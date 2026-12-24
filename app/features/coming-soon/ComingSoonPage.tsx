@@ -1,4 +1,4 @@
-import { SubpageHeader } from '@/shared/site';
+import { SubpageHeader, SubpageSection } from '@/shared/site';
 
 interface ComingSoonPageProps {
   description: string;
@@ -13,10 +13,7 @@ export function ComingSoonPage({ description, heading }: ComingSoonPageProps) {
           {description}
         </p>
       </SubpageHeader>
-      <section
-        aria-labelledby="coming-soon-title"
-        className="bg-white px-6 py-16 text-neutral-2200 dark:bg-neutral-2200 dark:text-white lg:py-25"
-      >
+      <SubpageSection aria-labelledby="coming-soon-title">
         <div className="mx-auto flex max-w-238 flex-col items-center gap-8 text-center">
           <img
             alt="A crane building a new page"
@@ -37,7 +34,7 @@ export function ComingSoonPage({ description, heading }: ComingSoonPageProps) {
             </p>
           </div>
         </div>
-      </section>
+      </SubpageSection>
     </>
   );
 }

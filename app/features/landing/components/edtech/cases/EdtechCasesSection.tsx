@@ -1,10 +1,11 @@
-import { EDTECH_CASES_COPY, EDTECH_PAGE_CASES } from '../../../edtech-content';
+import { EDTECH_CASES_COPY } from '../../../edtech-content';
+import { EDTECH_CASES } from '../../../industry-content';
 import { PageCasesSection } from '../../industry/PageCasesSection';
 
 export function EdtechCasesSection() {
   return (
     <PageCasesSection
-      cases={EDTECH_PAGE_CASES}
+      cases={EDTECH_CASES}
       id="edtech-case-studies"
       title={EDTECH_CASES_COPY.title}
     />

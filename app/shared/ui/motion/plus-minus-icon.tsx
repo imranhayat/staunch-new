@@ -1,7 +1,8 @@
 import { motion } from 'motion/react';
 
 import { cn } from '@/shared/lib/utils';
-import { useReducedMotion } from '@/shared/ui/motion';
+
+import { useReducedMotion } from './use-reduced-motion';
 
 export type PlusMinusIconProps = {
   /** Open turns the plus into a minus. */

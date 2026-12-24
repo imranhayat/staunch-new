@@ -106,3 +106,19 @@ test.describe('Healthtech page', () => {
     });
   }
 });
+
+test.describe('Healthtech press strip', () => {
+  test.use({ contextOptions: { reducedMotion: 'no-preference' } });
+
+  test('the pause button stops the moving logos and play starts them again', async ({
+    healthtechPage,
+  }) => {
+    await healthtechPage.useFakeClock();
+    await healthtechPage.goto();
+    await healthtechPage.expectPressMoves();
+    await healthtechPage.pressPause.click();
+    await healthtechPage.expectPressStill();
+    await healthtechPage.pressPlay.click();
+    await healthtechPage.expectPressMoves();
+  });
+});

@@ -21,6 +21,19 @@ export function CardScrim({ className }: { className?: string }) {
   );
 }
 
+/** Frosted dark veil that fades in over a card while it is open (`data-open` on a `group` ancestor). */
+export function OpenScrim({ className }: { className?: string }) {
+  return (
+    <div
+      aria-hidden
+      className={cn(
+        'pointer-events-none absolute inset-0 bg-neutral-1850-a55 opacity-0 backdrop-blur-md transition-opacity duration-300 ease-out group-data-[open=true]:opacity-100 motion-reduce:transition-none',
+        className,
+      )}
+    />
+  );
+}
+
 /** Card with a thin grey stroke and a 4px translucent rim around a clipped inner surface. */
 export function GlassCard({ children, className, innerClassName }: GlassCardProps) {
   return (

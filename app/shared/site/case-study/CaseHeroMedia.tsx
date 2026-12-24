@@ -31,6 +31,7 @@ export function CaseHeroMedia({ className, frameClassName, image, video }: CaseH
       >
         <VideoLoop
           className="object-[50%_55%]"
+          mobileSrc={video.mobileSrc}
           poster={video.poster}
           preload="none"
           src={video.src}

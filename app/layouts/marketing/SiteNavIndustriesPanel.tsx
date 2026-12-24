@@ -46,6 +46,7 @@ export function SiteNavIndustriesPanel({
               />
             ) : null}
             <Link
+              prefetch="intent"
               className="group flex flex-col gap-4 rounded-xl outline-none focus-visible:[box-shadow:var(--shadow-focus)]"
               to={item.href}
               onClick={onNavigate}

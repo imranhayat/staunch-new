@@ -42,12 +42,14 @@ export type ScrollPillStageProps = {
 const NARROW_QUERY = '(max-width: 700px)';
 
 function usePillStyle(progress: MotionValue<number>, pose: (p: number) => PillPose) {
+  // Position is a transform, not left/top, so scrolling never triggers layout. The stage is a size container,
+  // so cqw and cqh are its own width and height.
   return {
-    left: useTransform(progress, (p) => `${pose(p).x}%`),
+    x: useTransform(progress, (p) => `calc(${pose(p).x}cqw - 50%)`),
+    y: useTransform(progress, (p) => `calc(${pose(p).y}cqh - 50%)`),
     opacity: useTransform(progress, (p) => pose(p).opacity),
     rotate: useTransform(progress, (p) => pose(p).rotate),
     scale: useTransform(progress, (p) => pose(p).scale),
-    top: useTransform(progress, (p) => `${pose(p).y}%`),
     visibility: useTransform(progress, (p) => (pose(p).opacity <= 0.001 ? 'hidden' : 'visible')),
   } as const;
 }
@@ -97,9 +99,9 @@ function FlyingPill({
     <motion.div
       className={cn(
         PILL_CLASS,
-        'absolute z-3 w-[min(76vw,--spacing(80))] will-change-transform 700:w-[clamp(--spacing(57.5),26.4vw,--spacing(95))]',
+        'absolute top-0 left-0 z-3 w-[min(76vw,--spacing(80))] will-change-transform 700:w-[clamp(--spacing(57.5),26.4vw,--spacing(95))]',
       )}
-      style={{ ...style, x: '-50%', y: '-50%' }}
+      style={style}
     >
       <PillChrome icon={item.icon ?? icon} label={item.label} own={item.icon !== undefined} />
     </motion.div>
@@ -156,7 +158,7 @@ export function ScrollPillStage({
       ref={trackRef}
       style={{ height: `${(scrollScreens + 1) * 100}svh` }}
     >
-      <div className="sticky top-0 isolate h-svh overflow-hidden">
+      <div className="sticky top-0 isolate h-svh overflow-hidden [container-type:size]">
         {background}
         <div className="absolute inset-x-0 top-[clamp(--spacing(24),12svh,--spacing(32))] z-5 px-5 text-center">
           {heading}

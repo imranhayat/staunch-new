@@ -24,24 +24,24 @@ export const SEO_PAGES = {
   edtech: {
     description:
       'Staunch enables an e-learning platform through education software development services, empowering the EdTech industry.',
-    image: '/images/og/home.jpg',
-    imageAlt: 'Staunch home page: Scaling businesses with AI and domain expertise',
+    image: '/images/og/edtech.jpg',
+    imageAlt: 'Staunch EdTech page: Building the next generation of learning platforms',
     path: '/industries/edtech',
     title: 'Education Software Development Services | Staunch',
   },
   healthtech: {
     description:
       'As a HIPAA-compliant company specializing in custom healthcare software development services, we have a diverse portfolio of healthcare apps for the HealthTech industry.',
-    image: '/images/og/home.jpg',
-    imageAlt: 'Staunch home page: Scaling businesses with AI and domain expertise',
+    image: '/images/og/healthtech.jpg',
+    imageAlt: 'Staunch HealthTech page: Building America’s fastest-growing HealthTech platforms',
     path: '/industries/healthtech',
     title: 'Custom Healthcare Software Development Services - Staunch',
   },
   proptech: {
     description:
       'Staunch specializes in providing PropTech Software Development services that drive innovation and growth in the real estate sector.',
-    image: '/images/og/home.jpg',
-    imageAlt: 'Staunch home page: Scaling businesses with AI and domain expertise',
+    image: '/images/og/proptech.jpg',
+    imageAlt: 'Staunch PropTech page: We build the software behind modern real estate',
     path: '/industries/proptech',
     title: 'PropTech Software Development Services | Staunch',
   },

@@ -1,8 +1,10 @@
+import { NuqsAdapter } from 'nuqs/adapters/react-router/v8';
 import { useState } from 'react';
 
 import { scrollbarClass } from '@/shared/lib/scrollbar';
 import { APP_NAME } from '@/shared/ui/brand-logo';
 import { ThemeToggle } from '@/shared/ui/theme-toggle';
+import { Toaster } from '@/shared/ui/toast';
 import { Typography } from '@/shared/ui/Typography';
 
 import { DsStageContext } from './components/DsCase';
@@ -117,14 +119,19 @@ export function DesignSystemPage() {
   const [stage, setStage] = useState<HTMLElement | null>(null);
 
   return (
-    <DsStageContext value={stage}>
-      {isolated === null ? null : (
-        <div className="min-h-screen bg-bg-surface p-6" id="ds-stage" ref={setStage} />
-      )}
-      <div hidden={isolated !== null}>
-        <DesignSystemSections />
+    <NuqsAdapter>
+      <DsStageContext value={stage}>
+        {isolated === null ? null : (
+          <div className="min-h-screen bg-bg-surface p-6" id="ds-stage" ref={setStage} />
+        )}
+        <div hidden={isolated !== null}>
+          <DesignSystemSections />
+        </div>
+      </DsStageContext>
+      <div data-inert-ignore>
+        <Toaster />
       </div>
-    </DsStageContext>
+    </NuqsAdapter>
   );
 }
 

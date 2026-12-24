@@ -3,7 +3,6 @@ import type { LegacyColumnDef as ColumnDef } from '@tanstack/react-table/legacy'
 import { Checkbox } from '@/shared/ui/checkbox';
 
 import { freezeLeadingColumns } from './tanStackTableColumns';
-import type { TableSelection } from './tanStackTableTypes';
 
 /** `.col-check`: 42px column, 4px right padding, no icon. */
 export const COL_CHECK_CLASS = 'w-10.5 min-w-10.5 max-w-10.5 pe-1';
@@ -51,10 +50,6 @@ export function selectionColumn<TData extends object>(
       width: 42,
     },
   };
-}
-
-export function toSelectionState(selection: TableSelection | undefined) {
-  return selection ? { rowSelection: selection.rowSelection } : {};
 }
 
 /** The table's column list: the caller's columns (first `frozenColumns` pinned), behind the checkbox column when selecting. */

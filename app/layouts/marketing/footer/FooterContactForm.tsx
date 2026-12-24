@@ -44,7 +44,7 @@ export function FooterContactForm() {
 
   return (
     <BorderLight
-      className="rounded-2xl bg-neutral-450-a11 shadow-ring backdrop-blur-5xl"
+      className="rounded-2xl bg-neutral-450-a11 shadow-ring backdrop-blur-3xl"
       data-surface="site-form"
     >
       {submittedName === null ? (
