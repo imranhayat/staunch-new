@@ -85,6 +85,7 @@ import { SegmentedDemo } from './components/sections/segmented';
 import { SeparatorSection } from './components/sections/separator';
 import { SheetSection } from './components/sections/sheet';
 import { SidebarSection } from './components/sections/sidebar';
+import { SiteSectionsSection } from './components/sections/site-sections';
 import { SkeletonSection } from './components/sections/skeleton';
 import { SliderSection } from './components/sections/slider';
 import { SortableSection } from './components/sections/sortable';
@@ -189,6 +190,7 @@ function DesignSystemSections() {
           <CaseStudyMotionSection />
           <CaseStudyHeroSection />
           <CaseStudyStorySection />
+          <SiteSectionsSection />
           <MotionGlSection />
           <AccordionSection />
           <CollapsibleSection />

@@ -57,6 +57,7 @@ export const NAV_GROUPS: NavGroup[] = [
       { id: 'motion-case-study', label: 'Motion: case study' },
       { id: 'case-study-hero', label: 'Case study: hero' },
       { id: 'case-study-story', label: 'Case study: story' },
+      { id: 'site-sections', label: 'Site sections' },
       { id: 'motion-gl', label: 'Motion: WebGL' },
       { id: 'accordion', label: 'Accordion' },
       { id: 'collapsible', label: 'Collapsible' },
