@@ -14,7 +14,7 @@ export const COMPANY_INTRO = {
     { text: 'We’re an AI-driven engineering partner ' },
     { muted: true, text: 'helping businesses build and scale intelligent software, ' },
     { text: 'backed by deep expertise in ' },
-    { accent: true, text: 'healthcare, proptech, and edtech.' },
+    { accent: true, text: 'Healthcare, real estate, education and other industries.' },
   ],
   primaryCta: { href: '#cta', label: 'Book a discovery call' },
   secondaryCta: { href: '#story', label: 'Our story' },
