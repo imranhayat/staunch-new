@@ -1,20 +1,4 @@
-export type StatAccent = 'violet' | 'blue' | 'orange' | 'magenta';
-export type StatChartKind = 'area' | 'wave' | 'curve' | 'bars';
-
-export interface AiStat {
-  accent: StatAccent;
-  chart: StatChartKind;
-  /** Text alternative for the chart drawing. */
-  chartLabel: string;
-  label: string;
-  /** Text before the figure. */
-  prefix?: string;
-  /** Text after the figure, before the accent "+". */
-  suffix?: string;
-  title: string;
-  /** Final figure the counter reaches. */
-  value: number;
-}
+import type { OutcomeStat } from '@/shared/site/outcome-stats';
 
 export const AI_STATS_COPY = {
   accent: 'Measurable Outcomes',
@@ -22,7 +6,7 @@ export const AI_STATS_COPY = {
   lead: 'Engineered AI',
 } as const;
 
-export const AI_STATS: readonly AiStat[] = [
+export const AI_STATS: readonly OutcomeStat[] = [
   {
     accent: 'violet',
     chart: 'area',

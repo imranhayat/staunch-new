@@ -24,6 +24,8 @@ export interface MarqueeProps {
   /** Show a Pause / Play button (default). A strip that moves on its own must let a visitor stop it. */
   pausable?: boolean;
   className?: string;
+  /** Extra classes for the clipping frame, e.g. vertical padding so item shadows are not cut off. */
+  viewportClassName?: string;
 }
 
 const EDGE_MASK =
@@ -43,6 +45,7 @@ export function Marquee({
   fade = true,
   pausable = true,
   className,
+  viewportClassName,
 }: MarqueeProps) {
   const reducedMotion = useReducedMotion();
   const containerRef = useRef<HTMLDivElement>(null);
@@ -102,7 +105,11 @@ export function Marquee({
   return (
     <div className={cn('relative w-full max-w-full min-w-0', className)}>
       <div
-        className={cn('relative w-full max-w-full min-w-0 overflow-hidden', fade && EDGE_MASK)}
+        className={cn(
+          'relative w-full max-w-full min-w-0 overflow-hidden',
+          fade && EDGE_MASK,
+          viewportClassName,
+        )}
         onPointerEnter={pauseOnHover ? () => setHovered(true) : undefined}
         onPointerLeave={pauseOnHover ? () => setHovered(false) : undefined}
         ref={containerRef}

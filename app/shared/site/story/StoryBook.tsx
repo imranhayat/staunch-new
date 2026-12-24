@@ -1,8 +1,8 @@
 import { cn } from '@/shared/lib/utils';
 
-import type { StoryChapter } from '../../../company-story-content';
 import { useStory } from './story-context';
 import { CoverArt, CoverLabel } from './StoryCover';
+import type { StoryChapter } from './types';
 
 interface StoryBookProps {
   chapter: StoryChapter;

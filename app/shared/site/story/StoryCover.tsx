@@ -1,6 +1,6 @@
 import { cn } from '@/shared/lib/utils';
 
-import type { StoryChapter } from '../../../company-story-content';
+import type { StoryChapter } from './types';
 
 const INK = {
   dark: 'text-neutral-2200',

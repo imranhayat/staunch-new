@@ -1,4 +1,4 @@
-import { ENGAGEMENT_TILES, type EngagementTile } from '../../../engagement-tiles';
+import { ENGAGEMENT_TILES, type EngagementTile } from './tiles';
 
 const TILE_RADIUS = 9;
 const SQUARE_SIDE = 17;

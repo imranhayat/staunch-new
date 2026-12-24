@@ -1,10 +1,15 @@
 import { useInView } from 'motion/react';
 import { useRef } from 'react';
 
-import { ENGAGEMENT_COPY } from '../../company-content';
-import { EngagementColumnDiagram, EngagementDiagram } from './engagement/EngagementDiagram';
+import { EngagementColumnDiagram, EngagementDiagram } from './EngagementDiagram';
 
-export function EngagementSection() {
+export interface EngagementCopy {
+  accent: string;
+  lead: string;
+  models: readonly { text: string; title: string }[];
+}
+
+export function EngagementSection({ copy }: { copy: EngagementCopy }) {
   const ref = useRef<HTMLElement>(null);
   const inView = useInView(ref);
 
@@ -22,11 +27,11 @@ export function EngagementSection() {
           className="mb-10 text-center font-display text-display font-medium text-neutral-2200 sm:text-display-sm md:text-display-lg 900:mb-14 900:leading-16 900:tracking-[-0.035em] dark:text-white"
           id="engagement-title"
         >
-          {ENGAGEMENT_COPY.lead} <span className="text-primary">{ENGAGEMENT_COPY.accent}</span>
+          {copy.lead} <span className="text-primary">{copy.accent}</span>
         </h2>
         <EngagementDiagram className="block h-auto w-full max-900:hidden" />
         <ul className="grid gap-12 900:mt-10 900:grid-cols-3 900:gap-0">
-          {ENGAGEMENT_COPY.models.map((model, index) => (
+          {copy.models.map((model, index) => (
             <li className="grid content-start text-center 900:px-9" key={model.title}>
               <EngagementColumnDiagram
                 className="mx-auto mb-6 block h-auto w-full max-w-sm 900:hidden"

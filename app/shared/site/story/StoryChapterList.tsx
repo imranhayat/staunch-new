@@ -1,20 +1,26 @@
 import { Appear } from '@/shared/motion/reveal';
 
-import { STORY_CHAPTERS, STORY_COPY } from '../../../company-story-content';
 import { CoverArt, CoverLabel } from './StoryCover';
+import type { StoryChapter, StoryCopy } from './types';
 
 /** Below 900px the ring does not fit, so the six chapters read as a list. The book cover keeps its portrait shape: beside the text from 380px, centred above it on narrower screens. */
-export function StoryChapterList() {
+export function StoryChapterList({
+  chapters,
+  copy,
+}: {
+  chapters: readonly StoryChapter[];
+  copy: StoryCopy;
+}) {
   return (
     <div className="relative mx-auto max-w-160 px-6 900:hidden">
       <h2 className="text-center font-display text-display font-semibold tracking-tight text-neutral-2200 dark:text-white">
-        {STORY_COPY.lead} <span className="text-primary">{STORY_COPY.tail}</span>
+        {copy.lead} <span className="text-primary">{copy.tail}</span>
       </h2>
       <p className="mx-auto mt-3 max-w-100 text-center text-body-lg text-neutral-1000 dark:text-neutral-400">
-        {STORY_COPY.description}
+        {copy.description}
       </p>
       <ol className="mt-10 flex flex-col gap-4">
-        {STORY_CHAPTERS.map((chapter) => (
+        {chapters.map((chapter) => (
           <Appear
             as="li"
             className="flex flex-col gap-4 rounded-2xl 380:flex-row bg-white p-3 shadow-card dark:bg-neutral-1850"

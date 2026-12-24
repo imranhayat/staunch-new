@@ -1,6 +1,5 @@
 import { BOOK_CALL_URL } from '@/shared/site';
-
-import type { AiStat } from './ai-stats-content';
+import type { OutcomeStat } from '@/shared/site/outcome-stats';
 
 const IMAGES = '/images/about';
 
@@ -33,7 +32,7 @@ export const COMPANY_STATS_COPY = {
   lead: 'Engineering Partner,',
 } as const;
 
-export const COMPANY_STATS: readonly AiStat[] = [
+export const COMPANY_STATS: readonly OutcomeStat[] = [
   {
     accent: 'violet',
     chart: 'area',

@@ -1,9 +1,11 @@
-import { COMPANY_CTA, COMPANY_STATS, COMPANY_STATS_COPY } from './company-content';
-import { AiStatsSection } from './components/ai/stats/AiStatsSection';
+import { EngagementSection } from '@/shared/site/engagement';
+import { OutcomeStatsSection } from '@/shared/site/outcome-stats';
+import { StorySection } from '@/shared/site/story';
+
+import { COMPANY_CTA, COMPANY_STATS, COMPANY_STATS_COPY, ENGAGEMENT_COPY } from './company-content';
+import { STORY_CHAPTERS, STORY_COPY } from './company-story-content';
 import { CompanyHero } from './components/company/CompanyHero';
 import { CompanyIntro } from './components/company/CompanyIntro';
-import { EngagementSection } from './components/company/EngagementSection';
-import { StorySection } from './components/company/StorySection';
 import { ValuesSection } from './components/company/ValuesSection';
 import { CtaBanner } from './components/cta/CtaBanner';
 import { LogoWall } from './components/LogoWall';
@@ -15,10 +17,10 @@ export function CompanyPage() {
       <CompanyHero />
       <CompanyIntro />
       <LogoWall className="pt-4 pb-20 md:pb-28" compact />
-      <AiStatsSection copy={COMPANY_STATS_COPY} layout="row" stats={COMPANY_STATS} />
+      <OutcomeStatsSection copy={COMPANY_STATS_COPY} layout="row" stats={COMPANY_STATS} />
       <ValuesSection />
-      <StorySection />
-      <EngagementSection />
+      <StorySection chapters={STORY_CHAPTERS} copy={STORY_COPY} />
+      <EngagementSection copy={ENGAGEMENT_COPY} />
       <TeamCarousel />
       <div className="bg-white pt-30 pb-16 dark:bg-neutral-2200">
         <CtaBanner copy={COMPANY_CTA} />

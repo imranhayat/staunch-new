@@ -139,3 +139,7 @@ The designers' button sheet (`btn.svg`: primary, glass, outline and light, each 
 - Dark surfaces use `neutral-2200` (off-black) for page sections and `neutral-1850`/`neutral-1600` for raised cards; text is `white` for headings and `neutral-300` for secondary copy; logo images use `dark:brightness-0 dark:invert`; bright photos and heroes stay as designed, with the healthtech and AI capabilities backdrops dimmed.
 - Logo images use `dark:invert dark:hue-rotate-180` (dark marks turn light, colours keep their hue). Cards whose artwork is light behind white copy get a dark scrim in the dark theme (`CardScrim` in `GlassCard.tsx`, and a gradient layer in `EdtechSolutionCard`).
 - A small sun/moon button at the right of the marketing navbar (`SiteThemeToggle`) switches between light and dark on every page and stores the choice as the `light`/`dark` preference. `useResolvedTheme()` in `app/shared/lib/theme.ts` gives components the theme in use. The case-study overview headline reads it to pick its fill colours (white and grey steps in dark), and the hero video and picture frames carry `data-nav-tone-stays-light` so the navbar keeps its dark-text bar over them.
+
+## Reopened scope 2026-12-24 (breakpoint)
+
+- New breakpoint `1684` in `tokens/breakpoint.css`: five 308px cards with 24px gaps need a 1636px container, and no existing step sat between 1440 and 1920. The "Measurable Outcomes" section (About page) shows its five cards side by side from 1684px up and runs the marquee below that.

@@ -5,12 +5,12 @@ import { cn } from '@/shared/lib/utils';
 import { useReplayCounter } from '@/shared/motion/loop';
 import { Appear, CountUp } from '@/shared/motion/reveal';
 
-import type { AiStat, StatAccent, StatChartKind } from '../../../ai-stats-content';
 import { AreaChart } from './charts/AreaChart';
 import { BarsChart } from './charts/BarsChart';
 import type { ChartProps } from './charts/chart-motion';
 import { CurveChart } from './charts/CurveChart';
 import { WaveChart } from './charts/WaveChart';
+import type { OutcomeStat, StatAccent, StatChartKind } from './types';
 
 /** The figures count up again this often while the card is on screen. The charts only breathe. */
 const REPLAY_SECONDS = 7;
@@ -30,23 +30,23 @@ const ACCENT_CLASS: Record<StatAccent, string> = {
   violet: 'text-primary-600',
 };
 
-interface AiStatCardProps {
+interface OutcomeStatCardProps {
   /** A copy for the phone marquee: no entrance and hidden from screen readers (the list holds the readable copy). */
   decorative?: boolean;
   index: number;
   /** Fixed-width card for a swipeable row, on every screen size. */
   row?: boolean;
-  stat: AiStat;
+  stat: OutcomeStat;
   total: number;
 }
 
-export function AiStatCard({
+export function OutcomeStatCard({
   decorative = false,
   index,
   row = false,
   stat,
   total,
-}: AiStatCardProps) {
+}: OutcomeStatCardProps) {
   const ref = useRef<HTMLDivElement>(null);
   const cycle = useReplayCounter(ref, { every: REPLAY_SECONDS });
   const inView = useInView(ref);
@@ -57,7 +57,7 @@ export function AiStatCard({
     'rounded-4xl bg-white p-6 shadow-card dark:bg-neutral-1850 sm:p-7',
     row
       ? 'w-72 shrink-0 snap-start sm:w-77'
-      : 'w-full max-w-77 justify-self-center max-sm:w-72 max-sm:shrink-0 max-sm:snap-start',
+      : 'w-full max-w-77 justify-self-center max-xl:w-72 max-xl:shrink-0 max-xl:snap-start max-xl:sm:w-77',
   );
   const content = (
     <div className="flex h-full flex-col" data-breathing={inView} ref={ref}>

@@ -1,24 +1,14 @@
+import type { StoryChapter, StoryCopy } from '@/shared/site/story';
+
 const IMAGES = '/images/about';
 
-export type StoryCover = { kind: 'photo'; src: string } | { kind: 'glow' } | { kind: 'hatch' };
-
-export interface StoryChapter {
-  cover: StoryCover;
-  /** Colour of the spine that shows while the book is open. */
-  spine: 'bright' | 'dark' | 'deep';
-  text: string;
-  title: string;
-  tags: string;
-  year: string;
-}
-
-export const STORY_COPY = {
+export const STORY_COPY: StoryCopy = {
   action: { close: 'Back to the ring', open: 'Open the chapters' },
   description: 'From one person and one laptop to an engineering partner for US healthcare.',
   id: 'story',
   lead: 'Our',
   tail: 'story',
-} as const;
+};
 
 export const STORY_CHAPTERS: readonly StoryChapter[] = [
   {
