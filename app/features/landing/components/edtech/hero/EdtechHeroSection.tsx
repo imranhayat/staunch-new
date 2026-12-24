@@ -73,7 +73,7 @@ export function EdtechHeroSection() {
             <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-30">
               <img
                 alt="EdTech learning dashboard with courses, progress and a performance graph"
-                className="absolute -top-[0.4635%] -left-[0.4855%] h-[100.446%] w-[100.47%] max-w-none"
+                className="absolute -top-[0.4635%] -left-[0.4855%] h-[100.446%] w-[100.47%] max-w-none object-cover"
                 decoding="async"
                 height={dashboard.height}
                 sizes="(max-width: 699px) 640px, 1146px"
