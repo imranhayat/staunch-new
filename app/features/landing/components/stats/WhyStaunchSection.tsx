@@ -31,7 +31,7 @@ export function WhyStaunchSection() {
           {STATS_COPY.lead} <span className="text-primary-light">{STATS_COPY.accent}</span>
         </h2>
         <Marquee
-          className="-mx-6 mt-10 w-auto max-w-none sm:hidden"
+          className="-mx-6 mt-10 w-auto max-w-none lg:hidden"
           durationSeconds={28}
           fade={false}
           gapPx={16}
@@ -42,7 +42,7 @@ export function WhyStaunchSection() {
             <StatCard decorative index={index} key={stat.label} stat={stat} total={STATS.length} />
           ))}
         </Marquee>
-        <ul className="mt-10 grid-cols-2 gap-6 max-sm:sr-only sm:grid lg:grid-cols-4">
+        <ul className="mt-10 gap-6 max-lg:sr-only lg:grid lg:grid-cols-4">
           {STATS.map((stat, index) => (
             <StatCard index={index} key={stat.label} stat={stat} total={STATS.length} />
           ))}

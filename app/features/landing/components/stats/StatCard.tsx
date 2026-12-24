@@ -18,7 +18,7 @@ interface StatCardProps {
 export function StatCard({ decorative = false, index, stat, total }: StatCardProps) {
   // The marquee copy skips the backdrop blur: at the clipped edge it blends in the lighter page behind and shows as a white fade.
   const className = cn(
-    'flex w-64 shrink-0 flex-col rounded-2xl border border-white-a10 bg-white-a05 p-6 shadow-soft sm:w-auto sm:shrink',
+    'flex w-64 shrink-0 flex-col rounded-2xl border border-white-a10 bg-white-a05 p-6 shadow-soft lg:w-auto lg:shrink',
     !decorative && 'backdrop-blur-md',
   );
   const content = (
