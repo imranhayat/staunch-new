@@ -14,7 +14,9 @@ export function HealthtechSection() {
           className="absolute top-3 left-1/2 w-90 max-w-none -translate-x-1/2 opacity-85 md:top-3.5 md:w-184"
           height={1024}
           loading="lazy"
+          sizes="(min-width: 768px) 736px, 360px"
           src="/images/landing/health-lungs.webp"
+          srcSet="/images/landing/health-lungs-640.webp 640w, /images/landing/health-lungs.webp 1024w"
           width={1024}
         />
       }

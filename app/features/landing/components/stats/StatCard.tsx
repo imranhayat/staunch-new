@@ -24,12 +24,10 @@ export function StatCard({ decorative = false, index, stat, total }: StatCardPro
   const content = (
     <>
       <p className="min-h-12 text-body-lg text-neutral-300">{stat.label}</p>
-      <p
-        aria-label={
-          decorative ? undefined : `${stat.prefix ?? ''}${stat.value}${stat.suffix ?? ''}+`
-        }
-        className="mt-2 font-label text-42 leading-16 font-medium tracking-tighter text-white 1200:text-display-lg"
-      >
+      <p className="mt-2 font-label text-42 leading-16 font-medium tracking-tighter text-white 1200:text-display-lg">
+        {decorative ? null : (
+          <span className="sr-only">{`${stat.prefix ?? ''}${stat.value}${stat.suffix ?? ''}+`}</span>
+        )}
         <span aria-hidden>
           <CountUp
             delay={index * 0.1}

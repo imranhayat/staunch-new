@@ -58,10 +58,8 @@ export function AiStatCard({ index, stat, total }: AiStatCardProps) {
         <p className="mt-6 min-h-hit-min sm:mt-10 font-display text-body-lg text-info-800">
           {stat.label}
         </p>
-        <p
-          aria-label={`${stat.prefix ?? ''}${stat.value}${stat.suffix ?? ''}+`}
-          className="font-label text-display-3xl font-medium text-neutral-1800 dark:text-white"
-        >
+        <p className="font-label text-display-3xl font-medium text-neutral-1800 dark:text-white">
+          <span className="sr-only">{`${stat.prefix ?? ''}${stat.value}${stat.suffix ?? ''}+`}</span>
           <span aria-hidden>
             <CountUp
               delay={delay}

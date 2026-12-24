@@ -11,6 +11,15 @@ import { reportError } from '@/shared/lib/reportError';
 
 export const streamTimeout = 5_000;
 
+/** Response headers that block framing and cross-origin window access. COOP keeps popups so OAuth still works. */
+const SECURITY_HEADERS: Readonly<Record<string, string>> = {
+  'Content-Security-Policy': "frame-ancestors 'self'; base-uri 'self'; object-src 'none'",
+  'Cross-Origin-Opener-Policy': 'same-origin-allow-popups',
+  'Referrer-Policy': 'strict-origin-when-cross-origin',
+  'X-Content-Type-Options': 'nosniff',
+  'X-Frame-Options': 'SAMEORIGIN',
+};
+
 export const handleError: HandleErrorFunction = (error, { request }) => {
   if (!request.signal.aborted) {
     reportError(error);
@@ -24,6 +33,10 @@ export default function handleRequest(
   routerContext: EntryContext,
   _loadContext: RouterContextProvider,
 ) {
+  for (const [name, value] of Object.entries(SECURITY_HEADERS)) {
+    responseHeaders.set(name, value);
+  }
+
   // https://httpwg.org/specs/rfc9110.html#HEAD
   if (request.method.toUpperCase() === 'HEAD') {
     return new Response(null, {
