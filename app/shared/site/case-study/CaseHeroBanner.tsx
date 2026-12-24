@@ -8,6 +8,8 @@ import type { CaseChip, CaseImage } from './types';
 
 export type CaseHeroBannerProps = {
   image: CaseImage;
+  /** A frosted layer between the picture and the wash (e.g. a backdrop blur masked to one edge). */
+  blurClassName?: string;
   /** Gradient over the picture (e.g. a left-to-right wash). */
   overlayClassName?: string;
   chips: readonly CaseChip[];
@@ -31,6 +33,7 @@ export type CaseHeroBannerProps = {
 export function CaseHeroBanner({
   blurb,
   blurbClassName,
+  blurClassName,
   chips,
   className,
   image,
@@ -52,6 +55,9 @@ export function CaseHeroBanner({
       )}
     >
       <CaseImg className="absolute inset-0 size-full object-cover" image={image} priority />
+      {blurClassName ? (
+        <div aria-hidden className={cn('pointer-events-none absolute inset-0', blurClassName)} />
+      ) : null}
       {overlayClassName ? (
         <div aria-hidden className={cn('pointer-events-none absolute inset-0', overlayClassName)} />
       ) : null}

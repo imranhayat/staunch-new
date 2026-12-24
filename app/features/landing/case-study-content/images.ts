@@ -4,6 +4,8 @@ const IMAGE_ROOT = '/images/case-studies';
 
 /** Pictures wider than 1400px that have an 800px-wide `-800.webp` copy next to them. */
 const SMALL_VARIANTS = new Set([
+  'backops/hero',
+  'backops/overview',
   'bliv/flow-2',
   'bliv/hero',
   'bliv/solution-2',
@@ -38,6 +40,7 @@ export function caseImage(
 
 /** Videos that have a phone-sized `-mobile.mp4` next to them (960px wide, 30 fps). */
 const MOBILE_VARIANTS = new Set([
+  'backops/hero',
   'bliv/hero',
   'bliv/solution-6',
   'instashowing/hero',

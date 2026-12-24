@@ -53,6 +53,14 @@ export const SEO_PAGES = {
     path: '/industries/proptech',
     title: 'PropTech Software Development Services | Staunch',
   },
+  caseStudyBackops: {
+    description:
+      'How Staunch built Relay for BackOps, an AI automation platform with general, voice and SMS agents that scaled claims processing from about 800 per week to 2,000 per day.',
+    image: '/images/og/case-study-backops.jpg',
+    imageAlt: 'BackOps warehouse with floating AI operations status cards',
+    path: '/case-studies/backops',
+    title: 'BackOps Case Study: AI Supply Chain Automation | Staunch',
+  },
   caseStudyBliv: {
     description:
       'How Staunch designed and built Bliv, an end-to-end telehealth platform for GLP-1 weight management: automated intake, provider matching, pharmacy fulfillment and a patient portal.',
@@ -114,6 +122,7 @@ export const SEO_PAGES = {
 
 /** Case study pages, keyed by their URL slug. */
 export const CASE_STUDY_SEO = {
+  backops: SEO_PAGES.caseStudyBackops,
   bliv: SEO_PAGES.caseStudyBliv,
   homebldr: SEO_PAGES.caseStudyHomebldr,
   instashowing: SEO_PAGES.caseStudyInstashowing,

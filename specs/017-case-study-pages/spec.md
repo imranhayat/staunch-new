@@ -145,6 +145,16 @@ The designers replaced Homebldr's top sections so they follow Bliv and Instashow
 - Colour: Karpa blue `#0c50ec` had no palette match within ΔE 3 (nearest `info-1050`, ΔE 9.9), so the owner approved a new client colour `brand-karpa` (`palette.css`), used for the highlight and stat accents.
 - SEO: `caseStudyKarpa` entry and `og/case-study-karpa.jpg`; in the sitemap. e2e: Karpa renders its sections, overflow at four widths, the coming soon checks now use BackOps.
 
+## Reopened scope 2026-12-24: BackOps case study
+
+`/case-studies/backops` becomes a full page (it was a coming soon notice), built from the designers' "Staunch Case Study (Design)" artifact boards `BackOps1` and `BackOps2` with the existing shared blocks only (same skeleton as Instashowing and Karpa).
+
+- Content: `case-study-content/backops.ts`, registered in `index.ts` and removed from the coming soon list. Banner hero (chips "AI-powered supply chain" and "Autonomous operations", glass pill "Building Relay...") with the product film under it; editorial overview; list stats (2000+, 3, 800 to 2K) beside the poster; eight-picture marquee (100s); six challenge rows; six solution steps, each a looping video; related cases; no integrations, no tech stack.
+- Additive changes: `CaseHeroBanner` takes an optional `blurClassName` (frosted layer under the wash; the BackOps hero blurs its left edge).
+- Assets: pictures as webp in `public/images/case-studies/backops/`; seven videos (muted, no audio) in `public/videos/case-studies/backops/`; the 21 MB 82 s hero film is re-encoded with a phone-sized copy.
+- Colour: BackOps blue `#3a6cff` had no palette match within ΔE 3 (nearest `info-1050`, ΔE 5.1), so the owner approved a new client colour `brand-backops`. The hero's warm wash uses existing `warning-850` (ΔE 8.4 from the design's `#826034`), as the owner approved.
+- SEO: `caseStudyBackops` entry and `og/case-study-backops.jpg`; in the sitemap. e2e: BackOps renders its sections and does not overflow at four widths; the coming soon checks move to another slug.
+
 ## Reopened scope 2026-12-17: review feedback batch (home, AI, Healthtech)
 
 Feedback from "Staunch Website.pdf" applied across the marketing pages.

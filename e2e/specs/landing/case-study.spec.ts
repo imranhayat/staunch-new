@@ -21,7 +21,7 @@ test.describe('Case study pages', () => {
   }) => {
     await caseStudyPage.goto('bliv');
     await caseStudyPage.expectNavbarTone('on-light');
-    await caseStudyPage.goto('backops');
+    await caseStudyPage.goto('fiverr');
     await caseStudyPage.expectNavbarTone('on-dark');
   });
 
@@ -84,12 +84,27 @@ test.describe('Case study pages', () => {
     await caseStudyPage.expectChallengeRows(6);
   });
 
-  test('a case study without a page yet shows coming soon', async ({ caseStudyPage }) => {
+  test('BackOps renders its sections', async ({ caseStudyPage }) => {
     await caseStudyPage.goto('backops');
-    await caseStudyPage.expectComingSoon('BackOps');
+    await caseStudyPage.expectLoaded('BackOps');
+    await caseStudyPage.expectTitle('BackOps Case Study: AI Supply Chain Automation | Staunch');
+    await caseStudyPage.expectSectionHeadings([
+      'The Challenge',
+      'The Solution',
+      'More Case Study.',
+    ]);
+    await caseStudyPage.expectSummary(
+      'Building Relay, AI agents that run claims and customer operations.',
+    );
+    await caseStudyPage.expectChallengeRows(6);
   });
 
-  for (const slug of ['bliv', 'instashowing', 'homebldr', 'karpa']) {
+  test('a case study without a page yet shows coming soon', async ({ caseStudyPage }) => {
+    await caseStudyPage.goto('fiverr');
+    await caseStudyPage.expectComingSoon('Fiverr AI Tool');
+  });
+
+  for (const slug of ['bliv', 'instashowing', 'homebldr', 'karpa', 'backops']) {
     for (const width of WIDTHS) {
       test(`${slug} does not overflow sideways at ${width}px`, async ({ caseStudyPage, page }) => {
         await page.setViewportSize({ width, height: 900 });

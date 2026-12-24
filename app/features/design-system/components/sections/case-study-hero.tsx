@@ -31,7 +31,7 @@ export function CaseStudyHeroSection() {
       title="Case study: hero and overview"
     >
       <Example
-        description="CaseHeroBanner: picture, wash overlay, chips, name, one-liner and a frosted summary pill (GlassSummary). Props: image, overlayClassName, chips, title, subtitle, blurb, summary."
+        description="CaseHeroBanner: picture, wash overlay, chips, name, one-liner and a frosted summary pill (GlassSummary). Props: image, blurClassName, overlayClassName, chips, title, subtitle, blurb, summary."
         title="case-hero-banner"
         contentClassName={OPEN_FRAME}
       >

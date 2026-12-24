@@ -1,6 +1,5 @@
 /** Case studies whose page is not built yet. Each has its own URL that shows a "coming soon" notice. */
 export const COMING_SOON_CASE_STUDIES = {
-  backops: { name: 'BackOps', summary: 'Intelligent Supply Chain Automation' },
   fiverr: { name: 'Fiverr AI Tool', summary: 'Turning social content into monetized blog posts' },
   parafrugal: { name: 'Parafrugal', summary: 'An advanced rental platform designed to streamline' },
   repairpricer: {

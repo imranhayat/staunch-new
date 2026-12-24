@@ -10,7 +10,7 @@ import type {
   SolutionStep,
 } from '@/shared/site/case-study';
 
-export type CaseStudySlug = 'bliv' | 'homebldr' | 'instashowing' | 'karpa';
+export type CaseStudySlug = 'backops' | 'bliv' | 'homebldr' | 'instashowing' | 'karpa';
 
 type HeroBase = {
   blurb: string;
@@ -23,6 +23,8 @@ type HeroBase = {
 export type CaseStudyHero =
   | (HeroBase & {
       blurbClassName: string;
+      /** A frosted layer under the wash, e.g. a masked backdrop blur on one edge. */
+      blurClassName?: string;
       kind: 'banner';
       overlayClassName?: string;
       textClassName?: string;
@@ -35,12 +37,16 @@ export type CaseStudyHero =
         logoClassName?: string;
         mark: string;
         markClassName: string;
+        /** Type size of the one-line summary when the default is too large. */
+        textClassName?: string;
         after: string;
         before: string;
       };
       titleClassName: string;
       /** A looping video under the hero, or (when there is none) a still that rises in. */
       feature?: CaseImage;
+      /** Aspect classes of the frame under the hero; 3 by 2 when left out. */
+      featureFrameClassName?: string;
       video?: CaseVideo;
     })
   | (HeroBase & { feature: CaseImage; kind: 'card' });

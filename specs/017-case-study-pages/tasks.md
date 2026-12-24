@@ -25,3 +25,9 @@
 ## Coming soon pages
 
 - [x] Registry, route branch, noindex meta, link swaps on every case card, e2e
+
+## BackOps (reopened 2026-12-24)
+
+- [x] Assets (webp, seven videos), `backops.ts`, registry, coming soon removal
+- [x] `CaseHeroBanner.blurClassName`, `brand-backops` colour, SEO entry and OG image
+- [x] e2e: BackOps sections and overflow, coming soon and SEO checks moved to Fiverr

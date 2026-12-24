@@ -46,6 +46,7 @@ function Hero({ study }: { study: CaseStudyContent }) {
       <CaseHeroBanner
         blurb={hero.blurb}
         blurbClassName={hero.blurbClassName}
+        blurClassName={hero.blurClassName}
         chips={hero.chips}
         image={hero.image}
         overlayClassName={hero.overlayClassName}
@@ -64,12 +65,17 @@ function Hero({ study }: { study: CaseStudyContent }) {
             className: summary.className,
             logo: summary.logo,
             logoClassName: summary.logoClassName,
+            textClassName: summary.textClassName,
           }
         }
         title={hero.title}
         titleClassName={hero.titleClassName}
       />
-      <CaseHeroMedia frameClassName="aspect-[3/2]" image={hero.feature} video={hero.video} />
+      <CaseHeroMedia
+        frameClassName={hero.featureFrameClassName ?? 'aspect-[3/2]'}
+        image={hero.feature}
+        video={hero.video}
+      />
     </>
   );
 }

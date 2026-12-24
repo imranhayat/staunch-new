@@ -67,3 +67,4 @@ n/a, new pages. Existing Playwright suite: 61 of 61 passing before this work.
 ## Delivery Log
 
 - 2026-12-15: spec written; sources read; assets extracted to a scratch folder.
+- 2026-12-24: BackOps case study built from artifact boards BackOps1 and BackOps2 with the shared blocks (see spec, reopened scope 2026-12-24). Checked against a static render of the exported boards at 1440 (hero, overview, stats, marquee, challenge rows, solution steps) and at 390 and 768 (hero copy gets a tan wash below 900px for legibility; the source has no mobile rules). Playwright: case-study, seo, our-work and ai specs, 68 passed, including BackOps overflow at 320, 390, 768, 1024 and 1440. Hero film re-encoded from 21 MB to 5.8 MB (1280 wide) with a 1.9 MB phone copy. Not verified: the artifact boards were read as files, never opened in claude.ai.
