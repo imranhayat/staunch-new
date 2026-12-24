@@ -21,6 +21,15 @@
     "e2e": "playwright test",
     "e2e:ui": "playwright test --ui",
     "shots": "node scripts/screenshot-pages.mjs",
+    "design:tokens": "node scripts/design/export-tokens.mjs",
+    "design:build": "node scripts/design/export-tokens.mjs && node scripts/design/build-bundle.mjs && node scripts/design/build-docs.mjs && node scripts/design/build-asset-map.mjs && node scripts/design/build-canvas.mjs",
+    "design:check": "node scripts/design/render-check.mjs",
+    "design:check-tokens": "node scripts/design/check-tokens.mjs",
+    "design:plan": "node scripts/design/pull.mjs plan",
+    "design:verify": "node scripts/design/pull.mjs verify",
+    "design:apply": "node scripts/design/apply-tokens.mjs",
+    "design:apply-assets": "node scripts/design/apply-assets.mjs",
+    "design:push-plan": "node scripts/design/pull.mjs push-plan",
     "prepare": "husky"
   },
   "dependencies": {

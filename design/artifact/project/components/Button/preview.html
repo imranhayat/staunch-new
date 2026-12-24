@@ -1,0 +1,13 @@
+<!-- @dsCard group="Actions" height=300 subtitle="Variants and sizes" -->
+<link rel="stylesheet" href="../../overrides.css">
+<div id="root" style="padding:16px"></div>
+<script>
+  const { Button } = window.Staunch;
+  const h = React.createElement;
+  const row = (variant) =>
+    h('div', { key: variant, style: { display: 'flex', gap: 12, alignItems: 'center', marginBottom: 12 } },
+      ['sm', 'md', 'lg'].map((size) => h(Button, { key: size, variant, size }, `${variant} ${size}`)));
+  ReactDOM.createRoot(document.getElementById('root')).render(
+    h('div', null, ['primary', 'secondary', 'tonal', 'danger'].map(row)),
+  );
+</script>

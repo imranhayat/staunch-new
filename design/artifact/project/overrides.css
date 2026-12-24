@@ -1,0 +1,17 @@
+/*
+ * Component overrides. Every Staunch component carries a hook class on its root: .ds-c-<Name>
+ * (.ds-c-Button, .ds-c-Card, .ds-c-Dialog ...). A rule written here restyles that component on every page that
+ * uses it, and in its preview on the Design System page. This file is the ONE place a component edit is written:
+ * a change asked for on the component and a change asked for on a page both land here, so they never disagree.
+ *
+ * Rules for Claude:
+ *  - Prefer a token (tokens.json) when the change is a colour, radius, shadow, size or spacing value many things share.
+ *  - Use this file for a change to one component. One block per component, headed /* Name *\/. Edit the block, never add a second.
+ *  - Use the component's hook class, never a utility class from bundle.css (those are compiled and shared).
+ *  - Values come from tokens: var(--color-primary), var(--radius-xl), var(--shadow-popup). No new hex values.
+ *  - "Only on this page" is the one exception: scope with [data-page="Landing"] .ds-c-Button { ... }.
+ *  - Add one line to CHANGELOG.md (DC-NNNN, Tier 3) for every block you add or change.
+ *
+ * This sheet loads after bundle.css and is not in a cascade layer, so it wins over the compiled utilities.
+ * The developer pulls this file and turns each block into component code; the block is then removed here.
+ */

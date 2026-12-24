@@ -1,0 +1,919 @@
+{
+  "Accordion": [
+    "Typography",
+    "Accordion",
+    "AccordionItem",
+    "AccordionTrigger",
+    "ChevronDownIcon",
+    "AccordionContent"
+  ],
+  "Alert": [
+    "Typography",
+    "Alert",
+    "InfoIcon",
+    "AlertTitle",
+    "AlertDescription",
+    "AlertAction",
+    "Button",
+    "AlertClose",
+    "XIcon",
+    "CircleCheckIcon",
+    "TriangleAlertIcon",
+    "CircleAlertIcon",
+    "BellIcon"
+  ],
+  "AspectRatio": [
+    "Typography",
+    "AspectRatio"
+  ],
+  "AvatarGroup": [
+    "Typography",
+    "AvatarGroup",
+    "Avatar",
+    "UserIcon"
+  ],
+  "Avatar": [
+    "Typography",
+    "Avatar",
+    "UserIcon",
+    "AvatarGroup"
+  ],
+  "Badge": [
+    "Typography",
+    "Badge",
+    "CircleCheckIcon",
+    "ClockIcon",
+    "TriangleAlertIcon",
+    "CircleAlertIcon",
+    "InfoIcon",
+    "MinusIcon",
+    "Tag"
+  ],
+  "Banner": [
+    "Typography",
+    "Banner",
+    "InfoIcon",
+    "Button",
+    "XIcon",
+    "CircleCheckIcon",
+    "TriangleAlertIcon",
+    "CircleAlertIcon",
+    "BellIcon",
+    "Link"
+  ],
+  "BarList": [
+    "Typography",
+    "BarList",
+    "BarRow"
+  ],
+  "Breadcrumb": [
+    "Typography",
+    "Breadcrumb",
+    "BreadcrumbList",
+    "BreadcrumbItem",
+    "BreadcrumbLink",
+    "BreadcrumbSeparator",
+    "ChevronRightIcon",
+    "BreadcrumbPage",
+    "BreadcrumbEllipsis",
+    "EllipsisIcon"
+  ],
+  "ButtonSite": [
+    "Typography",
+    "Button"
+  ],
+  "Button": [
+    "Typography",
+    "Button",
+    "PlusIcon",
+    "LoaderIcon",
+    "CheckIcon",
+    "UsersIcon",
+    "ChevronDownIcon",
+    "ArrowRightIcon",
+    "DownloadIcon",
+    "UploadIcon",
+    "FilterIcon"
+  ],
+  "CalendarGrid": [
+    "Typography",
+    "Button",
+    "ChevronsLeftIcon",
+    "ChevronLeftIcon",
+    "ChevronRightIcon",
+    "ChevronsRightIcon"
+  ],
+  "Card": [
+    "Typography",
+    "Card",
+    "CardHeader",
+    "CardHeaderText",
+    "CardTitle",
+    "CardDescription",
+    "CardAction",
+    "Badge",
+    "CardContent",
+    "CardFooter",
+    "Button",
+    "SummaryCard",
+    "SummaryCardHead",
+    "SummaryRow",
+    "Avatar",
+    "SummaryRowMain",
+    "Link",
+    "CircleCheckIcon",
+    "TagList",
+    "Tag"
+  ],
+  "Carousel": [
+    "Typography",
+    "Carousel",
+    "CarouselContent",
+    "CarouselItem",
+    "CarouselPrevious",
+    "Button",
+    "ChevronLeftIcon",
+    "CarouselNext",
+    "ChevronRightIcon"
+  ],
+  "CaseStudyHero": [
+    "Typography",
+    "Button"
+  ],
+  "CaseStudyMotion": [
+    "Typography",
+    "HeightCollapse"
+  ],
+  "CaseStudyStory": [
+    "Typography",
+    "HeightCollapse"
+  ],
+  "Chart": [
+    "Typography",
+    "ChartContainer",
+    "ChartLegend"
+  ],
+  "Checkbox": [
+    "Typography",
+    "Checkbox",
+    "CheckIcon",
+    "Label",
+    "MinusIcon",
+    "CircleAlertIcon"
+  ],
+  "Chip": [
+    "Typography",
+    "Chip",
+    "CheckIcon",
+    "Badge",
+    "XIcon",
+    "ImageIcon"
+  ],
+  "ChoiceCard": [
+    "Typography",
+    "ChoiceList",
+    "ChoiceCard",
+    "Radio",
+    "UsersIcon",
+    "Label",
+    "BriefcaseIcon",
+    "Checkbox",
+    "CheckIcon",
+    "MailIcon",
+    "UserIcon",
+    "Switch"
+  ],
+  "ChoiceList": [
+    "Typography",
+    "ChoiceList",
+    "ChoiceCard",
+    "Radio",
+    "UsersIcon",
+    "Label",
+    "BriefcaseIcon",
+    "Checkbox",
+    "CheckIcon",
+    "MailIcon",
+    "UserIcon",
+    "ChoiceTile",
+    "Toggle"
+  ],
+  "Collapsible": [
+    "Typography",
+    "Collapsible",
+    "CollapsibleTrigger",
+    "Button",
+    "CollapsibleContent"
+  ],
+  "Combobox": [
+    "Typography",
+    "Field",
+    "Label",
+    "Combobox",
+    "SearchIcon",
+    "ChevronDownIcon",
+    "CircleAlertIcon",
+    "MultiSelectItem",
+    "DropdownItem",
+    "Avatar",
+    "PlusIcon",
+    "LoaderIcon",
+    "Chip",
+    "XIcon",
+    "Checkbox",
+    "CheckIcon"
+  ],
+  "Command": [
+    "Typography",
+    "Command",
+    "SearchIcon",
+    "CommandInput",
+    "CommandList",
+    "CommandGroup",
+    "CommandItem"
+  ],
+  "ContextMenu": [
+    "Typography",
+    "ContextMenuTrigger"
+  ],
+  "CopyInput": [
+    "Typography",
+    "CopyInput",
+    "Input",
+    "Button",
+    "CopyIcon"
+  ],
+  "CountrySelect": [
+    "Typography",
+    "CountryFlag"
+  ],
+  "CrudScreen": [
+    "CrudScreen",
+    "PageHeader",
+    "Badge",
+    "Button",
+    "PlusIcon",
+    "TabRow",
+    "Tabs",
+    "TabItem",
+    "ChevronDownIcon",
+    "Search",
+    "Input",
+    "SearchIcon",
+    "TanStackTable",
+    "Checkbox",
+    "CheckIcon",
+    "FileTextIcon",
+    "ChevronsUpDownIcon",
+    "MessageSquareTextIcon",
+    "FolderIcon",
+    "ActivityIcon",
+    "CircleCheckIcon",
+    "DropdownMenuTrigger",
+    "EllipsisIcon",
+    "Typography",
+    "PaginationNav",
+    "PaginationLink",
+    "ChevronLeftIcon",
+    "PaginationContent",
+    "PaginationItem",
+    "ChevronRightIcon",
+    "Dropdown"
+  ],
+  "DatePicker": [
+    "Typography",
+    "DatePicker",
+    "Input",
+    "CalendarIcon",
+    "CircleAlertIcon",
+    "DatePickerInline",
+    "Button",
+    "ChevronsLeftIcon",
+    "ChevronLeftIcon",
+    "ChevronRightIcon",
+    "ChevronsRightIcon",
+    "Label"
+  ],
+  "DateTile": [
+    "Typography",
+    "DateTile"
+  ],
+  "DetailPanel": [
+    "Typography",
+    "DetailPanel",
+    "DetailHead",
+    "DetailTitle",
+    "DetailActions",
+    "DetailStats",
+    "DetailStat",
+    "DetailSection",
+    "DetailFoot",
+    "Avatar",
+    "Button",
+    "XIcon",
+    "PencilIcon",
+    "EllipsisIcon"
+  ],
+  "Dialog": [
+    "Typography",
+    "Button",
+    "XIcon",
+    "DrawerHeader",
+    "DrawerHeaderText",
+    "DrawerTitle",
+    "DrawerDescription",
+    "DrawerFooter",
+    "DrawerFooterActions",
+    "DrawerTrigger"
+  ],
+  "Divider": [
+    "Typography",
+    "Divider"
+  ],
+  "Drawer": [
+    "Typography",
+    "Button",
+    "DrawerTrigger"
+  ],
+  "DropdownMenu": [
+    "Typography",
+    "DropdownMenuTrigger",
+    "Button",
+    "EllipsisIcon"
+  ],
+  "Dropdown": [
+    "Typography",
+    "Dropdown",
+    "ChevronDownIcon",
+    "Label",
+    "DropdownItem",
+    "MapPinIcon",
+    "ChevronRightIcon",
+    "LoaderIcon",
+    "Chip",
+    "CheckIcon",
+    "Building2Icon"
+  ],
+  "EmptyState": [
+    "Typography",
+    "EmptyState",
+    "Button",
+    "FolderIcon",
+    "PlusIcon",
+    "InboxIcon",
+    "BellIcon"
+  ],
+  "EventChip": [
+    "Typography",
+    "RepeatIcon"
+  ],
+  "Field": [
+    "Typography",
+    "Field",
+    "Label",
+    "Input",
+    "MailIcon",
+    "CircleAlertIcon",
+    "Textarea"
+  ],
+  "FileUploader": [
+    "Typography",
+    "FileUploader",
+    "UploadIcon",
+    "Label",
+    "CircleAlertIcon",
+    "FileIcon",
+    "Progress",
+    "Button",
+    "XIcon",
+    "CircleCheckIcon",
+    "DownloadIcon",
+    "IconTile",
+    "Tag"
+  ],
+  "FormPageHeader": [
+    "Typography",
+    "Button",
+    "ArrowLeftIcon",
+    "PageHeader",
+    "DownloadIcon",
+    "UploadIcon",
+    "PlusIcon",
+    "ChevronLeftIcon",
+    "Avatar",
+    "PencilIcon",
+    "Page",
+    "Toolbar",
+    "ToolbarGrow",
+    "Setting"
+  ],
+  "GroupContainer": [
+    "Typography",
+    "GroupContainer",
+    "Button"
+  ],
+  "HoverCard": [
+    "Typography",
+    "HoverCardTrigger",
+    "Button"
+  ],
+  "IconTile": [
+    "Typography",
+    "IconTile",
+    "FileTextIcon",
+    "UserIcon",
+    "CalendarIcon",
+    "FolderIcon",
+    "TriangleAlertIcon"
+  ],
+  "ImageUploader": [
+    "Typography",
+    "Label",
+    "ImageUploader",
+    "Avatar",
+    "UserIcon",
+    "Button",
+    "BriefcaseIcon"
+  ],
+  "InputClear": [
+    "Typography",
+    "InputClear",
+    "XIcon",
+    "Input",
+    "SearchIcon"
+  ],
+  "InputHelper": [
+    "Typography",
+    "InfoIcon",
+    "CircleAlertIcon",
+    "CheckIcon"
+  ],
+  "Input": [
+    "Typography",
+    "Input",
+    "MailIcon",
+    "LockIcon",
+    "ChevronDownIcon",
+    "Button",
+    "EyeIcon",
+    "Field",
+    "Label",
+    "CircleAlertIcon"
+  ],
+  "Kbd": [
+    "Typography",
+    "Kbd",
+    "KbdGroup"
+  ],
+  "KeyValueList": [
+    "Typography",
+    "KeyValueList"
+  ],
+  "Label": [
+    "Typography",
+    "Label",
+    "InfoIcon",
+    "Checkbox",
+    "CheckIcon"
+  ],
+  "List": [
+    "Typography",
+    "ListRow",
+    "ListRowMain",
+    "ListRowTitle",
+    "ListRowSub",
+    "ListRowMeta",
+    "ListRowGo",
+    "ChevronRightIcon",
+    "List",
+    "ListHead",
+    "ListBody",
+    "Avatar",
+    "Badge",
+    "CircleCheckIcon",
+    "ListRowDot",
+    "ListRowWho",
+    "ListRowName",
+    "ListRowMessage",
+    "ListRowEnd",
+    "Button",
+    "EyeIcon",
+    "ArrowRightIcon",
+    "CheckIcon"
+  ],
+  "MotionButtonText": [
+    "Typography",
+    "Button"
+  ],
+  "MotionGl": [
+    "Typography"
+  ],
+  "MotionLoop": [
+    "Typography",
+    "Button"
+  ],
+  "MotionMedia": [
+    "Typography",
+    "Button"
+  ],
+  "MotionPointer": [
+    "Typography",
+    "Button"
+  ],
+  "MotionReveal": [
+    "Typography",
+    "Button",
+    "PlusMinusIcon",
+    "HeightCollapse"
+  ],
+  "MotionScroll": [
+    "Typography",
+    "Button"
+  ],
+  "Motion": [
+    "Typography",
+    "Button",
+    "Reveal",
+    "Stagger",
+    "GrowBar",
+    "CountUp",
+    "DrawPath"
+  ],
+  "MultiSelect": [
+    "Typography",
+    "Label",
+    "MultiSelect",
+    "Combobox",
+    "Chip",
+    "XIcon",
+    "ChevronDownIcon"
+  ],
+  "Otp": [
+    "Typography",
+    "Otp",
+    "MinusIcon",
+    "CircleAlertIcon",
+    "Link"
+  ],
+  "PageLayout": [
+    "Typography",
+    "PageHeader",
+    "Button",
+    "DownloadIcon",
+    "UploadIcon",
+    "PlusIcon",
+    "ChevronLeftIcon",
+    "Avatar",
+    "PencilIcon",
+    "Page",
+    "Toolbar",
+    "ToolbarGrow",
+    "Setting"
+  ],
+  "Pagination": [
+    "Typography",
+    "Pagination",
+    "PaginationControls",
+    "PaginationNav",
+    "Button",
+    "ChevronLeftIcon",
+    "PaginationContent",
+    "PaginationItem",
+    "PaginationLink",
+    "PaginationEllipsis",
+    "ChevronRightIcon"
+  ],
+  "PasswordRules": [
+    "Typography",
+    "PasswordRules",
+    "MinusIcon",
+    "CheckIcon"
+  ],
+  "PhoneInput": [
+    "Typography",
+    "Label",
+    "PhoneInput",
+    "CountryFlag",
+    "InfoIcon",
+    "CircleAlertIcon"
+  ],
+  "Popover": [
+    "Typography",
+    "PopoverTrigger",
+    "Button",
+    "PlusIcon"
+  ],
+  "ProgressCircle": [
+    "Typography"
+  ],
+  "Progress": [
+    "Typography",
+    "Progress",
+    "Label"
+  ],
+  "Radio": [
+    "Typography",
+    "RadioGroup",
+    "Radio",
+    "Label"
+  ],
+  "Resizable": [
+    "Typography",
+    "ResizablePanelGroup",
+    "ResizablePanel",
+    "ResizableHandle"
+  ],
+  "ScrollArea": [
+    "Typography",
+    "ScrollArea"
+  ],
+  "Search": [
+    "Typography",
+    "Search",
+    "Input",
+    "SearchIcon",
+    "InputClear",
+    "XIcon"
+  ],
+  "Segmented": [
+    "Typography",
+    "Segmented",
+    "SegmentedItem",
+    "ListIcon",
+    "LayoutGridIcon"
+  ],
+  "Separator": [
+    "Typography",
+    "Separator"
+  ],
+  "Sheet": [
+    "Typography",
+    "SheetTrigger",
+    "Button"
+  ],
+  "Sidebar": [
+    "Typography",
+    "SidebarProvider",
+    "Sidebar",
+    "SidebarHeader",
+    "SidebarLogo",
+    "BrandLogo",
+    "SidebarTrigger",
+    "Button",
+    "PanelLeftIcon",
+    "SidebarSeparator",
+    "Divider",
+    "Avatar",
+    "SidebarContent",
+    "SidebarGroup",
+    "SidebarMenu",
+    "SidebarMenuItem",
+    "SidebarMenuButton",
+    "SidebarIcon",
+    "LayoutDashboardIcon",
+    "SidebarGroupLabel",
+    "MailIcon",
+    "SidebarMenuBadge",
+    "Badge",
+    "MessageSquareTextIcon",
+    "UsersIcon",
+    "SidebarFooter",
+    "CircleHelpIcon",
+    "SettingsIcon",
+    "LogOutIcon",
+    "SidebarInset",
+    "UploadIcon",
+    "BellIcon"
+  ],
+  "Skeleton": [
+    "Typography",
+    "Spinner",
+    "LoaderIcon",
+    "Skeleton"
+  ],
+  "Slider": [
+    "Typography",
+    "Slider",
+    "Label"
+  ],
+  "Sortable": [
+    "Typography",
+    "SortableList",
+    "Button",
+    "GripVerticalIcon"
+  ],
+  "StatIcon": [
+    "Typography",
+    "StatIcon",
+    "CheckIcon",
+    "ClockIcon",
+    "CircleAlertIcon",
+    "UserIcon"
+  ],
+  "Stat": [
+    "Typography",
+    "StatTiles",
+    "StatTile",
+    "FolderIcon",
+    "CheckIcon",
+    "ClockIcon",
+    "CircleAlertIcon",
+    "BarList",
+    "BarRow",
+    "Card",
+    "CardContent",
+    "Stat",
+    "Badge",
+    "TrendingUpIcon",
+    "StatIcon",
+    "UserIcon",
+    "KeyValueList"
+  ],
+  "StatusDots": [
+    "Typography",
+    "StatusDots"
+  ],
+  "Stepper": [
+    "Typography",
+    "StepperBadge",
+    "CheckIcon",
+    "StepperItem",
+    "Label",
+    "Stepper",
+    "Divider"
+  ],
+  "SubNav": [
+    "Typography",
+    "SubNav",
+    "SubNavHeading",
+    "SubNavItem",
+    "UserIcon",
+    "LockIcon",
+    "ShieldCheckIcon"
+  ],
+  "SummaryCard": [
+    "Typography",
+    "SummaryCard",
+    "SummaryCardHead",
+    "Badge",
+    "SummaryRow",
+    "Avatar",
+    "SummaryRowMain",
+    "Button",
+    "Link",
+    "CircleCheckIcon"
+  ],
+  "Switch": [
+    "Typography",
+    "Switch",
+    "Label"
+  ],
+  "TabCount": [
+    "Typography",
+    "Tabs",
+    "TabItem"
+  ],
+  "TabRow": [
+    "Typography",
+    "TabRow",
+    "Tabs",
+    "TabItem",
+    "TabRowFilters",
+    "TabRowFilterGroup",
+    "Button",
+    "FilterIcon"
+  ],
+  "Table": [
+    "Typography",
+    "TanStackTable",
+    "UserIcon",
+    "ChevronsUpDownIcon",
+    "MailIcon",
+    "CalendarIcon",
+    "TableCellPrimary",
+    "Avatar",
+    "Button",
+    "EllipsisIcon",
+    "ChevronUpIcon",
+    "ChevronDownIcon",
+    "TableCellSecondary",
+    "BriefcaseIcon",
+    "ClockIcon",
+    "TableCellTruncate",
+    "Checkbox",
+    "CheckIcon",
+    "TableSelectionToolbar",
+    "MinusIcon",
+    "TableToolbar",
+    "TableFilters",
+    "FilterIcon",
+    "TableFooter",
+    "Search",
+    "Input",
+    "SearchIcon",
+    "Pagination",
+    "PaginationControls",
+    "PaginationNav",
+    "ChevronLeftIcon",
+    "PaginationContent",
+    "PaginationItem",
+    "PaginationLink",
+    "ChevronRightIcon",
+    "LoaderIcon",
+    "FileTextIcon"
+  ],
+  "Tabs": [
+    "Typography",
+    "Tabs",
+    "TabItem",
+    "TabRow",
+    "TabRowFilters",
+    "TabRowFilterGroup",
+    "Button",
+    "TabPanel"
+  ],
+  "Tag": [
+    "Typography",
+    "Tag",
+    "TagList"
+  ],
+  "Textarea": [
+    "Typography",
+    "Textarea",
+    "Field",
+    "Label",
+    "CircleAlertIcon"
+  ],
+  "TimeRangePicker": [
+    "Typography",
+    "TimePicker",
+    "Input",
+    "ClockIcon",
+    "CircleAlertIcon",
+    "Button",
+    "Label",
+    "DatePicker",
+    "CalendarIcon",
+    "TimeRangePicker",
+    "Switch",
+    "DropdownMenuTrigger",
+    "ChevronDownIcon",
+    "TrashIcon",
+    "PlusIcon"
+  ],
+  "Timeline": [
+    "Typography",
+    "Timeline",
+    "TimelineItem",
+    "CheckIcon",
+    "CircleAlertIcon",
+    "CircleCheckIcon",
+    "Button",
+    "TimelineBar"
+  ],
+  "Toast": [
+    "Typography",
+    "Toaster",
+    "XIcon",
+    "BellIcon",
+    "CircleCheckIcon",
+    "CircleAlertIcon",
+    "InfoIcon",
+    "Button",
+    "DrawerTrigger"
+  ],
+  "ToggleGroup": [
+    "Typography",
+    "ToggleGroup",
+    "ToggleGroupItem"
+  ],
+  "Toggle": [
+    "Typography",
+    "Toggle"
+  ],
+  "Tooltip": [
+    "Typography",
+    "TooltipTrigger",
+    "Button",
+    "CopyIcon"
+  ],
+  "Tree": [
+    "Typography",
+    "Tree",
+    "ChevronRightIcon",
+    "FileIcon",
+    "FolderIcon",
+    "FolderOpenIcon",
+    "Badge",
+    "IconTile"
+  ],
+  "TruncatedText": [
+    "Typography",
+    "TooltipTrigger",
+    "TruncatedText"
+  ],
+  "Typography": [
+    "Typography",
+    "Link"
+  ]
+}

@@ -1,0 +1,313 @@
+{
+  "v": 3,
+  "attachments": {},
+  "boards": {
+    "Artboard-p9n5.dc.html": {
+      "h": 1024,
+      "handmade": true,
+      "title": "Desktop",
+      "w": 1440,
+      "x": 0,
+      "y": 0
+    },
+    "Main.dc.html": {
+      "x": 1520,
+      "y": 0,
+      "w": 1440,
+      "h": 560,
+      "title": "Button check (1440)",
+      "expand": "fill"
+    },
+    "Page-Landing-1440.dc.html": {
+      "x": 0,
+      "y": 2300,
+      "w": 1440,
+      "h": 19334,
+      "title": "Home · 1440",
+      "is_interactive": true,
+      "expand": "fill"
+    },
+    "Page-Landing-responsive.dc.html": {
+      "x": 1520,
+      "y": 2300,
+      "w": 1440,
+      "h": 1000,
+      "title": "Home · responsive 320-1920",
+      "is_interactive": true,
+      "expand": "fill"
+    },
+    "Page-AiServices-1440.dc.html": {
+      "x": 0,
+      "y": 21794,
+      "w": 1440,
+      "h": 12152,
+      "title": "AI services · 1440",
+      "is_interactive": true,
+      "expand": "fill"
+    },
+    "Page-AiServices-responsive.dc.html": {
+      "x": 1520,
+      "y": 21794,
+      "w": 1440,
+      "h": 1000,
+      "title": "AI services · responsive 320-1920",
+      "is_interactive": true,
+      "expand": "fill"
+    },
+    "Page-Healthtech-1440.dc.html": {
+      "x": 0,
+      "y": 34106,
+      "w": 1440,
+      "h": 17047,
+      "title": "Healthtech · 1440",
+      "is_interactive": true,
+      "expand": "fill"
+    },
+    "Page-Healthtech-responsive.dc.html": {
+      "x": 1520,
+      "y": 34106,
+      "w": 1440,
+      "h": 1000,
+      "title": "Healthtech · responsive 320-1920",
+      "is_interactive": true,
+      "expand": "fill"
+    },
+    "Page-Edtech-1440.dc.html": {
+      "x": 0,
+      "y": 51313,
+      "w": 1440,
+      "h": 9037,
+      "title": "Edtech · 1440",
+      "is_interactive": true,
+      "expand": "fill"
+    },
+    "Page-Edtech-responsive.dc.html": {
+      "x": 1520,
+      "y": 51313,
+      "w": 1440,
+      "h": 1000,
+      "title": "Edtech · responsive 320-1920",
+      "is_interactive": true,
+      "expand": "fill"
+    },
+    "Page-Proptech-1440.dc.html": {
+      "x": 0,
+      "y": 60510,
+      "w": 1440,
+      "h": 9193,
+      "title": "Proptech · 1440",
+      "is_interactive": true,
+      "expand": "fill"
+    },
+    "Page-Proptech-responsive.dc.html": {
+      "x": 1520,
+      "y": 60510,
+      "w": 1440,
+      "h": 1000,
+      "title": "Proptech · responsive 320-1920",
+      "is_interactive": true,
+      "expand": "fill"
+    },
+    "Page-OurWork-1440.dc.html": {
+      "x": 0,
+      "y": 69863,
+      "w": 1440,
+      "h": 11703,
+      "title": "Our work · 1440",
+      "is_interactive": true,
+      "expand": "fill"
+    },
+    "Page-OurWork-responsive.dc.html": {
+      "x": 1520,
+      "y": 69863,
+      "w": 1440,
+      "h": 1000,
+      "title": "Our work · responsive 320-1920",
+      "is_interactive": true,
+      "expand": "fill"
+    },
+    "Page-PrivacyPolicy-1440.dc.html": {
+      "x": 0,
+      "y": 81726,
+      "w": 1440,
+      "h": 1991,
+      "title": "Privacy policy · 1440",
+      "is_interactive": true,
+      "expand": "fill"
+    },
+    "Page-PrivacyPolicy-responsive.dc.html": {
+      "x": 1520,
+      "y": 81726,
+      "w": 1440,
+      "h": 1000,
+      "title": "Privacy policy · responsive 320-1920",
+      "is_interactive": true,
+      "expand": "fill"
+    },
+    "Page-NotFound-1440.dc.html": {
+      "x": 0,
+      "y": 83877,
+      "w": 1440,
+      "h": 1805,
+      "title": "Not found (404) · 1440",
+      "is_interactive": true,
+      "expand": "fill"
+    },
+    "Page-NotFound-responsive.dc.html": {
+      "x": 1520,
+      "y": 83877,
+      "w": 1440,
+      "h": 1000,
+      "title": "Not found (404) · responsive 320-1920",
+      "is_interactive": true,
+      "expand": "fill"
+    },
+    "Page-ComingSoon-1440.dc.html": {
+      "x": 0,
+      "y": 85842,
+      "w": 1440,
+      "h": 1981,
+      "title": "Coming soon · 1440",
+      "is_interactive": true,
+      "expand": "fill"
+    },
+    "Page-ComingSoon-responsive.dc.html": {
+      "x": 1520,
+      "y": 85842,
+      "w": 1440,
+      "h": 1000,
+      "title": "Coming soon · responsive 320-1920",
+      "is_interactive": true,
+      "expand": "fill"
+    },
+    "Page-CaseStudy_bliv-1440.dc.html": {
+      "x": 0,
+      "y": 87983,
+      "w": 1440,
+      "h": 16933,
+      "title": "Case study: bliv · 1440",
+      "is_interactive": true,
+      "expand": "fill"
+    },
+    "Page-CaseStudy_bliv-responsive.dc.html": {
+      "x": 1520,
+      "y": 87983,
+      "w": 1440,
+      "h": 1000,
+      "title": "Case study: bliv · responsive 320-1920",
+      "is_interactive": true,
+      "expand": "fill"
+    },
+    "Page-CaseStudy_homebldr-1440.dc.html": {
+      "x": 0,
+      "y": 105076,
+      "w": 1440,
+      "h": 12454,
+      "title": "Case study: homebldr · 1440",
+      "is_interactive": true,
+      "expand": "fill"
+    },
+    "Page-CaseStudy_homebldr-responsive.dc.html": {
+      "x": 1520,
+      "y": 105076,
+      "w": 1440,
+      "h": 1000,
+      "title": "Case study: homebldr · responsive 320-1920",
+      "is_interactive": true,
+      "expand": "fill"
+    },
+    "Page-CaseStudy_instashowing-1440.dc.html": {
+      "x": 0,
+      "y": 117690,
+      "w": 1440,
+      "h": 12220,
+      "title": "Case study: instashowing · 1440",
+      "is_interactive": true,
+      "expand": "fill"
+    },
+    "Page-CaseStudy_instashowing-responsive.dc.html": {
+      "x": 1520,
+      "y": 117690,
+      "w": 1440,
+      "h": 1000,
+      "title": "Case study: instashowing · responsive 320-1920",
+      "is_interactive": true,
+      "expand": "fill"
+    },
+    "Page-CaseStudy_karpa-1440.dc.html": {
+      "x": 0,
+      "y": 130070,
+      "w": 1440,
+      "h": 15926,
+      "title": "Case study: karpa · 1440",
+      "is_interactive": true,
+      "expand": "fill"
+    },
+    "Page-CaseStudy_karpa-responsive.dc.html": {
+      "x": 1520,
+      "y": 130070,
+      "w": 1440,
+      "h": 1000,
+      "title": "Case study: karpa · responsive 320-1920",
+      "is_interactive": true,
+      "expand": "fill"
+    },
+    "Assets.dc.html": {
+      "x": 0,
+      "y": 1100,
+      "w": 1440,
+      "h": 1000,
+      "title": "Assets browser",
+      "is_interactive": true,
+      "expand": "fill"
+    }
+  },
+  "createdOnFiles": {
+    "at": "2026-12-24T06:11:08.404Z",
+    "v": 1
+  },
+  "designSystems": [
+    {
+      "title": "Staunch",
+      "namespace": "staunch",
+      "artifact": "https://claude.ai/artifact/SJuwmLF4kJeL8KUG4ga8fK",
+      "version": "1798097659-0248",
+      "copiedAt": "2026-12-24T08:56:54.876Z"
+    }
+  ],
+  "launch": {},
+  "notes": {},
+  "order": [
+    "Artboard-p9n5.dc.html",
+    "Main.dc.html",
+    "Page-Landing-1440.dc.html",
+    "Page-Landing-responsive.dc.html",
+    "Page-AiServices-1440.dc.html",
+    "Page-AiServices-responsive.dc.html",
+    "Page-Healthtech-1440.dc.html",
+    "Page-Healthtech-responsive.dc.html",
+    "Page-Edtech-1440.dc.html",
+    "Page-Edtech-responsive.dc.html",
+    "Page-Proptech-1440.dc.html",
+    "Page-Proptech-responsive.dc.html",
+    "Page-OurWork-1440.dc.html",
+    "Page-OurWork-responsive.dc.html",
+    "Page-PrivacyPolicy-1440.dc.html",
+    "Page-PrivacyPolicy-responsive.dc.html",
+    "Page-NotFound-1440.dc.html",
+    "Page-NotFound-responsive.dc.html",
+    "Page-ComingSoon-1440.dc.html",
+    "Page-ComingSoon-responsive.dc.html",
+    "Page-CaseStudy_bliv-1440.dc.html",
+    "Page-CaseStudy_bliv-responsive.dc.html",
+    "Page-CaseStudy_homebldr-1440.dc.html",
+    "Page-CaseStudy_homebldr-responsive.dc.html",
+    "Page-CaseStudy_instashowing-1440.dc.html",
+    "Page-CaseStudy_instashowing-responsive.dc.html",
+    "Page-CaseStudy_karpa-1440.dc.html",
+    "Page-CaseStudy_karpa-responsive.dc.html",
+    "Assets.dc.html"
+  ],
+  "pages": [],
+  "title": "Design"
+}

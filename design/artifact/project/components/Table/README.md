@@ -1,0 +1,8 @@
+<!-- generated -->
+Table: Data table in a white card: tinted header with a required icon per column, hover and selected row wash, sort chevron on header hover, 48px rows. Selection and filter toolbars, and the pagination footer, are separate parts.
+
+**Exports.** `TableCellPrimary`, `TableCellSecondary`, `TableCellStack`, `TableCellTruncate`, `TableFilters`, `TableFooter`, `TableSelectionToolbar`, `TableToolbar`, `Table`, `TanStackTable`, all on `window.Staunch`.
+
+**Override hook.** `.ds-c-Table` did not appear in this preview: either it only renders when opened or running, or it does not take a class on its root. Hooks present: `.ds-c-Typography`, `.ds-c-TanStackTable`, `.ds-c-UserIcon`, `.ds-c-ChevronsUpDownIcon`, `.ds-c-MailIcon`, `.ds-c-CalendarIcon`, `.ds-c-TableCellPrimary`, `.ds-c-Avatar`, `.ds-c-Button`, `.ds-c-EllipsisIcon`, `.ds-c-ChevronUpIcon`, `.ds-c-ChevronDownIcon`, `.ds-c-TableCellSecondary`, `.ds-c-BriefcaseIcon`, `.ds-c-ClockIcon`, `.ds-c-TableCellTruncate`, `.ds-c-Checkbox`, `.ds-c-CheckIcon`, `.ds-c-TableSelectionToolbar`, `.ds-c-MinusIcon`, `.ds-c-TableToolbar`, `.ds-c-TableFilters`, `.ds-c-FilterIcon`, `.ds-c-TableFooter`, `.ds-c-Search`, `.ds-c-Input`, `.ds-c-SearchIcon`, `.ds-c-Pagination`, `.ds-c-PaginationControls`, `.ds-c-PaginationNav`, `.ds-c-ChevronLeftIcon`, `.ds-c-PaginationContent`, `.ds-c-PaginationItem`, `.ds-c-PaginationLink`, `.ds-c-ChevronRightIcon`, `.ds-c-LoaderIcon`, `.ds-c-FileTextIcon`. Change it through the tokens, or ask the developer.
+
+**Source.** `app/shared/ui/table`. Colour, size, radius, shadow and spacing come from the tokens; anything structural goes to the developer as a change request.

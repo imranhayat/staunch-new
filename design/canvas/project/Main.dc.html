@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Button check</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/staunch/tokens.css">
+<link rel="stylesheet" href="ds/staunch/components/bundle.css">
+<script src="ds/staunch/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="box-sizing: border-box; width: 100%; max-width: 1440px; padding: var(--space-64); display: flex; flex-direction: column; gap: var(--space-24); background: var(--bg-canvas); color: var(--fg-default); font-family: var(--font-sans);">
+<h1 class="text-display-sm" style="margin: 0; font-family: var(--font-display);">Button check</h1>
+<p class="text-body-lg" style="margin: 0; max-width: 640px; color: var(--fg-secondary);">Each button below is the real Staunch Button from the app's component bundle, painted with the design system's tokens.</p>
+<div style="display: flex; flex-wrap: wrap; gap: var(--space-16); align-items: center;">
+<x-import component-from-global-scope="Staunch.Button" variant="primary" size="sm">Primary sm</x-import>
+<x-import component-from-global-scope="Staunch.Button" variant="primary" size="md">Primary md</x-import>
+<x-import component-from-global-scope="Staunch.Button" variant="primary" size="lg">Primary lg</x-import>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: var(--space-16); align-items: center;">
+<x-import component-from-global-scope="Staunch.Button" variant="secondary" size="md">Secondary md</x-import>
+<x-import component-from-global-scope="Staunch.Button" variant="tonal" size="md">Tonal md</x-import>
+<x-import component-from-global-scope="Staunch.Button" variant="danger" size="md">Danger md</x-import>
+<x-import component-from-global-scope="Staunch.Button" variant="site-primary" size="md">Site primary</x-import>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":560}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

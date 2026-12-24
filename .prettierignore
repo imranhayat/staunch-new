@@ -10,3 +10,5 @@
 /.npmrc
 /playwright-report/
 /test-results/
+# Design artifact mirror: generated and designer-edited files
+/design/

@@ -1,0 +1,34 @@
+{
+  "v": 3,
+  "layout": "files",
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-24T11:30:00Z"
+  },
+  "title": "Staunch",
+  "namespace": "Staunch",
+  "libraries": [
+    {
+      "name": "react",
+      "version": "18"
+    },
+    {
+      "name": "react-dom",
+      "version": "18"
+    }
+  ],
+  "sections": {},
+  "groups": [],
+  "assetGroups": {},
+  "blobs": {},
+  "docs": {
+    "readme": "project/README.md",
+    "sections": []
+  },
+  "lastChange": {
+    "by": "Claude",
+    "at": "2026-12-24T07:27:32Z",
+    "via": "Claude Code (design sync)",
+    "note": "All design-system page sections as components, override hooks and overrides.css, every public asset in site-assets"
+  }
+}

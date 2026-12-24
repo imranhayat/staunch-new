@@ -1,0 +1,163 @@
+{
+  "palette.css": {
+    "mapped": 246,
+    "dropped": []
+  },
+  "theme-colors.css": {
+    "mapped": 93,
+    "dropped": []
+  },
+  "spacing.css": {
+    "mapped": 24,
+    "dropped": [
+      {
+        "name": "--size-card-sm",
+        "reason": "unsupported value: 3.72cqw"
+      },
+      {
+        "name": "--size-card-md",
+        "reason": "unsupported value: 4.33cqw"
+      },
+      {
+        "name": "--size-card-lg",
+        "reason": "unsupported value: 5.19cqw"
+      }
+    ]
+  },
+  "radius.css": {
+    "mapped": 11,
+    "dropped": []
+  },
+  "blur.css": {
+    "mapped": 16,
+    "dropped": []
+  },
+  "breakpoint.css": {
+    "mapped": 16,
+    "dropped": []
+  },
+  "shadow.css": {
+    "mapped": 20,
+    "dropped": [
+      {
+        "name": "--shadow-primary-glow",
+        "reason": "unresolved: 0 8px 24px color-mix(in srgb, var(--color-primary) 40%, tran"
+      },
+      {
+        "name": "--shadow-modal",
+        "reason": "unresolved: var(--shadow-md)"
+      },
+      {
+        "name": "--shadow-focus-inset",
+        "reason": "unresolved: inset 0 0 0 3px var(--ring-focus)"
+      },
+      {
+        "name": "--shadow-invalid",
+        "reason": "unresolved: 0 0 0 3px color-mix(in srgb, var(--border-danger) 20%, trans"
+      },
+      {
+        "name": "--shadow-divider-end",
+        "reason": "unresolved: 1px 0 0 0 var(--border-subtle)"
+      },
+      {
+        "name": "--shadow-raised-hover",
+        "reason": "unresolved: inset 0 1px 0 var(--color-white-a25), 0 30px 60px var(--colo"
+      },
+      {
+        "name": "--inset-shadow-glow",
+        "reason": "unresolved: inset 0 0 22px 2px color-mix(in srgb, var(--glow) 55%, trans"
+      },
+      {
+        "name": "--shadow-sm",
+        "reason": "unresolved: var(--shadow-sm)"
+      },
+      {
+        "name": "--shadow-md",
+        "reason": "unresolved: var(--shadow-md)"
+      },
+      {
+        "name": "--shadow-focus",
+        "reason": "unresolved: var(--shadow-focus)"
+      },
+      {
+        "name": "--shadow-popup",
+        "reason": "unresolved: var(--shadow-popup)"
+      },
+      {
+        "name": "--shadow-header-hover",
+        "reason": "unresolved: var(--shadow-header-hover)"
+      },
+      {
+        "name": "--shadow-primary-hover",
+        "reason": "unresolved: var(--shadow-primary-hover)"
+      },
+      {
+        "name": "--shadow-primary-pressed",
+        "reason": "unresolved: var(--shadow-primary-pressed)"
+      }
+    ]
+  },
+  "typography.css": {
+    "mapped": 26,
+    "dropped": [
+      {
+        "name": "19 responsive overrides",
+        "reason": "mobile sizes live in @media blocks; not represented in tokens.json"
+      }
+    ]
+  },
+  "z-index.css": {
+    "mapped": 5,
+    "dropped": []
+  },
+  "timing.css": {
+    "mapped": 0,
+    "dropped": [
+      {
+        "name": "--duration-fast",
+        "reason": "no motion family in tokens.json"
+      },
+      {
+        "name": "--duration-base",
+        "reason": "no motion family in tokens.json"
+      },
+      {
+        "name": "--duration-slow",
+        "reason": "no motion family in tokens.json"
+      },
+      {
+        "name": "--ease-standard",
+        "reason": "no motion family in tokens.json"
+      },
+      {
+        "name": "--ease-linear",
+        "reason": "no motion family in tokens.json"
+      }
+    ]
+  },
+  "gradients.css": {
+    "mapped": 0,
+    "dropped": [
+      {
+        "name": "--gradient-glow-warm",
+        "reason": "gradients have no token family"
+      },
+      {
+        "name": "--gradient-glow-sage",
+        "reason": "gradients have no token family"
+      },
+      {
+        "name": "--gradient-veil-white",
+        "reason": "gradients have no token family"
+      },
+      {
+        "name": "--gradient-card-highlight",
+        "reason": "gradients have no token family"
+      },
+      {
+        "name": "--background-image-fade-up",
+        "reason": "gradients have no token family"
+      }
+    ]
+  }
+}

@@ -20,3 +20,11 @@
 /AGENTS.md
 /skills-lock.json
 /.screenshots/
+# Design artifact sync: generated working folders only (the mirror and scripts are committed)
+/design/.build/
+/design/.cache/
+# Built from the app source by npm run design:build; verify with design:verify
+/design/artifact/project/components/bundle.js
+/design/artifact/project/components/bundle.css
+/design/artifact/project/site-assets/
+/design/artifact/project/fonts/

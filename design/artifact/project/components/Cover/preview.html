@@ -1,0 +1,30 @@
+<!-- @dsCard height=288 -->
+<style>
+  body { margin: 0; background: var(--bg-canvas); }
+  svg { display: block; width: 960px; height: 288px; }
+  .violet { fill: var(--color-primary); }
+  .soft { fill: var(--color-primary-soft); }
+  .info { fill: var(--color-info); }
+  .warm { fill: var(--color-warning); }
+  .ok { fill: var(--color-success); }
+  .name { font-family: var(--font-display); font-size: 104px; font-weight: 600; letter-spacing: -2px; fill: var(--fg-default); }
+  .tag { font-family: var(--font-sans); font-size: 14px; fill: var(--fg-muted); }
+</style>
+<svg viewBox="0 0 960 288" role="img" aria-label="Staunch design system">
+  <!--
+    Blocks: color-primary slab 240x288 at x=720, color-info 160x128, color-warning 120x120, color-success 80x80, color-primary-soft 160x80.
+    Arrangement: one tall violet slab on the right edge with staggered satellites to its left.
+    Pattern: pills cut from radius-full, because the system uses large soft radii (radius-3xl, radius-full) throughout.
+    Steps and radii: 8, 16, 24 px steps; radius-lg 16px, radius-full.
+  -->
+  <rect class="violet" x="720" y="0" width="240" height="288" rx="0" />
+  <rect class="info" x="544" y="40" width="160" height="128" rx="16" />
+  <rect class="warm" x="584" y="184" width="120" height="88" rx="16" />
+  <rect class="soft" x="496" y="184" width="72" height="88" rx="16" />
+  <rect class="ok" x="744" y="32" width="96" height="40" rx="20" />
+  <rect class="soft" x="744" y="88" width="168" height="40" rx="20" />
+  <rect class="ok" x="816" y="144" width="96" height="40" rx="20" />
+  <rect class="soft" x="744" y="200" width="120" height="40" rx="20" />
+  <text class="name" x="32" y="216">Staunch</text>
+  <text class="tag" x="36" y="250">Violet-led, light-first, built from the app's own tokens.</text>
+</svg>
