@@ -43,7 +43,7 @@ function Icon({ icon }: { icon: ValueIcon }) {
 /** The art panel's picture: a soft disc with the value's line icon. */
 export function ValueArt({ icon }: { icon: ValueIcon }) {
   return (
-    <svg aria-hidden className="block h-auto w-full" viewBox="0 0 280 262">
+    <svg aria-hidden className="block size-full" viewBox="0 0 280 262">
       <circle className="fill-primary-100 dark:fill-primary-a20" cx="140" cy="131" r="64" />
       <Icon icon={icon} />
     </svg>

@@ -230,7 +230,7 @@ function FlipOnEnterCard({
  * Scroll-dealt cards (catalog name: card-deal). On wide screens the stage is a 1440 by 1050 canvas, scaled down on
  * narrower screens. As it scrolls into view the cards leave one stack above the row, fan out into it with a slight
  * tilt, turn over one after another from `back` to `front`, and then the `header` fades up. Hover lifts a card.
- * Below 900px nothing is scroll-driven: the header sits above a two-column grid and each card turns over as it enters
+ * Below 900px nothing is scroll-driven: the header sits above a grid (one column on phones, two from 640px) and each card turns over as it enters
  * view. Under reduced motion every card shows its front at once.
  */
 export function CardDeal({ cardClassName, className, header, items }: CardDealProps) {
@@ -248,7 +248,7 @@ export function CardDeal({ cardClassName, className, header, items }: CardDealPr
   return (
     <div className={className}>
       {header ? <div className="mx-auto w-full max-w-324 px-6">{header}</div> : null}
-      <ul className="mx-auto mt-12 grid w-full max-w-324 grid-cols-2 gap-4 px-6">
+      <ul className="mx-auto mt-12 grid w-full max-w-324 grid-cols-1 gap-4 px-6 sm:grid-cols-2">
         {items.map((card, index) => (
           <FlipOnEnterCard
             card={card}

@@ -3,7 +3,7 @@ import { Appear } from '@/shared/motion/reveal';
 import { STORY_CHAPTERS, STORY_COPY } from '../../../company-story-content';
 import { CoverArt, CoverLabel } from './StoryCover';
 
-/** Below 900px the ring does not fit, so the six chapters read as a list. */
+/** Below 900px the ring does not fit, so the six chapters read as a list. The book cover keeps its portrait shape: beside the text from 380px, centred above it on narrower screens. */
 export function StoryChapterList() {
   return (
     <div className="relative mx-auto max-w-160 px-6 900:hidden">
@@ -17,14 +17,14 @@ export function StoryChapterList() {
         {STORY_CHAPTERS.map((chapter) => (
           <Appear
             as="li"
-            className="flex gap-4 rounded-2xl bg-white p-3 shadow-card dark:bg-neutral-1850"
+            className="flex flex-col gap-4 rounded-2xl 380:flex-row bg-white p-3 shadow-card dark:bg-neutral-1850"
             key={chapter.year}
             preset="lift"
             trigger="in-view"
           >
             <div
               aria-hidden
-              className="relative h-36 w-26 shrink-0 overflow-hidden rounded-r-md rounded-l-xs shadow-float-sm"
+              className="relative mx-auto h-56 w-40 shrink-0 380:mx-0 380:h-36 380:w-26 overflow-hidden rounded-r-md rounded-l-xs shadow-float-sm"
             >
               <CoverArt cover={chapter.cover} />
               <CoverLabel chapter={chapter} compact />
