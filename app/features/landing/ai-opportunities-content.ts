@@ -2,7 +2,7 @@ export const OPPORTUNITIES_COPY = {
   description:
     'A few of the many business areas where we implement AI, from the data you already have to the work your teams do every day.',
   id: 'ai-opportunities',
-  title: 'AI Opportunities in Your Business.',
+  title: 'AI Opportunities in Your Business',
 } as const;
 
 export const OPPORTUNITY_TITLES = {
