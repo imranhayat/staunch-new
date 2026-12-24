@@ -39,7 +39,7 @@ export function RelatedCaseStudies({
           <h2 className="m-0 text-display-lg leading-[1.21] font-normal tracking-[-0.04em]">
             {title}
           </h2>
-          <p className="mt-3 mb-0 w-100 max-w-full text-body-sm leading-[1.6] text-neutral-600">
+          <p className="mt-3 mb-0 w-100 max-w-full text-body-sm leading-[1.6] text-neutral-650 dark:text-neutral-600">
             {intro}
           </p>
         </div>
