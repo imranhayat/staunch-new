@@ -18,40 +18,18 @@ const LOGO = { alt: 'Safer Health', ...CLIENT_LOGOS.saferhealthReverse };
 const VIDEO_MASK =
   'object-cover 900:object-contain 900:mask-[linear-gradient(to_right,transparent_11.3%,black_23.6%,black_76.4%,transparent_88.7%),linear-gradient(to_bottom,black_86%,transparent)] 900:mask-intersect';
 
-/** The boards leave the solution visuals as placeholders; these reuse the real product pictures until designed ones arrive. */
-const SOLUTION_PICTURES = {
-  billing: img(
-    'challenge-6',
-    1082,
-    1623,
-    'Patient paying with a phone at a pharmacy counter',
-    '50% 72%',
-  ),
-  onboarding: img(
-    'screen-5',
-    850,
-    1026,
-    'Provider reviewing results with a patient on a tablet',
-    '50% 40%',
-  ),
-  orders: img('screen-4', 850, 1026, 'Safer Health admin dashboard with recent orders', '50% 62%'),
-  patients: img(
-    'screen-2',
-    850,
-    1026,
-    'Safer Health provider onboarding: personal details',
-    '50% 50%',
-  ),
-  plans: img('overview', 1470, 946, 'Safer Health admin dashboard on a tablet'),
-  products: img('hero', 1318, 825, 'Safer Health admin product details screen on a monitor'),
-  roles: img(
-    'screen-1',
-    850,
-    1026,
-    'Providers and pharmacy staff reviewing a patient on a shared screen',
-    '50% 45%',
-  ),
-};
+const solutionVideo = (n: number, label: string) =>
+  caseVideo('saferhealth', `solution-${n}`, label, `saferhealth/solution-${n}-poster`);
+
+const SOLUTION_VIDEOS = [
+  'Patients management: components build in, then a cursor moves through stats, search and patient rows',
+  'Treatment plan details: orders, prescriptions, price breakdown and shipping build in and are reviewed',
+  'Product catalogue: stats, filters and product rows build in, then a cursor reviews them',
+  'Patient onboarding: personal details and health information steps build in while a cursor fills through the form',
+  'Pharmacy orders management: stats, tabs and order rows build in while a cursor reviews them',
+  'Product catalog: provider list, pricing rows and markup chips build in while a cursor reviews them',
+  'Role-based access: pharmacy, provider and patient detail screens build in while a cursor reviews them',
+].map((label, index) => solutionVideo(index + 1, label));
 
 export const SAFERHEALTH: CaseStudyContent = {
   accentClassName: 'text-brand-backops',
@@ -167,6 +145,8 @@ export const SAFERHEALTH: CaseStudyContent = {
       img('screen-4', 850, 1026, 'Safer Health admin dashboard'),
       img('screen-5', 850, 1026, 'Provider reviewing results with a patient on a tablet'),
       img('screen-6', 850, 1026, 'Pharmacists checking a prescription with a tablet'),
+      img('screen-7', 850, 1026, 'Safer Health admin: pharmacies list and pharmacy details'),
+      img('screen-8', 850, 1026, 'Safer Health patient details with active medications'),
     ],
     itemWidth: 425,
     radiusClassName: 'rounded-lg',
@@ -187,7 +167,7 @@ export const SAFERHEALTH: CaseStudyContent = {
           mark: 'bulk CSV uploads',
         },
         id: 'patients',
-        media: { image: SOLUTION_PICTURES.patients, kind: 'image' },
+        media: { kind: 'video', video: SOLUTION_VIDEOS[0] },
         title: 'Provider and patient management',
       },
       {
@@ -198,7 +178,7 @@ export const SAFERHEALTH: CaseStudyContent = {
           mark: 'reusable templates',
         },
         id: 'treatment-plans',
-        media: { image: SOLUTION_PICTURES.plans, kind: 'image' },
+        media: { kind: 'video', video: SOLUTION_VIDEOS[1] },
         title: 'Treatment plan management',
       },
       {
@@ -209,7 +189,7 @@ export const SAFERHEALTH: CaseStudyContent = {
           mark: 'both medication types',
         },
         id: 'medications',
-        media: { image: SOLUTION_PICTURES.products, kind: 'image' },
+        media: { kind: 'video', video: SOLUTION_VIDEOS[2] },
         title: 'Compounded and commercial medications',
       },
       {
@@ -219,7 +199,7 @@ export const SAFERHEALTH: CaseStudyContent = {
           mark: 'patients receive an invitation',
         },
         id: 'onboarding',
-        media: { image: SOLUTION_PICTURES.onboarding, kind: 'image' },
+        media: { kind: 'video', video: SOLUTION_VIDEOS[3] },
         title: 'Automated patient onboarding',
       },
       {
@@ -230,7 +210,7 @@ export const SAFERHEALTH: CaseStudyContent = {
           mark: 'accept or reject requests',
         },
         id: 'orders',
-        media: { image: SOLUTION_PICTURES.orders, kind: 'image' },
+        media: { kind: 'video', video: SOLUTION_VIDEOS[4] },
         title: 'Pharmacy order management',
       },
       {
@@ -240,7 +220,7 @@ export const SAFERHEALTH: CaseStudyContent = {
           mark: 'patient and clinic billing',
         },
         id: 'billing',
-        media: { image: SOLUTION_PICTURES.billing, kind: 'image' },
+        media: { kind: 'video', video: SOLUTION_VIDEOS[5] },
         title: 'Flexible billing and fulfillment',
       },
       {
@@ -251,7 +231,7 @@ export const SAFERHEALTH: CaseStudyContent = {
           mark: 'only the functions relevant to their role',
         },
         id: 'roles',
-        media: { image: SOLUTION_PICTURES.roles, kind: 'image' },
+        media: { kind: 'video', video: SOLUTION_VIDEOS[6] },
         title: 'Role-based access control',
       },
     ],
