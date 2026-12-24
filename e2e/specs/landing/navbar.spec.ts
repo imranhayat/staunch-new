@@ -184,3 +184,25 @@ test.describe('theme toggle', () => {
     await navbarPage.expectTone('on-light');
   });
 });
+
+test.describe('navbar on scroll', () => {
+  test.beforeEach(async ({ navbarPage, page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await navbarPage.goto();
+  });
+
+  test('hides while scrolling down and returns when scrolling up', async ({ navbarPage }) => {
+    await navbarPage.expectHidden(false);
+    await navbarPage.scrollDownUntilHidden();
+    await navbarPage.scrollBy(-300);
+    await navbarPage.expectHidden(false);
+  });
+
+  test('stays visible while a menu panel is open', async ({ navbarPage }) => {
+    await navbarPage.scrollDownUntilHidden();
+    await navbarPage.scrollBy(-300);
+    await navbarPage.hoverTrigger('What we do');
+    await navbarPage.scrollBy(600);
+    await navbarPage.expectHidden(false);
+  });
+});

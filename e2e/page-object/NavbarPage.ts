@@ -11,8 +11,26 @@ export class NavbarPage extends BasePage {
   readonly bar = this.page.getByRole('banner').locator('> div').first();
   readonly ourWork = this.desktopNav.getByRole('link', { name: 'Our work' });
 
+  readonly header = this.page.getByRole('banner');
+
   constructor(page: Page) {
     super(page);
+  }
+
+  async scrollBy(y: number) {
+    await this.page.mouse.wheel(0, y);
+  }
+
+  /** Hydration comes after the server render, so a wheel turn before it is not seen; keep scrolling until the bar hides. */
+  async scrollDownUntilHidden() {
+    await expect(async () => {
+      await this.scrollBy(400);
+      await expect(this.header).toHaveAttribute('data-nav-hidden', 'true', { timeout: 500 });
+    }).toPass();
+  }
+
+  async expectHidden(hidden: boolean) {
+    await expect(this.header).toHaveAttribute('data-nav-hidden', String(hidden));
   }
 
   goto() {

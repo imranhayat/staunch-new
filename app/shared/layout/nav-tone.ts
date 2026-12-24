@@ -106,8 +106,10 @@ export function useNavTone(headerRef: RefObject<HTMLElement | null>): NavTone {
       frame = 0;
       const header = headerRef.current;
       if (!header) return;
-      const box = header.getBoundingClientRect();
-      setDetected(toneAt(window.innerWidth / 2, box.top + box.height / 2, header));
+      // Read where the bar rests, not where it is: it may be slid out of view or part way back.
+      const restingCentre =
+        Number.parseFloat(getComputedStyle(header).top) + header.offsetHeight / 2;
+      setDetected(toneAt(window.innerWidth / 2, restingCentre, header));
     };
     const schedule = () => {
       if (!frame) frame = requestAnimationFrame(read);

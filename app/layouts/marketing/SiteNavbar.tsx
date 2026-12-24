@@ -1,6 +1,6 @@
 import { useCallback, useRef, useState } from 'react';
 
-import { useNavTone } from '@/shared/layout';
+import { useHideOnScroll, useNavTone } from '@/shared/layout';
 import { cn } from '@/shared/lib/utils';
 import { CtaButton } from '@/shared/motion/button';
 import { Entrance } from '@/shared/motion/reveal';
@@ -18,12 +18,25 @@ export function SiteNavbar() {
   const onLight = tone === 'on-light';
   const [menuOpen, setMenuOpen] = useState(false);
   const [panelOpen, setPanelOpen] = useState(false);
+  const [focusInside, setFocusInside] = useState(false);
   const closeMenu = useCallback(() => setMenuOpen(false), []);
+  const hidden = useHideOnScroll(menuOpen || panelOpen || focusInside);
   useCloseOnDesktop(menuOpen, closeMenu);
 
   return (
     <header
-      className="fixed inset-x-5 top-5 z-(--z-sticky) mx-auto max-w-extra-wide"
+      className={cn(
+        'fixed inset-x-5 top-5 z-(--z-sticky) mx-auto max-w-extra-wide transition-transform duration-slow ease-standard motion-reduce:transition-none',
+        hidden && '-translate-y-[calc(100%+--spacing(8))]',
+      )}
+      data-nav-hidden={hidden}
+      onBlurCapture={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setFocusInside(false);
+      }}
+      onFocusCapture={(event) => {
+        // Only keyboard focus keeps the bar up; a clicked link stays focused after the page changes.
+        if (event.target.matches(':focus-visible')) setFocusInside(true);
+      }}
       ref={headerRef}
     >
       <Entrance
