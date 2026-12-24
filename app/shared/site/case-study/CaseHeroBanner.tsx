@@ -8,6 +8,10 @@ import type { CaseChip, CaseImage } from './types';
 
 export type CaseHeroBannerProps = {
   image: CaseImage;
+  /** The client logo at the top left on wide screens. */
+  brandLogo?: CaseImage;
+  /** A decorative picture stretched over the whole frame, between the main picture and the wash. */
+  overlayImage?: CaseImage;
   /** A frosted layer between the picture and the wash (e.g. a backdrop blur masked to one edge). */
   blurClassName?: string;
   /** Gradient over the picture (e.g. a left-to-right wash). */
@@ -32,12 +36,14 @@ export type CaseHeroBannerProps = {
  */
 export function CaseHeroBanner({
   blurb,
+  brandLogo,
   blurbClassName,
   blurClassName,
   chips,
   className,
   image,
   overlayClassName,
+  overlayImage,
   subtitle,
   subtitleClassName,
   summary,
@@ -55,6 +61,21 @@ export function CaseHeroBanner({
       )}
     >
       <CaseImg className="absolute inset-0 size-full object-cover" image={image} priority />
+      {overlayImage ? (
+        <CaseImg
+          aria-hidden
+          className="pointer-events-none absolute inset-0 size-full object-fill"
+          image={overlayImage}
+          priority
+        />
+      ) : null}
+      {brandLogo ? (
+        <CaseImg
+          className="absolute top-29.5 left-[clamp(--spacing(5),4.6vw,--spacing(17))] z-2 hidden h-10 w-auto 900:block"
+          image={brandLogo}
+          priority
+        />
+      ) : null}
       {blurClassName ? (
         <div aria-hidden className={cn('pointer-events-none absolute inset-0', blurClassName)} />
       ) : null}

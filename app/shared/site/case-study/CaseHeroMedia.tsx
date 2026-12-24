@@ -12,10 +12,18 @@ export type CaseHeroMediaProps = {
   className?: string;
   /** Aspect classes for the frame. */
   frameClassName?: string;
+  /** Extra classes for the video, e.g. `object-contain` with a fade mask. */
+  videoClassName?: string;
 };
 
 /** Looping muted product video (or a still that rises in) directly under the hero. */
-export function CaseHeroMedia({ className, frameClassName, image, video }: CaseHeroMediaProps) {
+export function CaseHeroMedia({
+  className,
+  frameClassName,
+  image,
+  video,
+  videoClassName,
+}: CaseHeroMediaProps) {
   if (video) {
     return (
       <div
@@ -30,7 +38,7 @@ export function CaseHeroMedia({ className, frameClassName, image, video }: CaseH
         role="img"
       >
         <VideoLoop
-          className="object-[50%_55%]"
+          className={cn('object-[50%_55%]', videoClassName)}
           mobileSrc={video.mobileSrc}
           poster={video.poster}
           preload="none"
