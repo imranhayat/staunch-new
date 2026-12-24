@@ -10,10 +10,14 @@ import type { CaseStudy } from '../../industry-types';
 import { CaseRibbons } from './CaseRibbons';
 
 interface CaseStudyCardProps {
+  /** Heading tag for the title: `h2` on a page whose only heading above is the `h1`. */
+  headingAs?: 'h2' | 'h3';
+  /** The card is the first thing a visitor sees: load its picture right away. */
+  priority?: boolean;
   study: CaseStudy;
 }
 
-export function CaseStudyCard({ study }: CaseStudyCardProps) {
+export function CaseStudyCard({ headingAs: Heading = 'h3', priority, study }: CaseStudyCardProps) {
   const dark = study.tone === 'dark';
   const external = /^https?:\/\//.test(study.href);
 
@@ -36,8 +40,9 @@ export function CaseStudyCard({ study }: CaseStudyCardProps) {
           study.bgClassName,
           study.mobileBgClassName,
         )}
+        fetchPriority={priority ? 'high' : undefined}
         height={study.bgHeight}
-        loading="lazy"
+        loading={priority ? 'eager' : 'lazy'}
         src={study.bgSrc}
         width={study.bgWidth}
       />
@@ -100,12 +105,12 @@ export function CaseStudyCard({ study }: CaseStudyCardProps) {
             <CaseTag key={`${tag}-${position}`}>{tag}</CaseTag>
           ))}
         </div>
-        <h3
+        <Heading
           className="mt-6 font-display text-heading-xl font-medium tracking-tighter md:mt-10 md:text-display-lg md:leading-16"
           id={`case-${study.id}`}
         >
           {study.title}
-        </h3>
+        </Heading>
         <p
           className={cn(
             'mt-2 font-display text-heading-lg tracking-tight max-sm:text-heading-md max-sm:leading-7 md:leading-8',

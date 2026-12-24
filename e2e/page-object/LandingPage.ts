@@ -98,7 +98,9 @@ export class LandingPage extends BasePage {
   async expectWhyStaunchFigures(figures: string[]) {
     await expect(this.whyStaunch).toBeVisible();
     for (const figure of figures) {
-      await expect(this.whyStaunch.getByLabel(figure, { exact: true })).toBeAttached();
+      await expect(
+        this.whyStaunch.locator('.sr-only').getByText(figure, { exact: true }),
+      ).toBeAttached();
     }
   }
 

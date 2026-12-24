@@ -16,7 +16,6 @@ interface PhotoCardProps {
   className?: string;
   /** Picture box in pixels on the 317px-wide surface; it scales with the card. */
   box: PhotoBox;
-  objectFill?: boolean;
   src: string;
   title: string;
   titleClassName?: string;
@@ -27,14 +26,7 @@ function toContainerWidth(value: number) {
 }
 
 /** Light feature card with a short dark title over a photo that bleeds off the bottom. */
-export function PhotoCard({
-  box,
-  className,
-  objectFill,
-  src,
-  title,
-  titleClassName,
-}: PhotoCardProps) {
+export function PhotoCard({ box, className, src, title, titleClassName }: PhotoCardProps) {
   return (
     <RimCard
       className={cn('aspect-[327/348]', className)}
@@ -43,7 +35,7 @@ export function PhotoCard({
       <img
         alt=""
         aria-hidden
-        className={cn('absolute max-w-none', objectFill && 'object-fill')}
+        className="absolute max-w-none object-cover"
         loading="lazy"
         src={src}
         style={{

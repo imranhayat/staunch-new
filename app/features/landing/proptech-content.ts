@@ -42,14 +42,38 @@ export interface Solution {
   description: string;
   /** Tint of the two soft glows behind the tile. */
   glows: readonly [SolutionGlow, SolutionGlow];
-  icon: string;
+  icon: SolutionIcon;
   id: string;
   /** Tile width within the three-column grid (desktop). */
   span: 'full' | 'third' | 'twoThirds';
   title: string;
 }
 
-const icon = (name: string) => `${IMAGES}/solutions/${name}.svg`;
+/** Picture and its natural size, so the browser reserves the space before it loads. */
+export interface SolutionIcon {
+  height: number;
+  src: string;
+  width: number;
+}
+
+const ICON_SIZE = {
+  analytics: [81, 81],
+  appraisals: [81, 78],
+  brokerage: [76, 80],
+  crm: [72, 72],
+  documents: [77, 82],
+  investment: [79, 76],
+  mls: [79, 81],
+  mortgage: [75, 82],
+  property: [82, 81],
+  showing: [77, 80],
+} as const;
+
+const icon = (name: keyof typeof ICON_SIZE): SolutionIcon => {
+  const [width, height] = ICON_SIZE[name];
+
+  return { height, src: `${IMAGES}/solutions/${name}.svg`, width };
+};
 
 /** Grid order follows the design: rows of 3, then 2, then 3, then 2 tiles. */
 export const PROPTECH_SOLUTIONS: readonly Solution[] = [

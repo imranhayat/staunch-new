@@ -30,7 +30,13 @@ export const HEALTHTECH_CAPABILITIES_COPY = {
   cta: { href: BOOK_CALL_URL, label: 'Let’s Talk' },
   deviceAlt: 'Phone showing the Bliv app and other health app screens',
   eyebrow: 'Capabilities',
-  frame: { height: 1400, src: `${CAPABILITIES}/frame.webp`, width: 1028 },
+  frame: {
+    height: 1400,
+    sizes: '(max-width: 699px) 60vw, 540px',
+    src: `${CAPABILITIES}/frame.webp`,
+    srcSet: `${CAPABILITIES}/frame-520.webp 520w, ${CAPABILITIES}/frame.webp 1028w`,
+    width: 1028,
+  },
   icons: [1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => `${CAPABILITIES}/icon-${n}.svg`),
   items: [
     'Turn Scattered Patient Data Into One Compliant System',
@@ -43,7 +49,11 @@ export const HEALTHTECH_CAPABILITIES_COPY = {
     'Scale Telehealth: Hundreds → Thousands Of Patients',
     'Manage Multi-State Compliance Without Extra Headcount',
   ],
-  screens: [1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => `${CAPABILITIES}/screen-${n}.webp`),
+  screens: [1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => ({
+    sizes: '(max-width: 699px) 34vw, 300px',
+    src: `${CAPABILITIES}/screen-${n}.webp`,
+    srcSet: `${CAPABILITIES}/screen-${n}-320.webp 320w, ${CAPABILITIES}/screen-${n}.webp 600w`,
+  })),
   title: 'What We Help You Do',
 } as const;
 

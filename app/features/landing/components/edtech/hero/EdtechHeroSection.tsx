@@ -76,7 +76,9 @@ export function EdtechHeroSection() {
                 className="absolute -top-[0.4635%] -left-[0.4855%] h-[100.446%] w-[100.47%] max-w-none"
                 decoding="async"
                 height={dashboard.height}
+                sizes="(max-width: 699px) 640px, 1146px"
                 src={dashboard.src}
+                srcSet={dashboard.srcSet}
                 width={dashboard.width}
               />
             </div>

@@ -5,7 +5,12 @@ import type { ServePanel } from './industry-types';
 const IMAGES = '/images/edtech';
 
 export const EDTECH_HERO_COPY = {
-  dashboard: { height: 1316, src: `${IMAGES}/hero-dashboard.webp`, width: 1854 },
+  dashboard: {
+    height: 1316,
+    src: `${IMAGES}/hero-dashboard.webp`,
+    srcSet: `${IMAGES}/hero-dashboard-1200.webp 1200w, ${IMAGES}/hero-dashboard.webp 1854w`,
+    width: 1854,
+  },
   description:
     'Digital classrooms, assessment engines, personalized learning platforms, we engineer the products powering modern education.',
   glow: { height: 433, src: `${IMAGES}/hero-glow.webp`, width: 373 },

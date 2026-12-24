@@ -78,7 +78,15 @@ export function SolutionTile({ index, solution }: SolutionTileProps) {
           <div className="pt-3 font-sans text-body-lg">{solution.description}</div>
         </div>
         <div className="absolute inset-x-6 top-1/2 -translate-y-1/2 text-center transition-[top,translate] duration-300 ease-out motion-reduce:transition-none tile-open:top-4.5 tile-open:translate-y-0">
-          <img alt="" aria-hidden className="mx-auto block" loading="lazy" src={solution.icon} />
+          <img
+            alt=""
+            aria-hidden
+            className="mx-auto block"
+            height={solution.icon.height}
+            loading="lazy"
+            src={solution.icon.src}
+            width={solution.icon.width}
+          />
           <h3 className="mt-3 font-display text-heading-lg font-medium text-neutral-2200 dark:text-white">
             {solution.title}
           </h3>

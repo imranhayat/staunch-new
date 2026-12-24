@@ -38,7 +38,6 @@ export function HealthtechSection() {
               <Reveal delay={0.2}>
                 <PhotoCard
                   box={{ height: 422, left: 0, top: -42, width: 317 }}
-                  objectFill
                   src="/images/landing/health-stethoscope.webp"
                   title={HEALTHTECH_CARDS.stethoscope}
                   titleClassName="left-6 max-w-66"

@@ -17,9 +17,9 @@ export function OurWorkPage() {
         className="relative isolate overflow-x-clip bg-black pb-16 text-white md:pb-20"
       >
         <ul className="relative z-10 mx-auto flex w-full max-w-338 list-none flex-col gap-10 px-4">
-          {ALL_CASE_STUDY_CARDS.map((study) => (
+          {ALL_CASE_STUDY_CARDS.map((study, position) => (
             <li key={study.id}>
-              <CaseStudyCard study={study} />
+              <CaseStudyCard headingAs="h2" priority={position === 0} study={study} />
             </li>
           ))}
         </ul>

@@ -24,16 +24,19 @@ The PageSpeed Insights run of 2026-12-24 for the home page (mobile) scored Perfo
 2. WHEN the healthtech lungs art loads THE SYSTEM SHALL offer a 640px and a 1024px source through `srcset`/`sizes`, so a phone downloads the smaller file.
 3. WHEN any document is served THE SYSTEM SHALL send `X-Frame-Options`, a CSP `frame-ancestors` directive, `Cross-Origin-Opener-Policy`, `X-Content-Type-Options` and `Referrer-Policy` headers.
 4. IF a page needs to open a popup that keeps its opener (OAuth) THEN THE SYSTEM SHALL still allow it (COOP is `same-origin-allow-popups`).
+5. WHEN the AI capabilities carousel renders THE SYSTEM SHALL put `role="group"` and `aria-roledescription="slide"` on a `<div>` inside each `<li>`, not on the `<li>` (the AI page run of 2026-12-24 flagged this as an incompatible ARIA role and a malformed accessibility tree).
 
 ## Files Reference
 
-| File                                                             | Change                                  |
-| ---------------------------------------------------------------- | --------------------------------------- |
-| `app/features/landing/components/stats/StatCard.tsx`             | sr-only value instead of `aria-label`   |
-| `app/features/landing/components/ai/stats/AiStatCard.tsx`        | same                                    |
-| `app/features/landing/components/industry/HealthtechSection.tsx` | `srcSet` and `sizes` on the lungs image |
-| `public/images/landing/health-lungs-640.webp`                    | new 640px variant                       |
-| `app/entry.server.tsx`                                           | security headers                        |
+| File                                                                 | Change                                                                |
+| -------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| `app/features/landing/components/stats/StatCard.tsx`                 | sr-only value instead of `aria-label`                                 |
+| `app/features/landing/components/ai/stats/AiStatCard.tsx`            | same                                                                  |
+| `app/features/landing/components/industry/HealthtechSection.tsx`     | `srcSet` and `sizes` on the lungs image                               |
+| `public/images/landing/health-lungs-640.webp`                        | new 640px variant                                                     |
+| `app/entry.server.tsx`                                               | security headers                                                      |
+| `app/features/landing/components/ai/capabilities/CapabilityCard.tsx` | slide role and label on an inner `div`                                |
+| `app/features/landing/components/industry/PhotoCard.tsx`             | `object-cover` instead of a stretched fill (stethoscope aspect ratio) |
 
 ## Must Not Change
 

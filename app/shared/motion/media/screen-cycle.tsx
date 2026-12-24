@@ -4,18 +4,21 @@ import { useRef, useState } from 'react';
 import { cn } from '@/shared/lib/utils';
 import { useAutoplayInterval } from '@/shared/motion/hooks';
 
+/** A picture with optional smaller copies; `srcSet` and `sizes` let a phone download the small one. */
+export type ScreenPicture = { sizes?: string; src: string; srcSet?: string };
+
 export type ScreenCycleProps = {
   /** Accessible description of the whole device. */
   alt: string;
   className?: string;
   /** Device bezel with a transparent screen; sets the aspect ratio of the component. */
-  frame: { height: number; src: string; width: number };
+  frame: { height: number; sizes?: string; src: string; srcSet?: string; width: number };
   /** Milliseconds each screen stays before the next one slides in. */
   intervalMs?: number;
   /** Where the screens sit inside the frame, in percent of its width and height. */
   screenInset?: { height: number; left: number; top: number; width: number };
   /** The pictures shown on the screen, in order. The first one shows before the cycle starts. */
-  screens: readonly string[];
+  screens: readonly (string | ScreenPicture)[];
   /** Wait this long after the page has loaded before the first change. */
   startDelayMs?: number;
 };
@@ -69,7 +72,8 @@ export function ScreenCycle({
           width: `${screenInset.width}%`,
         }}
       >
-        {screens.map((src, index) => {
+        {screens.map((screen, index) => {
+          const { sizes, src, srcSet } = typeof screen === 'string' ? { src: screen } : screen;
           const showing = index === current;
           const underneath = index === previous || (index === 0 && !showing);
 
@@ -85,7 +89,9 @@ export function ScreenCycle({
               initial={false}
               key={src}
               loading={index === 0 ? 'eager' : 'lazy'}
+              sizes={sizes}
               src={src}
+              srcSet={srcSet}
               style={{ zIndex: showing ? 3 : underneath ? 2 : 1 }}
               transition={{ duration: showing ? 0.3 : 0, ease: EASE }}
             />
@@ -99,7 +105,9 @@ export function ScreenCycle({
         decoding="async"
         height={frame.height}
         loading="lazy"
+        sizes={frame.sizes}
         src={frame.src}
+        srcSet={frame.srcSet}
         width={frame.width}
       />
     </div>

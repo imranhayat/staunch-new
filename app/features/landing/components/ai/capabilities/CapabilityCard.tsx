@@ -14,18 +14,18 @@ interface CapabilityCardProps {
 export function CapabilityCard({ active, capability, index, total }: CapabilityCardProps) {
   return (
     <Appear
-      aria-label={`${index + 1} of ${total}`}
-      aria-roledescription="slide"
       as="li"
       className="flex w-75 shrink-0 md:w-95"
       delay={Math.min(index, 3) * 0.1}
       preset="lift"
-      role="group"
       trigger="in-view"
     >
       <div
+        aria-label={`${index + 1} of ${total}`}
+        aria-roledescription="slide"
         className="group relative flex min-h-88 w-full flex-col rounded-4xl pr-6 pl-6.5 pt-8 pb-6 opacity-90 transition-opacity duration-300 ease-out hover:opacity-100 data-[active=true]:opacity-100"
         data-active={active}
+        role="group"
       >
         <div
           aria-hidden
