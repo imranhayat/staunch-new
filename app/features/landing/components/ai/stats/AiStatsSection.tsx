@@ -15,10 +15,10 @@ interface AiStatsSectionProps {
 }
 
 const GRID_LIST =
-  '-mx-6 mt-12 flex snap-x snap-mandatory scroll-px-6 gap-4 overflow-x-auto px-6 pt-2 pb-8 sm:mx-0 sm:grid sm:snap-none sm:grid-cols-2 sm:gap-6 sm:overflow-visible sm:px-0 sm:pt-0 sm:pb-0 md:mt-21 xl:grid-cols-4';
+  'relative -mx-6 mt-12 flex snap-x snap-mandatory scroll-px-6 gap-4 overflow-x-auto overscroll-x-contain px-6 pt-2 pb-8 sm:mx-0 sm:grid sm:snap-none sm:grid-cols-2 sm:gap-6 sm:overflow-visible sm:px-0 sm:pt-0 sm:pb-0 md:mt-21 xl:grid-cols-4';
 const MARQUEE_SECONDS = 32;
 const ROW_LIST =
-  '-mx-6 mt-12 flex snap-x snap-mandatory scroll-px-6 gap-4 overflow-x-auto px-6 pt-2 pb-8 sm:gap-6 md:mt-21';
+  'relative -mx-6 mt-12 flex snap-x snap-mandatory scroll-px-6 gap-4 overflow-x-auto overscroll-x-contain px-6 pt-2 pb-8 sm:gap-6 md:mt-21';
 
 export function AiStatsSection({
   copy = AI_STATS_COPY,
