@@ -12,6 +12,7 @@ export default [
     route('industries/edtech', 'routes/edtech.tsx'),
     route('industries/proptech', 'routes/proptech.tsx'),
     route('our-work', 'routes/our-work.tsx'),
+    route('company', 'routes/company.tsx'),
     route('case-studies/:slug', 'routes/case-study.tsx'),
     route('privacy-policy', 'routes/privacy-policy.tsx'),
     ...PLACEHOLDER_PAGES.map((page) =>

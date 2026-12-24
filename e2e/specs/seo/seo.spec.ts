@@ -47,7 +47,7 @@ test.describe('crawler files', () => {
     expect(body).not.toContain('/case-studies/backops');
     expect(body).not.toContain('design-system');
     expect(body).not.toContain('/faqs');
-    expect(body).not.toContain('/company');
+    expect(body).toContain('<loc>https://staunch.co/company</loc>');
     expect(body).not.toContain('/contact-us');
     expect(body).not.toContain('/services/web-app-development');
   });
@@ -79,7 +79,6 @@ test.describe('unknown and old urls', () => {
 
 test.describe('pages kept from the old site', () => {
   for (const [path, title] of [
-    ['/company', /A Team of Reliable Software Developers - Staunch/],
     ['/contact-us', /Get in Touch with our Technology Experts - Staunch/],
     ['/services', /Software Development Services Company - Staunch/],
     ['/services/web-app-development', /Web App Development Services \| Staunch/],
@@ -95,9 +94,15 @@ test.describe('pages kept from the old site', () => {
     seoPage,
   }) => {
     await seoPage.goto('/');
-    await seoPage.clickLink('Company');
-    await seoPage.expectPath('/company');
+    await seoPage.openServicesMenuLink('Web App Development');
+    await seoPage.expectPath('/services/web-app-development');
     await seoPage.expectComingSoon();
+  });
+
+  test('/company shows the About page with its own title', async ({ seoPage }) => {
+    await seoPage.goto('/company');
+    await seoPage.expectIndexable('/company', /A Team of Reliable Software Developers - Staunch/);
+    await seoPage.expectJsonLdTypes(['BreadcrumbList', 'Organization']);
   });
 
   test('/industries/healthtech keeps its old title and shows the built page', async ({

@@ -21,6 +21,14 @@ export const SEO_PAGES = {
     path: '/services/ai-development-services',
     title: 'Artificial Intelligence & Machine Learning Services | Staunch',
   },
+  company: {
+    description:
+      'Meet our team of reliable software developers. We design and develop scalable products for entrepreneurs, enterprises, and early startups.',
+    image: '/images/og/home.jpg',
+    imageAlt: 'Staunch home page: Scaling businesses with AI and domain expertise',
+    path: '/company',
+    title: 'A Team of Reliable Software Developers - Staunch',
+  },
   edtech: {
     description:
       'Staunch enables an e-learning platform through education software development services, empowering the EdTech industry.',

@@ -71,6 +71,17 @@ export class SeoPage extends BasePage {
     await this.page.getByRole('link', { name }).first().click();
   }
 
+  /** Opens the "What we do" menu and follows a link in it. The page is server-rendered, so the click is retried until it hydrates. */
+  async openServicesMenuLink(name: string) {
+    const primary = this.page.getByRole('navigation', { name: 'Primary' });
+    const link = primary.getByRole('link', { name }).first();
+    await expect(async () => {
+      await primary.getByRole('button', { name: 'What we do' }).click();
+      await expect(link).toBeVisible({ timeout: 1000 });
+    }).toPass();
+    await link.click();
+  }
+
   async expectComingSoon() {
     await expect(this.page.getByRole('heading', { level: 1 })).toBeVisible();
     await expect(

@@ -30,12 +30,6 @@ const GENERIC_DESCRIPTION =
  */
 export const PLACEHOLDER_PAGES: readonly PlaceholderPage[] = [
   placeholder(
-    '/company',
-    'Company',
-    'A Team of Reliable Software Developers - Staunch',
-    'Meet our team of reliable software developers. We design and develop scalable products for entrepreneurs, enterprises, and early startups.',
-  ),
-  placeholder(
     '/contact-us',
     'Contact us',
     'Get in Touch with our Technology Experts - Staunch',

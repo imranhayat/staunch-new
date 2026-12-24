@@ -9,6 +9,7 @@ export const SITEMAP_PAGES: readonly SeoPage[] = [
   SEO_PAGES.edtech,
   SEO_PAGES.proptech,
   SEO_PAGES.ourWork,
+  SEO_PAGES.company,
   SEO_PAGES.privacy,
   ...Object.values(CASE_STUDY_SEO),
 ];
