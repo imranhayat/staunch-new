@@ -13,7 +13,7 @@ function ValuesHeader() {
   return (
     <div className="grid gap-10 900:grid-cols-[--spacing(105)_1fr] 900:gap-12">
       <h2
-        className="font-display text-display font-medium text-neutral-2200 dark:text-white sm:text-display-sm md:text-display-xl md:leading-16.5"
+        className="font-display 900:self-center text-display font-medium text-neutral-2200 dark:text-white sm:text-display-sm md:text-display-xl md:leading-16.5"
         id="values-title"
       >
         {VALUES_COPY.lead} <span className="text-primary">culture</span>
