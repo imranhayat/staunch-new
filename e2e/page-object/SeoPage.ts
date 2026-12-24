@@ -66,6 +66,11 @@ export class SeoPage extends BasePage {
     };
   }
 
+  /** Opens a link of the page in the app, as a click does, with no full page load. */
+  async clickLink(name: string | RegExp) {
+    await this.page.getByRole('link', { name }).first().click();
+  }
+
   async expectComingSoon() {
     await expect(this.page.getByRole('heading', { level: 1 })).toBeVisible();
     await expect(

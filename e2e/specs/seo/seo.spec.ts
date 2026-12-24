@@ -91,6 +91,15 @@ test.describe('pages kept from the old site', () => {
     });
   }
 
+  test('a click on a link to a coming soon page opens it, not the 404 page', async ({
+    seoPage,
+  }) => {
+    await seoPage.goto('/');
+    await seoPage.clickLink('Company');
+    await seoPage.expectPath('/company');
+    await seoPage.expectComingSoon();
+  });
+
   test('/industries/healthtech keeps its old title and shows the built page', async ({
     seoPage,
   }) => {

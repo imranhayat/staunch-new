@@ -6,7 +6,8 @@ import { buildMeta, findPlaceholderPage } from '@/shared/seo';
 import type { Route } from './+types/coming-soon';
 
 export function loader({ request }: Route.LoaderArgs) {
-  const page = findPlaceholderPage(new URL(request.url).pathname);
+  // A click on a link asks for `<path>.data`; the page is the same path without that suffix.
+  const page = findPlaceholderPage(new URL(request.url).pathname.replace(/\.data$/, ''));
 
   if (!page) {
     throw data(null, { status: 404 });
