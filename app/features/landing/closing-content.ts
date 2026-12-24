@@ -11,14 +11,14 @@ export const TESTIMONIALS_COPY = {
   titleTail: 'about us',
 } as const;
 
-/** The `vimeo` links on the video cards are placeholder public videos until the real testimonials are uploaded. */
+/** Every video card plays its Vimeo testimonial in the lightbox. */
 export const TESTIMONIALS: readonly Testimonial[] = [
   {
     kind: 'video',
     name: 'Scott Jones',
     poster: `${IMAGES}/video-scott.webp`,
     role: 'Bliv, Founder',
-    vimeo: 'https://vimeo.com/76979871',
+    vimeo: 'https://vimeo.com/1257829599',
   },
   {
     avatar: `${IMAGES}/avatar-william.webp`,
@@ -36,14 +36,14 @@ export const TESTIMONIALS: readonly Testimonial[] = [
     name: 'Anthony Cipperoni',
     poster: `${IMAGES}/video-function-rx.webp`,
     role: 'Function Rx, Co-Founder',
-    vimeo: 'https://vimeo.com/76979871',
+    vimeo: 'https://vimeo.com/1257830485',
   },
   {
     kind: 'video',
     name: 'Scott Applebee',
     poster: `${IMAGES}/video-learner-pass.webp`,
     role: 'Learner Pass, Founder & CEO',
-    vimeo: 'https://vimeo.com/76979871',
+    vimeo: 'https://vimeo.com/1257830483',
   },
   {
     avatar: `${IMAGES}/avatar-orion.webp`,
@@ -60,14 +60,14 @@ export const TESTIMONIALS: readonly Testimonial[] = [
     name: 'Matt Minkus',
     poster: `${IMAGES}/video-momentum.webp`,
     role: 'Momentum, Founder',
-    vimeo: 'https://vimeo.com/76979871',
+    vimeo: 'https://vimeo.com/1257830486',
   },
   {
     kind: 'video',
     name: 'Benjamin Cawood',
     poster: `${IMAGES}/video-wizardbid.webp`,
     role: 'Wizardbid, Founder',
-    vimeo: 'https://vimeo.com/76979871',
+    vimeo: 'https://vimeo.com/1257830484',
   },
   {
     avatar: `${IMAGES}/avatar-amrita.webp`,
