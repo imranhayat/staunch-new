@@ -36,6 +36,7 @@ export function WhyStaunchSection() {
           fade={false}
           gapPx={16}
           pauseOnHover
+          pausable={false}
         >
           {STATS.map((stat, index) => (
             <StatCard decorative index={index} key={stat.label} stat={stat} total={STATS.length} />

@@ -31,63 +31,83 @@ const ACCENT_CLASS: Record<StatAccent, string> = {
 };
 
 interface AiStatCardProps {
+  /** A copy for the phone marquee: no entrance and hidden from screen readers (the list holds the readable copy). */
+  decorative?: boolean;
   index: number;
+  /** Fixed-width card for a swipeable row, on every screen size. */
+  row?: boolean;
   stat: AiStat;
   total: number;
 }
 
-export function AiStatCard({ index, stat, total }: AiStatCardProps) {
+export function AiStatCard({
+  decorative = false,
+  index,
+  row = false,
+  stat,
+  total,
+}: AiStatCardProps) {
   const ref = useRef<HTMLDivElement>(null);
   const cycle = useReplayCounter(ref, { every: REPLAY_SECONDS });
   const inView = useInView(ref);
   const delay = index * STAGGER_SECONDS;
   const Chart = CHARTS[stat.chart];
 
-  return (
-    <Appear
-      as="li"
-      className="w-full max-w-77 justify-self-center rounded-4xl max-sm:w-72 max-sm:shrink-0 max-sm:snap-start bg-white p-6 shadow-card dark:bg-neutral-1850 sm:p-7"
-      delay={delay}
-      preset="lift"
-      trigger="in-view"
-    >
-      <div className="flex h-full flex-col" data-breathing={inView} ref={ref}>
-        <h3 className="text-heading-md font-display font-medium text-neutral-1800 dark:text-white">
-          {stat.title}
-        </h3>
-        <p className="mt-6 min-h-hit-min sm:mt-10 font-display text-body-lg text-info-800">
-          {stat.label}
-        </p>
-        <p className="font-label text-display-3xl font-medium text-neutral-1800 dark:text-white">
-          <span className="sr-only">{`${stat.prefix ?? ''}${stat.value}${stat.suffix ?? ''}+`}</span>
-          <span aria-hidden>
-            <CountUp
-              delay={delay}
-              key={cycle}
-              prefix={stat.prefix}
-              suffix={stat.suffix}
-              to={stat.value}
-            />
-            <span className={ACCENT_CLASS[stat.accent]}>+</span>
-          </span>
-        </p>
-        <div className="mt-4">
-          <Chart label={stat.chartLabel} />
-        </div>
-        <div aria-hidden className="mt-6 flex sm:mt-9 justify-center gap-1">
-          {Array.from({ length: total }, (_, dash) => (
-            <span
-              className={cn(
-                'h-1 w-icon-sm rounded-xs',
-                dash === index
-                  ? 'bg-neutral-1800 dark:bg-white'
-                  : 'bg-neutral-250 dark:bg-white-a20',
-              )}
-              key={dash}
-            />
-          ))}
-        </div>
+  const className = cn(
+    'rounded-4xl bg-white p-6 shadow-card dark:bg-neutral-1850 sm:p-7',
+    row
+      ? 'w-72 shrink-0 snap-start sm:w-77'
+      : 'w-full max-w-77 justify-self-center max-sm:w-72 max-sm:shrink-0 max-sm:snap-start',
+  );
+  const content = (
+    <div className="flex h-full flex-col" data-breathing={inView} ref={ref}>
+      <h3 className="text-heading-md font-display font-medium text-neutral-1800 dark:text-white">
+        {stat.title}
+      </h3>
+      <p className="mt-6 min-h-hit-min sm:mt-10 font-display text-body-lg text-info-800">
+        {stat.label}
+      </p>
+      <p className="font-label text-display-3xl font-medium text-neutral-1800 dark:text-white">
+        <span className="sr-only">{`${stat.prefix ?? ''}${stat.value}${stat.suffix ?? ''}+`}</span>
+        <span aria-hidden>
+          <CountUp
+            delay={delay}
+            key={cycle}
+            prefix={stat.prefix}
+            suffix={stat.suffix}
+            to={stat.value}
+          />
+          <span className={ACCENT_CLASS[stat.accent]}>+</span>
+        </span>
+      </p>
+      <div className="mt-4">
+        <Chart label={stat.chartLabel} />
       </div>
+      <div aria-hidden className="mt-6 flex sm:mt-9 justify-center gap-1">
+        {Array.from({ length: total }, (_, dash) => (
+          <span
+            className={cn(
+              'h-1 w-icon-sm rounded-xs',
+              dash === index ? 'bg-neutral-1800 dark:bg-white' : 'bg-neutral-250 dark:bg-white-a20',
+            )}
+            key={dash}
+          />
+        ))}
+      </div>
+    </div>
+  );
+
+  if (decorative) {
+    return (
+      <li aria-hidden className={className}>
+        {content}
+      </li>
+    );
+  }
+
+  return (
+    <Appear as="li" className={className} delay={delay} preset="lift" trigger="in-view">
+      {content}
     </Appear>
   );
 }

@@ -3,7 +3,12 @@ import { Drift, Sheen } from '@/shared/motion/loop';
 
 import { CTA_COPY } from '../../closing-content';
 
-export function CtaBanner() {
+interface CtaBannerProps {
+  /** Headline, line under it and button; the home page copy by default. */
+  copy?: { action: { href: string; label: string }; description: string; title: string };
+}
+
+export function CtaBanner({ copy = CTA_COPY }: CtaBannerProps) {
   return (
     <section aria-labelledby="cta-title" className="bg-white px-6 dark:bg-neutral-2200" id="cta">
       <div className="relative isolate mx-auto flex min-h-92 max-w-288 flex-col items-start justify-center overflow-hidden rounded-4xl bg-neutral-2250 p-8 text-white md:p-16">
@@ -49,17 +54,17 @@ export function CtaBanner() {
             className="text-3xl leading-11 font-semibold tracking-tighter md:text-3xl"
             id="cta-title"
           >
-            {CTA_COPY.title}
+            {copy.title}
           </h2>
-          <p className="mt-1 text-heading-sm leading-6">{CTA_COPY.description}</p>
+          <p className="mt-1 text-heading-sm leading-6">{copy.description}</p>
         </div>
         <CtaButton
           className="mt-8 [--_h:var(--size-control-lg)] [--_px:--spacing(6)]"
-          href={CTA_COPY.action.href}
+          href={copy.action.href}
           size="md"
           variant="site-white"
         >
-          {CTA_COPY.action.label}
+          {copy.action.label}
         </CtaButton>
       </div>
     </section>
