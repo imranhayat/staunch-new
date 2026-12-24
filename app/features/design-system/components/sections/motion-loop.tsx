@@ -3,6 +3,7 @@ import { CircleTicker, Marquee } from '@/shared/motion/loop';
 
 import { MotionLoopCycle } from './motion-loop-cycle';
 import { MotionLoopFx } from './motion-loop-fx';
+import { MotionLoopOrbit } from './motion-loop-orbit';
 
 const MARQUEE_ITEMS = [
   { src: '/images/landing/logo-homebldr.png', alt: 'HomeBldr' },
@@ -78,6 +79,7 @@ export function MotionLoopSection() {
 
       <MotionLoopFx />
       <MotionLoopCycle />
+      <MotionLoopOrbit />
     </ComponentSection>
   );
 }

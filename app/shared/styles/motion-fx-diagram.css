@@ -1,0 +1,114 @@
+/*
+ * Slow looping motion for the engagement diagrams: bars that shrink and swell, cubes that float, tiles that pulse.
+ * Paused until a `data-breathing="true"` ancestor says the section is on screen, and off under reduced motion.
+ */
+@keyframes fx-diagram-tile {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.15;
+  }
+}
+
+@keyframes fx-diagram-bar {
+  0%,
+  100% {
+    transform: scaleX(1);
+  }
+  50% {
+    transform: scaleX(0.84);
+  }
+}
+
+@keyframes fx-diagram-glow {
+  0% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+  20% {
+    opacity: 1;
+  }
+  80%,
+  100% {
+    opacity: 0;
+    transform: translateY(-190px);
+  }
+}
+
+@keyframes fx-diagram-cube {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes fx-diagram-cap {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.fx-diagram-bar,
+.fx-diagram-cap,
+.fx-diagram-cube,
+.fx-diagram-glow,
+.fx-diagram-tile {
+  animation-iteration-count: infinite;
+  animation-play-state: paused;
+}
+
+.fx-diagram-tile {
+  animation-name: fx-diagram-tile;
+  animation-duration: 3s;
+  animation-timing-function: ease-in-out;
+}
+
+.fx-diagram-bar {
+  animation-name: fx-diagram-bar;
+  animation-duration: 3.6s;
+  animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+  transform-box: fill-box;
+  transform-origin: left;
+}
+
+.fx-diagram-glow {
+  animation-name: fx-diagram-glow;
+  animation-duration: 3.4s;
+  animation-timing-function: ease-in-out;
+}
+
+.fx-diagram-cube {
+  animation-name: fx-diagram-cube;
+  animation-duration: 3.4s;
+  animation-timing-function: ease-in-out;
+}
+
+.fx-diagram-cap {
+  animation-name: fx-diagram-cap;
+  animation-duration: 3.4s;
+  animation-timing-function: ease-in-out;
+}
+
+[data-breathing='true']
+  :is(.fx-diagram-bar, .fx-diagram-cap, .fx-diagram-cube, .fx-diagram-glow, .fx-diagram-tile) {
+  animation-play-state: running;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-diagram-bar,
+  .fx-diagram-cap,
+  .fx-diagram-cube,
+  .fx-diagram-glow,
+  .fx-diagram-tile {
+    animation: none;
+  }
+}

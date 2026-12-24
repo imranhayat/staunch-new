@@ -55,6 +55,13 @@ export const SCROLL_ENTRIES = {
       'Pinned stage where badges leave one after another, curve into a glass folder turning and shrinking behind its front panel (which dips on each landing), while the camera follows down to the title. Static under reduced motion.',
     title: 'Scroll folder drop',
   },
+  'card-deal': {
+    exports: ['CardDeal'],
+    group: 'scroll',
+    summary:
+      'Scroll-driven stage that deals cards: they leave one stack above the row, fan out with a slight tilt, turn over one after another from back to front, then the header fades up; hover lifts a card 14px. Not pinned. Scales down on narrower screens; below 900px the cards sit in a grid and turn over as they enter view.',
+    title: 'Card deal',
+  },
   'pinned-story': {
     exports: ['PinnedStory', 'useStickyProgress'],
     group: 'scroll',

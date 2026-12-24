@@ -1,3 +1,5 @@
+export type { CardDealItem, CardDealProps } from './card-deal';
+export { CardDeal } from './card-deal';
 export type { FolderDropItem, FolderDropPose } from './folder-drop-math';
 export type { HorizontalScrollPadding, HorizontalScrollProps } from './horizontal-scroll';
 export { HorizontalScroll } from './horizontal-scroll';

@@ -3,6 +3,7 @@ import { Link } from 'react-router';
 
 import { ComponentSection, Example } from '@/features/design-system/components/Showcase';
 import {
+  CardDeal,
   HorizontalScroll,
   RecedeStack,
   ScrollStage3D,
@@ -33,6 +34,16 @@ const RECEDE_ITEMS = RECEDE_CARDS.map(({ id, surface, title }) => ({
       <h4 className="font-display text-heading-lg">{title}</h4>
     </div>
   ),
+}));
+
+const DEAL_ITEMS = ['Discover', 'Design', 'Build', 'Launch'].map((title) => ({
+  back: <div className="h-full rounded-3xl bg-primary" />,
+  front: (
+    <div className="grid h-full place-items-center rounded-3xl border border-subtle bg-bg-surface font-display text-heading-md text-fg-default">
+      {title}
+    </div>
+  ),
+  id: title,
 }));
 
 const TRACK_ITEMS = [
@@ -108,6 +119,22 @@ export function MotionScrollSection() {
           items={RECEDE_ITEMS}
           stickyTop={(index) => 16 + index * 20}
           veilClassName="rounded-xl"
+        />
+      </Example>
+
+      <Example
+        description="Props: items (id, front, back), header, cardClassName, className. On wide screens a 1440 by 1050 stage (scaled down on narrower screens) plays with scroll: cards leave a stack, fan out into a row, turn over one by one, then the header fades up. Below 900px a grid turns each card as it enters view."
+        title="card-deal"
+        contentClassName={OPEN_FRAME}
+      >
+        <CardDeal
+          cardClassName="rounded-3xl"
+          header={
+            <h3 className="font-display text-display-md font-medium text-fg-default">
+              How we work
+            </h3>
+          }
+          items={DEAL_ITEMS}
         />
       </Example>
 

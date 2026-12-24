@@ -7,6 +7,13 @@ export const LOOP_ENTRIES = {
     summary: 'Infinite horizontal ticker with edge fade, reverse and pause on hover.',
     title: 'Marquee',
   },
+  'orbit-ring': {
+    exports: ['OrbitRing'],
+    group: 'loop',
+    summary:
+      'Items orbiting an ellipse with depth scale and tilt; when settled, items with a spot fly to it and float while the rest drift out and fade. One frame loop writes transforms straight to the DOM, pauses off screen, rests settled under reduced motion.',
+    title: 'Orbit ring',
+  },
   'circle-ticker': {
     exports: ['CircleTicker'],
     group: 'loop',

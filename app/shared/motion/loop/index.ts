@@ -6,6 +6,8 @@ export type { ConnectedCardItem, ConnectedCardsProps } from './connected-cards';
 export { ConnectedCards } from './connected-cards';
 export type { MarqueeProps } from './marquee';
 export { Marquee } from './marquee';
+export type { OrbitItem, OrbitRingProps } from './orbit-ring';
+export { OrbitRing } from './orbit-ring';
 export type { PathLightProps } from './path-light';
 export { PathLight } from './path-light';
 export type { SlotCycleProps, SlotCycleSlot } from './slot-cycle';

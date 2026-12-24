@@ -60,6 +60,7 @@ Rules every item follows:
 | `sheen`              | `Sheen`            | Soft light that passes over the layer beneath it every 7 seconds.                                                                                |
 | `path-light`         | `PathLight`        | Comet of light travelling along an SVG path (tail, glow, head), staggered per line.                                                              |
 | `slot-cycle`         | `SlotCycle`        | Items step through fixed slots with their own size and opacity; the top one wraps to the bottom.                                                 |
+| `orbit-ring`         | `OrbitRing`        | Items orbit an ellipse; settled, items with a spot fly there and float while the rest drift out and fade. Pauses off screen.                     |
 | `drag-marquee`       | `useDragMarquee`   | Hook: seamless auto-drifting track you can drag, swipe or nudge with arrows; pauses on hover and focus.                                          |
 | `use-replay-counter` | `useReplayCounter` | Hook: play counter that ticks when its element is first on screen and every N seconds after; use it as a key to restart charts with a count-up.  |
 | `connected-cards`    | `ConnectedCards`   | Numbered cards joined by a dashed line: slide in, light sweep every 7s, pulsing badge, a dot travelling each connector, lime glow at mid screen. |
@@ -79,17 +80,18 @@ Rules every item follows:
 
 ## Scroll
 
-| Name                 | Exports                            | What it does                                                                                                                                              |
-| -------------------- | ---------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `horizontal-scroll`  | `HorizontalScroll`                 | Pinned section where vertical scroll drives a horizontal track.                                                                                           |
-| `scroll-stage-3d`    | `ScrollStage3D`                    | Sticky stage that scales and tilts in 3D with scroll, with drifting glow blobs.                                                                           |
-| `smooth-scroll`      | `SmoothScroll`, `useLenis`         | Lenis smooth scrolling provider with eased hash links. Opt-in: mount once at the layout root.                                                             |
-| `recede-stack`       | `RecedeStack`                      | Sticky stack where the card underneath leaves as the next one slides over it: `recede` shrinks, rises and darkens it, `tilt` shrinks, tilts and fades it. |
-| `scroll-reveal`      | `ScrollReveal`                     | Scroll-linked entrance: opacity and a 44px rise (or 70px slide from the right) follow how far the element has entered the viewport.                       |
-| `scroll-rows`        | `ScrollRows`                       | Pinned list whose numbered rows fill word by word in turn while the matching picture crossfades. Stacks below 900px.                                      |
-| `scroll-pill-stage`  | `ScrollPillStage`                  | Pinned stage: cards rise from the bottom, grow and straighten into two columns around a device; one by one on phones.                                     |
-| `scroll-folder-drop` | `ScrollFolderDrop`                 | Pinned stage: badges curve one by one into a glass folder, turning and shrinking behind its front panel; the camera follows down to the title.            |
-| `pinned-story`       | `PinnedStory`, `useStickyProgress` | Pinned stage: each step wipes its picture up with a 1.18 to 1 zoom, the copy swaps with a 24px lift, progress bar. Stacks below 900px.                    |
+| Name                 | Exports                            | What it does                                                                                                                                                                       |
+| -------------------- | ---------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `horizontal-scroll`  | `HorizontalScroll`                 | Pinned section where vertical scroll drives a horizontal track.                                                                                                                    |
+| `scroll-stage-3d`    | `ScrollStage3D`                    | Sticky stage that scales and tilts in 3D with scroll, with drifting glow blobs.                                                                                                    |
+| `smooth-scroll`      | `SmoothScroll`, `useLenis`         | Lenis smooth scrolling provider with eased hash links. Opt-in: mount once at the layout root.                                                                                      |
+| `recede-stack`       | `RecedeStack`                      | Sticky stack where the card underneath leaves as the next one slides over it: `recede` shrinks, rises and darkens it, `tilt` shrinks, tilts and fades it.                          |
+| `scroll-reveal`      | `ScrollReveal`                     | Scroll-linked entrance: opacity and a 44px rise (or 70px slide from the right) follow how far the element has entered the viewport.                                                |
+| `scroll-rows`        | `ScrollRows`                       | Pinned list whose numbered rows fill word by word in turn while the matching picture crossfades. Stacks below 900px.                                                               |
+| `scroll-pill-stage`  | `ScrollPillStage`                  | Pinned stage: cards rise from the bottom, grow and straighten into two columns around a device; one by one on phones.                                                              |
+| `scroll-folder-drop` | `ScrollFolderDrop`                 | Pinned stage: badges curve one by one into a glass folder, turning and shrinking behind its front panel; the camera follows down to the title.                                     |
+| `card-deal`          | `CardDeal`                         | Scroll-driven stage (not pinned): cards leave a stack, fan out into a row, turn over one by one, then the header fades up; a grid that turns cards as they enter view below 900px. |
+| `pinned-story`       | `PinnedStory`, `useStickyProgress` | Pinned stage: each step wipes its picture up with a 1.18 to 1 zoom, the copy swaps with a 24px lift, progress bar. Stacks below 900px.                                             |
 
 ## Pointer
 
