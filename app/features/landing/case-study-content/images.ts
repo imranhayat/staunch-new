@@ -16,6 +16,7 @@ const SMALL_VARIANTS = new Set([
   'instashowing/overview',
   'karpa/hero',
   'karpa/overview',
+  'saferhealth/overview',
   'shared/parafrugal-cover',
 ]);
 

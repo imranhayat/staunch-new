@@ -31,3 +31,9 @@
 - [x] Assets (webp, seven videos), `backops.ts`, registry, coming soon removal
 - [x] `CaseHeroBanner.blurClassName`, `brand-backops` colour, SEO entry and OG image
 - [x] e2e: BackOps sections and overflow, coming soon and SEO checks moved to Fiverr
+
+## Safer Health (reopened 2026-12-24)
+
+- [x] Assets (webp, hero film), `saferhealth.ts`, registry, coming soon removal
+- [x] `CaseHeroBanner` overlay image, brand logo and frame class; SEO entry and OG image
+- [x] e2e: Safer Health sections and overflow, SEO sitemap

@@ -155,6 +155,16 @@ The designers replaced Homebldr's top sections so they follow Bliv and Instashow
 - Colour: BackOps blue `#3a6cff` had no palette match within ΔE 3 (nearest `info-1050`, ΔE 5.1), so the owner approved a new client colour `brand-backops`. The hero's warm wash uses existing `warning-850` (ΔE 8.4 from the design's `#826034`), as the owner approved.
 - SEO: `caseStudyBackops` entry and `og/case-study-backops.jpg`; in the sitemap. e2e: BackOps renders its sections and does not overflow at four widths; the coming soon checks move to another slug.
 
+## Reopened scope 2026-12-24: Safer Health case study
+
+`/case-studies/saferhealth` becomes a full page (it was a coming soon notice), built from the artifact boards `SaferHealth1` and `SaferHealth2` with the existing shared blocks (same skeleton as BackOps).
+
+- Content: `case-study-content/saferhealth.ts`, registered in `index.ts` and removed from the coming soon list. Banner hero (chips "Healthtech" and "Increased pharmacy sales", glass pill "One platform for providers, pharmacies and patients.") with the product film under it; editorial overview; list stats (4, 2, 1) beside the tablet picture; six-picture marquee (100s); six challenge rows; seven solution steps; related cases; no integrations, no tech stack.
+- Source gaps: the boards leave the seven solution visuals and marquee slides 7 and 8 as striped placeholders. The marquee shows the six real slides. The owner chose to reuse the real product pictures from the boards for the solution steps until designed visuals arrive.
+- Additive changes: `CaseHeroBanner` takes an optional decorative `overlayImage` (full-bleed dark panel over the picture), a `brandLogo` (client logo at the top left, wide screens) and a `className` for the hero frame; the content type gains `hero.className`, `hero.overlayImage` and `hero.brandLogo`. The Safer Health hero is 1318 by 825, not the default frame ratio.
+- Colour: the highlight blue is the BackOps blue (`brand-backops`, same `#3a6cff` in the board), reused as approved. The hero's lavender `#c9b8ff` uses `primary-150` (nearest, ΔE 4.8), as the owner approved.
+- SEO: `caseStudySaferhealth` entry and `og/case-study-saferhealth.jpg`; in the sitemap. e2e: Safer Health renders its sections and does not overflow at four widths; the coming soon checks keep using Fiverr.
+
 ## Reopened scope 2026-12-17: review feedback batch (home, AI, Healthtech)
 
 Feedback from "Staunch Website.pdf" applied across the marketing pages.

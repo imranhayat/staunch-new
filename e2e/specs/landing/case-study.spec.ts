@@ -12,7 +12,7 @@ test.describe('Case study pages', () => {
       'The Solution',
       'Integrations',
       'Tech stack',
-      'More Case Study.',
+      'More Case Study',
     ]);
   });
 
@@ -47,21 +47,13 @@ test.describe('Case study pages', () => {
   test('Instashowing renders its sections', async ({ caseStudyPage }) => {
     await caseStudyPage.goto('instashowing');
     await caseStudyPage.expectLoaded('Instashowing');
-    await caseStudyPage.expectSectionHeadings([
-      'The Challenge',
-      'The Solution',
-      'More Case Study.',
-    ]);
+    await caseStudyPage.expectSectionHeadings(['The Challenge', 'The Solution', 'More Case Study']);
   });
 
   test('Homebldr renders its sections', async ({ caseStudyPage }) => {
     await caseStudyPage.goto('homebldr');
     await caseStudyPage.expectLoaded('Homebldr');
-    await caseStudyPage.expectSectionHeadings([
-      'The Challenge',
-      'The Solution',
-      'More Case Study.',
-    ]);
+    await caseStudyPage.expectSectionHeadings(['The Challenge', 'The Solution', 'More Case Study']);
     await caseStudyPage.expectSummary('Built Homebldr, an AI-powered financing platform');
     await caseStudyPage.expectChallengeRows(5);
   });
@@ -79,7 +71,7 @@ test.describe('Case study pages', () => {
       'The Challenge',
       'The Solution',
       'How Care Flows',
-      'More Case Study.',
+      'More Case Study',
     ]);
     await caseStudyPage.expectChallengeRows(6);
   });
@@ -88,14 +80,19 @@ test.describe('Case study pages', () => {
     await caseStudyPage.goto('backops');
     await caseStudyPage.expectLoaded('BackOps');
     await caseStudyPage.expectTitle('BackOps Case Study: AI Supply Chain Automation | Staunch');
-    await caseStudyPage.expectSectionHeadings([
-      'The Challenge',
-      'The Solution',
-      'More Case Study.',
-    ]);
+    await caseStudyPage.expectSectionHeadings(['The Challenge', 'The Solution', 'More Case Study']);
     await caseStudyPage.expectSummary(
       'Building Relay, AI agents that run claims and customer operations.',
     );
+    await caseStudyPage.expectChallengeRows(6);
+  });
+
+  test('Safer Health renders its sections', async ({ caseStudyPage }) => {
+    await caseStudyPage.goto('saferhealth');
+    await caseStudyPage.expectLoaded('Safer Health');
+    await caseStudyPage.expectTitle('Safer Health Case Study: Pharmacy Platform | Staunch');
+    await caseStudyPage.expectSectionHeadings(['The Challenge', 'The Solution', 'More Case Study']);
+    await caseStudyPage.expectSummary('One platform for providers, pharmacies and patients.');
     await caseStudyPage.expectChallengeRows(6);
   });
 
@@ -104,7 +101,7 @@ test.describe('Case study pages', () => {
     await caseStudyPage.expectComingSoon('Fiverr AI Tool');
   });
 
-  for (const slug of ['bliv', 'instashowing', 'homebldr', 'karpa', 'backops']) {
+  for (const slug of ['bliv', 'instashowing', 'homebldr', 'karpa', 'backops', 'saferhealth']) {
     for (const width of WIDTHS) {
       test(`${slug} does not overflow sideways at ${width}px`, async ({ caseStudyPage, page }) => {
         await page.setViewportSize({ width, height: 900 });

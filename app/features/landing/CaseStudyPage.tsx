@@ -47,9 +47,12 @@ function Hero({ study }: { study: CaseStudyContent }) {
         blurb={hero.blurb}
         blurbClassName={hero.blurbClassName}
         blurClassName={hero.blurClassName}
+        brandLogo={hero.brandLogo}
         chips={hero.chips}
+        className={hero.className}
         image={hero.image}
         overlayClassName={hero.overlayClassName}
+        overlayImage={hero.overlayImage}
         subtitle={hero.subtitle}
         subtitleClassName={hero.subtitleClassName}
         textClassName={hero.textClassName}
@@ -75,6 +78,7 @@ function Hero({ study }: { study: CaseStudyContent }) {
         frameClassName={hero.featureFrameClassName ?? 'aspect-[3/2]'}
         image={hero.feature}
         video={hero.video}
+        videoClassName={hero.videoClassName}
       />
     </>
   );

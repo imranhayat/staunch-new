@@ -6,7 +6,6 @@ export const COMING_SOON_CASE_STUDIES = {
     name: 'Resolv by Repair Pricer',
     summary: 'Turning home inspections into actionable repair estimates',
   },
-  saferhealth: { name: 'Safer Health', summary: 'Pharmacy partner' },
   scholarden: {
     name: 'ScholarDen',
     summary: 'Simplifying the Path to International Education',

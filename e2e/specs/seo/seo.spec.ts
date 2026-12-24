@@ -41,7 +41,7 @@ test.describe('crawler files', () => {
     expect(body).toContain('<loc>https://staunch.co/privacy-policy</loc>');
     expect(body).toContain('<loc>https://staunch.co/our-work</loc>');
     expect(body).toContain('<loc>https://staunch.co/industries/healthtech</loc>');
-    for (const slug of ['bliv', 'instashowing', 'homebldr', 'karpa', 'backops']) {
+    for (const slug of ['bliv', 'instashowing', 'homebldr', 'karpa', 'backops', 'saferhealth']) {
       expect(body).toContain(`<loc>https://staunch.co/case-studies/${slug}</loc>`);
     }
     expect(body).not.toContain('/case-studies/fiverr');

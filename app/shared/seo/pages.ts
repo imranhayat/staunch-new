@@ -61,6 +61,14 @@ export const SEO_PAGES = {
     path: '/case-studies/backops',
     title: 'BackOps Case Study: AI Supply Chain Automation | Staunch',
   },
+  caseStudySaferhealth: {
+    description:
+      'How Staunch built Safer Health, a multi-tenant telehealth and pharmacy platform connecting providers, pharmacies and patients across onboarding, treatment plans, payments and fulfillment.',
+    image: '/images/og/case-study-saferhealth.jpg',
+    imageAlt: 'Safer Health admin product details screen on a monitor',
+    path: '/case-studies/saferhealth',
+    title: 'Safer Health Case Study: Pharmacy Platform | Staunch',
+  },
   caseStudyBliv: {
     description:
       'How Staunch designed and built Bliv, an end-to-end telehealth platform for GLP-1 weight management: automated intake, provider matching, pharmacy fulfillment and a patient portal.',
@@ -127,4 +135,5 @@ export const CASE_STUDY_SEO = {
   homebldr: SEO_PAGES.caseStudyHomebldr,
   instashowing: SEO_PAGES.caseStudyInstashowing,
   karpa: SEO_PAGES.caseStudyKarpa,
+  saferhealth: SEO_PAGES.caseStudySaferhealth,
 } as const satisfies Record<string, SeoPage>;
