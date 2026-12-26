@@ -34,7 +34,7 @@ test.describe('Our work page', () => {
     await ourWorkPage.expectLoaded();
   });
 
-  test('View All in More Case Study opens it', async ({ caseStudyPage, ourWorkPage }) => {
+  test('View All in More Case Studies opens it', async ({ caseStudyPage, ourWorkPage }) => {
     await caseStudyPage.goto('bliv');
     await ourWorkPage.openViewAllFromCaseStudy();
     await ourWorkPage.expectPath('/our-work');

@@ -47,7 +47,7 @@ New files (all at most 300 lines):
 ## Open Questions
 
 - [ ] Token table approval.
-- [ ] Real copy for the "More Case Study" intro and which two studies each page lists.
+- [ ] Real copy for the "More Case Studies" intro and which two studies each page lists.
 - [ ] Page SEO titles, descriptions, OG images.
 
 ## Baseline

@@ -12,7 +12,7 @@ test.describe('Case study pages', () => {
       'The Solution',
       'Integrations',
       'Tech stack',
-      'More Case Study',
+      'More Case Studies',
     ]);
   });
 
@@ -47,13 +47,21 @@ test.describe('Case study pages', () => {
   test('Instashowing renders its sections', async ({ caseStudyPage }) => {
     await caseStudyPage.goto('instashowing');
     await caseStudyPage.expectLoaded('Instashowing');
-    await caseStudyPage.expectSectionHeadings(['The Challenge', 'The Solution', 'More Case Study']);
+    await caseStudyPage.expectSectionHeadings([
+      'The Challenge',
+      'The Solution',
+      'More Case Studies',
+    ]);
   });
 
   test('Homebldr renders its sections', async ({ caseStudyPage }) => {
     await caseStudyPage.goto('homebldr');
     await caseStudyPage.expectLoaded('Homebldr');
-    await caseStudyPage.expectSectionHeadings(['The Challenge', 'The Solution', 'More Case Study']);
+    await caseStudyPage.expectSectionHeadings([
+      'The Challenge',
+      'The Solution',
+      'More Case Studies',
+    ]);
     await caseStudyPage.expectSummary('Built Homebldr, an AI-powered financing platform');
     await caseStudyPage.expectChallengeRows(5);
   });
@@ -71,7 +79,7 @@ test.describe('Case study pages', () => {
       'The Challenge',
       'The Solution',
       'How Care Flows',
-      'More Case Study',
+      'More Case Studies',
     ]);
     await caseStudyPage.expectChallengeRows(6);
   });
@@ -80,7 +88,11 @@ test.describe('Case study pages', () => {
     await caseStudyPage.goto('backops');
     await caseStudyPage.expectLoaded('BackOps');
     await caseStudyPage.expectTitle('BackOps Case Study: AI Supply Chain Automation | Staunch');
-    await caseStudyPage.expectSectionHeadings(['The Challenge', 'The Solution', 'More Case Study']);
+    await caseStudyPage.expectSectionHeadings([
+      'The Challenge',
+      'The Solution',
+      'More Case Studies',
+    ]);
     await caseStudyPage.expectSummary(
       'Building Relay, AI agents that run claims and customer operations.',
     );
@@ -91,7 +103,11 @@ test.describe('Case study pages', () => {
     await caseStudyPage.goto('saferhealth');
     await caseStudyPage.expectLoaded('Safer Health');
     await caseStudyPage.expectTitle('Safer Health Case Study: Pharmacy Platform | Staunch');
-    await caseStudyPage.expectSectionHeadings(['The Challenge', 'The Solution', 'More Case Study']);
+    await caseStudyPage.expectSectionHeadings([
+      'The Challenge',
+      'The Solution',
+      'More Case Studies',
+    ]);
     await caseStudyPage.expectSummary('One platform for providers, pharmacies and patients.');
     await caseStudyPage.expectChallengeRows(6);
   });

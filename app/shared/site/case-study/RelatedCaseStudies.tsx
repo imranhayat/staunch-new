@@ -25,12 +25,12 @@ export type RelatedCaseStudiesProps = {
   allHref: string;
 };
 
-/** "More Case Study" block: two cards with a category pill over a square-ish cover, a round logo, name and one line. */
+/** "More Case Studies" block: two cards with a category pill over a square-ish cover, a round logo, name and one line. */
 export function RelatedCaseStudies({
   allHref,
   cases,
   intro,
-  title = 'More Case Study',
+  title = 'More Case Studies',
 }: RelatedCaseStudiesProps) {
   return (
     <CaseContainer className="bg-white py-28 text-neutral-2200 dark:bg-neutral-2200 dark:text-white">

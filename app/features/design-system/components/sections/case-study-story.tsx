@@ -159,7 +159,7 @@ export function CaseStudyStorySection() {
       </Example>
 
       <Example
-        description="RelatedCaseStudies: 'More Case Study' block with two cards that zoom on hover."
+        description="RelatedCaseStudies: 'More Case Studies' block with two cards that zoom on hover."
         title="related-case-studies"
         contentClassName={OPEN_FRAME}
       >
