@@ -14,7 +14,7 @@ export function CompanyIntro() {
       className="bg-white px-6 pt-20 pb-14 dark:bg-neutral-2200 md:px-12.5 md:pt-26"
       data-nav-tone="on-light"
     >
-      <div className="mx-auto flex max-w-335 flex-col items-start">
+      <div className="relative mx-auto flex max-w-335 flex-col items-start">
         <p className="inline-block rounded-sm bg-neutral-150 px-3.5 py-2 text-body-sm font-medium text-neutral-900 dark:bg-white-a10 dark:text-neutral-300">
           {COMPANY_INTRO.label}
         </p>

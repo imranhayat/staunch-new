@@ -4,7 +4,7 @@ import type { OutcomeStat } from '@/shared/site/outcome-stats';
 const IMAGES = '/images/about';
 
 export const COMPANY_HERO = {
-  image: `${IMAGES}/hero.webp`,
+  flagLogo: `${IMAGES}/flag-logo.webp`,
   title: 'About Us',
 } as const;
 

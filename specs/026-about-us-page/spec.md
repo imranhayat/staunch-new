@@ -68,3 +68,15 @@ The exported design file `~/Downloads/Staunch About Us.html` (copy and layout). 
 ## Done When
 
 `/company` shows the page in both themes at 1440 and 390, typecheck / eslint / prettier / token audit are clean, e2e landing + design-system + seo pass, and the approver has reviewed.
+
+## Reopened scope 2026-12-26: sand hero
+
+The hero follows the artifact board "Prototype — sand swirl + Who we are" (top section only; the intro below keeps its current content).
+
+- WHEN `/company` opens THE SYSTEM SHALL show a 1080px hero with a drifting sky, a planet of sand with rings of grains travelling out from a flagpole, a waving Staunch flag with its shadow, and "About Us" centred in white; loose grains fall past the hero edge into the intro and fade out.
+- WHEN the hero is off screen or the tab is hidden THE SYSTEM SHALL stop drawing; IF the visitor prefers reduced motion THEN THE SYSTEM SHALL draw one still frame; IF WebGL2 is missing THEN THE SYSTEM SHALL show a plain gradient behind the title.
+- Code: `components/company/sand-hero/` (shaders, sand renderer, flag renderer, hook), `CompanyHero.tsx`. The GL helpers (`createProgram`, `createFrameLoop`, `useViewportGate`) are now exported from `@/shared/motion/gl`.
+- Colours: the artwork's sky, sand and flag colours are constants inside the shader and flag files, not palette tokens (owner's choice, 2026-12-26). The title shadow uses the existing `text-shadow-soft` (the board's is a blue-tinted 28px shadow). The no-WebGL gradient uses palette steps.
+- Page-specific, so it stays in the landing feature and is not in the motion catalog or the design-system showcase.
+- Dark theme (not drawn on the board): the scene is the same; its lower part fades into the dark page background.
+- The old `public/images/about/hero.webp` is no longer used.

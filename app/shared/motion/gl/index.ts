@@ -1,3 +1,7 @@
+export type { FrameLoop } from './gl-frame-loop';
+export { createFrameLoop } from './gl-frame-loop';
+export type { UniformLocations } from './gl-program';
+export { createProgram, getUniformLocations, setFloatUniform } from './gl-program';
 export type { GradientLavaProps } from './gradient-lava';
 export { GradientLava } from './gradient-lava';
 export type { GradientLavaColor, GradientLavaShape } from './gradient-lava-uniforms';
@@ -7,3 +11,5 @@ export type { LogoGlassProps } from './logo-glass';
 export { LogoGlass } from './logo-glass';
 export type { LogoGlassMotionMode, LogoGlassTuning } from './logo-glass-uniforms';
 export { LOGO_GLASS_DEFAULTS } from './logo-glass-uniforms';
+export type { ViewportGate } from './use-viewport-gate';
+export { useViewportGate } from './use-viewport-gate';
