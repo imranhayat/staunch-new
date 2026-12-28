@@ -105,7 +105,7 @@ export function CaseHeroBanner({
       ) : null}
       <div
         className={cn(
-          'relative z-2 mx-(--page-gutter) mt-(--hero-top) mb-8 flex max-w-140 flex-col items-start max-sm:order-1 max-sm:mb-0 sm:max-w-[max(--spacing(60),calc(40%-var(--page-gutter)))] 900:absolute 900:left-(--page-gutter) 900:m-0 900:max-w-[min(--spacing(140),calc(40%-var(--page-gutter)))]',
+          'relative z-2 mx-(--page-gutter) mt-(--hero-top) mb-8 flex max-w-140 flex-col items-start max-sm:order-1 max-sm:mb-0 sm:w-[calc(50%-var(--page-gutter)-(--spacing(8)))] sm:max-w-[calc(50%-var(--page-gutter)-(--spacing(8)))] sm:[&_div]:max-w-none sm:[&_p]:max-w-none 900:absolute 900:left-(--page-gutter) 900:m-0',
           brandLogo ? '900:top-[calc(var(--hero-top)+--spacing(18))]' : '900:top-(--hero-top)',
           textClassName,
         )}
@@ -120,7 +120,7 @@ export function CaseHeroBanner({
         <Entrance delayMs={200}>
           <h1
             className={cn(
-              'mt-9 mb-0 text-h1 font-normal tracking-[-0.03em] wrap-break-word',
+              'mt-4 mb-0 text-h1 lg:mt-6 font-normal tracking-[-0.03em] wrap-break-word',
               titleClassName,
             )}
           >
@@ -130,7 +130,7 @@ export function CaseHeroBanner({
         <Entrance delayMs={300}>
           <p
             className={cn(
-              'mt-2.5 mb-0 text-[clamp(--spacing(5),1.55vw,--spacing(6))] leading-[1.3] tracking-[-0.015em]',
+              'mt-2 mb-0 text-[clamp(--spacing(5),1.55vw,--spacing(6))] leading-[1.3] tracking-[-0.015em]',
               subtitleClassName,
             )}
           >
@@ -140,7 +140,7 @@ export function CaseHeroBanner({
         <Entrance delayMs={400}>
           <p
             className={cn(
-              'mt-7 mb-0 max-w-118 text-[clamp(--spacing(4),1.4vw,--spacing(5))] leading-[1.4] tracking-[-0.015em]',
+              'mt-3 mb-0 max-w-118 text-[clamp(--spacing(4),1.4vw,--spacing(5))] leading-[1.4] tracking-[-0.015em] sm:mt-4 lg:mt-5',
               blurbClassName,
             )}
           >

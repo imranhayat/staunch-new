@@ -359,3 +359,12 @@ Designer entries DC-0001 to DC-0006 (`design/artifact/project/CHANGELOG.md`) are
 - Phone client logos: two slots, drawn at 80%. Mobile accordion rows, Edtech solution cards, AI opportunity cards and the Healthtech photo cards use `text-h4` (20px phones, 24px from 640px).
 - DC-0024: Karpa's coverage map shows its full frame (`stats.fullFrame`). DC-0025: Karpa's hero text fills the left 50% from 640px. Case study hero text margin on phones is the 16px page gutter.
 - The designers' retrofit CSS adds `padding-inline: var(--page-gutter)` to containers that our app already pads; those differences are the CSS counting the margin twice, not app gaps.
+
+### Designer changes DC-0026 to DC-0033 landed in the app (2026-12-28)
+
+- DC-0026/0027/0029: every case study hero text column is the left half minus the page gutter and 32px; hero spacing is 16/8/12 (phone), 16/8/16 (tablet), 24/8/20 (desktop). BackOps, Bliv, Homebldr and Safer Health hero pictures are drawn smaller and faded toward the bottom right with a colour wash behind them from tablet up (Instashowing only from 1024 to 1279px); Karpa's tablet hero uses the phone's blue wash. The classes live in `case-study-content/hero-picture.ts`. This replaces the Karpa-only DC-0025.
+- DC-0028/0032: new Karpa hero pictures and videos without the logo badge.
+- DC-0030: Karpa's coverage map is the animated `coverage-map.svg` in a 1467:1072 frame; the SVG stills itself under reduced motion.
+- DC-0031: marketing pages set body text in Inter Tight (`--font-sans` and `--font-body` under `[data-site='staunch']`; the dashboard keeps Inter). New `--font-stat` (`font-stat`) uses `Staunch Stat`, DM Mono for digits, K, M and the arrow, for case study stat figures.
+- DC-0033: the integration group labels use the neutral `CaseTag`; the line beside them is gone.
+- Healthtech hero (canvas styles, no entry): phone title 38/46 (36/44 below 360px); the flag and capsule are the new animated GIFs (they do not stop under reduced motion).

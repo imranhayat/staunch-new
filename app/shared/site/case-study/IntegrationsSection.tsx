@@ -1,9 +1,7 @@
-import { motion, useScroll, useTransform } from 'motion/react';
-import { useRef } from 'react';
-
 import { type ConnectedCardItem, ConnectedCards } from '@/shared/motion/loop/connected-cards';
 import { ScrollReveal } from '@/shared/motion/scroll/scroll-reveal';
-import { useReducedMotion } from '@/shared/ui/motion';
+
+import { CaseTag } from './CaseTag';
 
 export type IntegrationGroup = {
   items: readonly ConnectedCardItem[];
@@ -21,24 +19,9 @@ export type IntegrationsSectionProps = {
 };
 
 function GroupTitle({ children }: { children: string }) {
-  const reduced = useReducedMotion();
-  const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({ offset: ['0.12 end', '0.55 end'], target: ref });
-  const scaleX = useTransform(scrollYProgress, [0, 1], [0, 1]);
-
   return (
     <ScrollReveal range={[0, 0.55]}>
-      <div
-        className="flex items-center gap-[calc(var(--s)*16)] font-label text-[calc(var(--s)*12)] leading-[calc(var(--s)*16)] tracking-[0.1em] text-success-150 uppercase"
-        ref={ref}
-      >
-        {children}
-        <motion.span
-          aria-hidden
-          className="h-px flex-1 origin-left bg-linear-to-r from-success-150/60 to-success-150/0"
-          style={{ scaleX: reduced ? 1 : scaleX }}
-        />
-      </div>
+      <CaseTag>{children}</CaseTag>
     </ScrollReveal>
   );
 }

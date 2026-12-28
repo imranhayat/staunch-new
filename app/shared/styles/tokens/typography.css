@@ -9,6 +9,7 @@
   --font-heading: var(--font-sans);
   --font-display: 'Inter Tight', var(--font-sans);
   --font-label: 'Staunch Numerals', var(--font-display);
+  --font-stat: 'Staunch Stat', var(--font-display);
 
   /* Letter spacing */
   --tracking-*: initial;
@@ -116,6 +117,11 @@
   }
 }
 
+/* The marketing site sets body text in Inter Tight; the dashboard keeps Inter. */
 [data-site='staunch'] {
+  --font-sans:
+    'Inter Tight', 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto,
+    'Helvetica Neue', Arial, sans-serif;
+  --font-body: var(--font-sans);
   --font-heading: var(--font-display);
 }

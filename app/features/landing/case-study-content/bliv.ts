@@ -1,5 +1,8 @@
+import { cn } from '@/shared/lib/utils';
+
 import { blivImage as img } from './bliv-image';
 import { BLIV_SOLUTION } from './bliv-solution';
+import { HERO_PICTURE_BLIV, HERO_WASH_BLIV } from './hero-picture';
 import { caseVideo } from './images';
 import { RELATED_CASES } from './related';
 import type { CaseStudyContent } from './types';
@@ -82,8 +85,10 @@ export const BLIV: CaseStudyContent = {
     blurb:
       'Automated clinical intake, intelligent provider matching, multistate pharmacy fulfillment, and a seamless patient portal.',
     blurbClassName: 'text-white',
-    className:
+    className: cn(
       'max-sm:bg-[color-mix(in_srgb,var(--color-info-1200)_55%,var(--color-neutral-1850))]',
+      HERO_WASH_BLIV,
+    ),
     chips: [
       { active: true, label: 'Healthtech' },
       { label: '7-figure monthly sales' },
@@ -97,6 +102,7 @@ export const BLIV: CaseStudyContent = {
       undefined,
       'inset(9.82% 11.8287% 10.6732% 0%)',
     ),
+    imageClassName: HERO_PICTURE_BLIV,
     kind: 'banner',
     overlayClassName:
       'bg-linear-to-r from-info-1000-a82 via-info-900-a60 via-30% to-info-650-a00 to-62%',

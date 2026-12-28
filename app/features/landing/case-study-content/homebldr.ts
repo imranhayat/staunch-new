@@ -1,3 +1,6 @@
+import { cn } from '@/shared/lib/utils';
+
+import { HERO_PICTURE_HOMEBLDR, HERO_WASH_HOMEBLDR } from './hero-picture';
 import { caseImage } from './images';
 import { RELATED_CASES } from './related';
 import type { CaseStudyContent } from './types';
@@ -76,7 +79,7 @@ export const HOMEBLDR: CaseStudyContent = {
     blurb:
       'Helping real estate investors uncover renovation potential, evaluate rental returns, and compare opportunities with AI-powered property analysis.',
     blurbClassName: 'text-neutral-1950',
-    className: 'max-sm:bg-primary-soft',
+    className: cn('max-sm:bg-primary-soft', HERO_WASH_HOMEBLDR),
     chips: [
       { active: true, label: 'Proptech' },
       { label: '30,000+ active users' },
@@ -95,6 +98,7 @@ export const HOMEBLDR: CaseStudyContent = {
       825,
       'Homebldr property page on a tablet against an orange architectural backdrop',
     ),
+    imageClassName: HERO_PICTURE_HOMEBLDR,
     kind: 'banner',
     overlayClassName:
       'bg-linear-to-b from-transparent via-white/80 via-20% to-white/60 dark:via-neutral-2200/80 dark:to-neutral-2200/60 900:hidden',

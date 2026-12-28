@@ -1,3 +1,6 @@
+import { cn } from '@/shared/lib/utils';
+
+import { HERO_PICTURE_KARPA_TABLET, HERO_WASH_KARPA_TABLET } from './hero-picture';
 import { caseImage, caseVideo } from './images';
 import { RELATED_CASES } from './related';
 import type { CaseStudyContent } from './types';
@@ -80,22 +83,21 @@ export const KARPA: CaseStudyContent = {
   },
   hero: {
     blurb: BLURB,
-    blurbClassName: 'text-neutral-2200 max-sm:mt-4 max-sm:text-body-base',
+    blurbClassName: 'text-neutral-2200 max-sm:text-body-base',
     chips: [{ active: true, label: '50 states covered' }, { label: '100% licensed providers' }],
-    className: PHONE_HERO_WASH,
+    className: cn(PHONE_HERO_WASH, HERO_WASH_KARPA_TABLET),
     image: img(
       'hero',
       2636,
       1650,
       'Karpa Health telehealth platform over a map of the United States',
     ),
+    imageClassName: HERO_PICTURE_KARPA_TABLET,
     kind: 'banner',
     subtitle: 'White-label telehealth platform',
     subtitleClassName: 'text-info-1200 max-sm:text-body-lg',
-    textClassName:
-      'sm:w-[calc(50%-var(--page-gutter))] sm:max-w-[calc(50%-var(--page-gutter))] 900:max-w-[calc(50%-var(--page-gutter))] sm:[&_div]:max-w-none sm:[&_p]:max-w-none',
     title: 'Karpa Health',
-    titleClassName: 'text-neutral-2200 max-sm:mt-6',
+    titleClassName: 'text-neutral-2200',
     video: caseVideo(
       'karpa',
       'hero',
@@ -321,12 +323,16 @@ export const KARPA: CaseStudyContent = {
   },
   stats: {
     fullFrame: true,
-    image: img(
-      'overview',
-      1756,
-      1354,
-      'Map of the United States with licensed provider cards and a new patient matched in 4 minutes',
-    ),
+    image: {
+      ...img(
+        'coverage-map',
+        1467,
+        1072,
+        'Map of the United States with licensed provider cards and a new patient matched in 4 minutes',
+      ),
+      smallSrc: undefined,
+      src: '/images/case-studies/karpa/coverage-map.svg',
+    },
     items: [
       { caption: 'States covered', value: '50' },
       { accent: '%', caption: 'Licensed providers', value: '100' },

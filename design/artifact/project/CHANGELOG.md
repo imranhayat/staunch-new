@@ -191,3 +191,60 @@ Asked in a comment on Karpa 1440. Before/after: hero content within the left 40%
 
 File: overrides.css.
 Status: open
+
+## DC-0026 (Tier 3): case study hero content fills the left 50%
+
+Answered in chat, 2026-12-28. Before/after: left 40% (DC-0008), 50% on Karpa only (DC-0025) → left 50% on every case study from 640px up, ending 32px short of the middle. BackOps, Bliv, Homebldr and Safer Health pictures are drawn smaller toward the bottom right so the text stays clear (Instashowing from 1024 to 1279px only), with a token-colour background behind. Mobile unchanged.
+
+File: overrides.css.
+Status: open
+
+## DC-0027 (Tier 3): Karpa tablet hero blends into the picture
+
+Asked in a comment on Karpa 768. Before/after: visible edge between the background and the picture → the phone's blue gradient, with the picture fading into it (640 to 1023px).
+
+File: overrides.css.
+Status: open
+
+## DC-0028 (Tier 3): Karpa logo removed from the hero picture
+
+Asked in a comment on Karpa 1440. Before/after: large Karpa logo and name over the map → dotted map only.
+
+Files: site-assets/images/case-studies/karpa/hero.webp, hero-800.webp (here and in the canvas).
+Status: open
+
+## DC-0029 (Tier 3): tighter case study hero spacing
+
+Asked in chat, 2026-12-28. Before/after: tags to heading 36px (24px on phones), heading to subtitle 10px, subtitle to paragraph 28px (16px on phones) → desktop 24 / 8 / 20, tablet 16 / 8 / 16, phone 16 / 8 / 12. All case study pages.
+
+File: overrides.css.
+Status: open
+
+## DC-0030 (Tier 3): Karpa coverage map is animated
+
+Answered in chat, 2026-12-28. Before/after: still picture of the map → the animated map from the case study design (pulsing patient pin, floating provider cards), still when reduced motion is on. Karpa only.
+
+Files: overrides.css, site-assets/images/case-studies/karpa/coverage-map.svg.
+Status: open
+
+## DC-0031 (Tier 1): body text in Inter Tight, stat figures in DM Mono
+
+Answered in chat, 2026-12-28. Before/after: body text Inter → Inter Tight. Case study stat figures (with K and M) → DM Mono. Replaces "Body text stays Inter" in DC-0017.
+
+File: overrides.css.
+Status: open
+
+## DC-0032 (Tier 3): Karpa badge removed from the hero video
+
+Asked in a comment on Karpa 768. Before/after: Karpa logo and name in the top-left of the video for its whole length → removed. The app screens inside the video still show the name.
+
+Files: site-assets/videos/case-studies/karpa/hero.mp4, hero-mobile.mp4, site-assets/images/case-studies/karpa/hero-poster.webp (poster also in the canvas).
+Status: open
+
+## DC-0033 (Tier 2): timeline group labels use the Tag style
+
+Asked in a comment on Karpa 320. Before/after: "Intake to prescription" and "Fulfillment to refill" were green (success-150) label text with a line → neutral Tag, large on desktop and tablet, small on phones. The dashed line and card highlights are still success-150.
+
+Files: overrides.css (DS and canvas).
+Developer: replace the built-in group label with the Tag component (neutral tone, showDot={false}).
+Status: open

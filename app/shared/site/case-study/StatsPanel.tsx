@@ -34,12 +34,12 @@ function StatValue({
   const word = stat.accentKind === 'word';
 
   return (
-    <div className="flex items-baseline gap-1">
+    <div className="flex items-baseline gap-1 font-stat">
       <span
         className={cn(
           'text-42 leading-[1.21] font-normal tracking-[-0.03em] text-neutral-1600 dark:text-white',
           tiles &&
-            'font-display text-42 leading-11 font-medium tracking-normal text-neutral-1950 dark:text-white',
+            'text-42 leading-11 font-medium tracking-normal text-neutral-1950 dark:text-white',
         )}
       >
         {stat.value}
@@ -50,10 +50,10 @@ function StatValue({
             accentClassName,
             word
               ? tiles
-                ? 'font-display text-heading-lg leading-11 font-medium'
+                ? 'text-heading-lg leading-11 font-medium'
                 : 'ml-1.5 text-heading-md font-medium tracking-[-0.03em]'
               : tiles
-                ? 'font-display text-42 leading-11 font-medium'
+                ? 'text-42 leading-11 font-medium'
                 : 'text-42 leading-[1.21] tracking-[-0.03em]',
           )}
         >
@@ -61,7 +61,7 @@ function StatValue({
         </span>
       ) : null}
       {stat.unit ? (
-        <span className="ml-1 font-display text-body-lg leading-5 font-medium text-neutral-1950 dark:text-white">
+        <span className="ml-1 text-body-lg leading-5 font-medium text-neutral-1950 dark:text-white">
           {stat.unit}
         </span>
       ) : null}
@@ -156,7 +156,7 @@ export function StatsPanel({
             'relative min-h-90 min-w-0 self-stretch',
             tiles ? 'grow shrink basis-130 rounded-2xl' : 'grow-3 shrink basis-120 rounded-3xl',
             fullFrame &&
-              'min-h-0 self-center rounded-[3.2%/4.15%] hover:[&_img]:scale-100 focus-within:[&_img]:scale-100',
+              'min-h-0 self-center rounded-[3.1%/4.3%] hover:[&_img]:scale-100 focus-within:[&_img]:scale-100',
           )}
         >
           <CaseImg className="absolute inset-0 size-full object-cover" image={image} />

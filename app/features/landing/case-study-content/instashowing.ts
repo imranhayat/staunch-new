@@ -1,3 +1,6 @@
+import { cn } from '@/shared/lib/utils';
+
+import { HERO_PICTURE_INSTASHOWING, HERO_WASH_INSTASHOWING } from './hero-picture';
 import { caseImage, caseVideo } from './images';
 import { RELATED_CASES } from './related';
 import type { CaseStudyContent } from './types';
@@ -57,10 +60,12 @@ export const INSTASHOWING: CaseStudyContent = {
       'We built a centralized platform for booking property showings, coordinating appointments, and managing offers, all in one place.',
     blurbClassName: 'text-neutral-2200',
     chips: [{ active: true, label: 'PROPTECH' }, { label: 'Real-Time Market Visibility' }],
-    className: 'max-sm:bg-primary-soft',
+    className: cn('max-sm:bg-primary-soft', HERO_WASH_INSTASHOWING),
     image: img('hero', 2400, 1390, 'Illustrated modern house with a for-sale sign'),
-    imageClassName:
+    imageClassName: cn(
       'sm:object-bottom sm:max-900:mask-[linear-gradient(90deg,transparent_25%,black_55%)]!',
+      HERO_PICTURE_INSTASHOWING,
+    ),
     kind: 'banner',
     subtitle: 'From Showing Chaos to Seamless Scheduling',
     subtitleClassName: 'text-info-1200',

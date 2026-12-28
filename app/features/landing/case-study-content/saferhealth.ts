@@ -1,5 +1,7 @@
+import { cn } from '@/shared/lib/utils';
 import { CLIENT_LOGOS } from '@/shared/site/logos/clients';
 
+import { HERO_PICTURE_SAFERHEALTH, HERO_WASH_SAFERHEALTH } from './hero-picture';
 import { caseImage, caseVideo } from './images';
 import { RELATED_CASES } from './related';
 import type { CaseStudyContent } from './types';
@@ -78,10 +80,10 @@ export const SAFERHEALTH: CaseStudyContent = {
     blurbClassName: 'max-w-121 text-white',
     brandLogo: LOGO,
     chips: [{ active: true, label: 'Healthtech' }, { label: 'Increased pharmacy sales' }],
-    className: 'max-sm:bg-neutral-1850 900:aspect-[1318/825]',
+    className: cn('max-sm:bg-neutral-1850 900:aspect-[1318/825]', HERO_WASH_SAFERHEALTH),
     featureFrameClassName: 'aspect-[4/3] bg-black dark:bg-black 900:aspect-[1440/836]',
     image: img('hero', 1318, 825, 'Safer Health admin product details screen on a monitor'),
-    imageClassName: 'sm:object-left-bottom',
+    imageClassName: cn('sm:object-left-bottom', HERO_PICTURE_SAFERHEALTH),
     kind: 'banner',
     overlayClassName:
       'max-900:bg-linear-to-b max-900:from-neutral-1850/90 max-900:via-neutral-1850/75 max-900:via-55% max-900:to-neutral-1850/30',

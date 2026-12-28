@@ -3,6 +3,7 @@
 @font-face { font-family: "Inter Tight"; src: url("fonts/inter-tight-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
 @font-face { font-family: "DM Mono"; src: url("fonts/dm-mono-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
 @font-face { font-family: "Staunch Numerals"; src: url("fonts/dm-mono-latin-500-normal.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Staunch Stat"; src: url("fonts/dm-mono-latin-500-normal.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
 :root, [data-theme="light"] {
   --color-white: #ffffff;
   --color-white-a05: #ffffff0d;
