@@ -27,14 +27,14 @@ export function NetworkCard() {
     <RimCard className="min-h-140 1200:h-full" innerClassName="bg-black">
       <div
         aria-hidden
-        className="absolute inset-0 1200:inset-auto 1200:top-0 1200:-left-4 1200:h-155 1200:w-124"
+        className="absolute inset-0 1200:inset-auto 1200:top-0 1200:-left-4 1200:h-[max(--spacing(155),100%)] 1200:w-[max(--spacing(124),calc(100%+--spacing(4)))]"
       >
         <BackgroundVideo media={NETWORK_GLOW_MEDIA} preload="none" />
       </div>
       <img
         alt=""
         aria-hidden
-        className="absolute inset-0 size-full max-w-none object-cover opacity-60 1200:inset-auto 1200:top-0 1200:left-0 1200:h-151 1200:w-117"
+        className="absolute inset-0 size-full max-w-none object-cover opacity-60 1200:inset-auto 1200:top-0 1200:left-0 1200:h-[max(--spacing(151),100%)] 1200:w-[max(--spacing(117),100%)]"
         height={1204}
         loading="lazy"
         src="/images/landing/health-lattice.webp"

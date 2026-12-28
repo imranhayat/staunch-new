@@ -378,3 +378,19 @@ Designer entries DC-0001 to DC-0006 (`design/artifact/project/CHANGELOG.md`) are
 - Scrolling strips pause on hover; the pause button stays for keyboard users and shows on focus (WCAG 2.2.2), which differs from the designers' `display: none`.
 - New BackOps card picture and the four press logos (now in each brand's own colours) copied from the artifact.
 - Not re-run after this batch: `design:build` and the with-versus-without-overrides comparison.
+
+## Canvas v12 comparison fixes (2026-12-28)
+
+- Rendered all 12 pages at 320, 768 and 1440 with and without the designers' `overrides.css` (harness in `design/.cache/harness/`) and fixed what differed: FAQ top padding on 1024px+ (`FaqSection flushTop`), Company logo row bottom gap, two-logo phone row on AI, Healthtech and Company, Healthtech title (36px under 360px) and paragraph (16/24 on phones), Edtech card top padding on phones, showcase logos at 80%, case study hero text margin 20px on phones (Karpa stays at 16px, as in the canvas).
+- Left as is: h2 phone tracking (-0.64px against -1px, inside the 2px tolerance for existing steps), the timeline badge size, and the differences caused by the designers' extra side padding (AI, Company story, Proptech cases).
+- The artifact's `bundle.js` is within 180 bytes of our build, so there are no component edits by the designers to port.
+
+## Design system artifact catch-up (2026-12-28)
+
+Ported the designer-written pieces the app lacked:
+
+- Healthtech showcase pins while you scroll and steps through the four tabs (`useStickyShowcase`, `ShowcaseStage`). It is off when the viewport is under 520px or over 1400px tall.
+- Bliv tech stack is now `TechStackFan` with `motion-fan.css`. Added `brand-aws`, `brand-postgresql`, `brand-rails` and `brand-react` to `palette.css` (approved by the user) and use them for the fan and the Bliv tech tiles.
+- Phone industry card headings sit 24px from the left, 32px from the top.
+- Case study hero picture is anchored `80% 100%` on phones for every page; the "More about us" button is 40px tall on phones.
+- Not ported: BackOps and Safer Health at 768px keep `0% 100%` (the designers' own rule order makes it `0% 50%`), phone H1 to H6 tokens (the canvas CSS contradicts their tokens).

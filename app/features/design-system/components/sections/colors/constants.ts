@@ -38,7 +38,11 @@ const FAMILIES: Pick<PaletteFamily, 'id' | 'title' | 'description'>[] = [
   { id: 'info', title: 'Info', description: 'Blues and indigos for informational states.' },
   { id: 'accent', title: 'Accent', description: 'Pinks and magentas.' },
   { id: 'neutral', title: 'Neutral', description: 'Greys and near-blacks.' },
-  { id: 'brand', title: 'Client brands', description: 'Case study accent colours.' },
+  {
+    id: 'brand',
+    title: 'Client brands',
+    description: 'Case study accent colours and the technology brands on the Bliv tech stack.',
+  },
   { id: 'white', title: 'White and black', description: 'Base colours.' },
 ];
 

@@ -1,0 +1,352 @@
+/* Tech stack fan (fixed choreography, so its geometry is in pixels): twelve cards ride a 24s loop; the centre card lights up in its brand colour.
+   Each card sets --brand; the root sets --fan-glow-0..3 for the floor glow. */
+.fan {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  height: 690px;
+  border-radius: var(--radius-5xl);
+  background: var(--color-black);
+  color: var(--color-white);
+  --fan-glow-0: var(--color-brand-rails);
+  --fan-glow-1: var(--color-brand-react);
+  --fan-glow-2: var(--color-brand-postgresql);
+  --fan-glow-3: var(--color-brand-aws);
+}
+.fan::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: var(--fan-glow-0);
+  opacity: 0.2;
+  mask-image: radial-gradient(60% 70% at 50% 100%, black, transparent 100%);
+  animation: fan-glow 8s ease-in-out infinite;
+}
+.fan__stage {
+  position: absolute;
+  inset: 0;
+}
+.fan__card {
+  position: absolute;
+  left: calc(50% - 95px);
+  top: 240px;
+  width: 190px;
+  height: 390px;
+  box-sizing: border-box;
+  border-radius: 14px;
+  border: 1px solid var(--color-white-a14);
+  background:
+    linear-gradient(
+      180deg,
+      var(--color-white-a20),
+      var(--color-white-a05) 40%,
+      color-mix(in srgb, var(--brand) 34%, transparent) 82%,
+      transparent
+    ),
+    color-mix(in srgb, var(--color-neutral-2200) 86%, transparent);
+  transform-origin: 50% 100%;
+  animation: fan-move 24s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+.fan__lit {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    180deg,
+    var(--color-white-a25),
+    color-mix(in srgb, var(--brand) 40%, var(--color-white-a10)) 40%,
+    var(--brand) 76%,
+    color-mix(in srgb, var(--brand) 82%, white)
+  );
+  box-shadow:
+    inset 3px 1px 0 var(--color-white-a55),
+    inset -2px -1px 0 var(--color-white-a35),
+    0 0 60px color-mix(in srgb, var(--brand) 38%, transparent);
+  animation: fan-lit 24s ease-in-out infinite;
+}
+.fan__face {
+  position: absolute;
+  left: 20px;
+  bottom: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  opacity: 0;
+  animation: fan-lit 24s ease-in-out infinite;
+}
+.fan__logo {
+  display: flex;
+  width: 120px;
+  height: 120px;
+  align-items: center;
+}
+.fan__logo :is(svg, img) {
+  width: 100%;
+  height: auto;
+  max-height: 100%;
+}
+/* Dark logo and text on the light React and AWS colours. */
+.fan__card[data-tone='light'] .fan__logo {
+  filter: brightness(0);
+}
+.fan__card[data-tone='light'] .fan__face {
+  color: var(--color-black);
+}
+.fan__names {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+@media (prefers-reduced-motion: reduce) {
+  .fan::before,
+  .fan__card,
+  .fan__lit,
+  .fan__face {
+    animation-play-state: paused;
+  }
+}
+@keyframes fan-move {
+  0.000%,
+  5.500% {
+    height: 390px;
+    margin-top: 0px;
+    width: 190px;
+    margin-left: 0px;
+    transform: translate3d(-680px, 300px, 0) rotateZ(-50deg) perspective(760px) rotateY(46deg);
+    box-shadow:
+      inset 5px 1px 0 var(--color-white-a50),
+      inset -1px -1px 0 var(--color-white-a14);
+    opacity: 0;
+    z-index: 14;
+  }
+  8.333%,
+  13.833% {
+    height: 390px;
+    margin-top: 0px;
+    width: 190px;
+    margin-left: 0px;
+    transform: translate3d(-570px, 218px, 0) rotateZ(-43deg) perspective(760px) rotateY(48deg);
+    box-shadow:
+      inset 5px 1px 0 var(--color-white-a50),
+      inset -1px -1px 0 var(--color-white-a14);
+    opacity: 1;
+    z-index: 15;
+  }
+  16.667%,
+  22.167% {
+    height: 390px;
+    margin-top: 0px;
+    width: 190px;
+    margin-left: 0px;
+    transform: translate3d(-460px, 150px, 0) rotateZ(-35deg) perspective(760px) rotateY(51deg);
+    box-shadow:
+      inset 5px 1px 0 var(--color-white-a50),
+      inset -1px -1px 0 var(--color-white-a14);
+    opacity: 1;
+    z-index: 16;
+  }
+  25.000%,
+  30.500% {
+    height: 390px;
+    margin-top: 0px;
+    width: 190px;
+    margin-left: 0px;
+    transform: translate3d(-352px, 100px, 0) rotateZ(-27deg) perspective(760px) rotateY(55deg);
+    box-shadow:
+      inset 5px 1px 0 var(--color-white-a50),
+      inset -1px -1px 0 var(--color-white-a14);
+    opacity: 1;
+    z-index: 17;
+  }
+  33.333%,
+  38.833% {
+    height: 390px;
+    margin-top: 0px;
+    width: 190px;
+    margin-left: 0px;
+    transform: translate3d(-250px, 66px, 0) rotateZ(-19deg) perspective(760px) rotateY(60deg);
+    box-shadow:
+      inset 5px 1px 0 var(--color-white-a50),
+      inset -1px -1px 0 var(--color-white-a14);
+    opacity: 1;
+    z-index: 18;
+  }
+  41.667%,
+  47.167% {
+    height: 390px;
+    margin-top: 0px;
+    width: 190px;
+    margin-left: 0px;
+    transform: translate3d(-152px, 48px, 0) rotateZ(-11deg) perspective(760px) rotateY(64deg);
+    box-shadow:
+      inset 5px 1px 0 var(--color-white-a50),
+      inset -1px -1px 0 var(--color-white-a14);
+    opacity: 1;
+    z-index: 19;
+  }
+  50.000%,
+  55.500% {
+    height: 450px;
+    margin-top: -60px;
+    width: 280px;
+    margin-left: -45px;
+    transform: translate3d(0, -56px, 0) rotateZ(0deg) perspective(760px) rotateY(0deg);
+    box-shadow:
+      inset 3px 1px 0 var(--color-white-a55),
+      inset -2px -1px 0 var(--color-white-a35);
+    opacity: 1;
+    z-index: 20;
+  }
+  58.333%,
+  63.833% {
+    height: 390px;
+    margin-top: 0px;
+    width: 190px;
+    margin-left: 0px;
+    transform: translate3d(152px, 48px, 0) rotateZ(11deg) perspective(760px) rotateY(-64deg);
+    box-shadow:
+      inset -5px 1px 0 var(--color-white-a50),
+      inset 1px -1px 0 var(--color-white-a14);
+    opacity: 1;
+    z-index: 19;
+  }
+  66.667%,
+  72.167% {
+    height: 390px;
+    margin-top: 0px;
+    width: 190px;
+    margin-left: 0px;
+    transform: translate3d(250px, 66px, 0) rotateZ(19deg) perspective(760px) rotateY(-60deg);
+    box-shadow:
+      inset -5px 1px 0 var(--color-white-a50),
+      inset 1px -1px 0 var(--color-white-a14);
+    opacity: 1;
+    z-index: 18;
+  }
+  75.000%,
+  80.500% {
+    height: 390px;
+    margin-top: 0px;
+    width: 190px;
+    margin-left: 0px;
+    transform: translate3d(352px, 100px, 0) rotateZ(27deg) perspective(760px) rotateY(-55deg);
+    box-shadow:
+      inset -5px 1px 0 var(--color-white-a50),
+      inset 1px -1px 0 var(--color-white-a14);
+    opacity: 1;
+    z-index: 17;
+  }
+  83.333%,
+  88.833% {
+    height: 390px;
+    margin-top: 0px;
+    width: 190px;
+    margin-left: 0px;
+    transform: translate3d(460px, 150px, 0) rotateZ(35deg) perspective(760px) rotateY(-51deg);
+    box-shadow:
+      inset -5px 1px 0 var(--color-white-a50),
+      inset 1px -1px 0 var(--color-white-a14);
+    opacity: 1;
+    z-index: 16;
+  }
+  91.667%,
+  97.167% {
+    height: 390px;
+    margin-top: 0px;
+    width: 190px;
+    margin-left: 0px;
+    transform: translate3d(570px, 218px, 0) rotateZ(43deg) perspective(760px) rotateY(-48deg);
+    box-shadow:
+      inset -5px 1px 0 var(--color-white-a50),
+      inset 1px -1px 0 var(--color-white-a14);
+    opacity: 1;
+    z-index: 15;
+  }
+  100% {
+    height: 390px;
+    margin-top: 0px;
+    width: 190px;
+    margin-left: 0px;
+    transform: translate3d(680px, 300px, 0) rotateZ(50deg) perspective(760px) rotateY(-46deg);
+    box-shadow:
+      inset -5px 1px 0 var(--color-white-a50),
+      inset 1px -1px 0 var(--color-white-a14);
+    opacity: 0;
+    z-index: 14;
+  }
+}
+@keyframes fan-lit {
+  0.000%,
+  5.500% {
+    opacity: 0;
+  }
+  8.333%,
+  13.833% {
+    opacity: 0;
+  }
+  16.667%,
+  22.167% {
+    opacity: 0;
+  }
+  25.000%,
+  30.500% {
+    opacity: 0;
+  }
+  33.333%,
+  38.833% {
+    opacity: 0;
+  }
+  41.667%,
+  47.167% {
+    opacity: 0;
+  }
+  50.000%,
+  55.500% {
+    opacity: 1;
+  }
+  58.333%,
+  63.833% {
+    opacity: 0;
+  }
+  66.667%,
+  72.167% {
+    opacity: 0;
+  }
+  75.000%,
+  80.500% {
+    opacity: 0;
+  }
+  83.333%,
+  88.833% {
+    opacity: 0;
+  }
+  91.667%,
+  97.167% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes fan-glow {
+  0%,
+  16%,
+  100% {
+    background-color: var(--fan-glow-0);
+  }
+  25%,
+  41% {
+    background-color: var(--fan-glow-1);
+  }
+  50%,
+  66% {
+    background-color: var(--fan-glow-2);
+  }
+  75%,
+  91% {
+    background-color: var(--fan-glow-3);
+  }
+}

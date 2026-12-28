@@ -33,6 +33,7 @@ export type { FlowStep, StoryFlowDiagramProps } from './StoryFlowDiagram';
 export { StoryFlowDiagram } from './StoryFlowDiagram';
 export type { TechLogoImageProps } from './TechLogoImage';
 export { TechLogoImage } from './TechLogoImage';
+export { TechStackFan } from './TechStackFan';
 export type { TechStackItem, TechStackSectionProps } from './TechStackSection';
 export { TechStackSection } from './TechStackSection';
 export type { CaseChip, CaseCopy, CaseImage, CaseStat, CaseVideo } from './types';

@@ -13,7 +13,7 @@ import type { CaseChip, CaseImage } from './types';
  */
 const IMAGE_CLASS = cn(
   'absolute inset-0 size-full object-cover object-[80%_100%] sm:object-left',
-  'max-sm:static max-sm:order-2 max-sm:mt-6 max-sm:h-auto max-sm:mask-[linear-gradient(transparent,black_20%)]',
+  'max-sm:static max-sm:order-2 max-sm:mt-6 max-sm:object-[80%_100%]! max-sm:h-auto max-sm:mask-[linear-gradient(transparent,black_20%)]',
   'sm:max-lg:top-auto sm:max-lg:bottom-0 sm:max-lg:h-auto sm:max-lg:mask-[linear-gradient(transparent,black_18%)]',
 );
 
@@ -105,7 +105,7 @@ export function CaseHeroBanner({
       ) : null}
       <div
         className={cn(
-          'relative z-2 mx-(--page-gutter) mt-(--hero-top) mb-8 flex max-w-140 flex-col items-start max-sm:order-1 max-sm:mb-0 sm:w-[calc(50%-var(--page-gutter)-(--spacing(8)))] sm:max-w-[calc(50%-var(--page-gutter)-(--spacing(8)))] sm:[&_div]:max-w-none sm:[&_p]:max-w-none 900:absolute 900:left-(--page-gutter) 900:m-0',
+          'relative z-2 mx-5 mt-(--hero-top) sm:mx-(--page-gutter) mb-8 flex max-w-140 flex-col items-start max-sm:order-1 max-sm:mb-0 sm:w-[calc(50%-var(--page-gutter)-(--spacing(8)))] sm:max-w-[calc(50%-var(--page-gutter)-(--spacing(8)))] sm:[&_div]:max-w-none sm:[&_p]:max-w-none 900:absolute 900:left-(--page-gutter) 900:m-0',
           brandLogo ? '900:top-[calc(var(--hero-top)+--spacing(18))]' : '900:top-(--hero-top)',
           textClassName,
         )}

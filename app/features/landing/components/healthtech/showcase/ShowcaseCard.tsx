@@ -1,4 +1,4 @@
-import { type KeyboardEvent, useRef, useState } from 'react';
+import { type CSSProperties, type KeyboardEvent, type RefObject, useRef } from 'react';
 
 import { cn } from '@/shared/lib/utils';
 
@@ -17,12 +17,20 @@ const STEM_OFFSET = [
 const tabId = (id: string) => `healthtech-tab-${id}`;
 const panelId = (id: string) => `healthtech-panel-${id}`;
 
-export function ShowcaseCard() {
-  const [index, setIndex] = useState(0);
+interface ShowcaseCardProps {
+  cardRef: RefObject<HTMLDivElement | null>;
+  index: number;
+  onSelect: (index: number) => void;
+  /** True while the card is pinned to the viewport: tighter spacing so it fits. */
+  pinned: boolean;
+  style?: CSSProperties;
+}
+
+export function ShowcaseCard({ cardRef, index, onSelect, pinned, style }: ShowcaseCardProps) {
   const buttons = useRef<(HTMLButtonElement | null)[]>([]);
 
   const move = (next: number) => {
-    setIndex(next);
+    onSelect(next);
     buttons.current[next]?.focus();
   };
 
@@ -40,7 +48,15 @@ export function ShowcaseCard() {
   };
 
   return (
-    <div className="relative isolate mx-auto flex max-w-content flex-col items-center overflow-hidden rounded-[calc(--spacing(10))] px-3 pt-16 pb-6 md:rounded-[calc(--spacing(14))] md:px-0 md:pt-30 md:pb-30">
+    <div
+      className={cn(
+        'relative isolate mx-auto flex max-w-content flex-col items-center overflow-hidden rounded-[calc(--spacing(10))] px-3 md:rounded-[calc(--spacing(14))] md:px-0',
+        pinned ? 'pt-4 pb-2.5 md:py-8' : 'pt-16 pb-6 md:pt-30 md:pb-30',
+      )}
+      data-pinned={pinned ? '' : undefined}
+      ref={cardRef}
+      style={style}
+    >
       <img
         alt=""
         aria-hidden
@@ -64,14 +80,19 @@ export function ShowcaseCard() {
             }}
             key={tab.id}
             onKeyDown={(event) => onKeyDown(event, position)}
-            onSelect={() => setIndex(position)}
+            onSelect={() => onSelect(position)}
             panelId={panelId(tab.id)}
             tab={tab}
             tabId={tabId(tab.id)}
           />
         ))}
       </ul>
-      <div className="relative mt-6 grid w-full max-w-250 rounded-[calc(--spacing(8))] bg-white p-6 text-neutral-2200 dark:bg-neutral-1850 dark:text-white md:rounded-[calc(--spacing(12))] md:p-12">
+      <div
+        className={cn(
+          'relative mt-6 grid w-full max-w-250 rounded-[calc(--spacing(8))] bg-white text-neutral-2200 dark:bg-neutral-1850 dark:text-white md:rounded-[calc(--spacing(12))] md:p-12',
+          pinned ? 'p-4' : 'p-6',
+        )}
+      >
         <svg
           aria-hidden
           className={cn(
@@ -91,6 +112,7 @@ export function ShowcaseCard() {
             key={tab.id}
             labelledBy={tabId(tab.id)}
             panelId={panelId(tab.id)}
+            pinned={pinned}
             tab={tab}
           />
         ))}

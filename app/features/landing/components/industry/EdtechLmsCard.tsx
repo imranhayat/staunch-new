@@ -21,7 +21,7 @@ export function EdtechLmsCard() {
         src="/images/landing/edu-orange-blur.webp"
         width={373}
       />
-      <div className="relative flex flex-col px-6 pt-10 pb-8 1248:block 1248:h-full 1248:p-0">
+      <div className="relative flex flex-col px-6 pt-8 pb-8 md:pt-10 1248:block 1248:h-full 1248:p-0">
         <div className="flex max-w-66 flex-col gap-3 text-white 1248:absolute 1248:top-11 1248:left-11">
           <h3 className="text-h4 font-medium">{title}</h3>
           <p className="text-body-lg">{description}</p>

@@ -16,7 +16,7 @@ export function CompanyPage() {
     <>
       <CompanyHero />
       <CompanyIntro />
-      <LogoWall className="pt-(--section-gap) pb-0" compact />
+      <LogoWall className="py-(--section-gap)" compact phoneRow />
       <OutcomeStatsSection
         className="pt-(--section-gap)"
         copy={COMPANY_STATS_COPY}

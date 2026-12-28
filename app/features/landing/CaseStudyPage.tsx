@@ -10,7 +10,7 @@ import {
   ScreensMarquee,
   SolutionStory,
   StatsPanel,
-  TechStackSection,
+  TechStackFan,
 } from '@/shared/site/case-study';
 
 import { ALL_CASES_HREF, RELATED_INTRO } from './case-study-content/related';
@@ -147,7 +147,7 @@ export function CaseStudyPage({ study }: { study: CaseStudyContent }) {
         steps={solution.steps}
       />
       {integrations ? <IntegrationsSection {...integrations} /> : null}
-      {study.techStack ? <TechStackSection items={BLIV_TECH_STACK} /> : null}
+      {study.techStack ? <TechStackFan items={BLIV_TECH_STACK} /> : null}
       <RelatedCaseStudies allHref={ALL_CASES_HREF} cases={study.related} intro={RELATED_INTRO} />
     </main>
   );

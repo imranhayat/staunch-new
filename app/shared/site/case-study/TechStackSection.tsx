@@ -8,6 +8,8 @@ export type TechStackItem = {
   /** Token or CSS colour for the glow. */
   glow: string;
   icon: ReactNode;
+  /** The glow is a light colour: the fan draws a dark logo and text on it. */
+  light?: boolean;
   name: string;
   category: string;
 };

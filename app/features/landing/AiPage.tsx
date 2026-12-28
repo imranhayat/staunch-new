@@ -14,7 +14,7 @@ export function AiPage() {
   return (
     <>
       <AiHeroSection />
-      <LogoWall className="py-(--section-gap)" compact />
+      <LogoWall className="py-(--section-gap)" compact phoneRow />
       <OutcomeStatsSection
         className="lg:pb-[calc(var(--section-gap)+(--spacing(12)))]"
         copy={AI_STATS_COPY}
@@ -25,7 +25,7 @@ export function AiPage() {
       <AiCapabilitiesSection />
       <AiIndustrySection />
       <TestimonialsSection />
-      <FaqSection category="ai" className="pt-0" />
+      <FaqSection category="ai" flushTop />
     </>
   );
 }

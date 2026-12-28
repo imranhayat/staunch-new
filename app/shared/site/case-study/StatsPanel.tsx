@@ -137,7 +137,7 @@ export function StatsPanel({
           ))}
           <CtaButton
             arrow
-            className={cn('sm:max-900:col-span-full', !tiles && 'm-2.5')}
+            className={cn('max-md:min-h-10 sm:max-900:col-span-full', !tiles && 'm-2.5')}
             compact
             href={aboutHref}
           >

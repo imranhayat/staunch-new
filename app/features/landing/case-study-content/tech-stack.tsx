@@ -4,26 +4,28 @@ import { TECH_LOGOS } from '@/shared/site/logos';
 export const BLIV_TECH_STACK: readonly TechStackItem[] = [
   {
     category: 'Framework',
-    glow: 'var(--color-danger-250)',
+    glow: 'var(--color-brand-rails)',
     icon: <TechLogoImage asset={TECH_LOGOS.rails} name="Ruby on Rails" />,
     name: 'Ruby on Rails',
   },
   {
     category: 'Frontend',
-    glow: 'var(--color-info-450)',
+    glow: 'var(--color-brand-react)',
     icon: <TechLogoImage asset={TECH_LOGOS.react} name="React" />,
+    light: true,
     name: 'React',
   },
   {
     category: 'Database',
-    glow: 'var(--color-info-750)',
+    glow: 'var(--color-brand-postgresql)',
     icon: <TechLogoImage asset={TECH_LOGOS.postgresql} name="PostgreSQL" />,
     name: 'PostgreSQL',
   },
   {
     category: 'Cloud',
-    glow: 'var(--color-warning-400)',
+    glow: 'var(--color-brand-aws)',
     icon: <TechLogoImage asset={TECH_LOGOS.aws} name="AWS" />,
+    light: true,
     name: 'AWS',
   },
 ];

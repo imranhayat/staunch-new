@@ -12,17 +12,23 @@ import { FAQ_COPY, type FaqCategoryId, getFaqCategory } from '../../faq-content'
 interface FaqSectionProps {
   /** Which FAQ category to show; categories live in `faq-content.ts`. */
   category?: FaqCategoryId;
+  /** No space above the section, when the section before it already ends with the page gap. */
+  flushTop?: boolean;
   /** Merged over the section's own classes, e.g. to set its outer spacing from the page. */
   className?: string;
 }
 
-export function FaqSection({ category = 'home', className }: FaqSectionProps) {
+export function FaqSection({ category = 'home', className, flushTop = false }: FaqSectionProps) {
   const { items, sectionId: id } = getFaqCategory(category);
 
   return (
     <SubpageSection
       aria-labelledby={`${id}-title`}
-      className={cn('py-(--section-gap)', className)}
+      className={cn(
+        'py-(--section-gap) lg:py-(--section-gap)',
+        flushTop && 'pt-0 lg:pt-0',
+        className,
+      )}
       id={id}
     >
       <div className="mx-auto flex max-w-238 flex-col items-center gap-11">

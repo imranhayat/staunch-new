@@ -21,7 +21,7 @@ export function ProptechNetworkCard() {
       <img
         alt=""
         aria-hidden
-        className="absolute inset-0 -z-20 size-full max-w-none object-cover lg:inset-auto lg:-top-14 lg:-left-9 lg:h-222 lg:w-125"
+        className="absolute inset-0 -z-20 size-full max-w-none object-cover lg:inset-auto lg:-top-14 lg:-left-9 lg:h-222 lg:w-[max(--spacing(125),calc(100%+--spacing(9)))]"
         height={1308}
         loading="lazy"
         src="/images/landing/prop-network-bg.webp"
@@ -36,7 +36,7 @@ export function ProptechNetworkCard() {
         src="/images/landing/prop-lattice.webp"
         width={930}
       />
-      <h3 className="absolute top-11 left-10 w-83 max-w-[calc(100%---spacing(20))] text-h4 font-medium text-white">
+      <h3 className="absolute top-11 left-10 w-83 max-w-[calc(100%---spacing(20))] max-md:top-8 max-md:left-6 text-h4 font-medium text-white">
         {PROPTECH_CARDS.network}
       </h3>
       <div

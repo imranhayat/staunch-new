@@ -13,7 +13,7 @@ export function EdtechPage() {
       <EdtechCasesSection />
       <EdtechServeSection />
       <TestimonialsSection />
-      <FaqSection className="pt-0" />
+      <FaqSection flushTop />
     </>
   );
 }
