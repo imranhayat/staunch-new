@@ -20,7 +20,7 @@ function trace<T extends Path>(points: readonly number[], path: T): T {
 
 export function createChestMarkGeometry() {
   const shape = trace(CHEST_MARK_OUTLINE, new Shape());
-  shape.holes = CHEST_MARK_HOLES.map((hole) => trace(hole, new Path()));
+  shape.holes.push(...CHEST_MARK_HOLES.map((hole) => trace(hole, new Path())));
 
   return new ExtrudeGeometry(shape, { depth: DEPTH, bevelEnabled: false });
 }
