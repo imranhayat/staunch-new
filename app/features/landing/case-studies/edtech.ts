@@ -17,7 +17,7 @@ export const EDTECH_CASE_STUDIES = [
     href: CASE_STUDY_PAGE_PATHS.stellargre,
     id: 'stellargre',
     industry: 'Edtech',
-    logo: svgLogo('StellarGRE', CLIENT_LOGOS.stellargreWordmarkWhite, 303),
+    logo: svgLogo('StellarGRE', CLIENT_LOGOS.stellargreWhite, 280),
     subtitle: 'Rethinking How Students Prepare for the GRE',
     tags: ['GRE Preparation', 'Personalized Learning'],
     title: 'StellarGRE',
