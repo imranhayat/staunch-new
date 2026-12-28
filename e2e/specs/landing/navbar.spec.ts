@@ -4,7 +4,7 @@ const SERVICES = {
   'AI Development': '/services/ai-development-services',
   'Custom Software Development': '/services/custom-software-development',
   'Mobile App Development': '/services/mobile-app-development',
-  'UI UX Design': '/services/user-experience-design',
+  'UI UX Design': 'https://studio.staunch.co/',
   'View all services': '/services',
   'Web App Development': '/services/web-app-development',
 };
@@ -20,7 +20,7 @@ const DESKTOP_SERVICES = {
   'AI Development': '/services/ai-development-services',
   'Custom Software Development': '/services/custom-software-development',
   'Mobile App Development': '/services/mobile-app-development',
-  'UI UX Design': '/services/user-experience-design',
+  'UI UX Design': 'https://studio.staunch.co/',
   'Web App Development': '/services/web-app-development',
 };
 

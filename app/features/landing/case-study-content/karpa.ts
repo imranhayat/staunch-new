@@ -181,7 +181,6 @@ export const KARPA: CaseStudyContent = {
       ),
       img('screen-2', 1152, 864, 'Karpa white-label telehealth website on a desktop and tablet'),
       img('screen-3', 1152, 864, 'Karpa branded clinic reception with a dashboard display'),
-      img('screen-4', 1152, 864, 'Karpa Health branded medication packaging and vials'),
       img('screen-5', 1152, 864, 'Karpa at-home diagnostic lab kit and prepaid return mailer'),
       img('screen-6', 1152, 864, 'Karpa dashboard on a tablet with branded stationery'),
     ],

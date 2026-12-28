@@ -46,16 +46,13 @@ export function CaseStudyCard({ headingAs: Heading = 'h3', priority, study }: Ca
         src={study.bgSrc}
         width={study.bgWidth}
       />
-      {/* Frosted layer over the photo, strongest behind the text (left on wide screens, bottom on narrow ones), so the copy reads on every cover. */}
-      <span
-        aria-hidden
-        className="absolute inset-0 -z-10 backdrop-blur-md mask-[linear-gradient(to_top,black_45%,transparent_85%)] lg:mask-[linear-gradient(to_right,black_30%,transparent_75%)]"
-      />
       <span
         aria-hidden
         className={cn(
-          'absolute inset-0 -z-10 origin-bottom-left scale-145 bg-linear-to-r to-transparent to-[58%]',
-          dark ? 'from-white/40 dark:from-neutral-2200/75' : 'from-neutral-2200/75',
+          'absolute inset-0 -z-10 origin-bottom-left scale-145 bg-linear-to-r via-[30%] to-transparent to-[58%]',
+          dark
+            ? 'from-white/40 via-white/25 dark:from-neutral-2200/75 dark:via-neutral-2200/60'
+            : 'from-neutral-2200/80 via-neutral-2200/60',
           study.mobileBgClassName && 'max-md:hidden',
         )}
       />

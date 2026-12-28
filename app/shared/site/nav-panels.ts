@@ -1,3 +1,4 @@
+import { DESIGN_STUDIO_URL } from './constants';
 import { SERVICE_ICONS } from './logos';
 import type { SiteNavLink } from './nav';
 
@@ -92,7 +93,8 @@ export const NAV_PANELS: Readonly<Record<string, NavPanelContent>> = {
       {
         blurb: 'Clickable prototypes before a line of production code.',
         description: 'Prototype-first product design',
-        href: '/services/user-experience-design',
+        external: true,
+        href: DESIGN_STUDIO_URL,
         icon: SERVICE_ICONS.colorSwatchOutline,
         image: {
           alt: 'A product design prototype on a tablet',

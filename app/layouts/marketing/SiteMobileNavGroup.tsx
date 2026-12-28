@@ -3,7 +3,7 @@ import { Link } from 'react-router';
 
 import { cn } from '@/shared/lib/utils';
 import { HeightCollapse } from '@/shared/motion/reveal';
-import { SiteIcon, type SiteNavGroup, UI_ICONS } from '@/shared/site';
+import { externalLinkProps, SiteIcon, type SiteNavGroup, UI_ICONS } from '@/shared/site';
 
 const ROW_CLASS =
   'flex w-full items-center justify-between gap-3 rounded-xs py-1 font-label text-body-lg font-medium text-white uppercase outline-none focus-visible:[box-shadow:var(--shadow-focus)]';
@@ -41,6 +41,7 @@ export function SiteMobileNavGroup({ group, onNavigate, onToggle, open }: SiteMo
                 className="flex items-center gap-3 rounded-xl p-2 text-body-lg text-white outline-none hover:bg-white-a10 focus-visible:[box-shadow:var(--shadow-focus)]"
                 to={link.href}
                 onClick={onNavigate}
+                {...externalLinkProps(link.external)}
               >
                 {link.icon ? (
                   <span className="flex size-10 shrink-0 items-center justify-center rounded-lg border border-white-a10 bg-white-a10 text-primary-light">

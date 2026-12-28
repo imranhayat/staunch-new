@@ -6,7 +6,7 @@ import { Link } from 'react-router';
 
 import { cn } from '@/shared/lib/utils';
 import type { NavServiceItem } from '@/shared/site';
-import { SiteIcon } from '@/shared/site';
+import { externalLinkProps, SiteIcon } from '@/shared/site';
 import { useReducedMotion } from '@/shared/ui/motion';
 
 import { moveNavFocus, NAV_ITEM_ATTR } from './nav-panel-focus';
@@ -51,6 +51,7 @@ export function SiteNavServicesPanel({ heading, items, onNavigate }: SiteNavServ
               onClick={onNavigate}
               onFocus={() => setActive(index)}
               onPointerEnter={() => setActive(index)}
+              {...externalLinkProps(item.external)}
               {...{ [NAV_ITEM_ATTR]: '' }}
             >
               <span
@@ -91,6 +92,7 @@ export function SiteNavServicesPanel({ heading, items, onNavigate }: SiteNavServ
         to={current.href}
         onClick={onNavigate}
         tabIndex={-1}
+        {...externalLinkProps(current.external)}
       >
         {items.map((item, index) => (
           <img

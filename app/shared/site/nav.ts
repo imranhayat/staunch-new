@@ -1,3 +1,4 @@
+import { DESIGN_STUDIO_URL } from './constants';
 import type { SiteAsset } from './logos';
 import { SERVICE_ICONS } from './logos';
 
@@ -5,12 +6,11 @@ export interface SiteNavLink {
   href: string;
   label: string;
   icon?: SiteAsset;
-}
-
-export interface SiteNavLeaf extends SiteNavLink {
-  /** Opens in a new tab. */
+  /** Leaves the site: opens in a new tab. */
   external?: boolean;
 }
+
+export type SiteNavLeaf = SiteNavLink;
 
 export interface SiteNavGroup {
   label: string;
@@ -53,7 +53,8 @@ export const SITE_NAV: readonly SiteNavItem[] = [
         label: 'Mobile App Development',
       },
       {
-        href: '/services/user-experience-design',
+        external: true,
+        href: DESIGN_STUDIO_URL,
         icon: SERVICE_ICONS.colorSwatchOutline,
         label: 'UI UX Design',
       },

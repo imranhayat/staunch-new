@@ -57,7 +57,7 @@ export function SiteNavbar() {
             className={cn(
               'hidden lg:inline-flex',
               onLight
-                ? '[--_bd:transparent] [--_bg:var(--color-neutral-2200)] [--_fg:var(--color-white)]'
+                ? '[--_bd:transparent] [--_bg:var(--color-primary)] [--_fg:var(--color-white)] focus-visible:[--_bg:var(--color-primary-focus)]'
                 : '[--_bd:transparent] [--_bg:var(--color-white-a20)]',
             )}
             href={BOOK_CALL_URL}

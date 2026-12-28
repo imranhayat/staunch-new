@@ -12,7 +12,7 @@ export const TESTIMONIALS_COPY = {
 } as const;
 
 /** Every video card plays its Vimeo testimonial in the lightbox. */
-export const TESTIMONIALS: readonly Testimonial[] = [
+const ALL_TESTIMONIALS: readonly Testimonial[] = [
   {
     kind: 'video',
     name: 'Scott Jones',
@@ -169,6 +169,12 @@ export const TESTIMONIALS: readonly Testimonial[] = [
     role: 'Content Creator, Fiverr',
     tone: 'cream',
   },
+];
+
+/** Video testimonials lead, then the written ones; each group keeps the order above. */
+export const TESTIMONIALS: readonly Testimonial[] = [
+  ...ALL_TESTIMONIALS.filter((item) => item.kind === 'video'),
+  ...ALL_TESTIMONIALS.filter((item) => item.kind === 'quote'),
 ];
 
 export const CTA_COPY = {

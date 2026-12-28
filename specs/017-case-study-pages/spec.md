@@ -191,3 +191,10 @@ Feedback from "Staunch Website.pdf" applied across the marketing pages.
 
 - Every tag chip on a case study card (home, AI and industry pages) and on a case study page hero uses one component, `CaseTag`: the highlighted chip (the industry) has the primary background with white text; every other chip has a white background with black text. The per-study `tagClassName`, `tagAccentClassName` and `chipClassName` options and the card-only `TagPill` are removed.
 - The "View case study" button on every case study card is the white button with black text, on every page (the violet, soft and glass variants and the `ctaVariant` option are removed). The category label on the "More case study" cards uses the same `CaseTag` chip.
+
+## Reopened scope 2026-12-28 (website feedback PDF)
+
+- The Karpa case study no longer shows the medication packaging and vials mock-up (`karpa/screen-4`): Karpa is a white-label telehealth platform, not a medicine manufacturer. The screens carousel has five pictures.
+- Testimonials: the video testimonials come first, then the written ones.
+- The case study cover cards (Our Work and the industry pages) no longer use a frosted blur over the photo, which made pictures look smudged. The photo stays sharp and a smooth fade behind the text keeps it readable.
+- The StellarGRE logo is the one from app.stellargre.com: `stellargre.svg` (colour, used on the home logo wall) and `stellargre-white.svg` (used on the card); the older StellarGRE logo files are removed. The Instashowing and BackOps cards keep their white logos.

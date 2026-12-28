@@ -1,7 +1,7 @@
 import { Link } from 'react-router';
 
 import { cn } from '@/shared/lib/utils';
-import { SiteIcon, type SiteNavGroup } from '@/shared/site';
+import { externalLinkProps, SiteIcon, type SiteNavGroup } from '@/shared/site';
 
 interface SiteNavPanelProps {
   group: SiteNavGroup;
@@ -26,6 +26,7 @@ export function SiteNavPanel({ group, onNavigate }: SiteNavPanelProps) {
               className="flex items-center gap-3 rounded-xl p-2 text-body-lg text-white outline-none transition-colors duration-base ease-standard hover:bg-white-a10 focus-visible:bg-white-a10 focus-visible:[box-shadow:var(--shadow-focus)]"
               to={link.href}
               onClick={onNavigate}
+              {...externalLinkProps(link.external)}
             >
               {link.icon ? (
                 <span className="flex size-10 shrink-0 items-center justify-center rounded-lg border border-white-a10 bg-white-a10 text-primary-light">

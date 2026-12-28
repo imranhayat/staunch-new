@@ -72,3 +72,8 @@ Mobile menu, footer popover and its panel component, `SITE_NAV` data, navbar pil
 
 - The "What we do" preview shows the WriteNow mockup for AI Development again, and the governance-insights picture (`nav-ai.webp`) for UI UX Design.
 - 2026-12-18 (mega menu HTML, "Staunch — Hero (Final · A Mega menu)"): the five "What we do" previews now use that file's pictures (`nav-web.webp`, `nav-software.webp`, `nav-ai.webp`, `nav-mobile.webp`, `nav-design.webp`, all 1440 wide). This replaces the earlier choice above: AI Development shows the governance-insights picture and UI UX Design shows the tablet prototype, as in the HTML.
+
+## Reopened scope 2026-12-28 (website feedback PDF)
+
+- "UI UX Design" in the "What we do" menu (desktop panel, mobile menu and footer popover) opens Staunch Design Studio, `https://studio.staunch.co/`, in a new tab instead of the on-site service page.
+- On a light section the navbar "Book a call" button is the brand purple (`primary`, `primary-focus` on keyboard focus) instead of black. Over a dark hero it stays the translucent white glass.
