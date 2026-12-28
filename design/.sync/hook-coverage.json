@@ -685,6 +685,10 @@
     "UploadIcon",
     "BellIcon"
   ],
+  "SiteSections": [
+    "Typography",
+    "Button"
+  ],
   "Skeleton": [
     "Typography",
     "Spinner",

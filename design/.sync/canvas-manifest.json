@@ -1,22 +1,19 @@
 {
-  "version": "1798440437-fd88",
+  "version": "1798442011-cf90",
   "files": {
-    "project/Artboard-p9n5.dc.html": "5a262f1391850b037902160745df7ad84115c18907f1a10c5f435fee33e6399f",
-    "project/Assets.dc.html": "abd54aba62a3f944d123439ded75a90d7605d4525353547efa2df3ddbf09806b",
-    "project/Main.dc.html": "92481ea49fb8d1491353a1176f6f446a33c214ea812a6fe7d0401b2e0cf5a54c",
+    "project/Assets.dc.html": "c84e6e9115e5e1ecb566831f96df6f2b85cf3a1f881e4f75791387467f924c6b",
     "project/Page-AiServices-1440.dc.html": "be0262e458df01fe678883cff5b344dc176ed2aa6e37e032bd89be9e7b271171",
+    "project/Page-CaseStudy_backops-1440.dc.html": "bf36720bd9dd847af5eb1d98d252b35c55140deaf576fa7162b788d32f14eba5",
     "project/Page-CaseStudy_bliv-1440.dc.html": "e99dcb373a44b27197922a918379d99315a3ad88178c3ee56fac4f35f6711014",
     "project/Page-CaseStudy_homebldr-1440.dc.html": "4a768207b602f7df87642f0582c09bc249872092aba064460303d8572f1d9367",
     "project/Page-CaseStudy_instashowing-1440.dc.html": "e787a29ee275f11d53e41f134ec1961e8d65d7ef3331592e0cfc632c733f6f18",
     "project/Page-CaseStudy_karpa-1440.dc.html": "42aea5686c8b8d3a25b1faaa225ef466c04240520c1aec0cdc7f8c72a77437fd",
-    "project/Page-ComingSoon-1440.dc.html": "b9f271ea08e32829098d0b9d0dd9d1c4f76afa4ea43747c87c6cb55bc64f6d85",
+    "project/Page-CaseStudy_saferhealth-1440.dc.html": "1dbfe035860ee0e8ea9d126eb6c55248af9b7fa4091d7d995faae114c0972d9d",
+    "project/Page-Company-1440.dc.html": "496118ae841d15386a8a08f9222f1c1773233fdab3258130633ed2209188a41a",
     "project/Page-Edtech-1440.dc.html": "621f3b7e2033ebd117b7f648eb3b1b87c763a5028fe178038e7daf090ef68197",
     "project/Page-Healthtech-1440.dc.html": "86e2c55c12e30e844dbe938dc8f42be99cb6009ca60b5186d06904cbd621826d",
     "project/Page-Landing-1440.dc.html": "1e0c9e54f43c43370329515aa1ea2af07f6f3967b08b7a81a801d0a8d7c5180c",
-    "project/Page-NotFound-1440.dc.html": "716c00807e5596b42f9a51204115b286df53b1409df84f48ea62cc0a67661e7d",
-    "project/Page-OurWork-1440.dc.html": "37e3232d5e5ccdf65c450a976e953b64410e609dd48db62e2a2398ece7107fa0",
-    "project/Page-PrivacyPolicy-1440.dc.html": "1618a9635dd6b5d0bf1a234243f7852db2c07a6c028de72b3c684b40a8ececd5",
     "project/Page-Proptech-1440.dc.html": "f9581e86bfb04e6fcea123099ca7fb842d51ba3cdf20aa37cb89e3e632ac3f59",
-    "project/canvas.json": "377316ff1e88a6967ec3f71a27c50567cdb0596456cfe42ddcc73e6514518544"
+    "project/canvas.json": "fa631adb8c32c30c76bc54e051e85ed32547f8e8c6ed7b48edac49d775e067e7"
   }
 }

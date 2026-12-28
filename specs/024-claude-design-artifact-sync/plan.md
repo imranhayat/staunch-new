@@ -297,3 +297,9 @@ Pages mark pictures `loading="lazy"`. In an artboard shown without scrolling the
 ## Responsive screens removed (2026-12-28)
 
 By request the canvas shows pages at 1440px only. Removed: the `Page-<Key>-responsive` boards (13), `width-viewer.js`, `frame-pre.js`, `frame-boot.js`, the vendored React copy for the frame (`vendor/react*.js`), the frame branch in `canvas-nav.js`, the viewer code in `build-canvas.mjs`, and the README, PROMPTS, RUNBOOK and replicate-prompt text about widths. The earlier "Responsive width viewer" and 390px sections above are history only. Phone layouts are checked in the app (`design:check` still renders pages at 390 as a developer QA step; it is not part of the artifact). Canvas files: 511 before, 495 after.
+
+## Page set changed (2026-12-28)
+
+By request the canvas dropped Our work, Privacy policy, Not found (404) and Coming soon, and the two starter boards ("Desktop" `Artboard-p9n5` and "Button check (1440)" `Main`); `build-canvas.mjs` deletes the starter boards on every run. Added About us (`Company`, `/company`) and the `backops` and `saferhealth` case studies. The page list now comes from the app: `CASE_STUDY_SLUGS` plus the entries in `bundle-entry.tsx`. Links to pages with no artboard do nothing. AC10 above names the removed pages and is history.
+
+Tokens added since the last export: `--color-brand-backops` and `--breakpoint-1684`. Canvas asset set: pictures seen on a page, plus folders read by name; not videos and not the root `icons/*.svg` registry (the Design System keeps every file). Live: Design System `1798441716-db69` (1117 files), canvas `1798442011-cf90` (454 of 512 files), both verified by hash.

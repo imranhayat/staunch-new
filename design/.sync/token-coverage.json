@@ -1,6 +1,6 @@
 {
   "palette.css": {
-    "mapped": 246,
+    "mapped": 247,
     "dropped": []
   },
   "theme-colors.css": {
@@ -33,7 +33,7 @@
     "dropped": []
   },
   "breakpoint.css": {
-    "mapped": 16,
+    "mapped": 17,
     "dropped": []
   },
   "shadow.css": {

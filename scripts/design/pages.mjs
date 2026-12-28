@@ -5,10 +5,7 @@ export const PAGES = [
   ['Healthtech', 'Healthtech'],
   ['Edtech', 'Edtech'],
   ['Proptech', 'Proptech'],
-  ['OurWork', 'Our work'],
-  ['PrivacyPolicy', 'Privacy policy'],
-  ['NotFound', 'Not found (404)'],
-  ['ComingSoon', 'Coming soon'],
+  ['Company', 'About us'],
 ];
 
 export const pageTitle = (key) =>

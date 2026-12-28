@@ -244,6 +244,7 @@
   --color-accent-150: #d6409f;
   --color-accent-200: #be185d;
   --color-accent-100-a16: #f9a8d429;
+  --color-brand-backops: #3a6cff;
   --color-brand-bliv: #6254f0;
   --color-brand-homebldr: #ec4b27;
   --color-brand-instashowing: #ff6f6f;
@@ -530,6 +531,7 @@
   --breakpoint-1344: 1344px;
   --breakpoint-1400: 1400px;
   --breakpoint-1440: 1440px;
+  --breakpoint-1684: 1684px;
   --breakpoint-1920: 1920px;
   --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   --font-mono: 'DM Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;

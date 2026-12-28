@@ -2,14 +2,6 @@
   "v": 3,
   "attachments": {},
   "boards": {
-    "Artboard-p9n5.dc.html": {
-      "h": 1024,
-      "handmade": true,
-      "title": "Desktop",
-      "w": 1440,
-      "x": 0,
-      "y": 0
-    },
     "Assets.dc.html": {
       "expand": "fill",
       "h": 1000,
@@ -18,14 +10,6 @@
       "w": 1440,
       "x": 0,
       "y": 1100
-    },
-    "Main.dc.html": {
-      "expand": "fill",
-      "h": 560,
-      "title": "Button check (1440)",
-      "w": 1440,
-      "x": 1520,
-      "y": 0
     },
     "Page-AiServices-1440.dc.html": {
       "expand": "fill",
@@ -36,6 +20,15 @@
       "x": 0,
       "y": 21794
     },
+    "Page-CaseStudy_backops-1440.dc.html": {
+      "expand": "fill",
+      "h": 8000,
+      "is_interactive": true,
+      "title": "Case study: backops · 1440",
+      "w": 1440,
+      "x": 0,
+      "y": 77908
+    },
     "Page-CaseStudy_bliv-1440.dc.html": {
       "expand": "fill",
       "h": 8000,
@@ -43,7 +36,7 @@
       "title": "Case study: bliv · 1440",
       "w": 1440,
       "x": 0,
-      "y": 87983
+      "y": 91927
     },
     "Page-CaseStudy_homebldr-1440.dc.html": {
       "expand": "fill",
@@ -52,7 +45,7 @@
       "title": "Case study: homebldr · 1440",
       "w": 1440,
       "x": 0,
-      "y": 105076
+      "y": 109020
     },
     "Page-CaseStudy_instashowing-1440.dc.html": {
       "expand": "fill",
@@ -61,7 +54,7 @@
       "title": "Case study: instashowing · 1440",
       "w": 1440,
       "x": 0,
-      "y": 117690
+      "y": 121634
     },
     "Page-CaseStudy_karpa-1440.dc.html": {
       "expand": "fill",
@@ -70,16 +63,25 @@
       "title": "Case study: karpa · 1440",
       "w": 1440,
       "x": 0,
-      "y": 130070
+      "y": 134014
     },
-    "Page-ComingSoon-1440.dc.html": {
+    "Page-CaseStudy_saferhealth-1440.dc.html": {
       "expand": "fill",
-      "h": 1981,
+      "h": 8000,
       "is_interactive": true,
-      "title": "Coming soon · 1440",
+      "title": "Case study: saferhealth · 1440",
       "w": 1440,
       "x": 0,
-      "y": 85842
+      "y": 150100
+    },
+    "Page-Company-1440.dc.html": {
+      "expand": "fill",
+      "h": 7885,
+      "is_interactive": true,
+      "title": "About us · 1440",
+      "w": 1440,
+      "x": 0,
+      "y": 69863
     },
     "Page-Edtech-1440.dc.html": {
       "expand": "fill",
@@ -108,33 +110,6 @@
       "x": 0,
       "y": 2300
     },
-    "Page-NotFound-1440.dc.html": {
-      "expand": "fill",
-      "h": 1805,
-      "is_interactive": true,
-      "title": "Not found (404) · 1440",
-      "w": 1440,
-      "x": 0,
-      "y": 83877
-    },
-    "Page-OurWork-1440.dc.html": {
-      "expand": "fill",
-      "h": 8000,
-      "is_interactive": true,
-      "title": "Our work · 1440",
-      "w": 1440,
-      "x": 0,
-      "y": 69863
-    },
-    "Page-PrivacyPolicy-1440.dc.html": {
-      "expand": "fill",
-      "h": 1991,
-      "is_interactive": true,
-      "title": "Privacy policy · 1440",
-      "w": 1440,
-      "x": 0,
-      "y": 81726
-    },
     "Page-Proptech-1440.dc.html": {
       "expand": "fill",
       "h": 8000,
@@ -152,30 +127,27 @@
   "designSystems": [
     {
       "artifact": "https://claude.ai/artifact/SJuwmLF4kJeL8KUG4ga8fK",
-      "copiedAt": "2026-12-24T08:56:54.876Z",
+      "copiedAt": "2026-12-28T07:09:37.855Z",
       "namespace": "staunch",
       "title": "Staunch",
-      "version": "1798097659-0248"
+      "version": "1798441716-db69"
     }
   ],
   "launch": {},
   "notes": {},
   "order": [
-    "Artboard-p9n5.dc.html",
-    "Main.dc.html",
     "Page-Landing-1440.dc.html",
     "Page-AiServices-1440.dc.html",
     "Page-Healthtech-1440.dc.html",
     "Page-Edtech-1440.dc.html",
     "Page-Proptech-1440.dc.html",
-    "Page-OurWork-1440.dc.html",
-    "Page-PrivacyPolicy-1440.dc.html",
-    "Page-NotFound-1440.dc.html",
-    "Page-ComingSoon-1440.dc.html",
+    "Page-Company-1440.dc.html",
+    "Page-CaseStudy_backops-1440.dc.html",
     "Page-CaseStudy_bliv-1440.dc.html",
     "Page-CaseStudy_homebldr-1440.dc.html",
     "Page-CaseStudy_instashowing-1440.dc.html",
     "Page-CaseStudy_karpa-1440.dc.html",
+    "Page-CaseStudy_saferhealth-1440.dc.html",
     "Assets.dc.html"
   ],
   "pages": [],

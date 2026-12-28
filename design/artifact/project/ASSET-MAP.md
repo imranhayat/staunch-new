@@ -25,6 +25,46 @@ Which file in `site-assets/` each page draws, by page and section. To change a p
 - `logos/brand/staunch-white.svg`
 - `logos/brand/staunch.svg`
 
+## About us
+
+### story
+
+- `images/about/bliv.webp`
+- `images/about/client.webp`
+- `images/about/summit.webp`
+- `images/about/talk.webp`
+
+### cta
+
+- `images/landing/avatar-man.webp` — Staunch client
+- `images/landing/avatar-young.webp` — Staunch client
+- `images/landing/cta-bg.webp`
+- `images/landing/video-scott.webp` — Staunch client
+
+### team
+
+- `images/landing/team-bliv-wall.webp` — Staunch and Bliv team in front of the Bliv wall
+- `images/landing/team-career-fair-booth.webp` — Staunch booth at a career fair
+- `images/landing/team-clinic-skeleton.webp` — Team with a clinic partner next to a skeleton model
+- `images/landing/team-lecture-hall.webp` — Staunch team speaking in a lecture hall
+- `images/landing/team-meeting-room.webp` — Team meeting in a conference room
+- `images/landing/team-partner-event.webp` — Team talking with partners at an event
+- `images/landing/team-partner-trio.webp` — Three partners at an office
+- `images/landing/team-payoneer-stage.webp` — Staunch founder speaking on stage at a Payoneer event
+- `images/landing/team-repair-pricer-event.webp` — Two partners at a Repair Pricer event
+
+### values
+
+- `logos/brand/staunch-mark.svg` (background)
+
+### page
+
+- `logos/clients/backops.webp` — BackOps AI
+- `logos/clients/bliv.svg` — Bliv
+- `logos/clients/fiverr.svg` — Fiverr
+- `logos/clients/karpa.svg` — Karpa Health
+- `logos/clients/sparrowell.webp` — Sparrowell
+
 ## AI services
 
 ### testimonials
@@ -81,6 +121,53 @@ Which file in `site-assets/` each page draws, by page and section. To change a p
 - `logos/clients/fiverr.svg` — Fiverr
 - `logos/clients/karpa.svg` — Karpa Health
 - `logos/clients/sparrowell.webp` — Sparrowell
+
+## Case study: backops
+
+### page
+
+- `images/case-studies/backops/challenge-1.webp` — Manual claim processing
+- `images/case-studies/backops/challenge-2.webp` — Fragmented follow-ups
+- `images/case-studies/backops/challenge-3.webp` — Disconnected systems
+- `images/case-studies/backops/challenge-4.webp` — Limited customer support capacity
+- `images/case-studies/backops/challenge-5.webp` — Rigid workflows
+- `images/case-studies/backops/challenge-6.webp` — Manual shipment tracking
+- `images/case-studies/backops/hero-poster.webp` (video poster)
+- `images/case-studies/backops/overview-800.webp` — BackOps poster mockup
+- `images/case-studies/backops/overview.webp` — BackOps poster mockup
+- `images/case-studies/backops/screen-1.webp` — BackOps warehouse team
+- `images/case-studies/backops/screen-2.webp` — BackOps credentials screen
+- `images/case-studies/backops/screen-3.webp` — BackOps supply chain network
+- `images/case-studies/backops/screen-4.webp` — BackOps recording screen
+- `images/case-studies/backops/screen-5.webp` — BackOps operations lead
+- `images/case-studies/backops/screen-6.webp` — BackOps claim type screen
+- `images/case-studies/backops/screen-7.webp` — BackOps warehouse control room
+- `images/case-studies/backops/screen-8.webp` — BackOps supervisor on the floor
+- `images/case-studies/backops/solution-1-poster.webp` (video poster)
+- `images/case-studies/backops/solution-2-poster.webp` (video poster)
+- `images/case-studies/backops/solution-3-poster.webp` (video poster)
+- `images/case-studies/backops/solution-4-poster.webp` (video poster)
+- `images/case-studies/backops/solution-5-poster.webp` (video poster)
+- `images/case-studies/backops/solution-6-poster.webp` (video poster)
+- `images/case-studies/shared/parafrugal-cover-800.webp` — Parafrugal rental platform
+- `images/case-studies/shared/parafrugal-cover.webp` — Parafrugal rental platform
+- `images/case-studies/shared/parafrugal-logo.webp` — Parafrugal logo
+- `images/case-studies/shared/stellar-gre-cover.webp` — Stellar GRE app screens
+- `images/case-studies/shared/stellar-gre-logo.webp` — Stellar GRE logo
+- `videos/case-studies/backops/hero-mobile.mp4`
+- `videos/case-studies/backops/hero.mp4`
+- `videos/case-studies/backops/solution-1.mp4`
+- `videos/case-studies/backops/solution-2.mp4`
+- `videos/case-studies/backops/solution-3.mp4`
+- `videos/case-studies/backops/solution-4.mp4`
+- `videos/case-studies/backops/solution-5.mp4`
+- `videos/case-studies/backops/solution-6.mp4`
+
+### header
+
+- `images/case-studies/backops/hero-800.webp` — BackOps warehouse with floating AI operations status cards
+- `images/case-studies/backops/hero.webp` — BackOps warehouse with floating AI operations status cards
+- `images/case-studies/backops/logo.webp` — BackOps
 
 ## Case study: bliv
 
@@ -212,7 +299,6 @@ Which file in `site-assets/` each page draws, by page and section. To change a p
 - `images/case-studies/karpa/screen-1.webp` — Karpa clinic dashboard on a laptop with the patient portal on a phone
 - `images/case-studies/karpa/screen-2.webp` — Karpa white-label telehealth website on a desktop and tablet
 - `images/case-studies/karpa/screen-3.webp` — Karpa branded clinic reception with a dashboard display
-- `images/case-studies/karpa/screen-4.webp` — Karpa Health branded medication packaging and vials
 - `images/case-studies/karpa/screen-5.webp` — Karpa at-home diagnostic lab kit and prepaid return mailer
 - `images/case-studies/karpa/screen-6.webp` — Karpa dashboard on a tablet with branded stationery
 - `images/case-studies/karpa/solution-1-poster.webp` (video poster)
@@ -239,11 +325,53 @@ Which file in `site-assets/` each page draws, by page and section. To change a p
 - `images/case-studies/karpa/hero-800.webp` — Karpa Health telehealth platform over a map of the United States
 - `images/case-studies/karpa/hero.webp` — Karpa Health telehealth platform over a map of the United States
 
-## Coming soon
+## Case study: saferhealth
 
 ### page
 
-- `images/coming-soon.svg` — A crane building a new page
+- `images/case-studies/saferhealth/challenge-1.webp` — Fragmented medication commerce
+- `images/case-studies/saferhealth/challenge-2.webp` — Complex provider onboarding
+- `images/case-studies/saferhealth/challenge-3.webp` — Limited medication access
+- `images/case-studies/saferhealth/challenge-4.webp` — Unclear pricing and revenue distribution
+- `images/case-studies/saferhealth/challenge-5.webp` — Disconnected prescription fulfillment
+- `images/case-studies/saferhealth/challenge-6.webp` — Inflexible payment and delivery arrangements
+- `images/case-studies/saferhealth/hero-poster.webp` (video poster)
+- `images/case-studies/saferhealth/overview-800.webp` — Safer Health admin dashboard on a tablet
+- `images/case-studies/saferhealth/overview.webp` — Safer Health admin dashboard on a tablet
+- `images/case-studies/saferhealth/screen-1.webp` — Providers and pharmacy staff reviewing a patient on a shared screen
+- `images/case-studies/saferhealth/screen-2.webp` — Safer Health provider onboarding: personal details
+- `images/case-studies/saferhealth/screen-3.webp` — Pharmacist handing over a prescription bag
+- `images/case-studies/saferhealth/screen-4.webp` — Safer Health admin dashboard
+- `images/case-studies/saferhealth/screen-5.webp` — Provider reviewing results with a patient on a tablet
+- `images/case-studies/saferhealth/screen-6.webp` — Pharmacists checking a prescription with a tablet
+- `images/case-studies/saferhealth/screen-7.webp` — Safer Health admin: pharmacies list and pharmacy details
+- `images/case-studies/saferhealth/screen-8.webp` — Safer Health patient details with active medications
+- `images/case-studies/saferhealth/solution-1-poster.webp` (video poster)
+- `images/case-studies/saferhealth/solution-2-poster.webp` (video poster)
+- `images/case-studies/saferhealth/solution-3-poster.webp` (video poster)
+- `images/case-studies/saferhealth/solution-4-poster.webp` (video poster)
+- `images/case-studies/saferhealth/solution-5-poster.webp` (video poster)
+- `images/case-studies/saferhealth/solution-6-poster.webp` (video poster)
+- `images/case-studies/saferhealth/solution-7-poster.webp` (video poster)
+- `images/case-studies/shared/parafrugal-cover-800.webp` — Parafrugal rental platform
+- `images/case-studies/shared/parafrugal-cover.webp` — Parafrugal rental platform
+- `images/case-studies/shared/parafrugal-logo.webp` — Parafrugal logo
+- `images/case-studies/shared/stellar-gre-cover.webp` — Stellar GRE app screens
+- `images/case-studies/shared/stellar-gre-logo.webp` — Stellar GRE logo
+- `videos/case-studies/saferhealth/hero.mp4`
+- `videos/case-studies/saferhealth/solution-1.mp4`
+- `videos/case-studies/saferhealth/solution-2.mp4`
+- `videos/case-studies/saferhealth/solution-3.mp4`
+- `videos/case-studies/saferhealth/solution-4.mp4`
+- `videos/case-studies/saferhealth/solution-5.mp4`
+- `videos/case-studies/saferhealth/solution-6.mp4`
+- `videos/case-studies/saferhealth/solution-7.mp4`
+
+### header
+
+- `images/case-studies/saferhealth/hero-overlay.webp`
+- `images/case-studies/saferhealth/hero.webp` — Safer Health admin product details screen on a monitor
+- `logos/clients/saferhealth-reverse.svg` — Safer Health
 
 ## Edtech
 
@@ -272,7 +400,7 @@ Which file in `site-assets/` each page draws, by page and section. To change a p
 
 ### edtech-hero
 
-- `images/edtech/hero-dashboard.webp` — EdTech learning dashboard with courses, progress and a performance graph
+- `images/edtech/hero-dashboard-1200.webp` — EdTech learning dashboard with courses, progress and a performance graph
 - `images/edtech/hero-glow.webp`
 
 ### edtech-serve
@@ -300,7 +428,7 @@ Which file in `site-assets/` each page draws, by page and section. To change a p
 - `images/landing/stellar-ribbon-mid.webp`
 - `images/landing/stellar-ribbon-top.webp`
 - `logos/clients/scholarden.svg` — ScholarDen
-- `logos/clients/stellargre-wordmark-white.svg` — StellarGRE
+- `logos/clients/stellargre-white.svg` — StellarGRE
 
 ## Healthtech
 
@@ -359,6 +487,7 @@ Which file in `site-assets/` each page draws, by page and section. To change a p
 ### healthtech-capabilities
 
 - `images/healthtech/capabilities/bg.webp`
+- `images/healthtech/capabilities/frame-520.webp`
 - `images/healthtech/capabilities/frame.webp`
 - `images/healthtech/capabilities/icon-1.svg`
 - `images/healthtech/capabilities/icon-2.svg`
@@ -369,15 +498,15 @@ Which file in `site-assets/` each page draws, by page and section. To change a p
 - `images/healthtech/capabilities/icon-7.svg`
 - `images/healthtech/capabilities/icon-8.svg`
 - `images/healthtech/capabilities/icon-9.svg`
-- `images/healthtech/capabilities/screen-1.webp`
-- `images/healthtech/capabilities/screen-2.webp`
-- `images/healthtech/capabilities/screen-3.webp`
-- `images/healthtech/capabilities/screen-4.webp`
-- `images/healthtech/capabilities/screen-5.webp`
-- `images/healthtech/capabilities/screen-6.webp`
-- `images/healthtech/capabilities/screen-7.webp`
-- `images/healthtech/capabilities/screen-8.webp`
-- `images/healthtech/capabilities/screen-9.webp`
+- `images/healthtech/capabilities/screen-1-320.webp`
+- `images/healthtech/capabilities/screen-2-320.webp`
+- `images/healthtech/capabilities/screen-3-320.webp`
+- `images/healthtech/capabilities/screen-4-320.webp`
+- `images/healthtech/capabilities/screen-5-320.webp`
+- `images/healthtech/capabilities/screen-6-320.webp`
+- `images/healthtech/capabilities/screen-7-320.webp`
+- `images/healthtech/capabilities/screen-8-320.webp`
+- `images/healthtech/capabilities/screen-9-320.webp`
 
 ### healthtech-hero
 
@@ -442,7 +571,7 @@ Which file in `site-assets/` each page draws, by page and section. To change a p
 - `images/landing/stellar-ribbon-mid.webp`
 - `images/landing/stellar-ribbon-top.webp`
 - `logos/clients/scholarden.svg` — ScholarDen
-- `logos/clients/stellargre-wordmark-white.svg` — StellarGRE
+- `logos/clients/stellargre-white.svg` — StellarGRE
 
 ### testimonials
 
@@ -486,7 +615,7 @@ Which file in `site-assets/` each page draws, by page and section. To change a p
 - `images/landing/case-saferhealth-bg.webp`
 - `images/landing/case-sparrowell-bg.webp`
 - `images/landing/health-lattice.webp`
-- `images/landing/health-lungs.webp`
+- `images/landing/health-lungs-640.webp`
 - `images/landing/health-network-glow.webp` (video poster)
 - `images/landing/health-safeguards-bg.webp`
 - `images/landing/health-stethoscope.webp`
@@ -544,37 +673,6 @@ Which file in `site-assets/` each page draws, by page and section. To change a p
 - `logos/clients/fiverr.svg` — Fiverr
 - `logos/clients/karpa.svg` — Karpa Health
 - `logos/clients/sparrowell.webp` — Sparrowell
-
-## Our work
-
-### page
-
-- `images/ai/case-backops-bg.webp`
-- `images/ai/case-fiverr-bg.webp`
-- `images/ai/case-repairpricer-bg.webp`
-- `images/ai/case-writenow-bg.webp`
-- `images/landing/case-bliv-bg.webp`
-- `images/landing/case-homebldr-bg.webp`
-- `images/landing/case-instashowing-bg.webp`
-- `images/landing/case-karpa-bg.webp`
-- `images/landing/case-saferhealth-bg.webp`
-- `images/landing/case-scholarden-bg.webp`
-- `images/landing/case-sparrowell-bg.webp`
-- `images/landing/case-stellargre-phone.webp`
-- `images/landing/logo-homebldr.png` — Homebldr
-- `images/landing/stellar-ribbon-mid.webp`
-- `images/landing/stellar-ribbon-top.webp`
-- `logos/clients/backops.webp` — BackOps
-- `logos/clients/bliv.svg` — Bliv
-- `logos/clients/fiverr-white.svg` — Fiverr
-- `logos/clients/instashowing-white.svg` — Instashowing
-- `logos/clients/karpa.svg` — Karpa
-- `logos/clients/repairpricer-lockup.svg` — Repair Pricer
-- `logos/clients/saferhealth-reverse.svg` — Safer Health
-- `logos/clients/scholarden.svg` — ScholarDen
-- `logos/clients/sparrowell.webp` — Sparrowell
-- `logos/clients/stellargre-wordmark-white.svg` — StellarGRE
-- `logos/clients/writenow-white.svg` — Write Now
 
 ## Proptech
 
@@ -637,9 +735,9 @@ Which file in `site-assets/` each page draws, by page and section. To change a p
 
 ## In the app but not seen on a page at first view
 
-179 files the app's code uses for menus, hover states, sections that open on click, or whole folders read by name. Replacing one changes the app, but this map cannot say where. Folders: icons/analytics-white.svg, icons/analytics.svg, icons/arrow-rotated.svg, icons/backend.svg, icons/badge.svg, icons/book-outline.svg, icons/bulb-star-lines.svg, icons/bulb-star.svg, icons/chat-two.svg, icons/chat.svg, icons/chatbot-white.svg, icons/chatbot.svg, icons/clinic-outline.svg, icons/collaboration.svg, icons/color-swatch-outline.svg, icons/crm-software.svg, icons/deployment.svg, icons/desktop-computer-outline.svg, icons/developers.svg, icons/development.svg, icons/dollars.svg, icons/e-learning.svg, icons/e-management.svg, icons/enterprise-outline.svg, icons/eye-dots.svg, icons/faster.svg, icons/flexibility.svg, icons/g-backend.svg, icons/g-book-cap.svg, icons/g-browser-home.svg, icons/g-building.svg, icons/g-chip.svg, icons/g-computer.svg, icons/g-home-building.svg, icons/g-home-plus.svg, icons/g-mobile.svg, icons/g-pen.svg, icons/g-rocket.svg, icons/g-web.svg, icons/gcrm.svg, icons/gdesktop.svg, icons/gerp.svg, icons/gfrontend.svg, icons/globe-outline.svg, icons/grading.svg, icons/gsaas.svg, icons/hand-leaf-energy.svg, icons/hand-lines.svg, icons/hand-mobile-arrow.svg, icons/hand-shake.svg, icons/hand-trophy.svg, icons/healthcare-home-plus.svg, icons/healthcare-network.svg, icons/home-shop.svg, icons/hospital-building.svg, icons/improvement.svg, icons/increment.svg, icons/learning.svg, icons/lms.svg, icons/ma-five-g.svg, icons/ma-iot.svg, icons/ma-machine.svg, icons/ma-no-code.svg, icons/ma-touchless.svg, icons/ma-voice.svg, icons/ma-vr.svg, icons/ma-wearable.svg, icons/prop-automated.svg, icons/prop-calculator.svg, icons/prop-crm.svg, icons/prop-improvement.svg, icons/prop-management.svg, icons/prop-property.svg, icons/prop-real-estate.svg, icons/prop-virtual.svg, icons/qa.svg, icons/release.svg, icons/security-umbrella.svg, icons/sis.svg, icons/sparkles-outline.svg, icons/stack.svg, icons/support-icon.svg, icons/support.svg, icons/target-arrow.svg, icons/team-shapes.svg, icons/terminal-outline.svg, icons/testing.svg, icons/tree-leaf.svg, icons/truck.svg, icons/tv-play.svg, icons/ui, icons/uiux.svg, icons/user-stars.svg, icons/user-vr.svg, icons/ux-add-button.svg, icons/ux-audit.svg, icons/ux-consultancy.svg, icons/ux-pen.svg, icons/ux-sprint-date.svg, icons/video.svg, icons/virtual-class-room-white.svg, icons/virtual-class-room.svg, icons/virtual-classroom-outline.svg, icons/virtual-education.svg, icons/wheel.svg, images/ai, images/avatar, images/illustrations, images/landing, images/logo-glass-fallback.webp, images/logo-glass-mask.png, images/nav, logos/brand, logos/clients, logos/tech.
+190 files the app's code uses for menus, hover states, sections that open on click, or whole folders read by name. Replacing one changes the app, but this map cannot say where. Folders: icons/analytics-white.svg, icons/analytics.svg, icons/arrow-rotated.svg, icons/backend.svg, icons/badge.svg, icons/book-outline.svg, icons/bulb-star-lines.svg, icons/bulb-star.svg, icons/chat-two.svg, icons/chat.svg, icons/chatbot-white.svg, icons/chatbot.svg, icons/clinic-outline.svg, icons/collaboration.svg, icons/color-swatch-outline.svg, icons/crm-software.svg, icons/deployment.svg, icons/desktop-computer-outline.svg, icons/developers.svg, icons/development.svg, icons/dollars.svg, icons/e-learning.svg, icons/e-management.svg, icons/enterprise-outline.svg, icons/eye-dots.svg, icons/faster.svg, icons/flexibility.svg, icons/g-backend.svg, icons/g-book-cap.svg, icons/g-browser-home.svg, icons/g-building.svg, icons/g-chip.svg, icons/g-computer.svg, icons/g-home-building.svg, icons/g-home-plus.svg, icons/g-mobile.svg, icons/g-pen.svg, icons/g-rocket.svg, icons/g-web.svg, icons/gcrm.svg, icons/gdesktop.svg, icons/gerp.svg, icons/gfrontend.svg, icons/globe-outline.svg, icons/grading.svg, icons/gsaas.svg, icons/hand-leaf-energy.svg, icons/hand-lines.svg, icons/hand-mobile-arrow.svg, icons/hand-shake.svg, icons/hand-trophy.svg, icons/healthcare-home-plus.svg, icons/healthcare-network.svg, icons/home-shop.svg, icons/hospital-building.svg, icons/improvement.svg, icons/increment.svg, icons/learning.svg, icons/lms.svg, icons/ma-five-g.svg, icons/ma-iot.svg, icons/ma-machine.svg, icons/ma-no-code.svg, icons/ma-touchless.svg, icons/ma-voice.svg, icons/ma-vr.svg, icons/ma-wearable.svg, icons/prop-automated.svg, icons/prop-calculator.svg, icons/prop-crm.svg, icons/prop-improvement.svg, icons/prop-management.svg, icons/prop-property.svg, icons/prop-real-estate.svg, icons/prop-virtual.svg, icons/qa.svg, icons/release.svg, icons/security-umbrella.svg, icons/sis.svg, icons/sparkles-outline.svg, icons/stack.svg, icons/support-icon.svg, icons/support.svg, icons/target-arrow.svg, icons/team-shapes.svg, icons/terminal-outline.svg, icons/testing.svg, icons/tree-leaf.svg, icons/truck.svg, icons/tv-play.svg, icons/ui, icons/uiux.svg, icons/user-stars.svg, icons/user-vr.svg, icons/ux-add-button.svg, icons/ux-audit.svg, icons/ux-consultancy.svg, icons/ux-pen.svg, icons/ux-sprint-date.svg, icons/video.svg, icons/virtual-class-room-white.svg, icons/virtual-class-room.svg, icons/virtual-classroom-outline.svg, icons/virtual-education.svg, icons/wheel.svg, images/about, images/ai, images/avatar, images/edtech, images/healthtech, images/illustrations, images/landing, images/logo-glass-fallback.webp, images/logo-glass-mask.png, images/nav, logos/brand, logos/clients, logos/tech.
 
 ## Not used by the app
 
-321 files nothing in the app refers to. They can be replaced or deleted without changing any page. Folders: images/ai, images/avatar, images/country-flags, images/illustrations, images/og, logos/badges, logos/social, logos/tech, logos/tools.
+324 files nothing in the app refers to. They can be replaced or deleted without changing any page. Folders: images/ai, images/avatar, images/coming-soon.svg, images/country-flags, images/illustrations, images/og, logos/badges, logos/social, logos/tech, logos/tools.
 

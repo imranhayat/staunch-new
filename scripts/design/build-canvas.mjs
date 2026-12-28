@@ -3,7 +3,15 @@
 //   node scripts/design/build-canvas.mjs [--base <live canvas.json>]
 // Output: design/canvas/project/*.dc.html + canvas.json (the files designers edit), and
 //         design/.cache/canvas-ds/ (generated copy of tokens, bundle, fonts and site-assets; never edited by hand).
-import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import {
+  cpSync,
+  existsSync,
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -108,6 +116,16 @@ for (const name of Object.keys(base.boards)) {
   if (name.startsWith('Page-') || name === 'Assets.dc.html') delete base.boards[name];
 }
 base.order = base.order.filter((n) => !n.startsWith('Page-') && n !== 'Assets.dc.html');
+// The starter boards ("Desktop" and the "Button check") were removed on request; keep them out of the canvas.
+for (const name of ['Artboard-p9n5.dc.html', 'Main.dc.html']) {
+  delete base.boards[name];
+  rmSync(join(out, name), { force: true });
+}
+base.order = base.order.filter((n) => n !== 'Artboard-p9n5.dc.html' && n !== 'Main.dc.html');
+// Page artboards of pages that are no longer built (removed pages) must not linger on disk.
+for (const name of readdirSync(out)) {
+  if (name.startsWith('Page-') && name.endsWith('.dc.html')) rmSync(join(out, name));
+}
 
 let y = 2300;
 const GAP = 160;
@@ -129,14 +147,20 @@ for (const [key, title] of pages) {
   y += height + GAP;
 }
 // The asset browser board: the pictures this canvas holds (the Design System has all of them, videos included).
+// The canvas has a file cap, so it carries what its pages draw: every picture a page shows, plus the folders the app
+// reads by name (logos, nav, section art). The root-level icons/*.svg registry is only used by the Design System's own
+// showcase and is left out unless a page draws one. Videos are left out too (pages fall back to their posters).
+const assetMap = JSON.parse(readFileSync(join(project, 'asset-map.json'), 'utf8'));
 const canvasPaths = new Set(
-  JSON.parse(readFileSync(join(root, 'design/.sync/used-assets.json'), 'utf8')).filter(
-    (f) => !f.startsWith('videos/'),
-  ),
+  assetMap
+    .filter(
+      (i) =>
+        !i.p.startsWith('videos/') &&
+        (i.used.length > 0 || (i.ref && !/^icons\/[^/]+\.svg$/.test(i.p))),
+    )
+    .map((i) => i.p),
 );
-const assetItems = JSON.parse(readFileSync(join(project, 'asset-map.json'), 'utf8')).filter((i) =>
-  canvasPaths.has(i.p),
-);
+const assetItems = assetMap.filter((i) => canvasPaths.has(i.p));
 const inline = (value) => JSON.stringify(value).replace(/</g, '\\u003c');
 writeFileSync(
   join(out, 'Assets.dc.html'),
@@ -146,7 +170,7 @@ writeFileSync(
 <meta charset="utf-8">
 <title>Assets</title>
 <script src="./support.js"></script>
-<script>window.__ASSETS__ = { base: 'ds/staunch/site-assets/', note: ${inline(`The ${assetItems.length} pictures this canvas holds (the Design System artifact has all 806, with videos). Click one to copy its path, or browse a file from your computer to see whether it is already here.`)}, items: ${inline(assetItems)} };</script>
+<script>window.__ASSETS__ = { base: 'ds/staunch/site-assets/', note: ${inline(`The ${assetItems.length} pictures this canvas holds (the Design System artifact has every file, with videos). Click one to copy its path, or browse a file from your computer to see whether it is already here.`)}, items: ${inline(assetItems)} };</script>
 <script>
 ${readFileSync(join(root, 'scripts/design/asset-browser.js'), 'utf8')}
 </script>
@@ -202,8 +226,7 @@ for (const f of ['bundle.js', 'bundle.css'])
   cpSync(join(project, 'components', f), join(dsOut, 'components', f));
 cpSync(join(project, 'fonts'), join(dsOut, 'fonts'), { recursive: true });
 cpSync(join(project, 'overrides.css'), join(dsOut, 'overrides.css'));
-// Link targets: the app's own routes, plus the "coming soon" paths and the 404 page (see app/routes.ts).
-const placeholderSrc = readFileSync(join(root, 'app/shared/seo/placeholder-pages.ts'), 'utf8');
+// Link targets: the routes of the pages that have an artboard. A link to any other page does nothing on the canvas.
 const navConfig = {
   routes: {
     '/': 'Landing',
@@ -211,10 +234,8 @@ const navConfig = {
     '/industries/healthtech': 'Healthtech',
     '/industries/edtech': 'Edtech',
     '/industries/proptech': 'Proptech',
-    '/our-work': 'OurWork',
-    '/privacy-policy': 'PrivacyPolicy',
+    '/company': 'Company',
   },
-  coming: [...placeholderSrc.matchAll(/placeholder\(\s*'(\/[^']+)'/g)].map((m) => m[1]),
   keys: pages.map(([key]) => key),
 };
 writeFileSync(
@@ -225,11 +246,8 @@ writeFileSync(
   ),
 );
 // The Design System keeps every file under public/. The canvas has a 512-file cap, so it carries the pictures the pages
-// draw (design/.sync/used-assets.json, written by build-bundle.mjs) and no videos; pages fall back to their posters.
-const used = JSON.parse(readFileSync(join(root, 'design/.sync/used-assets.json'), 'utf8')).filter(
-  (f) => !f.startsWith('videos/'),
-);
-for (const file of used) {
+// draw and no videos (see canvasPaths above); pages fall back to their posters.
+for (const file of canvasPaths) {
   mkdirSync(dirname(join(dsOut, 'site-assets', file)), { recursive: true });
   cpSync(join(project, 'site-assets', file), join(dsOut, 'site-assets', file));
 }

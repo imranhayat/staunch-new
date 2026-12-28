@@ -9,20 +9,17 @@ import { NuqsAdapter } from 'nuqs/adapters/react-router/v8';
 import { type ComponentType, createElement, useMemo } from 'react';
 import { createMemoryRouter, RouterProvider } from 'react-router';
 
-import { ComingSoonPage } from '@/features/coming-soon';
 import {
   AiPage,
   CASE_STUDY_SLUGS,
   CaseStudyPage,
+  CompanyPage,
   EdtechPage,
   getCaseStudy,
   HealthtechPage,
   LandingPage,
-  OurWorkPage,
   ProptechPage,
 } from '@/features/landing';
-import { PrivacyPolicyPage } from '@/features/legal';
-import { SiteNotFoundPage } from '@/features/not-found';
 import { MarketingLayout } from '@/layouts/marketing/MarketingLayout';
 import type { NavTone } from '@/shared/layout';
 
@@ -113,18 +110,7 @@ const pages: Record<string, unknown> = {
   Healthtech: pageApp(HealthtechPage, 'on-dark', '/industries/healthtech'),
   Edtech: pageApp(EdtechPage, 'on-dark', '/industries/edtech'),
   Proptech: pageApp(ProptechPage, 'on-dark', '/industries/proptech'),
-  OurWork: pageApp(OurWorkPage, 'on-dark', '/our-work'),
-  PrivacyPolicy: pageApp(PrivacyPolicyPage, 'on-dark', '/privacy-policy'),
-  NotFound: pageApp(SiteNotFoundPage, 'on-dark', '/not-found'),
-  ComingSoon: pageApp(
-    () =>
-      createElement(ComingSoonPage, {
-        description: 'This page is coming soon.',
-        heading: 'Coming soon',
-      }),
-    'on-dark',
-    '/coming-soon',
-  ),
+  Company: pageApp(CompanyPage, 'on-dark', '/company'),
 };
 for (const slug of CASE_STUDY_SLUGS) {
   const study = getCaseStudy(slug);

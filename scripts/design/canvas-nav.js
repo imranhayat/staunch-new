@@ -32,16 +32,15 @@
   var cfg = __NAV_CONFIG__;
   var width = window.__STAUNCH_WIDTH__ || 1440;
 
+  // The key of the page this path belongs to, or null when that page has no artboard on this canvas.
   function keyFor(pathname) {
     var path = pathname.replace(/\/+$/, '') || '/';
     var key = cfg.routes[path];
     if (!key) {
       var study = /^\/case-studies\/([^/]+)$/.exec(path);
-      var studyKey = study && 'CaseStudy_' + study[1].replace(/[^A-Za-z0-9]/g, '_');
-      if (studyKey && cfg.keys.indexOf(studyKey) > -1) key = studyKey;
+      key = study ? 'CaseStudy_' + study[1].replace(/[^A-Za-z0-9]/g, '_') : null;
     }
-    if (!key) key = cfg.coming.indexOf(path) > -1 ? 'ComingSoon' : 'NotFound';
-    return key;
+    return key && cfg.keys.indexOf(key) > -1 ? key : null;
   }
 
   function artboardFor(key) {
@@ -64,6 +63,12 @@
       var href = link.getAttribute('href');
       if (!href || href.charAt(0) !== '/' || href.charAt(1) === '/') return; // only paths inside the app
       var key = keyFor(href.split(/[?#]/)[0]);
+      if (!key) {
+        // A page that is not part of this canvas: stay where we are instead of leaving the artboard.
+        event.preventDefault();
+        event.stopPropagation();
+        return;
+      }
       var target = artboardFor(key);
       if (location.pathname.split('/').pop() === target) return; // same page: let the page scroll to its hash
       event.preventDefault();
