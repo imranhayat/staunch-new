@@ -246,11 +246,15 @@
   --color-accent-150: #d6409f;
   --color-accent-200: #be185d;
   --color-accent-100-a16: #f9a8d429;
+  --color-brand-aws: #ff9900;
   --color-brand-backops: #3a6cff;
   --color-brand-bliv: #6254f0;
   --color-brand-homebldr: #ec4b27;
   --color-brand-instashowing: #ff6f6f;
   --color-brand-karpa: #0c50ec;
+  --color-brand-postgresql: #336791;
+  --color-brand-rails: #cc0000;
+  --color-brand-react: #61dafb;
   --color-brand-backops-deep: #2c2016;
   --color-brand-bliv-deep: #181469;
   --color-brand-fiverr-deep: #022e18;
