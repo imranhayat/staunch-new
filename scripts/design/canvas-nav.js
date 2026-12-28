@@ -1,10 +1,10 @@
 /* global __NAV_CONFIG__ */
-// Runs inside every page artboard and inside frame.html. A click on a link that points to another page of the app opens that page's artboard
+// Runs inside every page artboard. A click on a link that points to another page of the app opens that page's artboard
 // (same width) instead of changing the route inside this artboard. It follows the canvas rule for links between artboards:
 // a plain <a href="Other.dc.html" data-dc-link> moves Play to that artboard; if the host does not handle it, the browser
 // opens the artboard file itself. `__NAV_CONFIG__` is replaced by build-canvas.mjs.
 // Pictures in the pages are marked loading="lazy" (they load when scrolled near). An artboard is often shown without any
-// scrolling the browser can see (a canvas thumbnail, a scaled frame), so those pictures stayed blank. Load them all.
+// scrolling the browser can see (a canvas thumbnail), so those pictures stayed blank. Load them all.
 (function () {
   function eager(img) {
     if (img.loading === 'lazy') img.loading = 'eager';
@@ -31,8 +31,6 @@
 (function () {
   var cfg = __NAV_CONFIG__;
   var width = window.__STAUNCH_WIDTH__ || 1440;
-
-  var inFrame = !!window.__STAUNCH_FRAME__;
 
   function keyFor(pathname) {
     var path = pathname.replace(/\/+$/, '') || '/';
@@ -66,14 +64,6 @@
       var href = link.getAttribute('href');
       if (!href || href.charAt(0) !== '/' || href.charAt(1) === '/') return; // only paths inside the app
       var key = keyFor(href.split(/[?#]/)[0]);
-      if (inFrame) {
-        // Inside the width viewer: ask it to show the other page in the same frame (same width).
-        if (window.__STAUNCH_PAGE__ === key) return;
-        event.preventDefault();
-        event.stopPropagation();
-        window.parent.postMessage({ staunchGo: key }, '*');
-        return;
-      }
       var target = artboardFor(key);
       if (location.pathname.split('/').pop() === target) return; // same page: let the page scroll to its hash
       event.preventDefault();

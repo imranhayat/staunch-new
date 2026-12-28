@@ -5,7 +5,7 @@ How the two Claude artifacts and this repo stay in step. Spec: `specs/024-claude
 | Artifact | What it holds | Slug |
 | --- | --- | --- |
 | Design System | tokens, `overrides.css`, every component of the design-system page (README + preview), all of `public/images|logos|icons|videos` as `site-assets/`, the compiled bundle | `ccf4bd16-35b2-4304-b34a-1e9ebda82762` |
-| Canvas (pages) | 13 marketing pages and an asset browser board: a 1440 artboard and a responsive width viewer (320-1920px) each, built from the bundle; a copy of the pictures the pages draw | `1cdeddcf-fb9d-4efb-829d-b4c0fed2b560` |
+| Canvas (pages) | 13 marketing pages and an asset browser board: one 1440 artboard each, built from the bundle; a copy of the pictures the pages draw | `1cdeddcf-fb9d-4efb-829d-b4c0fed2b560` |
 
 Repo side: `scripts/design/` (tools), `design/artifact/` and `design/canvas/` (git mirrors), `design/.sync/` (baselines). Generated and not committed: `bundle.js`, `bundle.css`, `site-assets/`, `fonts/` (rebuilt by `npm run design:build`).
 

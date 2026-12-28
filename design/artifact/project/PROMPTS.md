@@ -1,6 +1,6 @@
 # Prompts that work
 
-Ask Claude in plain words, with a screenshot when you have one. Name the artboard and the width. Open the "responsive" artboard of a page, pick a width (320 to 1920px), press "Copy for Claude" and paste what it copies; the 1440 artboard is the desktop view.
+Ask Claude in plain words, with a screenshot when you have one. Name the artboard (the canvas shows each page at 1440).
 
 **Restyle everything (Tier 1)**
 - "Make the primary violet a little warmer." Claude edits `color-primary` and its related steps in `tokens.json`.
@@ -16,7 +16,7 @@ Ask Claude in plain words, with a screenshot when you have one. Name the artboar
 - "Replace the Healthtech hero image with this one." Claude replaces the file in `site-assets/images/healthtech/` at the same path and copies it to the canvas.
 
 **Rearrange a page (Tier 2)**
-- "On the Healthtech page, move the compliance cards above the case studies. Show it at 390 too."
+- "On the Healthtech page, move the compliance cards above the case studies."
 - "On Home, here is a screenshot of what I want the hero to look like. Match it using the existing components."
 
 **Ask for something new (Tier 3)**
@@ -24,7 +24,7 @@ Ask Claude in plain words, with a screenshot when you have one. Name the artboar
 
 **Checks to ask for**
 - "Does this still use only tokens? List any hard-coded value."
-- "Show every artboard I changed at 1440 and 390."
+- "Show every artboard I changed."
 - "Summarise this session's changes for the developer."
 
 **Good habits**

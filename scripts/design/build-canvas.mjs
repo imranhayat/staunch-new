@@ -1,4 +1,4 @@
-// Generates a 1440 artboard and a responsive width-viewer artboard per page for the Design canvas, merges them into canvas.json, and assembles
+// Generates a 1440 artboard per page for the Design canvas, merges them into canvas.json, and assembles
 // the design-system copy the canvas loads from `ds/staunch/`.
 //   node scripts/design/build-canvas.mjs [--base <live canvas.json>]
 // Output: design/canvas/project/*.dc.html + canvas.json (the files designers edit), and
@@ -20,7 +20,6 @@ const args = process.argv.slice(2);
 const basePath = args.includes('--base')
   ? args[args.indexOf('--base') + 1]
   : join(out, 'canvas.json');
-
 
 // 1. Pages, measured at 1440 so that artboard is as tall as the page.
 const harness = join(root, 'design/.cache/canvas-measure.html');
@@ -57,8 +56,7 @@ async function measure(key, width) {
   return h;
 }
 
-// The 1440 artboard is the page itself. The "responsive" artboard is a width viewer: a toolbar (320 to 1920px) and the
-// page in an iframe built from srcdoc that is exactly that wide, so media queries and scroll behave as on a device.
+// One 1440 artboard per page: the page itself.
 const artboard = (key, title, height) => `<!doctype html>
 <html lang="en">
 <head>
@@ -91,34 +89,6 @@ return {};
 </body>
 </html>
 `;
-const viewerBoard = (key, title) => `<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<title>${title} (responsive)</title>
-<script src="./support.js"></script>
-<script>window.__STAUNCH_VIEWER__ = { page: '${key}', titles: ${JSON.stringify(Object.fromEntries(pages))} };</script>
-<script src="ds/staunch/width-viewer.js"></script>
-</head>
-<body>
-<x-dc>
-<helmet>
-<style>
-html,body{margin:0;height:100%;background:#0b0b0e}
-</style>
-</helmet>
-<div id="sv-root"></div>
-</x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
-class Component extends DCLogic {
-renderVals() {
-return {};
-}
-}
-</script>
-</body>
-</html>
-`;
 
 mkdirSync(out, { recursive: true });
 const base = existsSync(basePath)
@@ -141,26 +111,22 @@ base.order = base.order.filter((n) => !n.startsWith('Page-') && n !== 'Assets.dc
 
 let y = 2300;
 const GAP = 160;
-const VIEWER_HEIGHT = 1000;
 for (const [key, title] of pages) {
   const height = await measure(key, 1440);
   const desktop = `Page-${key}-1440.dc.html`;
-  const responsive = `Page-${key}-responsive.dc.html`;
   writeFileSync(join(out, desktop), artboard(key, title, height));
-  writeFileSync(join(out, responsive), viewerBoard(key, title));
   // is_interactive: a designer can click and scroll in the artboard. expand "fill": it fills the window when opened.
-  base.boards[desktop] = { x: 0, y, w: 1440, h: height, title: `${title} · 1440`, is_interactive: true, expand: 'fill' };
-  base.boards[responsive] = {
-    x: 1440 + 80,
+  base.boards[desktop] = {
+    x: 0,
     y,
     w: 1440,
-    h: VIEWER_HEIGHT,
-    title: `${title} · responsive 320-1920`,
+    h: Math.min(height, 8000), // the canvas allows 40 to 8000 px; a taller page scrolls inside its artboard
+    title: `${title} · 1440`,
     is_interactive: true,
     expand: 'fill',
   };
-  base.order.push(desktop, responsive);
-  y += Math.max(height, VIEWER_HEIGHT) + GAP;
+  base.order.push(desktop);
+  y += height + GAP;
 }
 // The asset browser board: the pictures this canvas holds (the Design System has all of them, videos included).
 const canvasPaths = new Set(
@@ -236,12 +202,6 @@ for (const f of ['bundle.js', 'bundle.css'])
   cpSync(join(project, 'components', f), join(dsOut, 'components', f));
 cpSync(join(project, 'fonts'), join(dsOut, 'fonts'), { recursive: true });
 cpSync(join(project, 'overrides.css'), join(dsOut, 'overrides.css'));
-// The width viewer: toolbar script, the frame page, and the React copy the frame loads on its own.
-for (const f of ['frame-pre.js', 'frame-boot.js', 'width-viewer.js'])
-  cpSync(join(root, 'scripts/design', f), join(dsOut, f));
-mkdirSync(join(dsOut, 'vendor'), { recursive: true });
-for (const f of ['react.js', 'react-dom.js']) cpSync(join(cache, f), join(dsOut, 'vendor', f));
-
 // Link targets: the app's own routes, plus the "coming soon" paths and the 404 page (see app/routes.ts).
 const placeholderSrc = readFileSync(join(root, 'app/shared/seo/placeholder-pages.ts'), 'utf8');
 const navConfig = {
@@ -273,6 +233,4 @@ for (const file of used) {
   mkdirSync(dirname(join(dsOut, 'site-assets', file)), { recursive: true });
   cpSync(join(project, 'site-assets', file), join(dsOut, 'site-assets', file));
 }
-console.log(
-  `${pages.length} pages x (1440 + responsive viewer); boards on canvas: ${Object.keys(base.boards).length}`,
-);
+console.log(`${pages.length} pages at 1440; boards on canvas: ${Object.keys(base.boards).length}`);

@@ -293,3 +293,7 @@ Verified locally (real dc-runtime, file://): search and filters, copy text, iden
 ## Eager pictures on the canvas
 
 Pages mark pictures `loading="lazy"`. In an artboard shown without scrolling the browser can see (canvas thumbnail, scaled frame) some stayed blank (reported: Edtech "Mentorship & Academic Guidance Platforms" card). `canvas-nav.js` (loaded by every artboard and by the width viewer's frame) now switches every `img` to eager, also for ones added later. Verified locally: Edtech at 1440 and in the viewer, 90 pictures, 0 lazy, 0 not loaded after load without scrolling. Live canvas `1798102644-95ab`. Not verified in claude.ai.
+
+## Responsive screens removed (2026-12-28)
+
+By request the canvas shows pages at 1440px only. Removed: the `Page-<Key>-responsive` boards (13), `width-viewer.js`, `frame-pre.js`, `frame-boot.js`, the vendored React copy for the frame (`vendor/react*.js`), the frame branch in `canvas-nav.js`, the viewer code in `build-canvas.mjs`, and the README, PROMPTS, RUNBOOK and replicate-prompt text about widths. The earlier "Responsive width viewer" and 390px sections above are history only. Phone layouts are checked in the app (`design:check` still renders pages at 390 as a developer QA step; it is not part of the artifact). Canvas files: 511 before, 495 after.

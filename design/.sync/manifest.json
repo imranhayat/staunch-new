@@ -1,10 +1,10 @@
 {
-  "version": "1798102349-3ca4",
+  "version": "1798440595-d45a",
   "files": {
     "project/ASSET-MAP.md": "e3dd5908fe06e931ee2da5ef46dbf76ae0c655e129a965187cf5ac5dfad6b58b",
     "project/CHANGELOG.md": "0a92219ca37b6c06f4f22a2b935747520092fdd40d67f72634c00b637c078368",
-    "project/PROMPTS.md": "4b28000c4290f74384b8f3a0c2a3cd2595d421d363b788f5d147a924f14860bd",
-    "project/README.md": "3f5565af48790395afdfcd633132942c0a7e056cc01492178083eff257babd33",
+    "project/PROMPTS.md": "cf693ae0f5ad297019f190a439cd440c24816e3e6b78507c7776440dae149f81",
+    "project/README.md": "9eb296c5c1278585dc375134161608598e5fa0fba0d3ec07558f35888f2a6f3b",
     "project/asset-map.json": "1912fd8e39347717cfc11d2ce7f9fb892f0d7fe3524792bb06b1158d111fc7b2",
     "project/components/Accordion/README.md": "3e50035d5395effb6a82a90f9f917b82482c00b4b11ea86bc2276f3888f3e36a",
     "project/components/Accordion/preview.html": "a2e0cc839ce80eaae907e09b562603a0b57910f71ea986df5345b75a9b911495",
