@@ -10,6 +10,7 @@ import { Button } from '@/shared/ui/button';
 
 import { NAV_LABEL_CLASS } from './nav-styles';
 import { SiteMobileNavGroup } from './SiteMobileNavGroup';
+import { SiteThemeToggle } from './SiteThemeToggle';
 
 export const MOBILE_MENU_ID = 'site-mobile-menu';
 
@@ -77,27 +78,35 @@ export function SiteMobileMenu({ onClose, open }: SiteMobileMenuProps) {
         </CtaButton>
       }
       id={MOBILE_MENU_ID}
-      items={SITE_NAV.map((item) =>
-        isNavGroup(item) ? (
-          <SiteMobileNavGroup
-            group={item}
-            key={item.label}
-            onNavigate={onClose}
-            onToggle={() => setExpanded((current) => (current === item.label ? null : item.label))}
-            open={expanded === item.label}
-          />
-        ) : (
-          <Link
-            className={cn(NAV_LABEL_CLASS, 'block w-full py-1 text-body-lg')}
-            to={item.href}
-            key={item.label}
-            onClick={onClose}
-            {...externalLinkProps(item.external)}
-          >
-            {item.label}
-          </Link>
+      items={[
+        ...SITE_NAV.map((item) =>
+          isNavGroup(item) ? (
+            <SiteMobileNavGroup
+              group={item}
+              key={item.label}
+              onNavigate={onClose}
+              onToggle={() =>
+                setExpanded((current) => (current === item.label ? null : item.label))
+              }
+              open={expanded === item.label}
+            />
+          ) : (
+            <Link
+              className={cn(NAV_LABEL_CLASS, 'block w-full py-1 text-body-lg')}
+              to={item.href}
+              key={item.label}
+              onClick={onClose}
+              {...externalLinkProps(item.external)}
+            >
+              {item.label}
+            </Link>
+          ),
         ),
-      )}
+        <div className="flex w-full items-center justify-between py-1" key="theme">
+          <span className={cn(NAV_LABEL_CLASS, 'text-body-lg')}>Dark mode</span>
+          <SiteThemeToggle />
+        </div>,
+      ]}
       onClose={onClose}
       open={open}
       scrimClassName="lg:hidden"

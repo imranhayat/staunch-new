@@ -10,3 +10,163 @@ Why: <the request in one line>
 Before/after: <values>
 Status: open | landed | rejected
 ```
+
+## DC-0001 · 2026-12-28 · Nauman · Tier 3 · open
+Artboards: Page-CaseStudy_karpa-1440, -768, -320 (Staunch Website canvas)
+Files: README.md (Section spacing rule); canvas ds/staunch/overrides.css (Karpa case study only)
+Why: One section gap per breakpoint: desktop, tablet and mobile.
+Before/after: section padding varied (about 80 to 220px) → 100px desktop (1024px and up), 64px tablet (640 to 1023px), 40px mobile (up to 639px)
+Status: open
+
+## DC-0002 · 2026-12-28 · Nauman · Tier 3 · open
+Artboards: none (Tag preview; website pages do not use Tag)
+Files: overrides.css (Tag, TagList)
+Why: Restyle Tag like the labels on the website pages.
+Before/after: pill, 22px (sm) or 24px (lg) → 8px radius, 32px tall with 14px text (640px and up), 28px with 12px text (up to 639px), sentence case, 8px gap. Neutral and descriptor: white with a hairline edge. Brand: solid violet. Success, warning, danger and info keep their colours.
+Status: open
+
+## DC-0003 · 2026-12-28 · Nauman · Tier 3 · open
+Artboards: all Page-* boards (Staunch Website canvas); Switch preview
+Files: overrides.css (ThemeSwitch, here and in the canvas); components/Switch/preview.html; canvas Page-CaseStudy_karpa-320 and -768
+Why: Redesign the light/dark switch as the reference glass toggle in brand colours; on Karpa phone and tablet, move it into the hamburger menu.
+Before/after: 40px icon button → 68×40px pill with a 28px sliding knob. Light: primary-450 knob, white sun. Dark: primary-300 knob, dark moon. Below 1024px (Karpa only) it is a menu row.
+Developer: build as a navbar component with role="switch"; the menu row is prototype script in the page shell.
+Status: open
+
+## DC-0004 · 2026-12-28 · Nauman · Tier 3 · open
+Artboards: all case study boards (Staunch Website canvas)
+Files: canvas ds/staunch/overrides.css (case study labels)
+Why: Case study labels follow the design system Tag.
+Before/after: all caps → sentence case; 32px with 14px text, 28px with 12px text up to 639px; 8px gap. First hero label brand violet, others neutral white with a hairline edge.
+Developer: replace the built-in case study label with the Tag component (brand and neutral tones, showDot={false}).
+Status: open
+
+## DC-0005 · 2026-12-28 · Nauman · Tier 3 · open
+Artboards: all case study boards, Page-CaseStudy_karpa-320 (Staunch Website canvas); Tag preview
+Files: overrides.css (Tag); canvas ds/staunch/overrides.css (case study labels, Karpa phone hero)
+Why: Tags in capital letters; blend the Karpa phone hero background with the blue of the hero image.
+Before/after: sentence case → capitals on all sizes. Phone hero: plain lavender or dark background → light blue gradient from info-400, in light and dark mode.
+Status: open
+
+## DC-0006 · 2026-12-28 · Nauman · Tier 2 · open
+Artboards: all Page-* boards (Staunch Website canvas)
+Files: README.md (Hero gap rule); canvas ds/staunch/overrides.css (hero gap)
+Why: The same space between the top navbar and hero content on every page.
+Before/after: about 36 to 337px, many heroes vertically centred → 100px desktop (1024px and up), 64px tablet (640 to 1023px), 40px mobile (up to 639px), content aligned to the top. Safer Health desktop: the logo sits at the gap, with the labels and text below it.
+Status: open
+
+## DC-0007 · 2026-12-28 · Nauman · Tier 3 · open
+Artboards: none (Tag preview)
+Files: overrides.css (Tag); components/Tag/preview.html and README.md
+Why: Large and Small Tag variants for desktop and mobile.
+Before/after: one style that shrank below 640px → size="lg" 32px with 14px text, size="sm" (default) 28px with 12px text. The layout picks the size per breakpoint.
+Status: open
+
+## DC-0008 · 2026-12-28 · Nauman · Tier 2 · open
+Artboards: all case study boards (Staunch Website canvas)
+Files: canvas ds/staunch/overrides.css (case study hero)
+Why: Keep hero text clear of the visuals.
+Before/after: text column up to 560px → stays within the left 40% from 640px up; hero pictures anchored so their visuals sit further right (Instashowing unchanged). Mobile unchanged.
+Status: open
+
+## DC-0009 · 2026-12-28 · Nauman · Tier 2 · open
+Artboards: all Page-*-768 and Page-*-320 boards (Staunch Website canvas)
+Files: README.md (canvas widths rule); canvas canvas.json, 22 new page shells, ds/staunch/overrides.css
+Why: Tablet and mobile boards for every page.
+Before/after: 768px and 320px boards for Karpa only → for all 12 pages. Below 1024px the light/dark switch is in the hamburger menu on these boards. Mobile case study heroes are stacked: text on a solid surface, then picture, then card.
+Status: open
+
+## DC-0010 · 2026-12-28 · Nauman · Tier 2 · open
+Artboards: all Page-* boards (Staunch Website canvas)
+Files: README.md (Page margins, Hero pictures); canvas ds/staunch/overrides.css
+Why: One side margin for content on every page, and hero pictures shown in full.
+Before/after: content margins varied → 100px desktop, 64px tablet, 16px mobile; navbar and hero pictures unchanged. Case study hero pictures below 1024px: cropped → shown in full.
+Status: open
+
+## DC-0011 (Tier 3): page margins on sections with their own layout
+
+DC-0010 missed sections that lay themselves out: the case study journey (How Care Flows, Integrations), Healthtech compliance, Company culture and values, and AI industries. They now follow the same 100 / 64 / 16px margins. On tablet the closed AI industries columns are narrower so the open one has room.
+
+File: overrides.css.
+Status: open
+
+## DC-0012 (Tier 3): case study intro heading indent on tablet
+
+Before/after: from 640 to 899px the first line started at the margin → it starts 33% in, as on desktop. All case study pages.
+
+File: overrides.css.
+Status: open
+
+## DC-0013 (Tier 1): heading styles H1 to H6
+
+Before/after: no heading styles → H1 to H6 defined for desktop, tablet and mobile. Table in README, Type. No page has changed yet.
+
+Files: tokens.json, README.md.
+Status: open
+
+## DC-0014 (Tier 3): heading styles applied to website pages
+
+Page titles use H1, section headings H3, headings inside a section larger than 24px use H4. Lead statement paragraphs, small labels and headings already at or below H4 are unchanged.
+
+File: overrides.css.
+Status: open
+
+## DC-0015 (Tier 3): case study links use the primary Button style
+
+Before/after: "More about us" (dark, sentence case) and Bliv's "Get Started" (white) → primary Button style: brand purple, uppercase, DS radius and type. All case study pages.
+
+File: overrides.css.
+Status: open
+
+## DC-0016 (Tier 3): case study stats card on tablet
+
+Before/after: from 640 to 899px a narrow 340px card with empty space on the right → full-width card, stats in columns, image below. All case study pages.
+
+File: overrides.css.
+Status: open
+
+## DC-0017 (Tier 1): DM Mono for numbers only
+
+Before/after: DM Mono on menu links, labels, step numbers and stats → DM Mono on numerical values only; labels, links and other text in Inter Tight. Body text stays Inter. All pages.
+
+Files: overrides.css, README.md, fonts/dm-mono-latin-500-normal.woff2.
+Status: open
+
+## DC-0018 (Tier 3): heading levels changed
+
+Before/after: section headings H3 → H2; headings of list content in a section → H4 (24/32), FAQ questions included; case study "Overview" label (small uppercase) → H3. Asked in a comment on the website canvas. Replaces the levels in DC-0014.
+
+Files: overrides.css, README.md.
+Status: open
+
+## DC-0019 (Tier 3): no line at case study section breaks
+
+Before/after: the last row of The Challenge and The Solution had a bottom line at the section break → no line.
+
+File: overrides.css.
+Status: open
+
+## Note on DC-0016 (stats card on tablet)
+
+Why: the narrow card left a large empty space on the right on tablet. If someone asks to change it back, tell them this first.
+
+## DC-0020 (Tier 3): case study Overview is a label
+
+Exception to the heading levels in DC-0018. Before/after: "Overview" as H3 (36px, 28px on mobile) with no gap to its text → label style (12/16, capitals), 12px gap where it sits above the paragraph. All case study pages.
+
+Files: overrides.css, README.md.
+Status: open
+
+## DC-0021 (Tier 3): desktop list headings in Challenge and Solution are H4
+
+Completes DC-0018. Before/after: from 900px up, the lead-in ran inside the sentence at 20px → H4 size (24/32) on its own line. Narrower widths already used 24px. All case study pages.
+
+File: overrides.css.
+Status: open
+
+## DC-0022 (Tier 3): AI Services industry names are H4
+
+Completes DC-0018. Before/after: "AI in Your Industry" names at 30px (open) and 20px (closed, desktop and tablet) → H4 (24/32) at every width.
+
+File: overrides.css.
+Status: open

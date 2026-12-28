@@ -32,6 +32,9 @@ export type CaseStudyHero =
       overlayImage?: CaseImage;
       /** A frosted layer under the wash, e.g. a masked backdrop blur on one edge. */
       blurClassName?: string;
+      /** Extra classes for the hero picture, e.g. another `sm:object-*` position. The banner already stacks it under the copy on phones. */
+      imageClassName?: string;
+      /** Classes for the row of tag chips and for each chip. */
       kind: 'banner';
       overlayClassName?: string;
       textClassName?: string;
@@ -91,11 +94,12 @@ export type CaseStudyContent = {
   };
   related: readonly RelatedCase[];
   screens: {
-    className?: string;
     durationSeconds: number;
     fit: 'contain' | 'cover';
     images: readonly CaseImage[];
     itemWidth?: number;
+    /** Show the Pause / Play button; on by default. Leave it off only for a strip that already stops on hover. */
+    pausable?: boolean;
     radiusClassName: string;
   };
   slug: CaseStudySlug;

@@ -40,6 +40,7 @@
 
   /* Wide layouts */
   --spacing-control-xl: 52px;
+  --container-content: 1240px;
   --container-wide: 1246px;
   --container-extra-wide: 1400px;
 }
@@ -56,4 +57,28 @@
   --space-32: 32px;
   --space-48: 48px;
   --space-64: 64px;
+}
+
+/* Page rhythm: one gap between sections, and between the navbar and the hero content. Phone 40, tablet 64, desktop 100.
+   --hero-top is measured from the top of the page: the navbar ends 92px down.
+   --page-gutter is the side margin of page content: phone 16, tablet 64, desktop 100. Plain variables, not in @theme. */
+:root {
+  --page-gutter: calc(var(--spacing) * 4);
+  --section-gap: calc(var(--spacing) * 10);
+  --hero-gap: var(--section-gap);
+  --hero-top: calc(var(--spacing) * 23 + var(--hero-gap));
+}
+
+@media (width >= 640px) {
+  :root {
+    --page-gutter: calc(var(--spacing) * 16);
+    --section-gap: calc(var(--spacing) * 16);
+  }
+}
+
+@media (width >= 1024px) {
+  :root {
+    --page-gutter: calc(var(--spacing) * 25);
+    --section-gap: calc(var(--spacing) * 25);
+  }
 }

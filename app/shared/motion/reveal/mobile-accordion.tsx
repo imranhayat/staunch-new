@@ -55,7 +55,7 @@ export function MobileAccordion({ buttonLabel, className, items }: MobileAccordi
         const regionId = `${base}-region-${index}`;
 
         return (
-          <div className="border-t border-white-a25 last:border-b" key={item.id}>
+          <div className="border-t border-white-a25 last:border-b" data-accordion-row key={item.id}>
             <button
               aria-controls={regionId}
               aria-expanded={active}

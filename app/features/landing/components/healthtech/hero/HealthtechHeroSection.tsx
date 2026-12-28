@@ -12,7 +12,7 @@ const GLYPH_CLASS = 'mx-1 inline-block h-auto align-middle md:mx-3';
 function HeroTitle() {
   return (
     <h1
-      className="font-display text-display font-semibold text-neutral-2200 dark:text-white sm:text-display-sm md:text-display-xl md:leading-[1.3] md:tracking-normal"
+      className="text-h1 font-semibold text-neutral-2200 max-sm:px-3 md:tracking-normal dark:text-white"
       id="healthtech-hero-title"
     >
       Building{' '}
@@ -46,7 +46,7 @@ export function HealthtechHeroSection() {
       data-nav-tone="on-light"
       id="healthtech-hero"
     >
-      <div className="relative isolate flex min-h-175 flex-col items-center justify-center overflow-hidden rounded-5xl bg-info-soft px-6 dark:bg-neutral-1850 pt-36 pb-16 text-center md:min-h-218 md:pt-30 md:pb-20">
+      <div className="relative isolate flex min-h-175 flex-col items-center justify-start overflow-hidden rounded-5xl bg-info-soft px-[calc(var(--page-gutter)-var(--spacing)*3)] md:px-[calc(var(--page-gutter)-var(--spacing)*6)] dark:bg-neutral-1850 pt-[calc(var(--hero-top)-var(--spacing)*3)] pb-16 text-center md:min-h-218 md:pt-[calc(var(--hero-top)-var(--spacing)*6)] md:pb-20">
         <img
           alt=""
           aria-hidden

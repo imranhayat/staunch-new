@@ -8,8 +8,6 @@ export const HEALTHTECH_CASE_STUDIES = [
     bgHeight: 941,
     bgSrc: '/images/landing/case-bliv-bg.webp',
     bgWidth: 1671,
-    mobileBgClassName:
-      'max-md:inset-x-0 max-md:inset-y-auto max-md:top-0 max-md:h-110 max-md:mask-b-from-60% max-md:object-[62%_50%]',
     description:
       'Automated clinical intake, intelligent provider matching, multistate pharmacy fulfillment, and a seamless patient portal.',
     href: CASE_STUDY_PAGE_PATHS.bliv,
@@ -20,6 +18,7 @@ export const HEALTHTECH_CASE_STUDIES = [
     tags: ['7-Figure Monthly Sales', '50+ Care Providers'],
     title: 'Bliv',
     tone: 'dark',
+    tintClassName: '[--case-tint:var(--color-brand-bliv-deep)]',
   },
   {
     bgClassName: 'md:inset-auto md:-top-5 md:-left-21 md:h-219 md:w-364 md:max-w-none',
@@ -36,6 +35,7 @@ export const HEALTHTECH_CASE_STUDIES = [
     tags: ['End-to-End Operations'],
     title: 'Karpa Health',
     tone: 'dark',
+    tintClassName: '[--case-tint:var(--color-brand-karpa-deep)]',
   },
   {
     bgClassName: 'md:inset-auto md:-top-21 md:left-0 md:h-248 md:w-441 md:max-w-none',
@@ -52,6 +52,7 @@ export const HEALTHTECH_CASE_STUDIES = [
     tags: ['Increased Pharmacy Sales'],
     title: 'Safer Health',
     tone: 'light',
+    tintClassName: '[--case-tint:var(--color-brand-saferhealth-deep)]',
   },
   {
     bgClassName: 'md:inset-auto md:-top-11 md:left-0 md:h-228 md:w-full md:min-w-330 md:max-w-none',
@@ -65,8 +66,9 @@ export const HEALTHTECH_CASE_STUDIES = [
     industry: 'Healthtech',
     logo: svgLogo('Sparrowell', CLIENT_LOGOS.sparrowell, 202),
     subtitle: 'Chronic Care Management (CCM) & Value-Based Care',
-    tags: ['30,000+ Patients Managed Yearly', '100+ Location'],
+    tags: ['30,000+ Patients Managed Yearly', '100+ Locations'],
     title: 'Sparrowell',
     tone: 'dark',
+    tintClassName: '[--case-tint:var(--color-brand-sparrowell-deep)]',
   },
 ] as const satisfies readonly CaseStudy[];

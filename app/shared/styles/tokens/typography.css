@@ -8,7 +8,7 @@
   --font-body: var(--font-sans);
   --font-heading: var(--font-sans);
   --font-display: 'Inter Tight', var(--font-sans);
-  --font-label: var(--font-mono);
+  --font-label: 'Staunch Numerals', var(--font-display);
 
   /* Letter spacing */
   --tracking-*: initial;

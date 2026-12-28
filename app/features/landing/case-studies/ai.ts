@@ -26,6 +26,7 @@ export const AI_CASE_STUDIES = [
     tags: ['Autonomous Operations'],
     title: 'BackOps',
     tone: 'light',
+    tintClassName: '[--case-tint:var(--color-brand-backops-deep)]',
   },
   {
     bgClassName: 'md:inset-auto md:top-0 md:-left-55 md:h-216 md:w-384 md:max-w-none',
@@ -48,6 +49,7 @@ export const AI_CASE_STUDIES = [
     tags: ['Generative AI', 'Claims Automation'],
     title: 'Write Now AI',
     tone: 'light',
+    tintClassName: '[--case-tint:var(--color-brand-writenow-deep)]',
   },
   {
     bgClassName: 'md:max-1300:object-cover 1300:object-fill',
@@ -71,5 +73,6 @@ export const AI_CASE_STUDIES = [
     tags: ['AI Automation'],
     title: 'Fiverr AI Tool',
     tone: 'light',
+    tintClassName: '[--case-tint:var(--color-brand-fiverr-deep)]',
   },
 ] as const satisfies readonly CaseStudy[];

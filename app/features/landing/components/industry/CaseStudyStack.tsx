@@ -16,7 +16,10 @@ export function CaseStudyStack({ cases, className }: CaseStudyStackProps) {
   return (
     <RecedeStack
       className={className}
-      items={cases.map((study) => ({ content: <CaseStudyCard study={study} />, id: study.id }))}
+      items={cases.map((study) => ({
+        content: <CaseStudyCard study={study} />,
+        id: study.id,
+      }))}
       stickyTop={caseStickyTop}
       veilClassName="rounded-5xl"
     />

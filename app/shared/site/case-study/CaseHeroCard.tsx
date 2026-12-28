@@ -59,9 +59,7 @@ export function CaseHeroCard({
             delayMs={400}
           >
             <div className="flex flex-col gap-2">
-              <h1 className="m-0 font-display text-[clamp(--spacing(11),4.25vw,--spacing(14))] leading-[1.14] font-medium tracking-tighter">
-                {title}
-              </h1>
+              <h1 className="m-0 text-h1 font-medium tracking-tighter wrap-break-word">{title}</h1>
               <p className="m-0 font-display text-heading-lg leading-8 tracking-tight opacity-70">
                 {subtitle}
               </p>

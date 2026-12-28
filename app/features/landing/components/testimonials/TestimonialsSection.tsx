@@ -1,5 +1,6 @@
 import { useState } from 'react';
 
+import { cn } from '@/shared/lib/utils';
 import { useDragMarquee } from '@/shared/motion/loop';
 import { Lightbox } from '@/shared/motion/reveal';
 
@@ -13,8 +14,9 @@ import { vimeoEmbedUrl } from './vimeo';
 const CARD_STEP_PX = 344;
 const COPIES = [0, 1, 2, 3];
 
-/** Start with the first card lined up under the heading (same inset as the heading's padding). */
-const alignWithHeading = () => -Math.max(24, (window.innerWidth - 1128) / 2);
+/** Start with the first card lined up under the heading, wherever the page margin puts it. */
+const alignWithHeading = () =>
+  -(document.getElementById('testimonials-title')?.getBoundingClientRect().left ?? 0);
 
 function TestimonialSet({
   copy,
@@ -36,7 +38,12 @@ function TestimonialSet({
   );
 }
 
-export function TestimonialsSection() {
+interface TestimonialsSectionProps {
+  /** Merged over the section's own classes, e.g. to set its outer spacing from the page. */
+  className?: string;
+}
+
+export function TestimonialsSection({ className }: TestimonialsSectionProps) {
   const { nudge, trackRef, viewportRef } = useDragMarquee({
     speed: 32,
     startOffset: alignWithHeading,
@@ -46,18 +53,18 @@ export function TestimonialsSection() {
   return (
     <section
       aria-labelledby="testimonials-title"
-      className="overflow-x-clip bg-white pt-15 pb-20 text-neutral-1400 dark:bg-neutral-2200 dark:text-white"
+      className={cn(
+        'overflow-x-clip bg-white pt-(--section-gap) pb-0 text-neutral-1400 dark:bg-neutral-2200 dark:text-white',
+        className,
+      )}
       id="testimonials"
     >
-      <div className="flex items-end justify-between gap-3 md:items-start ps-[max(--spacing(6),calc((100%---spacing(282))/2))] pe-6 1440:pe-39">
+      <div className="flex items-end justify-between gap-3 md:items-start ps-[max(var(--page-gutter),calc((100%-var(--container-content))/2))] pe-[max(var(--page-gutter),calc((100%-var(--container-content))/2))]">
         <div>
           <p className="font-display text-body-base leading-4 tracking-wider uppercase">
             {TESTIMONIALS_COPY.label}
           </p>
-          <h2
-            className="pt-2 font-display text-heading-lg font-medium sm:text-display-sm md:text-display-lg md:tracking-normal"
-            id="testimonials-title"
-          >
+          <h2 className="pt-2 text-h2 font-medium" id="testimonials-title">
             {TESTIMONIALS_COPY.titleLead} <br />
             <span className="text-primary">{TESTIMONIALS_COPY.titleAccent}</span>{' '}
             {TESTIMONIALS_COPY.titleTail}

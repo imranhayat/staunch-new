@@ -6,22 +6,32 @@ export type CaseContainerProps = {
   as?: ElementType;
   children: ReactNode;
   className?: string;
-  /** Maximum content width in px. */
-  width?: 1130 | 1360 | 1384;
+  /** A narrower reading column, centred between the page margins. */
+  narrow?: boolean;
 };
 
+// The cap is the content width plus the page margin on each side, so the content's edge sits on the margin.
 const WIDTH = {
-  1130: 'max-w-283 px-5',
-  1360: 'max-w-340 px-[clamp(--spacing(5),4.4vw,--spacing(16))]',
-  1384: 'max-w-346 px-5',
+  full: 'max-w-[calc(var(--container-content)+var(--page-gutter)*2)]',
+  narrow: 'max-w-[calc(--spacing(283)+var(--page-gutter)*2)]',
 } as const;
 
-/** Centered content column shared by every case study section. */
+/** Centered content column shared by every case study section: the page margin on both sides, content fills between. */
 export function CaseContainer({
   as: Tag = 'div',
   children,
   className,
-  width = 1360,
+  narrow = false,
 }: CaseContainerProps) {
-  return <Tag className={cn('mx-auto w-full', WIDTH[width], className)}>{children}</Tag>;
+  return (
+    <Tag
+      className={cn(
+        'mx-auto w-full px-(--page-gutter)',
+        WIDTH[narrow ? 'narrow' : 'full'],
+        className,
+      )}
+    >
+      {children}
+    </Tag>
+  );
 }

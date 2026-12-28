@@ -51,6 +51,7 @@ function Hero({ study }: { study: CaseStudyContent }) {
         chips={hero.chips}
         className={hero.className}
         image={hero.image}
+        imageClassName={hero.imageClassName}
         overlayClassName={hero.overlayClassName}
         overlayImage={hero.overlayImage}
         subtitle={hero.subtitle}
@@ -123,15 +124,16 @@ export function CaseStudyPage({ study }: { study: CaseStudyContent }) {
         variant={stats.variant}
       />
       <ScreensMarquee
-        className={screens.className}
         durationSeconds={screens.durationSeconds}
         fit={screens.fit}
         images={screens.images}
         itemWidth={screens.itemWidth}
+        pausable={screens.pausable}
         radiusClassName={screens.radiusClassName}
       />
       <Challenge study={study} />
       <SolutionStory
+        className={integrations ? 'pb-0' : undefined}
         intro={solution.intro}
         markClassName={study.markClassName}
         mediaAspect={solution.mediaAspect}

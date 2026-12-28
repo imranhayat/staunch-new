@@ -110,7 +110,7 @@ export const siteVariantClass: Record<ButtonSiteVariant, string> = {
 };
 
 /**
- * Site buttons are 40px (`md`) and 52px (`lg`) with 16px corners; type is 14/20 and 16/24 DM Mono. The glass and
+ * Site buttons are 40px (`md`) and 52px (`lg`) with 16px corners; type is 14/20 and 16/24 Inter Tight with DM Mono digits. The glass and
  * outline buttons are 52px tall with 16px side padding and a 14px label that grows to 16px on hover (the label
  * box stays 24px tall so the roll distance is one line).
  */

@@ -42,11 +42,8 @@ export function EdtechHeroSection() {
         <span className="absolute top-[5%] left-[83.27%] h-[17.5%] w-px bg-linear-to-b from-info-100 via-info-100 to-transparent opacity-20" />
         <span className="absolute top-[30%] left-[21.58%] h-[8.8%] w-px bg-linear-to-b from-info-400 via-info-400 to-transparent opacity-25" />
       </div>
-      <div className="mx-auto flex w-full max-w-240 flex-col items-center gap-4 px-6 pt-36 text-center md:pt-48">
-        <h1
-          className="font-display text-display font-medium sm:text-display-sm md:text-display-2xl md:leading-20"
-          id="edtech-hero-title"
-        >
+      <div className="mx-auto flex w-full max-w-240 flex-col items-center gap-4 px-(--page-gutter) pt-(--hero-top) text-center">
+        <h1 className="text-h1 font-medium" id="edtech-hero-title">
           <Entrance as="span" className="block">
             {title}
           </Entrance>

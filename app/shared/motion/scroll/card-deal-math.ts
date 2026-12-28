@@ -5,8 +5,8 @@ export function span(p: number, from: number, to: number) {
   return t * t * (3 - 2 * t);
 }
 
-/** Canvas units: card width plus the gap between slots. */
-const SLOT_STEP = 330;
+/** Canvas px between neighbouring cards in the row (the row's `gap-6`); a slot step is a card width plus this. */
+export const SLOT_GAP = 24;
 /** How far above its slot the stack starts, and the extra lift per card. */
 const STACK_RISE = 430;
 const STACK_RISE_STEP = 6;
@@ -21,7 +21,10 @@ export function dealProgress(top: number, viewportHeight: number) {
   return Math.min(1, Math.max(0, (viewportHeight * 0.55 - top) / (viewportHeight * 0.65)));
 }
 
-/** Where card `index` of `count` is at progress `p`: offsets from its slot in canvas px, and the fan angle in degrees. */
+/**
+ * Where card `index` of `count` is at progress `p`: the offset from its slot in slot steps (the cards share the row's
+ * width, so a step is one card width plus `SLOT_GAP`), the lift in canvas px, and the fan angle in degrees.
+ */
 export function dealPose(p: number, index: number, count: number) {
   const spread = span(p, 0.12, 0.68);
   const left = 1 - spread;
@@ -29,7 +32,7 @@ export function dealPose(p: number, index: number, count: number) {
 
   return {
     rotate: (index - mid) * FAN_STEP * Math.sin(Math.PI * spread),
-    x: (mid - index) * SLOT_STEP * left,
+    slots: (mid - index) * left,
     y: -(STACK_RISE + index * STACK_RISE_STEP) * left,
   };
 }

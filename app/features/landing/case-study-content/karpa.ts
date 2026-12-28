@@ -8,6 +8,10 @@ const img = (name: string, w: number, h: number, alt: string, position?: string)
 const BLURB =
   'Karpa Health helps healthcare businesses offering GLP-1, HRT/TRT, peptide therapy, skincare, and other wellness treatments launch branded telehealth services without the technical overhead of building their own infrastructure.';
 
+/** On phones the hero background blends from a light wash into the blue of the picture, in light and dark mode. */
+const PHONE_HERO_WASH =
+  'max-sm:bg-[linear-gradient(180deg,color-mix(in_srgb,var(--color-info-400)_12%,var(--color-white)),color-mix(in_srgb,var(--color-info-400)_50%,var(--color-white))_--spacing(110))]';
+
 /** Static page copy and asset paths, no logic; kept in one file so the page reads top to bottom (over 300 lines for that reason). */
 export const KARPA: CaseStudyContent = {
   accentClassName: 'text-brand-karpa',
@@ -76,8 +80,9 @@ export const KARPA: CaseStudyContent = {
   },
   hero: {
     blurb: BLURB,
-    blurbClassName: 'text-neutral-2200',
+    blurbClassName: 'text-neutral-2200 max-sm:mt-4 max-sm:text-body-base',
     chips: [{ active: true, label: '50 states covered' }, { label: '100% licensed providers' }],
+    className: PHONE_HERO_WASH,
     image: img(
       'hero',
       2636,
@@ -86,9 +91,9 @@ export const KARPA: CaseStudyContent = {
     ),
     kind: 'banner',
     subtitle: 'White-label telehealth platform',
-    subtitleClassName: 'text-info-1200',
+    subtitleClassName: 'text-info-1200 max-sm:text-body-lg',
     title: 'Karpa Health',
-    titleClassName: 'text-neutral-2200',
+    titleClassName: 'text-neutral-2200 max-sm:mt-6',
     video: caseVideo(
       'karpa',
       'hero',
@@ -169,9 +174,9 @@ export const KARPA: CaseStudyContent = {
   },
   related: RELATED_CASES,
   screens: {
-    className: 'pb-55',
     durationSeconds: 40,
     fit: 'cover',
+    pausable: false,
     images: [
       img(
         'screen-1',

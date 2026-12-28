@@ -55,9 +55,7 @@ export function EdtechSolutionCard({ className, delay = 0, solution }: EdtechSol
             <h3
               className={cn(
                 'font-display font-semibold',
-                solution.titleSize === 'lg'
-                  ? 'text-heading-xl font-medium'
-                  : 'text-heading-lg leading-7.5',
+                solution.titleSize === 'lg' ? 'text-h4 font-medium' : 'text-heading-lg leading-7.5',
               )}
             >
               {solution.title}

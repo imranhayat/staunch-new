@@ -138,6 +138,7 @@
   ],
   "CaseStudyHero": [
     "Typography",
+    "Tag",
     "Button"
   ],
   "CaseStudyMotion": [
@@ -146,7 +147,8 @@
   ],
   "CaseStudyStory": [
     "Typography",
-    "HeightCollapse"
+    "HeightCollapse",
+    "Tag"
   ],
   "Chart": [
     "Typography",

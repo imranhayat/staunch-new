@@ -10,20 +10,17 @@ export function HeroSection() {
   return (
     <section
       aria-labelledby="hero-title"
-      className="relative isolate flex min-h-screen items-center overflow-hidden px-6 py-32 1296:px-0 lg:py-0"
+      className="relative isolate flex min-h-screen items-start overflow-hidden px-(--page-gutter) pt-(--hero-top) pb-(--section-gap)"
       id="top"
     >
       <HeroBackground media={HERO_MEDIA} />
-      <div className="mx-auto w-full max-w-wide">
+      <div className="mx-auto w-full max-w-content">
         <div className="relative max-w-157 lg:min-h-103">
-          <h1
-            className="font-display text-display-sm font-medium text-white md:text-display-lg lg:text-display-2xl"
-            id="hero-title"
-          >
+          <h1 className="text-h1 font-medium text-white" id="hero-title">
             <LettersIn text={HERO_COPY.title} />
           </h1>
           <div className="mt-3 flex max-w-150 flex-col gap-6">
-            <Entrance as="p" className="text-lead text-white" delayMs={900}>
+            <Entrance as="p" className="text-lead text-white max-md:text-body-lg" delayMs={900}>
               {HERO_COPY.description}
             </Entrance>
             <Entrance className="flex flex-wrap items-stretch gap-4" delayMs={1050}>

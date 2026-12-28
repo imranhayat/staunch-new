@@ -8,22 +8,22 @@ export function AiCasesSection() {
   return (
     <section
       aria-labelledby={TITLE_ID}
-      className="relative isolate overflow-x-clip bg-black pt-16 pb-16 text-white md:pt-20 md:pb-20"
+      className="relative isolate overflow-x-clip bg-black px-(--page-gutter) py-(--section-gap) text-white"
       id="ai-case-studies"
     >
-      <div className="mx-auto flex max-w-224 flex-col items-center gap-4 px-4 text-center">
+      <div className="mx-auto flex max-w-224 flex-col items-center gap-4 text-center">
         <SectionIntro
           description={AI_CASES_COPY.description}
           descriptionClassName="max-w-185 text-heading-sm text-neutral-300 md:text-lead"
           descriptionDelay={0.1}
           title={AI_CASES_COPY.title}
-          titleClassName="font-display text-display-md font-medium tracking-tighter md:text-display-lg md:leading-16"
+          titleClassName="text-h2 font-medium"
           titleId={TITLE_ID}
         />
       </div>
       <CaseStudyStack
         cases={AI_CASES}
-        className="relative z-10 mx-auto mt-10 flex w-full max-w-338 flex-col gap-10 px-4 md:mt-20"
+        className="relative z-10 mx-auto mt-10 flex w-full max-w-content flex-col gap-10 md:mt-20"
       />
     </section>
   );

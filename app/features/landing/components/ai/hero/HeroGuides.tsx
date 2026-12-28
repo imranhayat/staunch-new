@@ -11,7 +11,7 @@ export function HeroGuides() {
     >
       <div className="absolute inset-x-0 top-0 h-px bg-white-a10" />
       <div className="absolute inset-x-0 bottom-19 h-px bg-white-a10" />
-      <div className="relative mx-6 h-full 1286:mx-auto 1286:max-w-310">
+      <div className="relative mx-(--page-gutter) h-full 1440:mx-auto 1440:max-w-content">
         <div className="absolute inset-y-0 left-0 w-px bg-white-a10" />
         <div className="absolute inset-y-0 right-0 w-px bg-white-a10" />
         <div className="absolute inset-x-0 top-0 bottom-19">

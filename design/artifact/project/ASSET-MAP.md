@@ -96,6 +96,10 @@ Which file in `site-assets/` each page draws, by page and section. To change a p
 - `images/ai/case-fiverr-bg.webp`
 - `images/ai/case-repairpricer-bg.webp`
 - `images/ai/case-writenow-bg.webp`
+- `images/landing/case-backops-cover.webp`
+- `images/landing/case-fiverr-cover.webp`
+- `images/landing/case-repairpricer-cover.webp`
+- `images/landing/case-writenow-cover.webp`
 - `logos/clients/backops.webp` — BackOps
 - `logos/clients/fiverr-white.svg` — Fiverr
 - `logos/clients/repairpricer-lockup.svg` — Repair Pricer
@@ -424,6 +428,8 @@ Which file in `site-assets/` each page draws, by page and section. To change a p
 ### edtech-case-studies
 
 - `images/landing/case-scholarden-bg.webp`
+- `images/landing/case-scholarden-cover.webp`
+- `images/landing/case-stellargre-cover.webp`
 - `images/landing/case-stellargre-phone.webp`
 - `images/landing/stellar-ribbon-mid.webp`
 - `images/landing/stellar-ribbon-top.webp`
@@ -521,9 +527,13 @@ Which file in `site-assets/` each page draws, by page and section. To change a p
 ### healthtech-case-studies
 
 - `images/landing/case-bliv-bg.webp`
+- `images/landing/case-bliv-cover.webp`
 - `images/landing/case-karpa-bg.webp`
+- `images/landing/case-karpa-cover.webp`
 - `images/landing/case-saferhealth-bg.webp`
+- `images/landing/case-saferhealth-cover.webp`
 - `images/landing/case-sparrowell-bg.webp`
+- `images/landing/case-sparrowell-cover.webp`
 - `logos/clients/bliv.svg` — Bliv
 - `logos/clients/karpa.svg` — Karpa
 - `logos/clients/saferhealth-reverse.svg` — Safer Health
@@ -547,7 +557,10 @@ Which file in `site-assets/` each page draws, by page and section. To change a p
 - `icons/ui/star-fall-minimalistic-2.svg` (background)
 - `images/ai/case-repairpricer-bg.webp`
 - `images/landing/case-homebldr-bg.webp`
+- `images/landing/case-homebldr-cover.webp`
 - `images/landing/case-instashowing-bg.webp`
+- `images/landing/case-instashowing-cover.webp`
+- `images/landing/case-repairpricer-cover.webp`
 - `images/landing/logo-homebldr.png` — Homebldr
 - `images/landing/prop-house.webp`
 - `images/landing/prop-keys.webp`
@@ -564,6 +577,8 @@ Which file in `site-assets/` each page draws, by page and section. To change a p
 - `icons/ui/home-smile.svg` (background)
 - `icons/ui/star-fall-minimalistic-2.svg` (background)
 - `images/landing/case-scholarden-bg.webp`
+- `images/landing/case-scholarden-cover.webp`
+- `images/landing/case-stellargre-cover.webp`
 - `images/landing/case-stellargre-phone.webp`
 - `images/landing/edu-folder.webp`
 - `images/landing/edu-laptop.webp`
@@ -611,9 +626,13 @@ Which file in `site-assets/` each page draws, by page and section. To change a p
 - `icons/ui/shield.svg` (background)
 - `icons/ui/user-check.svg` (background)
 - `images/landing/case-bliv-bg.webp`
+- `images/landing/case-bliv-cover.webp`
 - `images/landing/case-karpa-bg.webp`
+- `images/landing/case-karpa-cover.webp`
 - `images/landing/case-saferhealth-bg.webp`
+- `images/landing/case-saferhealth-cover.webp`
 - `images/landing/case-sparrowell-bg.webp`
+- `images/landing/case-sparrowell-cover.webp`
 - `images/landing/health-lattice.webp`
 - `images/landing/health-lungs-640.webp`
 - `images/landing/health-network-glow.webp` (video poster)
@@ -703,7 +722,10 @@ Which file in `site-assets/` each page draws, by page and section. To change a p
 
 - `images/ai/case-repairpricer-bg.webp`
 - `images/landing/case-homebldr-bg.webp`
+- `images/landing/case-homebldr-cover.webp`
 - `images/landing/case-instashowing-bg.webp`
+- `images/landing/case-instashowing-cover.webp`
+- `images/landing/case-repairpricer-cover.webp`
 - `images/landing/logo-homebldr.png` — Homebldr
 - `logos/clients/instashowing-white.svg` — Instashowing
 - `logos/clients/repairpricer-lockup.svg` — Repair Pricer

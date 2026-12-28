@@ -27,7 +27,7 @@ const twMerge = extendTailwindMerge({
         'card-md',
         'card-lg',
       ],
-      container: ['page', 'wide', 'extra-wide'],
+      container: ['page', 'content', 'wide', 'extra-wide'],
     },
     classGroups: {
       'font-size': [
@@ -49,6 +49,12 @@ const twMerge = extendTailwindMerge({
             'display-xl',
             'display-2xl',
             'display-3xl',
+            'h1',
+            'h2',
+            'h3',
+            'h4',
+            'h5',
+            'h6',
             '42',
             '120',
             '200',
@@ -59,6 +65,10 @@ const twMerge = extendTailwindMerge({
         {
           shadow: [
             'card',
+            'pill-glass',
+            'pill-glass-dark',
+            'pill-knob',
+            'pill-knob-dark',
             'card-hover',
             'divider-end',
             'drag',

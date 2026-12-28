@@ -21,7 +21,7 @@ export function EdtechSection() {
       }
       artClassName="h-45 md:h-75"
       cards={
-        <div className="grid w-full grid-cols-[minmax(0,1fr)] gap-4 1200:w-290 1200:grid-cols-[428fr_717fr]">
+        <div className="grid w-full grid-cols-[minmax(0,1fr)] gap-4 1248:grid-cols-[428fr_717fr]">
           <Reveal>
             <EdtechInstitutionCard />
           </Reveal>

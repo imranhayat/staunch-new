@@ -41,10 +41,10 @@ const DESCRIPTION_CLASS = {
 } as const;
 
 const TITLE_CLASS = {
-  banner: 'text-[length:clamp(var(--text-heading-sm),3.19cqw,var(--text-heading-lg))]',
-  full: 'text-heading-sm md:text-heading-lg',
-  half: 'text-[length:clamp(var(--text-heading-sm),3.72cqw,var(--text-heading-lg))]',
-  soap: 'text-[length:clamp(var(--text-heading-sm),4.44cqw,var(--text-heading-lg))]',
+  banner: 'text-h4',
+  full: 'text-h4',
+  half: 'text-h4',
+  soap: 'text-h4',
 } as const;
 
 /** The full-width card has no scaled stage, so its visual needs its own layer for the scrim's backdrop blur to reach it. */

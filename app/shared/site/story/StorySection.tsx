@@ -1,6 +1,7 @@
 import { useInView } from 'motion/react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 
+import { cn } from '@/shared/lib/utils';
 import { CtaButton } from '@/shared/motion/button';
 import { type OrbitItem, OrbitRing } from '@/shared/motion/loop/orbit-ring';
 import { useReducedMotion } from '@/shared/ui/motion';
@@ -60,8 +61,8 @@ function buildItems(chapters: readonly StoryChapter[]): readonly OrbitItem[] {
 
 /** The cover in the heading's thumbnail changes this often, in seconds. */
 const THUMB_SECONDS = 0.7;
-const THUMB_WIDTH = 42;
-const THUMB_MARGIN = 16;
+const THUMB_WIDTH = 26;
+const THUMB_MARGIN = 10;
 
 /** Writes the heading thumbnail's width, margin, fade and current cover straight to the DOM, once per frame. */
 function paintThumb(thumb: HTMLElement, ease: number, time: number, covers: number) {
@@ -131,14 +132,14 @@ function StoryRing({ chapters, copy }: { chapters: readonly StoryChapter[]; copy
         >
           <div className="absolute top-94.5 left-105 w-150 text-center">
             <h2
-              className="font-display text-6xl leading-17 font-semibold tracking-[-0.03em] whitespace-nowrap text-neutral-2200 dark:text-white"
+              className="text-h2 font-semibold whitespace-nowrap text-neutral-2200 dark:text-white"
               id="story-title"
             >
               {copy.lead}
               {past ? ' ' : ''}
               <span
                 aria-hidden
-                className="relative inline-block h-14.5 overflow-hidden rounded-xs align-[calc(--spacing(-1.5))] shadow-float-sm"
+                className="relative inline-block h-9 overflow-hidden rounded-xs align-[calc(--spacing(-1))] shadow-float-sm"
                 ref={thumbRef}
               >
                 {chapters.map((chapter) => (
@@ -169,15 +170,21 @@ function StoryRing({ chapters, copy }: { chapters: readonly StoryChapter[]; copy
 
 export function StorySection({
   chapters,
+  className,
   copy,
 }: {
   chapters: readonly StoryChapter[];
+  /** Merged over the section's own classes, e.g. to set its outer spacing from the page. */
+  className?: string;
   copy: StoryCopy;
 }) {
   return (
     <section
       aria-labelledby="story-title"
-      className="relative overflow-hidden bg-neutral-100 py-16 dark:bg-neutral-2200 900:py-0"
+      className={cn(
+        'relative overflow-hidden bg-neutral-100 py-16 dark:bg-neutral-2200 max-900:px-(--page-gutter) 900:py-0',
+        className,
+      )}
       data-nav-tone="on-light"
       id={copy.id}
     >

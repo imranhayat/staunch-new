@@ -11,7 +11,7 @@ export function EdtechLmsCard() {
   const { description, title } = EDTECH_CARDS.courseware;
 
   return (
-    <GlassCard className="1200:h-112" innerClassName="bg-neutral-1900">
+    <GlassCard className="1248:h-112" innerClassName="bg-neutral-1900">
       <img
         alt=""
         aria-hidden
@@ -21,14 +21,14 @@ export function EdtechLmsCard() {
         src="/images/landing/edu-orange-blur.webp"
         width={373}
       />
-      <div className="relative flex flex-col px-6 pt-10 pb-8 1200:block 1200:h-full 1200:p-0">
-        <div className="flex max-w-66 flex-col gap-3 text-white 1200:absolute 1200:top-11 1200:left-11">
-          <h3 className="font-display text-heading-xl font-medium">{title}</h3>
+      <div className="relative flex flex-col px-6 pt-10 pb-8 1248:block 1248:h-full 1248:p-0">
+        <div className="flex max-w-66 flex-col gap-3 text-white 1248:absolute 1248:top-11 1248:left-11">
+          <h3 className="text-h4 font-medium">{title}</h3>
           <p className="text-body-lg">{description}</p>
         </div>
         <div
           aria-hidden
-          className="group/diagram relative mx-auto mt-8 h-75 w-80 shrink-0 max-sm:360:origin-top max-sm:360:scale-[0.85] max-sm:360:-mb-10 max-360:origin-top-left max-360:scale-[0.72] max-360:-mb-21 1200:absolute 1200:top-13 1200:left-77 1200:mx-0 1200:mt-0"
+          className="group/diagram relative mx-auto mt-8 h-75 w-80 shrink-0 max-sm:360:origin-top max-sm:360:scale-[0.85] max-sm:360:-mb-10 max-360:origin-top-left max-360:scale-[0.72] max-360:-mb-21 1248:absolute 1248:top-13 1248:left-77 1248:mx-0 1248:mt-0"
         >
           <svg className="absolute inset-0 size-full" fill="none" viewBox="0 0 319 301">
             <path className={LINE} d="M116 157.5H227" />

@@ -27,17 +27,15 @@ export function ChallengePanels({
   title = 'The Challenge',
 }: ChallengePanelsProps) {
   return (
-    <section className={cn('bg-black pt-33 pb-33 text-white', className)}>
+    <section
+      className={cn(
+        'bg-black pt-(--section-gap) pb-0 text-white [&_[data-accordion-row]:last-child]:border-b-0',
+        className,
+      )}
+    >
       <CaseContainer>
         <PanelAccordion
-          heading={
-            <CaseSectionHeading
-              className="mb-9"
-              intro={intro}
-              title={title}
-              titleClassName="text-[length:clamp(--spacing(9),5vh,--spacing(13))] leading-[1.21]"
-            />
-          }
+          heading={<CaseSectionHeading className="mb-9" intro={intro} title={title} />}
           panels={panels.map((panel, index) => ({
             id: panel.title,
             image: (

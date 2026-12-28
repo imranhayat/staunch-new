@@ -14,14 +14,14 @@ export function LandingPage() {
   return (
     <>
       <HeroSection />
-      <LogoWall />
+      <LogoWall className="py-(--section-gap)" phoneRow />
       <WhyStaunchSection />
       <FeaturedGrid />
       <HealthtechSection />
       <ProptechSection />
       <EdtechSection />
       <TestimonialsSection />
-      <CtaBanner />
+      <CtaBanner className="pt-(--section-gap)" />
       <TeamCarousel />
       <FaqSection />
     </>

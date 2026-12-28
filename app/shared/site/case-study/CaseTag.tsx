@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 
-import { cn } from '@/shared/lib/utils';
+import { Tag } from '@/shared/ui/tag';
 
 export interface CaseTagProps {
   /** The highlighted tag (usually the industry) is violet; every other tag is white. */
@@ -12,14 +12,8 @@ export interface CaseTagProps {
 /** The one tag chip used on every case study card and case study page. */
 export function CaseTag({ active = false, children, className }: CaseTagProps) {
   return (
-    <span
-      className={cn(
-        'inline-flex min-h-8 max-w-full items-center rounded-sm px-3 py-1 font-display text-body-base font-medium uppercase',
-        active ? 'bg-primary text-white' : 'bg-white text-black',
-        className,
-      )}
-    >
+    <Tag className={className} showDot={false} tone={active ? 'brand' : 'neutral'}>
       {children}
-    </span>
+    </Tag>
   );
 }

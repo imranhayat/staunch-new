@@ -41,7 +41,7 @@ export function IndustryShell({
   return (
     <section
       aria-labelledby={`${id}-title`}
-      className="relative isolate overflow-x-clip bg-neutral-2200 pb-16 text-white md:pb-25"
+      className="relative isolate overflow-x-clip bg-neutral-2200 pb-(--section-gap) text-white"
       id={id}
       ref={sectionRef}
     >
@@ -53,11 +53,8 @@ export function IndustryShell({
         )}
         watch={sectionRef}
       />
-      <div className="px-4 pt-16 text-center md:pt-25">
-        <h2
-          className="font-display text-display-md font-medium tracking-tighter md:text-display-lg md:leading-16"
-          id={`${id}-title`}
-        >
+      <div className="px-(--page-gutter) pt-(--section-gap) text-center">
+        <h2 className="text-h2 font-medium text-balance" id={`${id}-title`}>
           {title}
         </h2>
         <p
@@ -90,11 +87,13 @@ export function IndustryShell({
       <div aria-hidden className={cn('relative mx-auto w-full max-w-360', artClassName)}>
         {art}
       </div>
-      <div className="relative z-10 mx-auto w-full max-w-298 px-4">{cards}</div>
+      <div className="relative z-10 mx-auto w-full max-w-[calc(var(--container-content)+var(--page-gutter)*2)] px-(--page-gutter)">
+        {cards}
+      </div>
       <CaseStudyStack
         cases={cases}
         className={cn(
-          'relative z-10 mx-auto mt-12 flex w-full max-w-338 flex-col gap-4 px-4 md:mt-16 md:gap-10',
+          'relative z-10 mx-auto mt-12 flex w-full max-w-[calc(var(--container-content)+var(--page-gutter)*2)] flex-col gap-4 px-(--page-gutter) md:mt-16 md:gap-10',
           casesClassName ?? 'md:mt-53',
         )}
       />

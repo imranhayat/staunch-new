@@ -111,11 +111,21 @@ const base = existsSync(basePath)
       launch: {},
       title: 'Design',
     };
+// A page board a designer added at another width (Page-<Key>-320, -768 ...) is their work: this script only makes 1440 boards, so those stay.
+const designerBoards = new Set(
+  Object.keys(base.boards).filter(
+    (n) => /^Page-.+-\d+\.dc\.html$/.test(n) && !n.endsWith('-1440.dc.html') && existsSync(join(out, n)),
+  ),
+);
 // Drop the boards this script made earlier; anything else on the canvas (starter board, designers' boards) stays.
 for (const name of Object.keys(base.boards)) {
-  if (name.startsWith('Page-') || name === 'Assets.dc.html') delete base.boards[name];
+  if ((name.startsWith('Page-') && !designerBoards.has(name)) || name === 'Assets.dc.html') {
+    delete base.boards[name];
+  }
 }
-base.order = base.order.filter((n) => !n.startsWith('Page-') && n !== 'Assets.dc.html');
+base.order = base.order.filter(
+  (n) => (!n.startsWith('Page-') || designerBoards.has(n)) && n !== 'Assets.dc.html',
+);
 // The starter boards ("Desktop" and the "Button check") were removed on request; keep them out of the canvas.
 for (const name of ['Artboard-p9n5.dc.html', 'Main.dc.html']) {
   delete base.boards[name];
@@ -124,7 +134,9 @@ for (const name of ['Artboard-p9n5.dc.html', 'Main.dc.html']) {
 base.order = base.order.filter((n) => n !== 'Artboard-p9n5.dc.html' && n !== 'Main.dc.html');
 // Page artboards of pages that are no longer built (removed pages) must not linger on disk.
 for (const name of readdirSync(out)) {
-  if (name.startsWith('Page-') && name.endsWith('.dc.html')) rmSync(join(out, name));
+  if (name.startsWith('Page-') && name.endsWith('.dc.html') && !designerBoards.has(name)) {
+    rmSync(join(out, name));
+  }
 }
 
 let y = 2300;

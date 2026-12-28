@@ -70,13 +70,14 @@ function RowText({
     <p className="m-0 max-w-110 text-heading-md leading-7 tracking-[-0.015em]">
       <FillWords
         activeColor={leadColor}
-        className="font-medium max-900:text-(--rows-lead)!"
+        className="font-medium max-900:text-(--rows-lead)! 900:text-heading-lg"
         progress={progress}
         restColor={LEAD_REST}
         span={24}
         trailingSpace
         words={lead}
       />
+      <br className="max-900:hidden" />
       <FillWords
         activeColor={WHITE}
         className="max-900:text-white!"
@@ -180,7 +181,10 @@ export function ScrollRows({
                   </span>
                   {reduced ? (
                     <p className="m-0 max-w-110 text-heading-md leading-7 tracking-[-0.015em] text-white">
-                      <span className="font-medium text-(--rows-lead)">{row.lead} </span>
+                      <span className="font-medium text-(--rows-lead) 900:text-heading-lg">
+                        {row.lead}{' '}
+                      </span>
+                      <br className="max-900:hidden" />
                       {row.body}
                     </p>
                   ) : (

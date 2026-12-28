@@ -2,6 +2,7 @@
 @font-face { font-family: "Inter"; src: url("fonts/inter-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
 @font-face { font-family: "Inter Tight"; src: url("fonts/inter-tight-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
 @font-face { font-family: "DM Mono"; src: url("fonts/dm-mono-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Staunch Numerals"; src: url("fonts/dm-mono-latin-500-normal.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
 :root, [data-theme="light"] {
   --color-white: #ffffff;
   --color-white-a05: #ffffff0d;
@@ -249,6 +250,18 @@
   --color-brand-homebldr: #ec4b27;
   --color-brand-instashowing: #ff6f6f;
   --color-brand-karpa: #0c50ec;
+  --color-brand-backops-deep: #2c2016;
+  --color-brand-bliv-deep: #181469;
+  --color-brand-fiverr-deep: #022e18;
+  --color-brand-homebldr-deep: #7c2406;
+  --color-brand-instashowing-deep: #341230;
+  --color-brand-karpa-deep: #0a2c74;
+  --color-brand-repairpricer-deep: #081e40;
+  --color-brand-saferhealth-deep: #082a24;
+  --color-brand-scholarden-deep: #300a7a;
+  --color-brand-sparrowell-deep: #782e04;
+  --color-brand-stellargre-deep: #08103e;
+  --color-brand-writenow-deep: #0c2860;
   --color-brand-bliv-a60: #6254f099;
   --status-green: var(--color-success);
   --status-amber: var(--color-warning);
@@ -362,6 +375,10 @@
   --shadow-ring-soft: 0 0 0 1px #00000012;
   --shadow-raised: inset 0 1px 0 #ffffff33, 0 24px 50px #00000073;
   --text-shadow-soft: 0 4px 52px #0000003d;
+  --shadow-pill-glass: inset 0 1px 0 #ffffffcc, inset 0 0 0 1px #ffffffa6, 0 4px 14px #7137fb33;
+  --shadow-pill-glass-dark: inset 0 1px 0 #ffffff40, inset 0 0 0 1px #ffffff1a, 0 4px 14px #0000004d;
+  --shadow-pill-knob: 0 2px 8px #7137fb33, inset 0 1px 0 #ffffff80;
+  --shadow-pill-knob-dark: 0 2px 8px #00000066, inset 0 1px 0 #ffffff80;
   --inset-shadow-glass: inset 0 1px 0 #ffffff59, inset 0 0 0 1px #ffffff1a;
 }
 [data-theme="dark"] {

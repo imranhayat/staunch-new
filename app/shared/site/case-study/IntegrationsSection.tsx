@@ -64,7 +64,7 @@ export function IntegrationsSection({
         aria-hidden
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(105%_58%_at_72%_114%,var(--color-info-650),var(--color-info-950-a80)_40%,transparent_80%),radial-gradient(70%_50%_at_2%_114%,var(--color-primary-550-a95),var(--color-info-1350-a45)_50%,transparent_80%),radial-gradient(34%_52%_at_104%_60%,var(--color-info-1250-a70),transparent_75%),radial-gradient(30%_60%_at_-6%_62%,var(--color-primary-550-a60),transparent_78%),radial-gradient(40%_22%_at_0%_0%,var(--color-info-1550-a55),transparent_75%)]"
       />
-      <div className="relative mx-auto grid w-[calc(var(--s)*1360)] grid-cols-1 items-start gap-y-[calc(var(--s)*50)] py-[calc(var(--s)*120)] [--s:calc(100cqw/1440)] max-900:[--s:max(calc(100cqw/860),--spacing(0.25))] max-900:w-[min(calc(var(--s)*780),calc(100%---spacing(10)))] max-900:py-[calc(var(--s)*80)] 900:grid-cols-[calc(var(--s)*450)_1fr] 900:gap-x-[calc(var(--s)*80)]">
+      <div className="relative mx-auto grid w-[calc(100%-var(--page-gutter)*2)] grid-cols-1 items-start gap-y-[calc(var(--s)*50)] py-(--section-gap) [--s:calc(100cqw/1440)] max-900:[--s:max(calc(100cqw/860),--spacing(0.25))] 900:grid-cols-[calc(var(--s)*450)_1fr] 900:gap-x-[calc(var(--s)*80)]">
         <div className="900:sticky 900:top-[calc(var(--s)*120)]">
           <ScrollReveal range={[0, 0.55]}>
             <span className="inline-block rounded-[calc(var(--s)*9)] bg-info-650/30 px-[calc(var(--s)*22)] py-[calc(var(--s)*9)] text-[calc(var(--s)*15)] font-medium tracking-[0.01em]">
@@ -72,7 +72,7 @@ export function IntegrationsSection({
             </span>
           </ScrollReveal>
           <ScrollReveal range={[0, 0.55]}>
-            <h2 className="mt-[calc(var(--s)*30)] mb-0 text-42 leading-[1.04] font-medium tracking-[-0.025em]">
+            <h2 className="mt-[calc(var(--s)*30)] mb-0 text-h2 font-medium text-balance">
               {title}
             </h2>
           </ScrollReveal>
@@ -100,7 +100,7 @@ export function IntegrationsSection({
             </ScrollReveal>
           ) : null}
         </div>
-        <div className="flex flex-col gap-[calc(var(--s)*30)]">
+        <div className="flex flex-col gap-[calc(var(--s)*30)] max-900:pl-7.5">
           {groups.map((group, groupIndex) => (
             <div
               className="flex flex-col gap-[calc(var(--s)*30)] not-first:mt-[calc(var(--s)*27)]"

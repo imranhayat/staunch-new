@@ -33,7 +33,7 @@ export function ButtonSiteSection() {
     <ComponentSection
       id="button-site"
       title="Button, site variants"
-      description="Marketing-site buttons: DM Mono uppercase label, 8px corners, 40px (md) or 52px (lg). Scoped by data-site=staunch. Primary, glass (Dark), outline (Light) and soft (On light) follow the drawn default, hover and focus; focus is a solid dark fill with a white label and no stroke (primary goes deeper violet). Pressed, disabled and the white variant's states are derived from the design tokens."
+      description="Marketing-site buttons: uppercase Inter Tight label with DM Mono digits, 8px corners, 40px (md) or 52px (lg). Scoped by data-site=staunch. Primary, glass (Dark), outline (Light) and soft (On light) follow the drawn default, hover and focus; focus is a solid dark fill with a white label and no stroke (primary goes deeper violet). Pressed, disabled and the white variant's states are derived from the design tokens."
     >
       <div data-site="staunch">
         {SITE_VARIANTS.map(({ label, labelClass = 'text-fg-inverse', surface, variant }) => (

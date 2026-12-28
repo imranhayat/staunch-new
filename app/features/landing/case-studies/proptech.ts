@@ -19,6 +19,7 @@ export const PROPTECH_CASE_STUDIES = [
     tags: ['Real-Time Market Visibility'],
     title: 'Instashowing',
     tone: 'light',
+    tintClassName: '[--case-tint:var(--color-brand-instashowing-deep)]',
   },
   {
     bgHeight: 992,
@@ -34,6 +35,7 @@ export const PROPTECH_CASE_STUDIES = [
     tags: ['30,000+ Active Users', '1M+ Listings'],
     title: 'Homebldr',
     tone: 'dark',
+    tintClassName: '[--case-tint:var(--color-brand-homebldr-deep)]',
   },
   {
     bgClassName: 'md:inset-auto md:-top-7 md:left-0 md:h-220 md:w-full',
@@ -56,5 +58,6 @@ export const PROPTECH_CASE_STUDIES = [
     tags: ['Home Inspection', 'Smarter Negotiation'],
     title: 'Resolv by Repair Pricer',
     tone: 'light',
+    tintClassName: '[--case-tint:var(--color-brand-repairpricer-deep)]',
   },
 ] as const satisfies readonly CaseStudy[];

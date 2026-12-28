@@ -34,18 +34,18 @@ const PROMINENT_SLOT = SLOT_SIZES.indexOf('lg');
 
 export function SafeguardsCard() {
   return (
-    <RimCard className="lg:h-95" innerClassName="bg-neutral-1600">
+    <RimCard className="1200:h-95" innerClassName="bg-neutral-1600">
       <img
         alt=""
         aria-hidden
-        className="absolute inset-0 size-full object-cover lg:inset-auto lg:-top-50 lg:left-0 lg:size-auto lg:max-w-none"
+        className="absolute inset-0 size-full object-cover 1200:inset-auto 1200:-top-50 1200:left-0 1200:size-auto 1200:max-w-none"
         height={770}
         loading="lazy"
         src="/images/landing/health-safeguards-bg.webp"
         width={736}
       />
       <div className="relative flex h-full flex-col items-start justify-between gap-8 px-6 py-8 sm:flex-row sm:items-center sm:py-0 sm:pr-13 sm:pl-13">
-        <h3 className="font-display text-display-md font-medium text-white">
+        <h3 className="text-h4 font-medium text-white">
           {SAFEGUARDS.title.map((line) => (
             <span className="block" key={line}>
               {line}

@@ -1,11 +1,7 @@
-import { ArrowUpRightIcon } from '@phosphor-icons/react/ArrowUpRight';
-import { useState } from 'react';
-import { Link } from 'react-router';
-
 import { cn } from '@/shared/lib/utils';
+import { CtaButton } from '@/shared/motion/button';
 import { HoverZoom } from '@/shared/motion/reveal/hover-zoom';
 import { ScrollReveal } from '@/shared/motion/scroll/scroll-reveal';
-import { RollLetters } from '@/shared/motion/text/roll-letters';
 
 import { CaseContainer } from './CaseContainer';
 import { CaseImg } from './CaseImg';
@@ -71,30 +67,10 @@ function StatValue({
   );
 }
 
-function AboutLink({ href, tiles }: { href: string; tiles: boolean }) {
-  const [hovered, setHovered] = useState(false);
-
-  return (
-    <Link
-      className={cn(
-        'group/about flex items-center justify-between bg-neutral-1950 text-white dark:bg-white-a10 outline-none focus-visible:shadow-focus',
-        tiles
-          ? 'h-18 rounded-2xl px-6 text-heading-sm font-medium'
-          : 'm-2.5 rounded-2xl px-5 py-4 text-body-lg',
-      )}
-      to={href}
-      onBlur={() => setHovered(false)}
-      onFocus={() => setHovered(true)}
-      onPointerEnter={() => setHovered(true)}
-      onPointerLeave={() => setHovered(false)}
-    >
-      <RollLetters hovered={hovered} label="More about us" />
-      <ArrowUpRightIcon
-        aria-hidden
-        className="size-icon-md transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/about:translate-x-1 group-hover/about:-translate-y-1"
-      />
-    </Link>
-  );
+/** First stat of the last row on tablet (6-column grid): two columns each, but 4 and 5 stats take three. */
+function lastRowStart(count: number) {
+  if (count === 4) return 2;
+  return count > 3 ? 3 : 0;
 }
 
 /** Key numbers beside a wide product picture, both rising in with the scroll. */
@@ -107,12 +83,11 @@ export function StatsPanel({
   variant = 'list',
 }: StatsPanelProps) {
   const tiles = variant === 'tiles';
+  const wide = stats.length === 4 || stats.length === 5;
+  const lastRow = lastRowStart(stats.length);
 
   return (
-    <CaseContainer
-      className={cn('bg-white dark:bg-neutral-2200', tiles ? 'mt-15' : 'pb-28')}
-      width={tiles ? 1384 : 1360}
-    >
+    <CaseContainer className="bg-white pt-(--section-gap) pb-0 dark:bg-neutral-2200">
       <ScrollReveal
         className={cn(
           'flex flex-wrap gap-4',
@@ -121,7 +96,7 @@ export function StatsPanel({
       >
         <div
           className={cn(
-            'flex min-w-0 flex-col',
+            'flex min-w-0 flex-col sm:max-900:grid sm:max-900:max-w-none sm:max-900:basis-full sm:max-900:grid-cols-6',
             tiles
               ? 'min-w-70 grow-0 shrink basis-105 gap-1.5'
               : 'max-md:max-w-none md:max-w-85 grow shrink basis-65 rounded-3xl bg-white p-2.5 shadow-ring-soft dark:bg-neutral-1850 dark:shadow-none',
@@ -131,11 +106,15 @@ export function StatsPanel({
             <div
               className={cn(
                 'flex flex-1 flex-col',
+                wide && (stats.length === 4 || index >= 3)
+                  ? 'sm:max-900:col-span-3'
+                  : 'sm:max-900:col-span-2',
                 tiles
                   ? 'gap-3 rounded-2xl bg-white p-8 dark:bg-neutral-1850'
                   : cn(
-                      'px-6 py-6',
+                      'px-6 py-6 sm:max-900:px-4',
                       index < stats.length - 1 && 'border-b border-black-a07 dark:border-white-a10',
+                      index >= lastRow && 'sm:max-900:border-b-0',
                     ),
               )}
               key={stat.caption}
@@ -153,7 +132,14 @@ export function StatsPanel({
               </div>
             </div>
           ))}
-          <AboutLink href={aboutHref} tiles={tiles} />
+          <CtaButton
+            arrow
+            className={cn('sm:max-900:col-span-full', !tiles && 'm-2.5')}
+            compact
+            href={aboutHref}
+          >
+            More about us
+          </CtaButton>
         </div>
         <HoverZoom
           style={

@@ -11,47 +11,51 @@ export function AiHeroSection() {
   return (
     <section
       aria-labelledby="ai-hero-title"
-      className="relative isolate flex flex-col overflow-hidden bg-neutral-2200 pt-24 lg:min-h-225 lg:pb-21"
+      className="relative isolate flex flex-col overflow-hidden bg-neutral-2200 pt-(--hero-top) lg:min-h-225 lg:pb-21"
       id="ai-hero"
     >
       <HeroGlow />
       <HeroGuides />
-      <div className="relative mx-auto flex w-full max-w-310 flex-1 flex-col lg:flex-row lg:items-center lg:px-6 1286:px-0">
-        <div className="relative z-10 px-6 pt-12 pb-10 lg:pt-0 lg:pb-1 lg:pl-8">
-          <h1
-            className="font-display text-display font-medium text-white sm:text-display-sm"
-            id="ai-hero-title"
-          >
-            <Entrance as="span" className="block" kind="rise">
-              {AI_HERO_COPY.titleLead}
-            </Entrance>
-            <Entrance
-              as="span"
-              className="relative mt-2 block w-fit max-w-full"
-              delayMs={200}
-              kind="fade"
-            >
-              <GradientBorder />
-              <span className="block px-5 pt-0.5 pb-1">{AI_HERO_COPY.titleAccent}</span>
-            </Entrance>
-          </h1>
-          <div className="mt-6 flex max-w-140 flex-col gap-8">
-            <Entrance as="p" className="font-display text-lead text-white-a70" delayMs={900}>
-              {AI_HERO_COPY.description}
-            </Entrance>
-            <Entrance className="flex flex-wrap items-stretch gap-2.5" delayMs={1050}>
-              <CtaButton compact href={AI_HERO_COPY.primaryCta.href} size="lg" variant="site-white">
-                {AI_HERO_COPY.primaryCta.label}
-              </CtaButton>
-              <CtaButton
-                compact
-                href={AI_HERO_COPY.secondaryCta.href}
-                size="lg"
-                variant="site-glass"
+      <div className="relative flex w-full flex-1 flex-col px-(--page-gutter)">
+        <div className="mx-auto flex w-full max-w-content flex-1 flex-col lg:flex-row lg:items-start">
+          <div className="relative z-10 pb-10 lg:pb-1">
+            <h1 className="text-h1 font-medium text-white" id="ai-hero-title">
+              <Entrance as="span" className="block" kind="rise">
+                {AI_HERO_COPY.titleLead}
+              </Entrance>
+              <Entrance
+                as="span"
+                className="relative mt-2 block w-fit max-w-full"
+                delayMs={200}
+                kind="fade"
               >
-                {AI_HERO_COPY.secondaryCta.label}
-              </CtaButton>
-            </Entrance>
+                <GradientBorder />
+                <span className="block px-5 pt-0.5 pb-1">{AI_HERO_COPY.titleAccent}</span>
+              </Entrance>
+            </h1>
+            <div className="mt-6 flex max-w-140 flex-col gap-8">
+              <Entrance as="p" className="font-display text-lead text-white-a70" delayMs={900}>
+                {AI_HERO_COPY.description}
+              </Entrance>
+              <Entrance className="flex flex-wrap items-stretch gap-2.5" delayMs={1050}>
+                <CtaButton
+                  compact
+                  href={AI_HERO_COPY.primaryCta.href}
+                  size="lg"
+                  variant="site-white"
+                >
+                  {AI_HERO_COPY.primaryCta.label}
+                </CtaButton>
+                <CtaButton
+                  compact
+                  href={AI_HERO_COPY.secondaryCta.href}
+                  size="lg"
+                  variant="site-glass"
+                >
+                  {AI_HERO_COPY.secondaryCta.label}
+                </CtaButton>
+              </Entrance>
+            </div>
           </div>
         </div>
       </div>

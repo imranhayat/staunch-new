@@ -78,15 +78,10 @@ export const SAFERHEALTH: CaseStudyContent = {
     blurbClassName: 'max-w-121 text-white',
     brandLogo: LOGO,
     chips: [{ active: true, label: 'Healthtech' }, { label: 'Increased pharmacy sales' }],
-    className: '900:aspect-[1318/825]',
+    className: 'max-sm:bg-neutral-1850 900:aspect-[1318/825]',
     featureFrameClassName: 'aspect-[4/3] bg-black dark:bg-black 900:aspect-[1440/836]',
-    image: img(
-      'hero',
-      1318,
-      825,
-      'Safer Health admin product details screen on a monitor',
-      '100% 100%',
-    ),
+    image: img('hero', 1318, 825, 'Safer Health admin product details screen on a monitor'),
+    imageClassName: 'sm:object-left-bottom',
     kind: 'banner',
     overlayClassName:
       'max-900:bg-linear-to-b max-900:from-neutral-1850/90 max-900:via-neutral-1850/75 max-900:via-55% max-900:to-neutral-1850/30',
@@ -105,7 +100,6 @@ export const SAFERHEALTH: CaseStudyContent = {
       textClassName:
         'text-white 900:text-[clamp(--spacing(5),1.67vw,--spacing(6))] 900:whitespace-nowrap',
     },
-    textClassName: '900:top-auto 900:bottom-47.5 900:translate-y-0',
     title: 'Safer Health',
     titleClassName: 'font-medium text-white',
     video: caseVideo(
@@ -130,7 +124,6 @@ export const SAFERHEALTH: CaseStudyContent = {
   },
   related: RELATED_CASES,
   screens: {
-    className: 'pt-10 pb-39',
     durationSeconds: 100,
     fit: 'cover',
     images: [

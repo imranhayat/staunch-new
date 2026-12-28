@@ -1,17 +1,24 @@
+import { cn } from '@/shared/lib/utils';
 import { CtaButton } from '@/shared/motion/button';
 import { Drift, Sheen } from '@/shared/motion/loop';
 
 import { CTA_COPY } from '../../closing-content';
 
 interface CtaBannerProps {
+  /** Merged over the section's own classes, e.g. to set its outer spacing from the page. */
+  className?: string;
   /** Headline, line under it and button; the home page copy by default. */
   copy?: { action: { href: string; label: string }; description: string; title: string };
 }
 
-export function CtaBanner({ copy = CTA_COPY }: CtaBannerProps) {
+export function CtaBanner({ className, copy = CTA_COPY }: CtaBannerProps) {
   return (
-    <section aria-labelledby="cta-title" className="bg-white px-6 dark:bg-neutral-2200" id="cta">
-      <div className="relative isolate mx-auto flex min-h-92 max-w-288 flex-col items-start justify-center overflow-hidden rounded-4xl bg-neutral-2250 p-8 text-white md:p-16">
+    <section
+      aria-labelledby="cta-title"
+      className={cn('bg-white px-(--page-gutter) dark:bg-neutral-2200', className)}
+      id="cta"
+    >
+      <div className="relative isolate mx-auto flex min-h-92 w-full max-w-content flex-col items-start justify-center overflow-hidden rounded-4xl bg-neutral-2250 p-8 text-white md:p-16">
         <Drift className="absolute inset-x-0 -top-6 -z-10 h-102 w-full">
           <img
             alt=""
@@ -50,10 +57,7 @@ export function CtaBanner({ copy = CTA_COPY }: CtaBannerProps) {
           ))}
         </ul>
         <div className="mt-8 flex min-h-16 flex-col lg:h-16 justify-center font-sans">
-          <h2
-            className="text-3xl leading-11 font-semibold tracking-tighter md:text-3xl"
-            id="cta-title"
-          >
+          <h2 className="text-h2 font-semibold" id="cta-title">
             {copy.title}
           </h2>
           <p className="mt-1 text-heading-sm leading-6">{copy.description}</p>

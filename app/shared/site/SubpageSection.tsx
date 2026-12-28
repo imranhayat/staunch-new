@@ -12,7 +12,7 @@ export function SubpageSection({ as: Tag = 'section', className, ...props }: Sub
   return (
     <Tag
       className={cn(
-        'bg-white px-6 py-16 text-neutral-2200 dark:bg-neutral-2200 dark:text-white lg:py-25',
+        'bg-white px-(--page-gutter) py-16 text-neutral-2200 dark:bg-neutral-2200 dark:text-white lg:py-25',
         className,
       )}
       {...props}

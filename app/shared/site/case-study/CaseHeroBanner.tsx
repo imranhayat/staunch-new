@@ -6,6 +6,17 @@ import { CaseTag } from './CaseTag';
 import { GlassSummary, type GlassSummaryProps } from './GlassSummary';
 import type { CaseChip, CaseImage } from './types';
 
+/**
+ * The hero picture. Below 640px it sits under the copy, shown in full and fading in from the top. From 640 to 1023px it
+ * is also shown in full (never cropped), anchored to the bottom of the hero; from 1024px it fills the frame.
+ * `imageClassName` can change the position with `sm:object-*`.
+ */
+const IMAGE_CLASS = cn(
+  'absolute inset-0 size-full object-cover object-[80%_100%] sm:object-left',
+  'max-sm:static max-sm:order-2 max-sm:mt-6 max-sm:h-auto max-sm:mask-[linear-gradient(transparent,black_20%)]',
+  'sm:max-lg:top-auto sm:max-lg:bottom-0 sm:max-lg:h-auto sm:max-lg:mask-[linear-gradient(transparent,black_18%)]',
+);
+
 export type CaseHeroBannerProps = {
   image: CaseImage;
   /** The client logo at the top left on wide screens. */
@@ -14,6 +25,9 @@ export type CaseHeroBannerProps = {
   overlayImage?: CaseImage;
   /** A frosted layer between the picture and the wash (e.g. a backdrop blur masked to one edge). */
   blurClassName?: string;
+  /** Extra classes for the main picture, e.g. another `sm:object-*` position. */
+  imageClassName?: string;
+  /** Classes for the row of tag chips and for each chip. */
   /** Gradient over the picture (e.g. a left-to-right wash). */
   overlayClassName?: string;
   chips: readonly CaseChip[];
@@ -25,7 +39,7 @@ export type CaseHeroBannerProps = {
   blurbClassName?: string;
   /** The frosted pill under the copy; leave out for none. */
   summary?: Omit<GlassSummaryProps, 'className'> & { className?: string };
-  /** Position of the copy block on wide screens; centred vertically by default. */
+  /** Position of the copy block on wide screens; starts at the hero gap from the top by default. */
   textClassName?: string;
   className?: string;
 };
@@ -42,6 +56,7 @@ export function CaseHeroBanner({
   chips,
   className,
   image,
+  imageClassName,
   overlayClassName,
   overlayImage,
   subtitle,
@@ -56,39 +71,46 @@ export function CaseHeroBanner({
       data-nav-tone="on-light"
       data-nav-tone-stays-light
       className={cn(
-        'relative flex min-h-155 w-full flex-col overflow-hidden bg-primary-soft dark:bg-neutral-1850 900:block 900:aspect-[2520/1460] 900:min-h-170',
+        'relative flex min-h-155 w-full flex-col overflow-hidden bg-primary-soft dark:bg-neutral-1850 max-sm:min-h-0 900:block 900:aspect-[2520/1460] 900:min-h-170',
         className,
       )}
     >
-      <CaseImg className="absolute inset-0 size-full object-cover" image={image} priority />
+      <CaseImg className={cn(IMAGE_CLASS, imageClassName)} image={image} priority />
       {overlayImage ? (
         <CaseImg
           aria-hidden
-          className="pointer-events-none absolute inset-0 size-full object-fill"
+          className="pointer-events-none absolute inset-0 size-full object-fill max-sm:hidden"
           image={overlayImage}
           priority
         />
       ) : null}
       {brandLogo ? (
         <CaseImg
-          className="absolute top-29.5 left-[clamp(--spacing(5),4.6vw,--spacing(17))] z-2 hidden h-10 w-auto 900:block"
+          className="absolute top-(--hero-top) left-(--page-gutter) z-2 hidden h-10 w-auto 900:block"
           image={brandLogo}
           priority
         />
       ) : null}
       {blurClassName ? (
-        <div aria-hidden className={cn('pointer-events-none absolute inset-0', blurClassName)} />
+        <div
+          aria-hidden
+          className={cn('pointer-events-none absolute inset-0 max-sm:hidden', blurClassName)}
+        />
       ) : null}
       {overlayClassName ? (
-        <div aria-hidden className={cn('pointer-events-none absolute inset-0', overlayClassName)} />
+        <div
+          aria-hidden
+          className={cn('pointer-events-none absolute inset-0 max-sm:hidden', overlayClassName)}
+        />
       ) : null}
       <div
         className={cn(
-          'relative z-2 mx-5 mt-33 mb-8 flex max-w-140 flex-col items-start 900:absolute 900:inset-x-auto 900:top-1/2 900:m-0 900:left-[clamp(--spacing(5),4.6vw,--spacing(17))] 900:-translate-y-1/2',
+          'relative z-2 mx-(--page-gutter) mt-(--hero-top) mb-8 flex max-w-140 flex-col items-start max-sm:order-1 max-sm:mx-5 max-sm:mb-0 sm:max-w-[max(--spacing(60),calc(40%-var(--page-gutter)))] 900:absolute 900:left-(--page-gutter) 900:m-0 900:max-w-[min(--spacing(140),calc(40%-var(--page-gutter)))]',
+          brandLogo ? '900:top-[calc(var(--hero-top)+--spacing(18))]' : '900:top-(--hero-top)',
           textClassName,
         )}
       >
-        <Entrance className="flex flex-wrap gap-3" delayMs={100}>
+        <Entrance className="flex flex-wrap gap-2" delayMs={100}>
           {chips.map((chip) => (
             <CaseTag active={chip.active} key={chip.label}>
               {chip.label}
@@ -98,7 +120,7 @@ export function CaseHeroBanner({
         <Entrance delayMs={200}>
           <h1
             className={cn(
-              'mt-9 mb-0 text-[clamp(--spacing(11),4vw,--spacing(15))] leading-[1.1] font-normal tracking-[-0.03em]',
+              'mt-9 mb-0 text-h1 font-normal tracking-[-0.03em] wrap-break-word',
               titleClassName,
             )}
           >

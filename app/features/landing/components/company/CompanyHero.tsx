@@ -28,14 +28,14 @@ export function CompanyHero() {
       />
       <canvas
         aria-label="Staunch flag waving"
-        className="pointer-events-none absolute top-111.5 left-[calc(50%-(--spacing(32.5)))] h-80 w-110"
+        className="pointer-events-none absolute top-[calc(var(--hero-top)+--spacing(60.5))] left-[calc(50%-(--spacing(32.5)))] h-80 w-110"
         height={FLAG_CANVAS.height}
         ref={flagRef}
         role="img"
         width={FLAG_CANVAS.width}
       />
       <h1
-        className="absolute inset-x-0 top-51 m-0 px-6 text-center font-display text-[length:clamp(--spacing(14),7.5vw,--spacing(27))] leading-none font-medium tracking-[-0.035em] text-white text-shadow-soft"
+        className="absolute inset-x-0 top-(--hero-top) m-0 px-(--page-gutter) text-center text-h1 font-medium tracking-[-0.035em] text-white text-shadow-soft"
         id="company-title"
       >
         {COMPANY_HERO.title}

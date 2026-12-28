@@ -28,9 +28,9 @@ export function OverviewIntro({
     <CaseContainer
       className={cn(
         'bg-white text-neutral-1600 dark:bg-neutral-2200 dark:text-white',
-        compact ? 'pt-33 pb-10' : 'pt-33 pb-20',
+        'pt-(--section-gap) pb-0',
       )}
-      width={compact ? 1130 : 1360}
+      narrow={compact}
     >
       <ScrollFillText
         activeColor="var(--fill-active)"
@@ -42,7 +42,7 @@ export function OverviewIntro({
             : '[--fill-active:var(--color-neutral-2200)]',
           compact
             ? 'font-display text-[clamp(--spacing(9),3.9vw,--spacing(14))] leading-[1.14] font-medium tracking-[-0.02em] 900:indent-[21%]'
-            : 'px-[clamp(--spacing(0),6.4vw,--spacing(23))] text-[clamp(--spacing(8),3.45vw,--spacing(13))] leading-[1.27] tracking-[-0.025em] 900:indent-[33%]',
+            : 'text-[clamp(--spacing(8),3.45vw,--spacing(13))] leading-[1.27] tracking-[-0.025em] sm:indent-[33%]',
         )}
         fillEnd={0.85}
         overlap={0}
@@ -55,9 +55,7 @@ export function OverviewIntro({
       <div
         className={cn(
           'flex flex-wrap',
-          compact
-            ? 'mt-21 ml-auto max-w-222 justify-between gap-6'
-            : 'mt-23 px-[clamp(--spacing(0),6.4vw,--spacing(23))]',
+          compact ? 'mt-21 ml-auto max-w-222 justify-between gap-6' : 'mt-23 gap-y-3',
         )}
       >
         <div

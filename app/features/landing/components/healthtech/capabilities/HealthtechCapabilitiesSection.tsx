@@ -67,7 +67,7 @@ export function HealthtechCapabilitiesSection() {
             </Appear>
             <Appear
               as="h2"
-              className="mt-3 font-display text-display-sm font-medium tracking-tighter text-neutral-1150 dark:text-white md:text-display-md"
+              className="mt-3 text-h2 font-medium text-neutral-1150 dark:text-white"
               delay={0.08}
               id={TITLE_ID}
               preset="lift"

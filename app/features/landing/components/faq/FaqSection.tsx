@@ -1,3 +1,4 @@
+import { cn } from '@/shared/lib/utils';
 import { SubpageSection } from '@/shared/site';
 import {
   Accordion,
@@ -11,19 +12,22 @@ import { FAQ_COPY, type FaqCategoryId, getFaqCategory } from '../../faq-content'
 interface FaqSectionProps {
   /** Which FAQ category to show; categories live in `faq-content.ts`. */
   category?: FaqCategoryId;
+  /** Merged over the section's own classes, e.g. to set its outer spacing from the page. */
+  className?: string;
 }
 
-export function FaqSection({ category = 'home' }: FaqSectionProps) {
+export function FaqSection({ category = 'home', className }: FaqSectionProps) {
   const { items, sectionId: id } = getFaqCategory(category);
 
   return (
-    <SubpageSection aria-labelledby={`${id}-title`} id={id}>
+    <SubpageSection
+      aria-labelledby={`${id}-title`}
+      className={cn('py-(--section-gap) lg:py-(--section-gap)', className)}
+      id={id}
+    >
       <div className="mx-auto flex max-w-238 flex-col items-center gap-11">
         <div className="flex flex-col items-center gap-4 text-center">
-          <h2
-            className="font-display text-display-sm font-medium md:text-display-lg md:tracking-normal"
-            id={`${id}-title`}
-          >
+          <h2 className="text-h2 font-medium" id={`${id}-title`}>
             {FAQ_COPY.titleLead}
             <span className="text-primary"> {FAQ_COPY.titleAccent}</span>
           </h2>

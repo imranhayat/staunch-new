@@ -7,6 +7,7 @@ import {
   useTransform,
 } from 'motion/react';
 import {
+  type CSSProperties,
   type ReactNode,
   type RefObject,
   useEffect,
@@ -19,7 +20,7 @@ import { cn } from '@/shared/lib/utils';
 import { useMediaQuery } from '@/shared/motion/hooks';
 import { useReducedMotion } from '@/shared/ui/motion';
 
-import { dealPose, dealProgress, flipAt, headAt } from './card-deal-math';
+import { dealPose, dealProgress, flipAt, headAt, SLOT_GAP } from './card-deal-math';
 
 export type CardDealItem = {
   /** Face shown once the card has turned over. */
@@ -43,6 +44,8 @@ const FLIP_EASE = [0.22, 1, 0.36, 1] as const;
 /** The stage is laid out on a 1440 wide canvas and scaled down on narrower screens. */
 const STAGE_WIDTH = 1440;
 const HEAD_RISE = 28;
+/** The header and the row sit between the page margins. The canvas is zoomed, so the gutter is divided by the zoom to stay `--page-gutter` on screen. */
+const ROW_CLASS = 'left-(--stage-gutter) w-[calc(100%-var(--stage-gutter)*2)]';
 
 /** Hover lifts the whole card 14px and tips it; `group` sits on the slot so a moving card never changes the hit area. */
 const LIFT_CLASS =
@@ -83,12 +86,16 @@ function StageCard({
   progress: MotionValue<number>;
 }) {
   const flip = useTransform(progress, (p) => flipAt(p, index));
-  const x = useTransform(progress, (p) => dealPose(p, index, count).x);
+  const x = useTransform(progress, (p) => {
+    const { slots } = dealPose(p, index, count);
+
+    return `calc(${slots * 100}% + ${slots * SLOT_GAP}px)`;
+  });
   const y = useTransform(progress, (p) => dealPose(p, index, count).y);
   const rotate = useTransform(progress, (p) => dealPose(p, index, count).rotate);
 
   return (
-    <li className="group h-105 w-76.5" style={{ zIndex: index + 1 }}>
+    <li className="group h-105 min-w-0 flex-1" style={{ zIndex: index + 1 }}>
       <motion.div className="h-full will-change-transform" style={{ rotate, x, y }}>
         <div className={LIFT_CLASS}>
           <CardFaces card={card} cardClassName={cardClassName} flip={flip} />
@@ -162,18 +169,25 @@ function DealStage({
   const progress = useDealProgress(stageRef, still);
   const head = useTransform(progress, headAt);
   const headY = useTransform(head, (h) => HEAD_RISE * (1 - h));
+  const stageStyle = {
+    '--stage-gutter': `calc(var(--page-gutter) / ${zoom})`,
+    zoom,
+  } as CSSProperties;
 
   return (
     <div className="w-full" ref={parentRef}>
       <div
         className="relative mx-auto h-262.5 w-360 overflow-hidden"
         ref={stageRef}
-        style={{ zoom }}
+        style={stageStyle}
       >
-        <motion.div className="absolute top-24 left-18 w-324" style={{ opacity: head, y: headY }}>
+        <motion.div
+          className={cn('absolute top-24', ROW_CLASS)}
+          style={{ opacity: head, y: headY }}
+        >
           {header}
         </motion.div>
-        <ul className="absolute top-140 left-18 flex w-324 gap-6">
+        <ul className={cn('absolute top-140 flex gap-6', ROW_CLASS)}>
           {items.map((card, index) => (
             <StageCard
               card={card}
@@ -247,8 +261,8 @@ export function CardDeal({ cardClassName, className, header, items }: CardDealPr
 
   return (
     <div className={className}>
-      {header ? <div className="mx-auto w-full max-w-324 px-6">{header}</div> : null}
-      <ul className="mx-auto mt-12 grid w-full max-w-324 grid-cols-1 gap-4 px-6 sm:grid-cols-2">
+      {header ? <div className="w-full px-(--page-gutter)">{header}</div> : null}
+      <ul className="mt-12 grid w-full grid-cols-1 gap-4 px-(--page-gutter) sm:grid-cols-2">
         {items.map((card, index) => (
           <FlipOnEnterCard
             card={card}

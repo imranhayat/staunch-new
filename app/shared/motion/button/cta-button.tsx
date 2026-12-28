@@ -1,3 +1,4 @@
+import { ArrowUpRightIcon } from '@phosphor-icons/react/ArrowUpRight';
 import { Link } from 'react-router';
 
 import { cn } from '@/shared/lib/utils';
@@ -7,6 +8,8 @@ export type CtaButtonProps = Omit<
   ButtonProps,
   'asChild' | 'children' | 'iconChip' | 'leftIcon' | 'rightIcon'
 > & {
+  /** A trailing arrow that lifts toward the corner on hover. */
+  arrow?: boolean;
   /** On phones the button drops to the small 40px size; from 768px up it keeps `size`. */
   compact?: boolean;
   /** The label. It rolls up on hover or focus (the site Button does this itself). */
@@ -19,12 +22,20 @@ export type CtaButtonProps = Omit<
 
 const COMPACT_CLASS = 'max-md:[--_h:var(--size-control-md)] max-md:text-body-base';
 
+const ARROW = (
+  <ArrowUpRightIcon
+    aria-hidden
+    className="transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/button:translate-x-0.5 group-hover/button:-translate-y-0.5"
+  />
+);
+
 /**
  * Site CTA (catalog name: cta-button): the site Button as a link or a button. On hover or keyboard focus the
  * label rolls up one line over 0.4s and the fill gets a light gradient; it never changes size. The roll, colours,
  * sizes and focus fills all come from the base Button's site variants.
  */
 export function CtaButton({
+  arrow = false,
   children,
   className,
   compact = false,
@@ -41,6 +52,7 @@ export function CtaButton({
         {...props}
         asChild
         className={cn(compact && COMPACT_CLASS, className)}
+        rightIcon={arrow ? ARROW : undefined}
         size={size}
         variant={variant}
       >
@@ -55,6 +67,7 @@ export function CtaButton({
     <Button
       {...props}
       className={cn(compact && COMPACT_CLASS, className)}
+      rightIcon={arrow ? ARROW : undefined}
       size={size}
       variant={variant}
     >

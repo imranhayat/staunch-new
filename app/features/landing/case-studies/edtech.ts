@@ -10,8 +10,6 @@ export const EDTECH_CASE_STUDIES = [
     bgHeight: 1107,
     bgSrc: '/images/landing/case-stellargre-phone.webp',
     bgWidth: 1421,
-    mobileBgClassName:
-      'max-md:inset-x-0 max-md:inset-y-auto max-md:top-14 max-md:h-64 max-md:mask-b-from-60% max-md:object-contain max-md:object-top',
     description:
       'Engineered a digital learning experience that brings structured preparation, realistic practice, and performance insights together to help students prepare more effectively.',
     href: CASE_STUDY_PAGE_PATHS.stellargre,
@@ -22,6 +20,7 @@ export const EDTECH_CASE_STUDIES = [
     tags: ['GRE Preparation', 'Personalized Learning'],
     title: 'StellarGRE',
     tone: 'light',
+    tintClassName: '[--case-tint:var(--color-brand-stellargre-deep)]',
   },
   {
     bgHeight: 992,
@@ -38,5 +37,6 @@ export const EDTECH_CASE_STUDIES = [
     tags: ['Test Preparation', 'Higher Education Consultancy'],
     title: 'ScholarDen',
     tone: 'dark',
+    tintClassName: '[--case-tint:var(--color-brand-scholarden-deep)]',
   },
 ] as const satisfies readonly CaseStudy[];

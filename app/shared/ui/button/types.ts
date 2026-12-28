@@ -7,7 +7,7 @@ export type ButtonVariant =
   | 'ghost'
   | 'danger'
   | 'tertiary'
-  /** Marketing-site buttons (DM Mono, uppercase). Meant for `[data-site]` pages. */
+  /** Marketing-site buttons (Inter Tight, uppercase, DM Mono digits). Meant for `[data-site]` pages. */
   | 'site-primary'
   | 'site-glass'
   | 'site-white'

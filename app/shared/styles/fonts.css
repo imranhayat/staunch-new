@@ -1,4 +1,4 @@
-/* Self-hosted fonts (OFL), served from /public/fonts. Inter, Inter Tight and DM Mono are the only families. */
+/* Self-hosted fonts (OFL), served from /public/fonts. Inter, Inter Tight and DM Mono are the only families. DM Mono is also served as 'Staunch Numerals', which covers digits and number signs only, so labels fall back to Inter Tight. */
 @font-face {
   font-family: 'Inter';
   src: url('/fonts/inter-latin-wght-normal.woff2') format('woff2');
@@ -21,4 +21,13 @@
   font-weight: 500;
   font-style: normal;
   font-display: swap;
+}
+
+@font-face {
+  font-family: 'Staunch Numerals';
+  src: url('/fonts/dm-mono-latin-500-normal.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0024, U+0025, U+002b, U+002f, U+0030-0039;
 }

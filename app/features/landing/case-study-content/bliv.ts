@@ -82,6 +82,8 @@ export const BLIV: CaseStudyContent = {
     blurb:
       'Automated clinical intake, intelligent provider matching, multistate pharmacy fulfillment, and a seamless patient portal.',
     blurbClassName: 'text-white',
+    className:
+      'max-sm:bg-[color-mix(in_srgb,var(--color-info-1200)_55%,var(--color-neutral-1850))]',
     chips: [
       { active: true, label: 'Healthtech' },
       { label: '7-figure monthly sales' },
@@ -92,17 +94,18 @@ export const BLIV: CaseStudyContent = {
       2400,
       1542,
       'Bliv compounded semaglutide and oral tirzepatide bottles wrapped in a blue Bliv ribbon',
-      '0% 47.9184%',
+      undefined,
       'inset(9.82% 11.8287% 10.6732% 0%)',
     ),
     kind: 'banner',
     overlayClassName:
       'bg-linear-to-r from-info-1000-a82 via-info-900-a60 via-30% to-info-650-a00 to-62%',
     subtitle: 'GLP-1 & obesity care platform',
-    subtitleClassName: 'text-info-250',
+    subtitleClassName: 'text-info-250 sm:max-900:text-white',
     summary: {
       after: ', an end-to-end telehealth platform for GLP-1 weight management.',
       before: 'Built ',
+      className: 'max-sm:bg-white/92 max-sm:bg-none',
       logo: img('logo', 388, 206, 'Bliv'),
       mark: 'Bliv',
       markClassName: 'text-primary',
@@ -167,7 +170,6 @@ export const BLIV: CaseStudyContent = {
   },
   related: RELATED_CASES,
   screens: {
-    className: 'pb-55',
     durationSeconds: 40,
     fit: 'cover',
     images: [

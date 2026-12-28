@@ -12,8 +12,8 @@ export function StoryChapterList({
   copy: StoryCopy;
 }) {
   return (
-    <div className="relative mx-auto max-w-160 px-6 900:hidden">
-      <h2 className="text-center font-display text-display font-semibold tracking-tight text-neutral-2200 dark:text-white">
+    <div className="relative mx-auto max-w-160 900:hidden">
+      <h2 className="text-center text-h2 font-semibold text-neutral-2200 dark:text-white">
         {copy.lead} <span className="text-primary">{copy.tail}</span>
       </h2>
       <p className="mx-auto mt-3 max-w-100 text-center text-body-lg text-neutral-1000 dark:text-neutral-400">
@@ -39,7 +39,7 @@ export function StoryChapterList({
               <p className="font-label text-body-base text-primary-pressed dark:text-primary-300">
                 {chapter.year}
               </p>
-              <h3 className="mt-0.5 font-display text-heading-sm font-semibold text-neutral-2200 dark:text-white">
+              <h3 className="mt-0.5 text-h4 font-semibold text-neutral-2200 dark:text-white">
                 {chapter.title}
               </h3>
               <p className="mt-2 text-body-base text-neutral-1000 dark:text-neutral-400">

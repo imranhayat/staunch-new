@@ -38,11 +38,16 @@ export function ChallengeRows({
   title = 'The Challenge',
 }: ChallengeRowsProps) {
   return (
-    <section className={cn('bg-black pt-33 pb-8 text-white', className)}>
+    <section
+      className={cn(
+        'bg-black pt-(--section-gap) pb-0 text-white [&_[data-accordion-row]:last-child]:border-b-0',
+        className,
+      )}
+    >
       <CaseContainer>
         <ScrollRows
           frameAlign={frame === 'portrait' ? 'start' : 'center'}
-          gridClassName={frame === 'portrait' ? 'pt-7' : undefined}
+          gridClassName={cn('900:mx-0', frame === 'portrait' && 'pt-7')}
           frameClassName={
             frame === 'landscape'
               ? 'w-[calc(100%+--spacing(12))] -ml-12'

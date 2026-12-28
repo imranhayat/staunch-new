@@ -60,14 +60,11 @@ export const BACKOPS: CaseStudyContent = {
     blurbClassName: 'max-w-121 font-light text-white',
     blurClassName: 'backdrop-blur-md mask-[linear-gradient(90deg,black_30%,transparent_58%)]',
     chips: [{ active: true, label: 'AI-powered supply chain' }, { label: 'Autonomous operations' }],
+    className:
+      'max-sm:bg-[color-mix(in_srgb,var(--color-warning-850)_70%,var(--color-neutral-1850))]',
     featureFrameClassName: 'aspect-[1440/836]',
-    image: img(
-      'hero',
-      2520,
-      1514,
-      'BackOps warehouse with floating AI operations status cards',
-      '0% 100%',
-    ),
+    image: img('hero', 2520, 1514, 'BackOps warehouse with floating AI operations status cards'),
+    imageClassName: 'sm:object-left-bottom',
     kind: 'banner',
     overlayClassName:
       'max-900:bg-linear-to-b max-900:from-warning-850/75 max-900:via-warning-850/60 max-900:via-60% max-900:to-warning-850/0 max-900:to-100% bg-linear-[28deg] from-warning-850/95 via-warning-850/28 via-42% to-warning-850/0 to-62% after:absolute after:inset-0 after:bg-linear-to-b after:from-neutral-250/30 after:via-neutral-250/18 after:via-45% after:to-neutral-250/0 after:to-80%',
@@ -76,14 +73,14 @@ export const BACKOPS: CaseStudyContent = {
     summary: {
       after: ', AI agents that run claims and customer operations.',
       before: 'Building ',
-      className: 'w-[min(--spacing(236),calc(100%---spacing(7)))] 900:px-9 900:pt-5 900:pb-4.5',
+      className:
+        'w-[min(--spacing(236),calc(100%---spacing(7)))] max-sm:bg-white/92 max-sm:bg-none 900:px-9 900:pt-5 900:pb-4.5',
       logo: img('logo', 400, 93, 'BackOps'),
       logoClassName: 'h-7.5 900:h-7.5',
       mark: 'Relay',
       markClassName: 'text-brand-backops',
       textClassName: '900:text-[clamp(--spacing(5),1.67vw,--spacing(6))] 900:whitespace-nowrap',
     },
-    textClassName: '900:top-auto 900:bottom-57.5 900:translate-y-0',
     title: 'BackOps',
     titleClassName: 'font-medium text-white',
     video: caseVideo('backops', 'hero', 'BackOps product film', 'backops/hero-poster'),
@@ -102,7 +99,6 @@ export const BACKOPS: CaseStudyContent = {
   },
   related: RELATED_CASES,
   screens: {
-    className: 'pt-10 pb-39',
     durationSeconds: 100,
     fit: 'cover',
     images: [

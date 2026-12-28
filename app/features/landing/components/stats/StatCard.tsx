@@ -24,7 +24,7 @@ export function StatCard({ decorative = false, index, stat, total }: StatCardPro
   const content = (
     <>
       <p className="min-h-12 text-body-lg text-neutral-300">{stat.label}</p>
-      <p className="mt-2 font-label text-42 leading-16 font-medium tracking-tighter text-white 1200:text-display-lg">
+      <p className="mt-2 font-mono text-42 leading-16 font-medium tracking-tighter text-white 1200:text-display-lg">
         {decorative ? null : (
           <span className="sr-only">{`${stat.prefix ?? ''}${stat.value}${stat.suffix ?? ''}+`}</span>
         )}

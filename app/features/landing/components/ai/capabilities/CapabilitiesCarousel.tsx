@@ -34,7 +34,11 @@ export function CapabilitiesCarousel({ className, onActiveChange }: Capabilities
         // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex
         tabIndex={0}
       >
-        <motion.ul className="flex w-max gap-5 pr-7 pl-5 md:pl-6" ref={trackRef} style={{ x }}>
+        <motion.ul
+          className="flex w-max gap-5 pr-(--page-gutter) pl-(--page-gutter)"
+          ref={trackRef}
+          style={{ x }}
+        >
           {AI_CAPABILITIES.map((capability, position) => (
             <CapabilityCard
               active={position === index}

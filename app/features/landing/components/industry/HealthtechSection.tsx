@@ -22,7 +22,7 @@ export function HealthtechSection() {
       }
       artClassName="h-45 md:h-95"
       cards={
-        <div className="mx-auto grid max-w-290 grid-cols-1 gap-4 lg:grid-cols-[670fr_475fr]">
+        <div className="grid grid-cols-1 gap-4 1200:grid-cols-[670fr_475fr]">
           <div className="grid grid-cols-1 content-start gap-4">
             <Reveal>
               <SafeguardsCard />

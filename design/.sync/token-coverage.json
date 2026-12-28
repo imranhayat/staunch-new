@@ -1,6 +1,6 @@
 {
   "palette.css": {
-    "mapped": 247,
+    "mapped": 259,
     "dropped": []
   },
   "theme-colors.css": {
@@ -37,7 +37,7 @@
     "dropped": []
   },
   "shadow.css": {
-    "mapped": 20,
+    "mapped": 24,
     "dropped": [
       {
         "name": "--shadow-primary-glow",

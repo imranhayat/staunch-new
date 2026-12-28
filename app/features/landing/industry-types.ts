@@ -12,8 +12,6 @@ export interface CaseStudy {
   bgHeight: number;
   bgSrc: string;
   bgWidth: number;
-  /** Phone-width placement of the art (the default is a full-bleed cover); the colour wash is dropped below `md` when set. */
-  mobileBgClassName?: string;
   /** Extra classes for the text column (e.g. a width that matches the design's text frame). */
   contentClassName?: string;
   /** `glass` is a translucent pill with white text, `soft` a faint dark pill for light cards; the default is the white button. */
@@ -25,6 +23,8 @@ export interface CaseStudy {
   subtitle: string;
   tags: readonly string[];
   title: string;
+  /** Sets `--case-tint` to the brand's deep tone: the phone card's backdrop and shade. */
+  tintClassName: string;
   tone: 'dark' | 'light';
 }
 

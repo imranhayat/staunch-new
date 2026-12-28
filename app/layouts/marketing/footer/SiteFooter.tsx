@@ -10,7 +10,7 @@ export function SiteFooter() {
   return (
     <footer
       aria-labelledby="contact-title"
-      className="relative isolate overflow-hidden bg-black px-6 py-16 text-white lg:py-30 1176:px-0"
+      className="relative isolate overflow-hidden bg-black px-(--page-gutter) pt-(--section-gap) pb-16 text-white lg:pb-30"
       id="contact"
     >
       <div aria-hidden className="absolute inset-0 -z-10 overflow-hidden">
@@ -21,11 +21,8 @@ export function SiteFooter() {
         />
       </div>
       {/* One column on phones (title, form, info, links); from 1024px the form fills the right column. */}
-      <div className="mx-auto grid max-w-282 grid-cols-[minmax(0,1fr)] gap-12 lg:grid-cols-[1fr_--spacing(138)] lg:grid-rows-[auto_1fr_auto] lg:gap-x-8 lg:gap-y-10">
-        <h2
-          className="font-display text-display-sm font-medium md:text-display-lg md:leading-16 lg:col-start-1 lg:row-start-1"
-          id="contact-title"
-        >
+      <div className="mx-auto grid w-full max-w-content grid-cols-[minmax(0,1fr)] gap-12 lg:grid-cols-[minmax(--spacing(80),1fr)_minmax(0,--spacing(138))] lg:grid-rows-[auto_1fr_auto] lg:gap-x-8 lg:gap-y-10">
+        <h2 className="text-h2 font-medium lg:col-start-1 lg:row-start-1" id="contact-title">
           {FOOTER_COPY.titleLead} <br />
           <RotatingWord words={FOOTER_COPY.titleAccent} /> <br />
           {FOOTER_COPY.titleTail}

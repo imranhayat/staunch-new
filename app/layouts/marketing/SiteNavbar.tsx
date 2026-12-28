@@ -52,7 +52,7 @@ export function SiteNavbar() {
         <SiteLogo tone={tone} />
         <SiteNavLinks onPanelOpenChange={setPanelOpen} tone={tone} />
         <div className="flex items-center gap-2">
-          <SiteThemeToggle tone={tone} />
+          <SiteThemeToggle className="max-lg:hidden" />
           <CtaButton
             className={cn(
               'hidden lg:inline-flex',

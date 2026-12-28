@@ -303,3 +303,46 @@ By request the canvas shows pages at 1440px only. Removed: the `Page-<Key>-respo
 By request the canvas dropped Our work, Privacy policy, Not found (404) and Coming soon, and the two starter boards ("Desktop" `Artboard-p9n5` and "Button check (1440)" `Main`); `build-canvas.mjs` deletes the starter boards on every run. Added About us (`Company`, `/company`) and the `backops` and `saferhealth` case studies. The page list now comes from the app: `CASE_STUDY_SLUGS` plus the entries in `bundle-entry.tsx`. Links to pages with no artboard do nothing. AC10 above names the removed pages and is history.
 
 Tokens added since the last export: `--color-brand-backops` and `--breakpoint-1684`. Canvas asset set: pictures seen on a page, plus folders read by name; not videos and not the root `icons/*.svg` registry (the Design System keeps every file). Live: Design System `1798441716-db69` (1117 files), canvas `1798442011-cf90` (454 of 512 files), both verified by hash.
+
+## Reopened scope: designer changes landed in the app (2026-12-28)
+
+Designer entries DC-0001 to DC-0006 (`design/artifact/project/CHANGELOG.md`) are turned into app code on branch `feature/design-sync-20261228`, on every page and not only Karpa:
+
+- Page rhythm (README "Section spacing" and "Hero gap"): `--section-gap`, `--hero-gap` and `--hero-top` in `tokens/spacing.css` (phone 40, tablet 64, desktop 100; the navbar ends 92px down). Hero content starts at `--hero-top`; sections keep one gap.
+- Tag (DC-0002, DC-0005): 8px radius, 32px tall, capitals, brand and neutral tones; case study labels use it (DC-0004).
+- Theme switch (DC-0003): glass pill with a sliding knob, `role="switch"`; below 1024px it is a row in the mobile menu.
+- Karpa pause button, phone hero and section gap (DC-0001, DC-0005 wash) were landed first; the bliv tech-stack fan stays a prototype.
+
+### Designer changes DC-0007 to DC-0010 landed in the app (2026-12-28)
+
+- DC-0007 (Tag sizes) needed no change: Tag already switches 28/12 below 640px and 32/14 above.
+- DC-0010: new `--page-gutter` (16/64/100) in `tokens/spacing.css`; every page's content now sits on it. Inner caps are `max-w-310` (1240px).
+- DC-0008 and DC-0009: case-study hero text stays in the left 40%, pictures are shown in full below 1024px, and all heroes stack on phones.
+- Not ported: the `.case-studies-heading` phone padding (unused in the designers' artifact); the pinned Values/Story stages at 900px and up keep their own canvas.
+- Section gap fix: industry sections and the featured grid keep their bottom gap, because their glow reads as a section edge.
+
+### Designer changes DC-0011 to DC-0017 and the heading scale landed in the app (2026-12-28)
+
+- Headings follow the designers' H1 to H6 table (README "Headings"): page title `text-h1`, section heading `text-h2` (40/48, 48/56 from 1024), headings of cards, list rows and FAQ questions `text-h4` (24/32), the case-study Overview label `text-h3`. The utilities live in `utilities.css` and are registered in `extendTailwindMerge`.
+- DC-0017: `--font-label` is now `'Staunch Numerals'` (DM Mono limited to digits and number signs by `unicode-range`) then Inter Tight; `--font-mono` stays DM Mono for code. The two stat cards that keep DM Mono for unit letters use `font-mono`.
+- Case cards on phones: every card shows its tall cover (`public/images/landing/case-<id>-cover.webp`, 900 x 1720) with a dark shade, the logo at 70%, a medium button and smaller text. The per-card brand tints in the designers' CSS are not copied (they are raw colours); the shade is black over the cover's own fade. Ask before adding the 12 tints as palette colours.
+- Case-study Challenge and Solution lists no longer draw a line under the last row.
+- Fix found on the way: `sm:w-auto` beat the `1440:` and `1920:` widths of the AI industries description, so the text re-wrapped while a column opened and the title rose then dropped. It is now `sm:max-lg:w-auto`.
+
+### Designer changes DC-0018 to DC-0021 landed in the app (2026-12-28)
+
+- DC-0020 reverses the Overview heading: the case-study Overview title is a 12/16 capitals label again, with 12px (`gap-y-3`) between it and its paragraph when stacked. `OverviewIntro` is back to the label style.
+- DC-0021: from 900px up the lead-in of each Challenge and Solution row (`scroll-rows.tsx`) is a 24/32 heading on its own line.
+- Home hero on phones (canvas styles, no changelog entry): the lead text is `text-body-lg` (16/24) below 768px. The 38/46 title stays at the 40/48 `text-h1` step (within 2px).
+- New Sparrowell cover copied to `public/images/landing/`.
+
+### Reuse pass (2026-12-28)
+
+- New token `--container-content: 1240px` (`max-w-content`) replaces the 21 `max-w-310` content columns and the `calc(--spacing(310) + gutter)` caps in `CaseContainer` and the testimonials and team rows. Registered in `extendTailwindMerge`.
+- `text-h1` to `text-h6` now set `font-family: var(--font-display)`, so the explicit `font-display` next to them is gone. A few case-study headings that had no font class now use Inter Tight, as in the designers' table.
+- `CaseLinkButton` is merged into `CtaButton` (`arrow` option). Section spacing for the testimonials, FAQ and team sections is the component default.
+
+### Designer change DC-0022 and FAQ phone text landed in the app (2026-12-28)
+
+- DC-0022: the AI industry names are `text-h4` (24/32) at every width, open and closed; the width-based sizes are gone.
+- FAQ on phones (canvas styles): below 768px the question is `text-heading-md` (20/28) and the answer `text-body-base` (14/20); from 768px they stay `text-h4` and `text-body-lg`.

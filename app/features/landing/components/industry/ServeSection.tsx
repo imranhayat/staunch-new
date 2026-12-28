@@ -45,16 +45,16 @@ export function ServeSection({
   return (
     <section
       aria-labelledby={titleId}
-      className="bg-black px-4 py-16 text-white md:px-6 md:py-25"
+      className="bg-black px-(--page-gutter) py-(--section-gap) text-white"
       id={id}
     >
-      <div className="mx-auto flex max-w-338 flex-col gap-10 md:gap-14">
+      <div className="mx-auto flex w-full max-w-content flex-col gap-10 md:gap-14">
         <div className="mx-auto flex max-w-180 flex-col items-center gap-4 text-center">
           <SectionIntro
             description={description}
             descriptionClassName="font-sans text-body-lg text-white-a70 md:text-heading-md"
             title={title}
-            titleClassName="font-display text-display-sm font-medium md:text-display-lg"
+            titleClassName="text-h2 font-medium"
             titleId={titleId}
           />
         </div>

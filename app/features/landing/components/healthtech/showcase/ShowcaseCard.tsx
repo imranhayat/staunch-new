@@ -40,7 +40,7 @@ export function ShowcaseCard() {
   };
 
   return (
-    <div className="relative isolate mx-auto flex max-w-320 flex-col items-center overflow-hidden rounded-[calc(--spacing(10))] px-3 pt-16 pb-6 md:rounded-[calc(--spacing(14))] md:px-0 md:pt-30 md:pb-30">
+    <div className="relative isolate mx-auto flex max-w-content flex-col items-center overflow-hidden rounded-[calc(--spacing(10))] px-3 pt-16 pb-6 md:rounded-[calc(--spacing(14))] md:px-0 md:pt-30 md:pb-30">
       <img
         alt=""
         aria-hidden

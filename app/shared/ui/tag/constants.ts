@@ -1,33 +1,42 @@
 import type { TagSize, TagTone, TagVariant } from './types';
 
 export const statusClass = [
-  'box-border inline-flex w-fit shrink-0 items-center justify-center gap-1 rounded-sm select-none',
-  'font-body text-body-sm font-medium whitespace-nowrap',
+  'box-border inline-flex w-fit max-w-full items-center justify-center gap-1.5 rounded-sm select-none',
+  'font-display text-body-sm leading-tight font-medium uppercase sm:text-body-base',
   '[&_svg]:size-icon-xs',
 ].join(' ');
 
+/** Both sizes share one box (min 28, 32 from sm); the prop stays so existing callers compile. */
+const tagBoxClass = 'min-h-7 px-1.5 py-1 sm:min-h-8 sm:px-3';
+
 export const sizeClass: Record<TagSize, string> = {
-  sm: 'h-5.5 px-2',
-  lg: 'h-6 px-3',
+  sm: tagBoxClass,
+  lg: tagBoxClass,
 };
 
 export const labelClass = 'inline-flex items-center justify-center';
 
-export const descriptorClass =
-  'inline-flex w-fit shrink-0 items-center h-6 px-2 rounded-full select-none bg-bg-muted text-fg-secondary text-body-sm font-medium';
+const neutralToneClass = 'bg-white text-black inset-ring-1 inset-ring-black-a14';
+
+export const descriptorClass = [
+  'inline-flex w-fit max-w-full items-center rounded-sm select-none',
+  'font-display text-body-sm leading-tight font-medium uppercase sm:text-body-base',
+  tagBoxClass,
+  neutralToneClass,
+].join(' ');
 
 export const toneClass: Record<TagTone, string> = {
-  neutral: 'bg-bg-neutral-subtle text-fg-secondary dark:text-fg-default',
+  neutral: neutralToneClass,
   success: 'bg-bg-success-subtle text-fg-success',
   warning: 'bg-bg-warning-subtle text-fg-warning',
   danger: 'bg-bg-danger-subtle text-fg-danger',
   info: 'bg-bg-info-subtle text-fg-info',
-  brand: 'bg-[color-mix(in_srgb,var(--fg-accent)_12%,var(--bg-surface))] text-fg-accent',
+  brand: 'bg-primary text-white',
 };
 
 export const dotClass = 'size-1.5 shrink-0 rounded-full bg-current';
 
-export const listClass = 'flex flex-wrap gap-1';
+export const listClass = 'flex flex-wrap gap-2';
 
 export const toneAlias: Record<TagVariant, TagTone> = {
   default: 'neutral',

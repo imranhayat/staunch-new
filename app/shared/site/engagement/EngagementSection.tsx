@@ -1,6 +1,8 @@
 import { useInView } from 'motion/react';
 import { useRef } from 'react';
 
+import { cn } from '@/shared/lib/utils';
+
 import { EngagementColumnDiagram, EngagementDiagram } from './EngagementDiagram';
 
 export interface EngagementCopy {
@@ -9,22 +11,32 @@ export interface EngagementCopy {
   models: readonly { text: string; title: string }[];
 }
 
-export function EngagementSection({ copy }: { copy: EngagementCopy }) {
+export function EngagementSection({
+  className,
+  copy,
+}: {
+  /** Merged over the section's own classes, e.g. to set its outer spacing from the page. */
+  className?: string;
+  copy: EngagementCopy;
+}) {
   const ref = useRef<HTMLElement>(null);
   const inView = useInView(ref);
 
   return (
     <section
       aria-labelledby="engagement-title"
-      className="bg-neutral-100 px-6 py-20 dark:bg-neutral-2200 900:min-h-210 900:py-26"
+      className={cn(
+        'bg-neutral-100 px-(--page-gutter) py-20 dark:bg-neutral-2200 900:min-h-210 900:py-26',
+        className,
+      )}
       data-breathing={inView}
       data-nav-tone="on-light"
       id="engagement"
       ref={ref}
     >
-      <div className="mx-auto max-w-295">
+      <div className="mx-auto w-full max-w-content">
         <h2
-          className="mb-10 text-center font-display text-display font-medium text-neutral-2200 sm:text-display-sm md:text-display-lg 900:mb-14 900:leading-16 900:tracking-[-0.035em] dark:text-white"
+          className="mb-10 text-center text-h2 font-medium text-neutral-2200 900:mb-14 dark:text-white"
           id="engagement-title"
         >
           {copy.lead} <span className="text-primary">{copy.accent}</span>
@@ -37,7 +49,7 @@ export function EngagementSection({ copy }: { copy: EngagementCopy }) {
                 className="mx-auto mb-6 block h-auto w-full max-w-sm 900:hidden"
                 index={index}
               />
-              <h3 className="mb-2 font-display text-heading-md leading-6.5 font-medium text-neutral-2200 dark:text-white">
+              <h3 className="mb-2 text-h4 font-medium text-neutral-2200 dark:text-white">
                 {model.title}
               </h3>
               <p className="text-body-lg leading-6.5 text-neutral-700 dark:text-neutral-400">

@@ -143,3 +143,7 @@ The designers' button sheet (`btn.svg`: primary, glass, outline and light, each 
 ## Reopened scope 2026-12-24 (breakpoint)
 
 - New breakpoint `1684` in `tokens/breakpoint.css`: five 308px cards with 24px gaps need a 1636px container, and no existing step sat between 1440 and 1920. The "Measurable Outcomes" section (About page) shows its five cards side by side from 1684px up and runs the marquee below that.
+
+### Reopened scope: client deep tones (2026-12-28)
+
+Twelve `brand-<client>-deep` colours were added to `tokens/palette.css` under the client brands (the dark end of each case study cover). They set `--case-tint` on the case cards, which colours the phone backdrop and shade. Approved by the user; none reuses an existing step.

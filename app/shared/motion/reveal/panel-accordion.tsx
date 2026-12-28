@@ -163,7 +163,7 @@ function Panel({
         <div className="absolute right-10 bottom-11 left-10 max-w-140">
           <h3
             className={cn(
-              'm-0 font-display text-[clamp(--spacing(7),2.5vw,--spacing(9))] leading-[1.15] font-normal tracking-[-0.03em] text-white transition-transform',
+              'm-0 text-h4 font-normal text-white transition-transform',
               speed.textLift,
               EASE,
               open ? 'translate-y-0' : 'translate-y-6',

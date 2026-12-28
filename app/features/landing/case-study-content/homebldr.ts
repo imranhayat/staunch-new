@@ -76,6 +76,7 @@ export const HOMEBLDR: CaseStudyContent = {
     blurb:
       'Helping real estate investors uncover renovation potential, evaluate rental returns, and compare opportunities with AI-powered property analysis.',
     blurbClassName: 'text-neutral-1950',
+    className: 'max-sm:bg-primary-soft',
     chips: [
       { active: true, label: 'Proptech' },
       { label: '30,000+ active users' },
@@ -93,7 +94,6 @@ export const HOMEBLDR: CaseStudyContent = {
       1318,
       825,
       'Homebldr property page on a tablet against an orange architectural backdrop',
-      '100% 50%',
     ),
     kind: 'banner',
     overlayClassName:
@@ -114,7 +114,6 @@ export const HOMEBLDR: CaseStudyContent = {
       mark: 'Homebldr',
       markClassName: 'text-brand-homebldr',
     },
-    textClassName: '900:top-[calc(50%---spacing(4.5))]',
     title: 'Homebldr',
     titleClassName: 'font-medium text-neutral-2200',
   },
@@ -131,7 +130,6 @@ export const HOMEBLDR: CaseStudyContent = {
   },
   related: RELATED_CASES,
   screens: {
-    className: 'pt-8.5 pb-27',
     itemWidth: 425,
     durationSeconds: 40,
     fit: 'cover',

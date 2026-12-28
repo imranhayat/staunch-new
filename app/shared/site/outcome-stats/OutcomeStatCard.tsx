@@ -61,13 +61,11 @@ export function OutcomeStatCard({
   );
   const content = (
     <div className="flex h-full flex-col" data-breathing={inView} ref={ref}>
-      <h3 className="text-heading-md font-display font-medium text-neutral-1800 dark:text-white">
-        {stat.title}
-      </h3>
+      <h3 className="text-h4 font-medium text-neutral-1800 dark:text-white">{stat.title}</h3>
       <p className="mt-6 min-h-hit-min sm:mt-10 font-display text-body-lg text-info-800">
         {stat.label}
       </p>
-      <p className="font-label text-display-3xl font-medium text-neutral-1800 dark:text-white">
+      <p className="font-mono text-display-3xl font-medium text-neutral-1800 dark:text-white">
         <span className="sr-only">{`${stat.prefix ?? ''}${stat.value}${stat.suffix ?? ''}+`}</span>
         <span aria-hidden>
           <CountUp

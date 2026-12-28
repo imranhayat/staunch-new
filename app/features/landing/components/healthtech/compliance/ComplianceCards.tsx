@@ -71,7 +71,7 @@ function Card({ card, index }: { card: ComplianceCardContent; index: number }) {
 
 export function ComplianceCards() {
   return (
-    <div className="mx-auto grid max-w-330 grid-cols-1 gap-4 px-4 md:grid-cols-2 lg:grid-cols-[413fr_438fr_438fr] lg:grid-rows-2 lg:px-0">
+    <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-[413fr_438fr_438fr] lg:grid-rows-2">
       {COMPLIANCE_CARDS.map((card, index) => (
         <Card card={card} index={index} key={card.id} />
       ))}

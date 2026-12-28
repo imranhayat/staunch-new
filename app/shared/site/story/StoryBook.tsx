@@ -64,7 +64,7 @@ function BookInner({ chapter, hero, isOpen }: BookInnerProps) {
               : '-translate-x-3.5 opacity-0 [transition:opacity_350ms_ease,translate_450ms_ease]',
           )}
         >
-          <h3 className="mb-1 font-display text-heading-md leading-6.25 font-semibold text-neutral-2200 dark:text-white">
+          <h3 className="mb-1 text-h4 font-semibold text-neutral-2200 dark:text-white">
             {chapter.title}
           </h3>
           <p className="mb-2.5 font-label text-body-sm font-medium text-primary-pressed dark:text-primary-300">

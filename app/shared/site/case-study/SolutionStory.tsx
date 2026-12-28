@@ -101,12 +101,7 @@ function StepCopy({
           {String(index + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
         </div>
       )}
-      <h3
-        className={cn(
-          'm-0 text-3xl md:text-[clamp(--spacing(8),3.2vw,--spacing(12))] leading-[1.12] font-normal tracking-[-0.035em] text-white',
-          titleClassName,
-        )}
-      >
+      <h3 className={cn('m-0 text-h4 font-normal text-balance text-white', titleClassName)}>
         {step.title}
       </h3>
       <StepParagraph
@@ -207,7 +202,12 @@ export function SolutionStory({
   });
 
   return (
-    <section className={cn('overflow-x-clip bg-black py-33 text-white', className)}>
+    <section
+      className={cn(
+        'overflow-x-clip bg-black py-(--section-gap) text-white [&_[data-accordion-row]:last-child]:border-b-0',
+        className,
+      )}
+    >
       <CaseContainer>
         <CaseSectionHeading className={cn('mb-14', headingClassName)} intro={intro} title={title} />
         <PinnedStory

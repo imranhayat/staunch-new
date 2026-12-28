@@ -8,7 +8,7 @@ export const siteFaqItemClass = [
 
 export const siteFaqTriggerClass = [
   'group/trigger flex w-full cursor-pointer appearance-none items-center gap-5 border-0 bg-transparent px-6 py-0 min-h-19 text-start data-[open]:min-h-0 data-[open]:items-start data-[open]:pt-6 data-[open]:pb-0 outline-none select-none',
-  'font-body text-heading-sm font-medium text-neutral-2200 dark:text-white',
+  'text-h4 font-medium text-neutral-2200 max-md:text-heading-md dark:text-white',
   'transition-[background-color,box-shadow] duration-fast ease-standard motion-reduce:transition-none',
   'hover:bg-primary-soft/60 group-data-[open]/faq:hover:bg-transparent dark:hover:bg-white-a05',
   'focus-visible:shadow-focus-inset-sm',
@@ -25,4 +25,4 @@ export const siteFaqChipClass = [
 ].join(' ');
 
 export const siteFaqContentClass =
-  'flex flex-col gap-2 px-6 pt-2 pr-6 pb-6 text-body-lg md:pr-22 font-medium text-neutral-850 dark:text-neutral-300';
+  'flex flex-col gap-2 px-6 pt-2 pr-6 pb-6 text-body-base md:pr-22 md:text-body-lg font-medium text-neutral-850 dark:text-neutral-300';

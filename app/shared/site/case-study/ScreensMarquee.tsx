@@ -13,6 +13,8 @@ export type ScreensMarqueeProps = {
   fit?: 'contain' | 'cover';
   /** Fixed width of each screen in px; leave out to follow each picture's own ratio. */
   itemWidth?: number;
+  /** Show the Pause / Play button (default). */
+  pausable?: boolean;
   className?: string;
 };
 
@@ -25,11 +27,18 @@ export function ScreensMarquee({
   fit = 'cover',
   images,
   itemWidth,
+  pausable,
   radiusClassName = 'rounded-3xl',
 }: ScreensMarqueeProps) {
   return (
-    <div className={cn('bg-white dark:bg-neutral-2200', className)}>
-      <Marquee durationSeconds={durationSeconds} fade={false} gapPx={24} pauseOnHover>
+    <div className={cn('bg-white py-(--section-gap) dark:bg-neutral-2200', className)}>
+      <Marquee
+        durationSeconds={durationSeconds}
+        fade={false}
+        gapPx={24}
+        pausable={pausable}
+        pauseOnHover
+      >
         {images.map((image) => (
           <li className="shrink-0" key={image.src}>
             <HoverZoom

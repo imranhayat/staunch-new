@@ -304,6 +304,20 @@
   --color-brand-instashowing: #ff6f6f;
   --color-brand-karpa: #0c50ec;
 
+  /* brand deep tones: the dark end of each case study cover (-deep) */
+  --color-brand-backops-deep: #2c2016;
+  --color-brand-bliv-deep: #181469;
+  --color-brand-fiverr-deep: #022e18;
+  --color-brand-homebldr-deep: #7c2406;
+  --color-brand-instashowing-deep: #341230;
+  --color-brand-karpa-deep: #0a2c74;
+  --color-brand-repairpricer-deep: #081e40;
+  --color-brand-saferhealth-deep: #082a24;
+  --color-brand-scholarden-deep: #300a7a;
+  --color-brand-sparrowell-deep: #782e04;
+  --color-brand-stellargre-deep: #08103e;
+  --color-brand-writenow-deep: #0c2860;
+
   /* brand opacity tints (-aNN is NN% opacity) */
   --color-brand-bliv-a60: #6254f099;
 }

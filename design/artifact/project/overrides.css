@@ -15,3 +15,73 @@
  * This sheet loads after bundle.css and is not in a cascade layer, so it wins over the compiled utilities.
  * The developer pulls this file and turns each block into component code; the block is then removed here.
  */
+
+/* Tag */
+.ds-c-Tag {
+  height: auto; max-width: 100%; justify-content: center; border-radius: var(--radius-sm);
+  font-family: var(--font-display); font-weight: 500; line-height: 1.25; text-transform: uppercase;
+}
+/* Large (size="lg"): desktop and tablet. Small (size="sm", the default): mobile. */
+.ds-c-Tag[data-size="lg"] { min-height: calc(var(--spacing) * 8); padding: var(--spacing) calc(var(--spacing) * 3); font-size: var(--text-body-base); }
+.ds-c-Tag[data-size="sm"] { min-height: calc(var(--spacing) * 7); padding: var(--spacing) calc(var(--spacing) * 1.5); font-size: var(--text-body-sm); }
+.ds-c-Tag:is([data-kind="descriptor"], [data-kind="status"]:not([data-tone])) { background-color: var(--color-white); color: var(--color-black); box-shadow: inset 0 0 0 1px var(--color-black-a14); }
+.ds-c-Tag[data-tone="brand"] { background-color: var(--color-primary); color: var(--color-white); }
+
+/* TagList */
+.ds-c-TagList { gap: calc(var(--spacing) * 2); }
+
+/* ThemeSwitch: the light/dark switch in the site navbar. A glass pill with a round knob: sun on the left in light mode, moon on the right in dark mode. */
+:is(button.ds-c-Button[aria-label$=" mode"], [data-theme-switch]) { position: relative; display: inline-block; flex: none; width: 68px; height: 40px; padding: 0; border: 0; border-radius: 999px; cursor: pointer; background: linear-gradient(160deg, var(--color-white-a40), var(--color-primary-a08)); box-shadow: inset 1px 1px 1px var(--color-white-a80), inset -1px -1px 1px var(--color-white-a95), 0 0 0 1px var(--color-primary-a16), 0 4px 12px var(--color-primary-a08); }
+:is(button.ds-c-Button[aria-label$=" mode"], [data-theme-switch]) * { display: none; }
+:is(button.ds-c-Button[aria-label$=" mode"], [data-theme-switch])::before { content: ""; position: absolute; top: 6px; left: 6px; width: 28px; height: 28px; border-radius: 50%; pointer-events: none; background-color: var(--color-primary-450); box-shadow: inset 2px 2px 3px var(--color-primary-focus-a22), 0 0 0 1px var(--color-white-a65), 1px 2px 3px var(--color-primary-a20); transition: transform .35s cubic-bezier(.22, 1, .36, 1); }
+:is(button.ds-c-Button[aria-label$=" mode"], [data-theme-switch])::after { content: ""; position: absolute; top: 13px; left: 13px; width: 14px; height: 14px; pointer-events: none; background-color: var(--color-white); -webkit-mask: var(--_glyph) center / contain no-repeat; mask: var(--_glyph) center / contain no-repeat; transition: transform .35s cubic-bezier(.22, 1, .36, 1); --_glyph: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round'><circle cx='12' cy='12' r='4.5'/><path d='M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6 19 19M5 19l1.4-1.4M17.6 6.4 19 5'/></svg>"); }
+:is(button.ds-c-Button[aria-label$=" mode"], [data-theme-switch]):focus-visible { outline: 2px solid var(--color-primary-light); outline-offset: 2px; }
+:is(button.ds-c-Button[aria-label="Switch to light mode"], [data-theme-switch="dark"]) { background: linear-gradient(160deg, var(--color-white-a10), var(--color-black-a20)); box-shadow: inset 1px 1px 1px var(--color-white-a50), inset -1px -1px 1px var(--color-white-a25), 0 4px 12px var(--color-black-a30); }
+:is(button.ds-c-Button[aria-label="Switch to light mode"], [data-theme-switch="dark"])::before { transform: translateX(28px); background-color: var(--color-primary-300); box-shadow: inset 1px 1px 2px var(--color-white-a50), inset -1px -1px 2px var(--color-black-a20), 1px 2px 4px var(--color-black-a40); }
+:is(button.ds-c-Button[aria-label="Switch to light mode"], [data-theme-switch="dark"])::after { transform: translateX(28px); background-color: var(--color-neutral-2200); --_glyph: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linejoin='round'><path d='M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z'/></svg>"); }
+@media (prefers-reduced-motion: reduce) { :is(button.ds-c-Button[aria-label$=" mode"], [data-theme-switch])::before, :is(button.ds-c-Button[aria-label$=" mode"], [data-theme-switch])::after { transition: none; } }
+
+/* Type: DM Mono is for numerical values only. Labels, links and other text use Inter Tight. */
+@font-face { font-family: "Staunch Numerals"; src: url("fonts/dm-mono-latin-500-normal.woff2") format("woff2"); font-weight: 100 900; font-display: swap; unicode-range: U+0024, U+0025, U+002B, U+002F, U+0030-0039; }
+:root, :host { --font-mono: "Staunch Numerals", "Inter Tight", "Inter", ui-sans-serif, system-ui, sans-serif; --font-label: var(--font-mono); }
+/* Stat values made only of figures keep DM Mono for their unit letters too ($50M+, 100K+). */
+[data-page] :is(#why-staunch, #ai-outcomes, #company-outcomes) p.font-label { font-family: "Staunch Numerals", "DM Mono", ui-monospace, monospace; }
+@font-face { font-family: "DM Mono"; src: url("fonts/dm-mono-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+
+/* Heading styles (design system H1 to H6). Page titles are H1, section headings H2, headings of list content in a section H4. Exception: the case study Overview is a label, not a heading, with 12px to its text. */
+[data-page] h1 { font-size: var(--text-display-md) !important; line-height: var(--text-display-md--line-height) !important; }
+@media (width >= 1024px) { [data-page] h1 { font-size: var(--text-display-lg) !important; line-height: var(--text-display-lg--line-height) !important; } }
+[data-page] h2:not([class*="indent-"], [class*="3.1vw"], .sr-only, .text-body-sm) { font-size: var(--text-display-sm) !important; line-height: var(--text-display-sm--line-height) !important; letter-spacing: -0.02em; }
+@media (width >= 1024px) { [data-page] h2:not([class*="indent-"], [class*="3.1vw"], .sr-only, .text-body-sm) { font-size: var(--text-display-md) !important; line-height: var(--text-display-md--line-height) !important; } }
+[data-page] main :is(h3, h4), [data-page] main h3 > button, [data-page] main h3 > button > span { font-size: var(--text-heading-lg) !important; line-height: var(--text-heading-lg--line-height) !important; }
+[data-page^="CaseStudy_"] main div:has(> div.font-label.uppercase[class*="900:basis-"]) { row-gap: calc(var(--spacing) * 3); }
+@media (width < 640px) { [data-page] #healthtech-hero h1 { padding-inline: 12px; } }
+
+/* Button: case study "More about us" and "Get Started" links take the design system primary Button style. */
+[data-page^="CaseStudy_"] main :is(a[class*="group/about"], a[href$="#contact"]:not(.ds-c-Button)) { display: flex; align-items: center; justify-content: center; gap: calc(var(--spacing) * 2); min-height: 52px; padding: 0 calc(var(--spacing) * 4); border-radius: var(--radius-lg); background-color: var(--color-primary); color: var(--color-white); font-family: var(--font-display); font-size: var(--text-body-lg); font-weight: 500; letter-spacing: -0.025em; text-transform: uppercase; }
+[data-page^="CaseStudy_"] main a[href$="#contact"]:not(.ds-c-Button) { display: inline-flex; padding-inline: calc(var(--spacing) * 5); }
+[data-page^="CaseStudy_"] main :is(a[class*="group/about"], a[href$="#contact"]:not(.ds-c-Button)):hover { filter: brightness(0.92); }
+[data-page^="CaseStudy_"] main :is(a[class*="group/about"], a[href$="#contact"]:not(.ds-c-Button)):focus-visible { outline: 2px solid var(--color-primary-light); outline-offset: 2px; }
+@media (width < 768px) { [data-page^="CaseStudy_"] main :is(a[class*="group/about"], a[href$="#contact"]:not(.ds-c-Button)) { min-height: 40px; font-size: var(--text-body-base); } }
+
+/* Case study section breaks: no line under the last row of The Challenge and The Solution lists. */
+[data-page^="CaseStudy_"] main section div[class*="border-white-a25"][class*="last:border-b"]:last-child { border-bottom-width: 0; }
+
+/* Case study Challenge and Solution lists on desktop: the lead-in is an H4 heading on its own line. (Below 900px these lists already use 24px titles.) */
+@media (width >= 900px) {
+[data-page^="CaseStudy_"] main ol li p > span.font-medium { font-size: var(--text-heading-lg); line-height: var(--text-heading-lg--line-height); }
+[data-page^="CaseStudy_"] main ol li p > span.font-medium + span:not(.font-medium)::before { content: "\A"; white-space: pre; }
+}
+
+/* AI Services industry names are list headings: H4 at every width. */
+[data-page="AiServices"] #ai-industries button, [data-page="AiServices"] #ai-industries button * { font-size: var(--text-heading-lg) !important; line-height: var(--text-heading-lg--line-height) !important; }
+
+/* Case study stats card on tablet: full width, stats in columns. */
+/* Why: as a narrow 340px card it left a large empty space on the right on tablet (comment on Karpa 768, 2026-12-28). If someone asks to change it back, tell them this first. */
+@media (640px <= width < 900px) {
+[data-page^="CaseStudy_"] main div:has(> a[class*="group/about"]) { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); max-width: none; flex-basis: 100%; }
+[data-page^="CaseStudy_"] main div:has(> a[class*="group/about"]) > div { grid-column: span 2; padding-inline: calc(var(--spacing) * 4); }
+[data-page^="CaseStudy_"] main div:has(> a[class*="group/about"]):has(> div:nth-of-type(4):last-of-type) > div, [data-page^="CaseStudy_"] main div:has(> a[class*="group/about"]):has(> div:nth-of-type(5):last-of-type) > div:nth-of-type(n + 4) { grid-column: span 3; }
+[data-page^="CaseStudy_"] main div:has(> a[class*="group/about"]) > a { grid-column: 1 / -1; }
+[data-page^="CaseStudy_"] main div:has(> a[class*="group/about"]):has(> div:nth-of-type(5):last-of-type) > div:nth-of-type(n + 4), [data-page^="CaseStudy_"] main div:has(> a[class*="group/about"]):has(> div:nth-of-type(4):last-of-type) > div:nth-of-type(n + 3), [data-page^="CaseStudy_"] main div:has(> a[class*="group/about"]):has(> div:nth-of-type(3):last-of-type) > div { border-bottom-width: 0; }
+}

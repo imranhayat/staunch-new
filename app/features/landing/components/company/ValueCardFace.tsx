@@ -13,7 +13,7 @@ export function ValueCardFront({ index, value }: { index: number; value: Company
         </span>
       </div>
       <div className="px-4 pb-2.5">
-        <h3 className="mb-2 font-display text-heading-md font-semibold tracking-tight text-neutral-2200 dark:text-white">
+        <h3 className="mb-2 text-h4 font-semibold tracking-tight text-neutral-2200 dark:text-white">
           {value.title}
         </h3>
         <p className="min-h-18 text-body-base leading-6 text-neutral-1000 dark:text-neutral-400">

@@ -10,3 +10,52 @@
     transparent 100%
   );
 }
+
+/* Heading styles H1 to H6. Each reads the text scale, so phones and the 380px step shrink on their own.
+   H1 and H2 take one step up from 1024px; H3 to H6 are the same size at every width. The font is Inter Tight; weight and colour stay with the component. */
+@utility text-h1 {
+  font-family: var(--font-display);
+  font-size: var(--text-display-md);
+  line-height: var(--text-display-md--line-height);
+
+  @media (width >= 1024px) {
+    font-size: var(--text-display-lg);
+    line-height: var(--text-display-lg--line-height);
+  }
+}
+
+@utility text-h2 {
+  font-family: var(--font-display);
+  font-size: var(--text-display-sm);
+  line-height: var(--text-display-sm--line-height);
+
+  @media (width >= 1024px) {
+    font-size: var(--text-display-md);
+    line-height: var(--text-display-md--line-height);
+  }
+}
+
+@utility text-h3 {
+  font-family: var(--font-display);
+  font-size: var(--text-heading-xl);
+  line-height: var(--text-heading-xl--line-height);
+  letter-spacing: var(--tracking-tighter);
+}
+
+@utility text-h4 {
+  font-family: var(--font-display);
+  font-size: var(--text-heading-lg);
+  line-height: var(--text-heading-lg--line-height);
+}
+
+@utility text-h5 {
+  font-family: var(--font-display);
+  font-size: var(--text-heading-md);
+  line-height: var(--text-heading-md--line-height);
+}
+
+@utility text-h6 {
+  font-family: var(--font-display);
+  font-size: var(--text-heading-sm);
+  line-height: var(--text-heading-sm--line-height);
+}

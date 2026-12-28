@@ -9,10 +9,10 @@ const { cta, title } = AI_CAPABILITIES_COPY;
 
 export function CapabilitiesHeader() {
   return (
-    <div className="relative z-10 mx-auto flex flex-col items-center px-4 text-center">
+    <div className="relative z-10 mx-auto flex flex-col items-center px-(--page-gutter) text-center">
       <Appear delay={0.08} preset="lift">
         <h2
-          className="font-display text-heading-xl font-normal text-neutral-1700 dark:text-white md:text-display-md lg:text-display-lg"
+          className="text-h2 font-normal text-neutral-1700 dark:text-white"
           id={CAPABILITIES_TITLE_ID}
         >
           {title}

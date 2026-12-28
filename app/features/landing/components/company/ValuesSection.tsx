@@ -13,7 +13,7 @@ function ValuesHeader() {
   return (
     <div className="grid gap-10 900:grid-cols-[--spacing(105)_1fr] 900:gap-12">
       <h2
-        className="font-display 900:self-center text-display font-medium text-neutral-2200 dark:text-white sm:text-display-sm md:text-display-xl md:leading-16.5"
+        className="text-h2 font-medium text-neutral-2200 dark:text-white 900:self-center"
         id="values-title"
       >
         {VALUES_COPY.lead} <span className="text-primary">culture</span>
@@ -43,7 +43,7 @@ export function ValuesSection() {
   return (
     <section
       aria-labelledby="values-title"
-      className="bg-white pt-16 dark:bg-neutral-2200 900:pt-0"
+      className="bg-white pt-(--section-gap) pb-(--section-gap) dark:bg-neutral-2200 900:py-0"
       data-nav-tone="on-light"
       id="values"
     >

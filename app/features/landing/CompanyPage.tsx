@@ -16,13 +16,22 @@ export function CompanyPage() {
     <>
       <CompanyHero />
       <CompanyIntro />
-      <LogoWall className="pt-4 pb-20 md:pb-28" compact />
-      <OutcomeStatsSection copy={COMPANY_STATS_COPY} layout="row" stats={COMPANY_STATS} />
+      <LogoWall className="pt-(--section-gap) pb-0" compact />
+      <OutcomeStatsSection
+        className="pt-(--section-gap) pb-0 md:pb-0"
+        copy={COMPANY_STATS_COPY}
+        layout="row"
+        stats={COMPANY_STATS}
+      />
       <ValuesSection />
-      <StorySection chapters={STORY_CHAPTERS} copy={STORY_COPY} />
-      <EngagementSection copy={ENGAGEMENT_COPY} />
+      <StorySection
+        chapters={STORY_CHAPTERS}
+        className="pt-(--section-gap) pb-0"
+        copy={STORY_COPY}
+      />
+      <EngagementSection className="py-(--section-gap)" copy={ENGAGEMENT_COPY} />
       <TeamCarousel />
-      <div className="bg-white pt-30 pb-16 dark:bg-neutral-2200">
+      <div className="bg-white py-(--section-gap) dark:bg-neutral-2200">
         <CtaBanner copy={COMPANY_CTA} />
       </div>
     </>

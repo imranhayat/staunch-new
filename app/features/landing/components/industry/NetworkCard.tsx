@@ -24,17 +24,17 @@ const LINES = [
 
 export function NetworkCard() {
   return (
-    <RimCard className="min-h-140 lg:h-187" innerClassName="bg-black">
+    <RimCard className="min-h-140 1200:h-full" innerClassName="bg-black">
       <div
         aria-hidden
-        className="absolute inset-0 lg:inset-auto lg:top-0 lg:-left-4 lg:h-155 lg:w-124"
+        className="absolute inset-0 1200:inset-auto 1200:top-0 1200:-left-4 1200:h-155 1200:w-124"
       >
         <BackgroundVideo media={NETWORK_GLOW_MEDIA} preload="none" />
       </div>
       <img
         alt=""
         aria-hidden
-        className="absolute inset-0 size-full max-w-none object-cover opacity-60 lg:inset-auto lg:top-0 lg:left-0 lg:h-151 lg:w-117"
+        className="absolute inset-0 size-full max-w-none object-cover opacity-60 1200:inset-auto 1200:top-0 1200:left-0 1200:h-151 1200:w-117"
         height={1204}
         loading="lazy"
         src="/images/landing/health-lattice.webp"

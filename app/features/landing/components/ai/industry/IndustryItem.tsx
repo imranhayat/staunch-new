@@ -31,7 +31,10 @@ export function IndustryItem({
 }: IndustryItemProps) {
   return (
     <div
-      className="min-w-0 md:flex md:flex-col md:justify-end md:overflow-hidden md:border-l md:border-white-a25 md:pb-8 md:first:border-l-0"
+      className={cn(
+        'min-w-0 sm:flex sm:flex-col sm:justify-end sm:overflow-hidden sm:border-l sm:border-white-a25 sm:pb-8 sm:first:border-l-0',
+        active ? 'sm:flex-1 sm:basis-0' : 'sm:shrink-0 sm:grow-0 sm:basis-14',
+      )}
       onClick={onSelect}
       onPointerEnter={(event) => {
         if (event.pointerType === 'mouse') onSelect();
@@ -42,10 +45,10 @@ export function IndustryItem({
         aria-controls={panelId}
         aria-expanded={active}
         className={cn(
-          'w-full cursor-pointer border-t border-white-a25 px-6 py-4 text-left font-display text-3xl font-medium outline-none focus-visible:shadow-focus-inset md:w-auto md:border-t-0 md:py-0',
+          'w-full cursor-pointer border-t border-white-a25 px-6 py-4 text-left font-display text-h4 font-medium outline-none focus-visible:shadow-focus-inset sm:w-auto sm:max-w-full sm:border-t-0 sm:py-0',
           active
-            ? 'md:px-7 md:whitespace-nowrap'
-            : 'max-md:opacity-60 md:mr-auto md:ml-auto md:px-0 md:max-1440:text-body-lg/5 1440:text-heading-md 1920:text-heading-lg md:[writing-mode:vertical-rl] md:rotate-180',
+            ? 'sm:px-4 sm:whitespace-normal lg:px-7 lg:whitespace-nowrap'
+            : 'max-sm:opacity-60 sm:mr-auto sm:ml-auto sm:px-2.5 lg:px-0 sm:[writing-mode:vertical-rl] sm:rotate-180',
         )}
         id={buttonId}
         onKeyDown={onKeyDown}
@@ -55,7 +58,7 @@ export function IndustryItem({
         {industry.title}
       </button>
       <HeightCollapse aria-labelledby={buttonId} id={panelId} open={active} role="region">
-        <p className="px-6 pt-3 pb-4 text-body-base md:max-w-none md:px-7 md:pb-0 md:max-1440:w-144 md:max-1440:text-body-lg 1440:w-176 1440:text-heading-sm 1920:w-192 1920:text-heading-md">
+        <p className="min-w-0 px-6 pt-3 pb-4 text-body-base sm:max-lg:w-auto sm:max-w-full sm:px-4 sm:pb-0 sm:max-1440:text-body-lg lg:max-w-none lg:px-7 lg:max-1440:w-144 1440:w-176 1440:text-heading-sm 1920:w-192 1920:text-heading-md">
           {industry.description}
         </p>
       </HeightCollapse>
