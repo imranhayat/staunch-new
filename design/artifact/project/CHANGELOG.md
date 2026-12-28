@@ -248,3 +248,73 @@ Asked in a comment on Karpa 320. Before/after: "Intake to prescription" and "Ful
 Files: overrides.css (DS and canvas).
 Developer: replace the built-in group label with the Tag component (neutral tone, showDot={false}).
 Status: open
+
+## DC-0034 (Tier 2): Karpa timeline accent in Karpa blue
+
+Asked in a comment on Karpa 320, as an exception for this case study. Before/after: success-150 (green) dashed line and card highlights → info-850 (blue). Other case studies keep success-150.
+
+Files: overrides.css (DS and canvas).
+Status: open
+
+## DC-0035 (Tier 2): Section labels use the Tag component
+
+Asked in chat. "Patient journey" (Karpa) and "Section 05" (Bliv), the pill above a timeline heading, were a one-off translucent pill. Now Tag, brand tone: capitals, radius-sm, bg-primary; smaller size on phones.
+
+Files: overrides.css (DS and canvas).
+Status: open
+
+## DC-0036 (Tier 2): 100 / 64 / 40 section gaps on the other pages
+
+Asked in chat. The section gap rule (100 desktop, 64 tablet, 40 phone) now applies to Landing, AI Services, Healthtech, Edtech, Proptech, Company, the other case studies and the footer. Neighbouring sections with the same background share one gap; a background change keeps a full gap on each side.
+
+Files: overrides.css (DS and canvas).
+Status: open
+
+## DC-0037 (Tier 2): Hero subtitle uses the fg-secondary grey
+
+Asked in chat. Karpa and Instashowing hero subtitle: info-1200 (palette colour) → neutral-850, the light-theme value of fg-secondary. The fixed value is used because these heroes stay light in dark mode, where fg-secondary itself would turn too pale to read.
+
+Files: overrides.css (DS and canvas).
+Status: open
+
+## DC-0038 (Tier 2): Timeline cards follow the type and Card rules
+
+Asked in chat. Title 21/26 → H4 (24/32, 20/28 on phones). Description 16/25 → 16/24, 14/20 on phones. Padding 26/30/26/46 → 20, left 36. Radius 24 → 20. Title to text gap 14 → 8. Rule added to README.
+
+Files: overrides.css (DS and canvas), README.md.
+Status: open
+
+## DC-0039 (Tier 2): Case study heroes match their picture, with black headings
+
+Asked in chat and in a canvas comment. Karpa, Bliv, BackOps, Homebldr and Instashowing hero backgrounds take the picture's colour at every width (mixed from palette tokens), and their headings are color-black, fixed so they stay readable in dark mode. Safer Health keeps its dark background and white heading because its picture is dark.
+
+Files: overrides.css (DS and canvas).
+Status: open
+
+## DC-0040 (Tier 2): No play/pause button on scrolling strips
+
+Asked in chat. The button is hidden on every page. Strips pause on hover; the Healthtech strip now does this through a CSS animation. Without a button, keyboard users have no way to pause a strip (WCAG 2.2.2).
+
+Files: overrides.css (DS and canvas).
+Status: open
+
+## DC-0041 (Tier 2): Homebldr picture no longer washed out on tablet
+
+Asked in chat. Below 900px a white gradient lay over the Homebldr hero picture. It is removed, so the picture shows in full colour as on desktop and phone.
+
+Files: overrides.css (DS and canvas).
+Status: open
+
+## DC-0042 (Tier 2): Homebldr subtitle uses the same grey as the other case studies
+
+Asked in chat. Homebldr subtitle: brown (neutral-1500) → neutral-850, as on Karpa, Instashowing, Bliv and BackOps (DC-0037). Safer Health keeps its light text on its dark background.
+
+Files: overrides.css (DS and canvas).
+Status: open
+
+## DC-0043 (Tier 2): No "Section 05" label on Bliv integrations
+
+Asked in chat. The label above the Bliv "Integrations" heading is hidden. It came from the original page content.
+
+Files: overrides.css (DS and canvas).
+Status: open

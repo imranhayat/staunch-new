@@ -54,7 +54,7 @@ export function TestimonialsSection({ className }: TestimonialsSectionProps) {
     <section
       aria-labelledby="testimonials-title"
       className={cn(
-        'overflow-x-clip bg-white pt-(--section-gap) pb-0 text-neutral-1400 dark:bg-neutral-2200 dark:text-white',
+        'overflow-x-clip bg-white py-(--section-gap) text-neutral-1400 dark:bg-neutral-2200 dark:text-white',
         className,
       )}
       id="testimonials"

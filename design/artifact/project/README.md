@@ -57,6 +57,19 @@ Inter for text, Inter Tight for display, labels, links and the `site-*` buttons.
 
 Values are size / line height in px, in Inter Tight. Pick the style by the heading's role on the page. On website pages, page titles use H1, section headings H2, headings of list content in a section (cards, list rows, FAQ questions) H4. Exception: the case study "Overview" title is a label, not a heading (`body-sm`, 12/16, capitals), with 12px between it and its paragraph when they are stacked. Lead statement paragraphs and small labels are not headings for this purpose.
 
+## Timeline cards
+
+The numbered step cards on case study pages.
+
+| Part | Mobile (up to 639px) | Tablet and desktop |
+|---|---|---|
+| Title (H4) | 20/28 | 24/32 |
+| Description | 14/20 (`body-base`) | 16/24 (`body-lg`) |
+
+- Padding 20px, as the `Card` component. Left padding is 36px so the step number does not cover the text.
+- Corner radius `radius-xl`.
+- 8px between title and description when they are stacked.
+
 ## Shape, depth, spacing
 
 - Radius, blur, spacing, z-index and breakpoints are scales; reuse the step within about 3px before asking for a new one.

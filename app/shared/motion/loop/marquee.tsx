@@ -21,7 +21,7 @@ export interface MarqueeProps {
   pauseOnHover?: boolean;
   /** Fade the left and right edges (default). Turn off for full-bleed strips. */
   fade?: boolean;
-  /** Show a Pause / Play button (default). A strip that moves on its own must let a visitor stop it. */
+  /** Keep the Pause / Play button for keyboard users (default). It is hidden until focused; pointer users pause with `pauseOnHover`. */
   pausable?: boolean;
   className?: string;
   /** Extra classes for the clipping frame, e.g. vertical padding so item shadows are not cut off. */
@@ -145,7 +145,7 @@ export function Marquee({
       </div>
       {pausable && !reducedMotion ? (
         <MarqueePauseButton
-          className="absolute right-2 bottom-2 z-10 [--_bd:transparent] [--_bg:var(--color-black-a60)] [--_fg:var(--color-white)]"
+          className="sr-only focus-visible:not-sr-only focus-visible:absolute focus-visible:right-2 focus-visible:bottom-2 focus-visible:z-10 [--_bd:transparent] [--_bg:var(--color-black-a60)] [--_fg:var(--color-white)]"
           onToggle={() => setStopped((value) => !value)}
           paused={stopped}
         />

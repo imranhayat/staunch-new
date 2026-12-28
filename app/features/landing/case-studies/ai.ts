@@ -6,9 +6,9 @@ import { CASE_STUDY_PAGE_PATHS } from './helpers';
 export const AI_CASE_STUDIES = [
   {
     bgClassName: 'md:object-left',
-    bgHeight: 972,
+    bgHeight: 1681,
     bgSrc: '/images/ai/case-backops-bg.webp',
-    bgWidth: 1618,
+    bgWidth: 2800,
     description:
       'AI-powered platform helping logistics, manufacturing, and distribution businesses automate claims processing, shipment tracking, status updates, and customer support across their operations.',
     href: CASE_STUDY_PAGE_PATHS.backops,

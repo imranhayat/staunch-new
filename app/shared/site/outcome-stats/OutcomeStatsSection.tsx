@@ -38,7 +38,7 @@ export function OutcomeStatsSection({
     <section
       aria-labelledby={`${copy.id}-title`}
       className={cn(
-        'overflow-x-clip bg-white px-(--page-gutter) pt-0 pb-24 dark:bg-neutral-2200 md:pb-34',
+        'overflow-x-clip bg-white px-(--page-gutter) pt-0 pb-(--section-gap) dark:bg-neutral-2200',
         className,
       )}
       id={copy.id}

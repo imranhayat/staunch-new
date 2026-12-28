@@ -15,13 +15,17 @@ export function AiPage() {
     <>
       <AiHeroSection />
       <LogoWall className="py-(--section-gap)" compact />
-      <OutcomeStatsSection className="pb-(--section-gap)" copy={AI_STATS_COPY} stats={AI_STATS} />
+      <OutcomeStatsSection
+        className="lg:pb-[calc(var(--section-gap)+(--spacing(12)))]"
+        copy={AI_STATS_COPY}
+        stats={AI_STATS}
+      />
       <AiOpportunitiesSection />
       <AiCasesSection />
       <AiCapabilitiesSection />
       <AiIndustrySection />
       <TestimonialsSection />
-      <FaqSection category="ai" />
+      <FaqSection category="ai" className="pt-0" />
     </>
   );
 }

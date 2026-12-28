@@ -8,6 +8,7 @@ import { SafeguardsCard } from './SafeguardsCard';
 export function HealthtechSection() {
   return (
     <IndustryShell
+      className="pb-0"
       art={
         <img
           alt=""

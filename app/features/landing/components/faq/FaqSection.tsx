@@ -22,7 +22,7 @@ export function FaqSection({ category = 'home', className }: FaqSectionProps) {
   return (
     <SubpageSection
       aria-labelledby={`${id}-title`}
-      className={cn('py-(--section-gap) lg:py-(--section-gap)', className)}
+      className={cn('py-(--section-gap)', className)}
       id={id}
     >
       <div className="mx-auto flex max-w-238 flex-col items-center gap-11">

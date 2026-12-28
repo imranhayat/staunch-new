@@ -368,3 +368,13 @@ Designer entries DC-0001 to DC-0006 (`design/artifact/project/CHANGELOG.md`) are
 - DC-0031: marketing pages set body text in Inter Tight (`--font-sans` and `--font-body` under `[data-site='staunch']`; the dashboard keeps Inter). New `--font-stat` (`font-stat`) uses `Staunch Stat`, DM Mono for digits, K, M and the arrow, for case study stat figures.
 - DC-0033: the integration group labels use the neutral `CaseTag`; the line beside them is gone.
 - Healthtech hero (canvas styles, no entry): phone title 38/46 (36/44 below 360px); the flag and capsule are the new animated GIFs (they do not stop under reduced motion).
+
+## DC-0034 to DC-0043 applied (2026-12-28)
+
+- Karpa timeline accent is blue through `--card-accent` on `ConnectedCards` (`accent="blue"`); card padding, radius, gap and text follow the Card and type scale. The designers' selector also resized the numbered badge to 24px by accident; the app keeps the badge at its old size.
+- The integrations label is the brand `CaseTag`; Bliv has none.
+- Section gaps: `OutcomeStatsSection`, `PageCasesSection`, `EngagementSection`, `FaqSection` and `TestimonialsSection` now use `--section-gap` at every width (the old `md:` paddings beat it). Per-page `pb-0` and `pt-0` follow the designers' list.
+- Case study heroes: the picture's colour at every width, black headings, `neutral-850` subtitles, no overlay or blur layers on BackOps, Bliv and Homebldr.
+- Scrolling strips pause on hover; the pause button stays for keyboard users and shows on focus (WCAG 2.2.2), which differs from the designers' `display: none`.
+- New BackOps card picture and the four press logos (now in each brand's own colours) copied from the artifact.
+- Not re-run after this batch: `design:build` and the with-versus-without-overrides comparison.

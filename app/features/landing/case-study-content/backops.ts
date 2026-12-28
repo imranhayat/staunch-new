@@ -60,21 +60,15 @@ export const BACKOPS: CaseStudyContent = {
   hero: {
     blurb:
       'An AI-powered platform helping logistics, manufacturing, and distribution businesses automate claims processing, shipment tracking, status updates, and customer support across their operations.',
-    blurbClassName: 'max-w-121 font-light text-white',
-    blurClassName: 'backdrop-blur-md mask-[linear-gradient(90deg,black_30%,transparent_58%)]',
+    blurbClassName: 'max-w-121 font-light text-neutral-2200',
     chips: [{ active: true, label: 'AI-powered supply chain' }, { label: 'Autonomous operations' }],
-    className: cn(
-      'max-sm:bg-[color-mix(in_srgb,var(--color-warning-850)_70%,var(--color-neutral-1850))]',
-      HERO_WASH_BACKOPS,
-    ),
+    className: HERO_WASH_BACKOPS,
     featureFrameClassName: 'aspect-[1440/836]',
     image: img('hero', 2520, 1514, 'BackOps warehouse with floating AI operations status cards'),
     imageClassName: cn('sm:object-left-bottom', HERO_PICTURE_BACKOPS),
     kind: 'banner',
-    overlayClassName:
-      'max-900:bg-linear-to-b max-900:from-warning-850/75 max-900:via-warning-850/60 max-900:via-60% max-900:to-warning-850/0 max-900:to-100% bg-linear-[28deg] from-warning-850/95 via-warning-850/28 via-42% to-warning-850/0 to-62% after:absolute after:inset-0 after:bg-linear-to-b after:from-neutral-250/30 after:via-neutral-250/18 after:via-45% after:to-neutral-250/0 after:to-80%',
     subtitle: 'Intelligent Supply Chain Automation',
-    subtitleClassName: 'text-white-a90',
+    subtitleClassName: 'text-neutral-850',
     summary: {
       after: ', AI agents that run claims and customer operations.',
       before: 'Building ',
@@ -87,7 +81,7 @@ export const BACKOPS: CaseStudyContent = {
       textClassName: '900:text-[clamp(--spacing(5),1.67vw,--spacing(6))] 900:whitespace-nowrap',
     },
     title: 'BackOps',
-    titleClassName: 'font-medium text-white',
+    titleClassName: 'font-medium text-black',
     video: caseVideo('backops', 'hero', 'BackOps product film', 'backops/hero-poster'),
   },
   markClassName: 'bg-brand-backops text-white',

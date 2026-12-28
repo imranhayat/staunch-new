@@ -1,3 +1,4 @@
+import { cn } from '@/shared/lib/utils';
 import { type ConnectedCardItem, ConnectedCards } from '@/shared/motion/loop/connected-cards';
 import { ScrollReveal } from '@/shared/motion/scroll/scroll-reveal';
 
@@ -9,8 +10,10 @@ export type IntegrationGroup = {
 };
 
 export type IntegrationsSectionProps = {
-  /** Small pill above the heading. */
-  pill: string;
+  /** Accent of the dashed line and card highlights; lime unless the case study has its own colour. */
+  accent?: 'blue' | 'lime';
+  /** Brand tag above the heading; leave out for none. */
+  pill?: string;
   title: string;
   intro: string;
   /** Big numbers under the intro, e.g. `8` integrations. */
@@ -27,10 +30,11 @@ function GroupTitle({ children }: { children: string }) {
 }
 
 /**
- * Dark Integrations panel: a sticky left column (pill, title, intro, counts) beside groups of connected cards. The whole
+ * Dark Integrations panel: a sticky left column (tag, title, intro, counts) beside groups of connected cards. The whole
  * panel scales with its width (`--s`, 1 at 1440px) and falls back to one column below 900px.
  */
 export function IntegrationsSection({
+  accent,
   counts,
   groups,
   intro,
@@ -49,13 +53,18 @@ export function IntegrationsSection({
       />
       <div className="relative mx-auto grid w-[calc(100%-var(--page-gutter)*2)] grid-cols-1 items-start gap-y-[calc(var(--s)*50)] py-(--section-gap) [--s:calc(100cqw/1440)] max-900:[--s:max(calc(100cqw/860),--spacing(0.25))] 900:grid-cols-[calc(var(--s)*450)_1fr] 900:gap-x-[calc(var(--s)*80)]">
         <div className="900:sticky 900:top-[calc(var(--s)*120)]">
+          {pill ? (
+            <ScrollReveal range={[0, 0.55]}>
+              <CaseTag active>{pill}</CaseTag>
+            </ScrollReveal>
+          ) : null}
           <ScrollReveal range={[0, 0.55]}>
-            <span className="inline-block rounded-[calc(var(--s)*9)] bg-info-650/30 px-[calc(var(--s)*22)] py-[calc(var(--s)*9)] text-[calc(var(--s)*15)] font-medium tracking-[0.01em]">
-              {pill}
-            </span>
-          </ScrollReveal>
-          <ScrollReveal range={[0, 0.55]}>
-            <h2 className="mt-[calc(var(--s)*30)] mb-0 text-h2 font-medium text-balance">
+            <h2
+              className={cn(
+                'mb-0 text-h2 font-medium text-balance',
+                pill && 'mt-[calc(var(--s)*30)]',
+              )}
+            >
               {title}
             </h2>
           </ScrollReveal>
@@ -90,7 +99,7 @@ export function IntegrationsSection({
               key={group.title}
             >
               <GroupTitle>{group.title}</GroupTitle>
-              <ConnectedCards items={group.items} startIndex={starts[groupIndex]} />
+              <ConnectedCards accent={accent} items={group.items} startIndex={starts[groupIndex]} />
             </div>
           ))}
         </div>

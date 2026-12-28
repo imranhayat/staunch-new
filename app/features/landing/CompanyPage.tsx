@@ -18,17 +18,13 @@ export function CompanyPage() {
       <CompanyIntro />
       <LogoWall className="pt-(--section-gap) pb-0" compact />
       <OutcomeStatsSection
-        className="pt-(--section-gap) pb-0 md:pb-0"
+        className="pt-(--section-gap)"
         copy={COMPANY_STATS_COPY}
         layout="row"
         stats={COMPANY_STATS}
       />
       <ValuesSection />
-      <StorySection
-        chapters={STORY_CHAPTERS}
-        className="pt-(--section-gap) pb-0"
-        copy={STORY_COPY}
-      />
+      <StorySection chapters={STORY_CHAPTERS} className="py-(--section-gap)" copy={STORY_COPY} />
       <EngagementSection className="py-(--section-gap)" copy={ENGAGEMENT_COPY} />
       <TeamCarousel />
       <div className="bg-white py-(--section-gap) dark:bg-neutral-2200">

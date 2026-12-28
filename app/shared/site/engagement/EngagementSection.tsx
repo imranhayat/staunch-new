@@ -26,7 +26,7 @@ export function EngagementSection({
     <section
       aria-labelledby="engagement-title"
       className={cn(
-        'bg-neutral-100 px-(--page-gutter) py-20 dark:bg-neutral-2200 900:min-h-210 900:py-26',
+        'bg-neutral-100 px-(--page-gutter) py-(--section-gap) dark:bg-neutral-2200',
         className,
       )}
       data-breathing={inView}

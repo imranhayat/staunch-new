@@ -134,7 +134,7 @@ export function CaseStudyPage({ study }: { study: CaseStudyContent }) {
       />
       <Challenge study={study} />
       <SolutionStory
-        className={integrations ? 'pb-0' : undefined}
+        className={solution.className}
         intro={solution.intro}
         markClassName={study.markClassName}
         mediaAspect={solution.mediaAspect}

@@ -95,9 +95,9 @@ export const KARPA: CaseStudyContent = {
     imageClassName: HERO_PICTURE_KARPA_TABLET,
     kind: 'banner',
     subtitle: 'White-label telehealth platform',
-    subtitleClassName: 'text-info-1200 max-sm:text-body-lg',
+    subtitleClassName: 'text-neutral-850 max-sm:text-body-lg',
     title: 'Karpa Health',
-    titleClassName: 'text-neutral-2200',
+    titleClassName: 'text-black',
     video: caseVideo(
       'karpa',
       'hero',
@@ -106,6 +106,7 @@ export const KARPA: CaseStudyContent = {
     ),
   },
   integrations: {
+    accent: 'blue',
     counts: [],
     groups: [
       {
@@ -197,6 +198,7 @@ export const KARPA: CaseStudyContent = {
   },
   slug: 'karpa',
   solution: {
+    className: 'pb-0',
     intro:
       'We built a white-label platform that allows clinics offering GLP-1, HRT/TRT, peptide therapy, and other wellness treatments to launch and operate their own branded healthcare services without handling the technical setup.',
     mediaAspect: 1.6,

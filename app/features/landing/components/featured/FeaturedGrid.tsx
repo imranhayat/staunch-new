@@ -10,7 +10,7 @@ export function FeaturedGrid() {
   return (
     <section
       aria-labelledby="featured-title"
-      className="bg-neutral-2200 px-(--page-gutter) py-(--section-gap) text-white"
+      className="bg-neutral-2200 px-(--page-gutter) pt-(--section-gap) pb-0 text-white lg:pt-[calc(var(--section-gap)+(--spacing(12)))]"
       id="featured"
     >
       <h2 className="text-center text-h2 font-medium" id="featured-title">

@@ -17,7 +17,7 @@ export function HealthtechPage() {
       <HealthtechShowcaseSection />
       <ComplianceSection />
       <TestimonialsSection />
-      <FaqSection category="healthtech" />
+      <FaqSection category="healthtech" className="pt-0" />
     </>
   );
 }

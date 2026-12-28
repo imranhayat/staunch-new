@@ -28,10 +28,16 @@ export type ConnectedCardsProps = {
   startIndex?: number;
   /** Alpha of each card's fill, lowest first, cycling. */
   fills?: readonly number[];
+  /** Colour of the dashed line, badge ring and card highlight: lime (default) or the info blue. */
+  accent?: 'blue' | 'lime';
   className?: string;
 };
 
-const LIME = 'var(--color-success-150)';
+const LIME = 'var(--card-accent)';
+const ACCENT_CLASS = {
+  blue: '[--card-accent:var(--color-info-850)]',
+  lime: '[--card-accent:var(--color-success-150)]',
+} as const;
 const DEFAULT_FILLS = [0.34, 0.38, 0.42, 0.46] as const;
 
 function useCardClocks(index: number, active: boolean) {
@@ -76,12 +82,12 @@ function Badge({
 
   return (
     <motion.div
-      className="absolute top-1/2 left-[calc(var(--s)*-31)] z-3 -mt-[calc(var(--s)*23)] grid size-[calc(var(--s)*46)] place-items-center rounded-full bg-info-650 font-display text-[calc(var(--s)*17)] font-medium text-white transition-[background,transform,color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/card:scale-[1.12] group-hover/card:-rotate-6 group-hover/card:bg-success-150 group-hover/card:text-info-1700"
+      className="absolute top-1/2 left-[calc(var(--s)*-31)] z-3 -mt-[calc(var(--s)*23)] grid size-[calc(var(--s)*46)] place-items-center rounded-full bg-info-650 font-display text-[calc(var(--s)*17)] font-medium text-white transition-[background,transform,color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/card:scale-[1.12] group-hover/card:-rotate-6 group-hover/card:bg-(--card-accent) group-hover/card:text-info-1700"
       style={{ boxShadow: shadow }}
     >
       <motion.span
         aria-hidden
-        className="absolute -inset-[calc(var(--s)*3)] rounded-full opacity-85 [mask:radial-gradient(farthest-side,transparent_calc(100%---spacing(0.5)),#000_calc(100%---spacing(0.5)))] bg-[conic-gradient(from_0deg,transparent_0deg_250deg,color-mix(in_srgb,var(--color-success-150)_90%,transparent)_320deg,transparent_360deg)]"
+        className="absolute -inset-[calc(var(--s)*3)] rounded-full opacity-85 [mask:radial-gradient(farthest-side,transparent_calc(100%---spacing(0.5)),#000_calc(100%---spacing(0.5)))] bg-[conic-gradient(from_0deg,transparent_0deg_250deg,color-mix(in_srgb,var(--card-accent)_90%,transparent)_320deg,transparent_360deg)]"
         style={{ rotate: spin }}
       />
       <span className="relative">{label}</span>
@@ -97,7 +103,7 @@ function Dot({ pulse }: { pulse: MotionValue<number> }) {
   return (
     <motion.i
       aria-hidden
-      className="absolute top-[calc(50%+var(--s)*23)] left-[calc(var(--s)*-13)] z-2 -mt-[calc(var(--s)*5)] size-[calc(var(--s)*10)] rounded-full bg-success-150 shadow-[0_0_calc(var(--s)*12)_var(--color-success-150)]"
+      className="absolute top-[calc(50%+var(--s)*23)] left-[calc(var(--s)*-13)] z-2 -mt-[calc(var(--s)*5)] size-[calc(var(--s)*10)] rounded-full bg-(--card-accent) shadow-[0_0_calc(var(--s)*12)_var(--card-accent)]"
       style={{ opacity, transform }}
     />
   );
@@ -128,7 +134,7 @@ function Card({
   return (
     <ScrollReveal from="right" range={[0, 0.7]}>
       <div
-        className="group/card relative grid grid-cols-1 items-center gap-y-[calc(var(--s)*14)] rounded-[calc(var(--s)*24)] border border-white/26 bg-[color-mix(in_srgb,var(--color-info-650)_calc(var(--fill)*100%),transparent)] py-[calc(var(--s)*26)] pr-[calc(var(--s)*30)] pl-[calc(var(--s)*46)] shadow-[0_calc(var(--s)*24)_calc(var(--s)*50)_var(--color-neutral-2150-a50)] transition-[transform,border-color,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-[calc(var(--s)*6)] hover:border-success-150/85 hover:shadow-[0_calc(var(--s)*30)_calc(var(--s)*60)_var(--color-neutral-2150-a60),0_0_calc(var(--s)*26)_color-mix(in_srgb,var(--color-success-150)_22%,transparent)] 900:grid-cols-[calc(var(--s)*230)_--spacing(0.25)_1fr] 900:gap-x-[calc(var(--s)*26)]"
+        className="group/card relative grid grid-cols-1 items-center gap-y-2 rounded-xl border border-white/26 bg-[color-mix(in_srgb,var(--color-info-650)_calc(var(--fill)*100%),transparent)] py-5 pr-5 pl-9 shadow-[0_calc(var(--s)*24)_calc(var(--s)*50)_var(--color-neutral-2150-a50)] transition-[transform,border-color,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-[calc(var(--s)*6)] hover:border-[color-mix(in_srgb,var(--card-accent)_85%,transparent)] hover:shadow-[0_calc(var(--s)*30)_calc(var(--s)*60)_var(--color-neutral-2150-a60),0_0_calc(var(--s)*26)_color-mix(in_srgb,var(--card-accent)_22%,transparent)] 900:grid-cols-[calc(var(--s)*230)_--spacing(0.25)_1fr] 900:gap-x-[calc(var(--s)*26)]"
         data-position={position}
         ref={ref}
         style={{ '--fill': fill } as CSSProperties}
@@ -149,21 +155,21 @@ function Card({
           <>
             <span
               aria-hidden
-              className="absolute top-[calc(50%+var(--s)*23)] left-[calc(var(--s)*-9)] h-[calc(100%-var(--s)*16)] border-l-2 border-dashed border-success-150/60"
+              className="absolute top-[calc(50%+var(--s)*23)] left-[calc(var(--s)*-9)] h-[calc(100%-var(--s)*16)] border-l-2 border-dashed border-[color-mix(in_srgb,var(--card-accent)_60%,transparent)]"
             />
             {reduced ? null : <Dot pulse={pulse} />}
           </>
         )}
-        <div className="relative z-2 font-sans text-[calc(var(--s)*21)] leading-[1.22] font-medium">
+        <div className="relative z-2 font-sans text-heading-md font-medium sm:text-heading-lg">
           {item.title}
         </div>
         <div className="relative z-2 hidden self-stretch bg-white/40 900:block" />
-        <p className="relative z-2 m-0 text-[calc(var(--s)*16)] leading-[1.55] text-white/86 900:col-auto max-900:col-span-full">
+        <p className="relative z-2 m-0 text-body-base text-white/86 sm:text-body-lg 900:col-auto max-900:col-span-full">
           {item.description}
         </p>
         <motion.i
           aria-hidden
-          className="pointer-events-none absolute -inset-px rounded-[inherit] border-2 border-success-150 shadow-[0_0_calc(var(--s)*28)_color-mix(in_srgb,var(--color-success-150)_35%,transparent),inset_0_0_calc(var(--s)*24)_color-mix(in_srgb,var(--color-success-150)_12%,transparent)]"
+          className="pointer-events-none absolute -inset-px rounded-[inherit] border-2 border-(--card-accent) shadow-[0_0_calc(var(--s)*28)_color-mix(in_srgb,var(--card-accent)_35%,transparent),inset_0_0_calc(var(--s)*24)_color-mix(in_srgb,var(--card-accent)_12%,transparent)]"
           style={{ opacity: reduced ? 0 : glow }}
         />
       </div>
@@ -174,17 +180,19 @@ function Card({
 /**
  * Numbered cards joined by a dashed line (catalog name: connected-cards). Cards slide in from the right as they enter, a light
  * sweeps across each every 7s, each badge pulses and carries a spinning ring, a dot travels down every connector and a lime edge
- * glows while the card crosses the middle of the screen. Hover lifts the card and turns its badge lime. Sizes follow `--s`
+ * glows while the card crosses the middle of the screen. Hover lifts the card and turns its badge the accent colour (lime, or
+ * blue with `accent="blue"`). Card text and padding use the type and Card scale; only the badge and the motion follow `--s`
  * (set it on an ancestor, e.g. `calc(100cqw / 1440)`). Loops pause off screen; static under reduced motion.
  */
 export function ConnectedCards({
+  accent = 'lime',
   className,
   fills = DEFAULT_FILLS,
   items,
   startIndex = 0,
 }: ConnectedCardsProps) {
   return (
-    <div className={cn('flex flex-col gap-[calc(var(--s)*30)]', className)}>
+    <div className={cn('flex flex-col gap-[calc(var(--s)*30)]', ACCENT_CLASS[accent], className)}>
       {items.map((item, i) => (
         <Card
           fill={fills[i % fills.length] ?? DEFAULT_FILLS[0]}

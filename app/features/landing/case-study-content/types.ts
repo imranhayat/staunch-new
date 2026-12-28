@@ -79,10 +79,13 @@ export type CaseStudyContent = {
     | { intro: string; kind: 'panels'; panels: readonly ChallengePanel[] };
   hero: CaseStudyHero;
   integrations?: {
+    /** Accent of the timeline cards; lime unless the case study has its own colour. */
+    accent?: 'blue' | 'lime';
     counts: readonly { label: string; value: string }[];
     groups: readonly IntegrationGroup[];
     intro: string;
-    pill: string;
+    /** Brand tag above the heading; leave out for none. */
+    pill?: string;
     title: string;
   };
   markClassName: string;
@@ -104,6 +107,8 @@ export type CaseStudyContent = {
   };
   slug: CaseStudySlug;
   solution: {
+    /** Extra classes for the solution section, e.g. `pb-0` to sit flush against the next one. */
+    className?: string;
     intro: string;
     mediaAspect?: number;
     mediaShare: number;

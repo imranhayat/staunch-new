@@ -8,7 +8,7 @@ export function HealthtechCasesSection() {
   return (
     <section
       aria-labelledby={TITLE_ID}
-      className="relative isolate overflow-x-clip bg-white px-(--page-gutter) pt-(--section-gap) pb-0 dark:bg-neutral-2200"
+      className="relative isolate overflow-x-clip bg-white px-(--page-gutter) py-(--section-gap) dark:bg-neutral-2200"
       id="healthtech-case-studies"
     >
       <h2 className="sr-only" id={TITLE_ID}>

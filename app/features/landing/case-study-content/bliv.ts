@@ -1,5 +1,3 @@
-import { cn } from '@/shared/lib/utils';
-
 import { blivImage as img } from './bliv-image';
 import { BLIV_SOLUTION } from './bliv-solution';
 import { HERO_PICTURE_BLIV, HERO_WASH_BLIV } from './hero-picture';
@@ -84,11 +82,8 @@ export const BLIV: CaseStudyContent = {
   hero: {
     blurb:
       'Automated clinical intake, intelligent provider matching, multistate pharmacy fulfillment, and a seamless patient portal.',
-    blurbClassName: 'text-white',
-    className: cn(
-      'max-sm:bg-[color-mix(in_srgb,var(--color-info-1200)_55%,var(--color-neutral-1850))]',
-      HERO_WASH_BLIV,
-    ),
+    blurbClassName: 'text-neutral-2200',
+    className: HERO_WASH_BLIV,
     chips: [
       { active: true, label: 'Healthtech' },
       { label: '7-figure monthly sales' },
@@ -104,10 +99,8 @@ export const BLIV: CaseStudyContent = {
     ),
     imageClassName: HERO_PICTURE_BLIV,
     kind: 'banner',
-    overlayClassName:
-      'bg-linear-to-r from-info-1000-a82 via-info-900-a60 via-30% to-info-650-a00 to-62%',
     subtitle: 'GLP-1 & obesity care platform',
-    subtitleClassName: 'text-info-250 sm:max-900:text-white',
+    subtitleClassName: 'text-neutral-850',
     summary: {
       after: ', an end-to-end telehealth platform for GLP-1 weight management.',
       before: 'Built ',
@@ -117,7 +110,7 @@ export const BLIV: CaseStudyContent = {
       markClassName: 'text-primary',
     },
     title: 'Bliv',
-    titleClassName: 'text-white',
+    titleClassName: 'text-black',
     video: caseVideo('bliv', 'hero', 'Bliv platform case study video', 'bliv/hero-poster'),
   },
   integrations: {
@@ -159,7 +152,6 @@ export const BLIV: CaseStudyContent = {
     ],
     intro:
       'Realizing the need, we integrated partner pharmacies, multiple payment solutions, and communication platforms directly into the Bliv, enabling unified and seamless user experience.',
-    pill: 'Section 05',
     title: 'Integrations',
   },
   markClassName: 'bg-brand-bliv text-white',

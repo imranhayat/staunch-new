@@ -23,7 +23,7 @@ export function PageCasesSection({ cases, className, eyebrow, id, title }: PageC
     <section
       aria-labelledby={titleId}
       className={cn(
-        'relative isolate overflow-x-clip bg-white px-(--page-gutter) pt-12 pb-16 dark:bg-neutral-2200 md:pt-20 md:pb-20',
+        'relative isolate overflow-x-clip bg-white px-(--page-gutter) py-(--section-gap) dark:bg-neutral-2200',
         className,
       )}
       data-nav-tone="on-light"

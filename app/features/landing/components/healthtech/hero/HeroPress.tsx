@@ -11,7 +11,7 @@ export function HeroPress() {
   return (
     <div className="mt-12 flex w-full max-md:w-[calc(100%+var(--page-gutter)*2-var(--spacing)*6)] flex-col items-center gap-4 md:absolute md:inset-x-0 md:bottom-6 md:mt-0">
       <p className="text-body-lg font-medium text-neutral-2200 dark:text-white">{press.label}</p>
-      <Marquee className="w-full" durationSeconds={32} gapPx={72}>
+      <Marquee className="w-full" durationSeconds={32} gapPx={72} pauseOnHover>
         {press.logos.map((logo) => (
           <li className="flex shrink-0 items-center" key={logo.name}>
             <img

@@ -9,6 +9,8 @@ import type { CaseStudy } from '../../industry-types';
 import { CaseStudyStack } from './CaseStudyStack';
 
 interface IndustryShellProps {
+  /** Merged over the section's own classes, e.g. `pb-0` when the next section is on the same background. */
+  className?: string;
   art: ReactNode;
   artClassName: string;
   cards: ReactNode;
@@ -30,6 +32,7 @@ export function IndustryShell({
   cards,
   cases,
   casesClassName,
+  className,
   description,
   descriptionClassName,
   glowClassName,
@@ -41,7 +44,10 @@ export function IndustryShell({
   return (
     <section
       aria-labelledby={`${id}-title`}
-      className="relative isolate overflow-x-clip bg-neutral-2200 pb-(--section-gap) text-white"
+      className={cn(
+        'relative isolate overflow-x-clip bg-neutral-2200 pb-(--section-gap) text-white',
+        className,
+      )}
       id={id}
       ref={sectionRef}
     >

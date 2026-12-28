@@ -13,7 +13,7 @@ export function ProptechPage() {
       <ProptechSolutionsSection />
       <ProptechServeSection />
       <TestimonialsSection />
-      <FaqSection category="proptech" />
+      <FaqSection category="proptech" className="pt-0" />
     </>
   );
 }

@@ -10,6 +10,7 @@ const [firstLine, secondLine] = PROPTECH_COPY.description;
 export function ProptechSection() {
   return (
     <IndustryShell
+      className="pb-0"
       art={
         <img
           alt=""

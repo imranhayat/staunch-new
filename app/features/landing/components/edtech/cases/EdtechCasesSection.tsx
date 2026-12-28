@@ -6,7 +6,6 @@ export function EdtechCasesSection() {
   return (
     <PageCasesSection
       cases={EDTECH_CASES}
-      className="py-(--section-gap)"
       id="edtech-case-studies"
       title={EDTECH_CASES_COPY.title}
     />

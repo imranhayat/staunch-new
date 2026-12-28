@@ -60,7 +60,7 @@ export const INSTASHOWING: CaseStudyContent = {
       'We built a centralized platform for booking property showings, coordinating appointments, and managing offers, all in one place.',
     blurbClassName: 'text-neutral-2200',
     chips: [{ active: true, label: 'PROPTECH' }, { label: 'Real-Time Market Visibility' }],
-    className: cn('max-sm:bg-primary-soft', HERO_WASH_INSTASHOWING),
+    className: HERO_WASH_INSTASHOWING,
     image: img('hero', 2400, 1390, 'Illustrated modern house with a for-sale sign'),
     imageClassName: cn(
       'sm:object-bottom sm:max-900:mask-[linear-gradient(90deg,transparent_25%,black_55%)]!',
@@ -68,7 +68,7 @@ export const INSTASHOWING: CaseStudyContent = {
     ),
     kind: 'banner',
     subtitle: 'From Showing Chaos to Seamless Scheduling',
-    subtitleClassName: 'text-info-1200',
+    subtitleClassName: 'text-neutral-850',
     summary: {
       after: ', making real estate showings effortless.',
       before: 'Redesigning ',
@@ -79,7 +79,7 @@ export const INSTASHOWING: CaseStudyContent = {
       markClassName: 'text-brand-instashowing',
     },
     title: 'Instashowing',
-    titleClassName: 'font-medium text-primary-500',
+    titleClassName: 'font-medium text-black',
     video: caseVideo(
       'instashowing',
       'hero',
