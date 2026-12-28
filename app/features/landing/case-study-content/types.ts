@@ -115,6 +115,8 @@ export type CaseStudyContent = {
     steps: readonly SolutionStep[];
   };
   stats: {
+    /** Show the whole picture in its rounded frame instead of cropping it to the stats column's height. */
+    fullFrame?: boolean;
     image: CaseImage;
     imageHeight?: number;
     items: readonly CaseStat[];

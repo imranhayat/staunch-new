@@ -29,7 +29,7 @@ export const CLIENT_LOGOS = {
   homebldrFullWhite: { height: 64.5, src: '/logos/clients/homebldr-full-white.svg', width: 218.9 },
   homebldrWhite: { height: 42.1, src: '/logos/clients/homebldr-white.svg', width: 42.2 },
   instashowing: { height: 37.4, src: '/logos/clients/instashowing.svg', width: 129.4 },
-  instashowingWhite: { height: 37.4, src: '/logos/clients/instashowing-white.svg', width: 129.4 },
+  instashowingBrand: { height: 47.4, src: '/logos/clients/instashowing-brand.webp', width: 180 },
   karpa: { height: 40, src: '/logos/clients/karpa.svg', width: 129.8 },
   karpaGlyphWhite: { height: 31.235, src: '/logos/clients/karpa-glyph-white.svg', width: 29.007 },
   learnerpass: { height: 588, src: '/logos/clients/learnerpass.svg', width: 2930 },

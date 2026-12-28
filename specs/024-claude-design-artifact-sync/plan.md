@@ -346,3 +346,16 @@ Designer entries DC-0001 to DC-0006 (`design/artifact/project/CHANGELOG.md`) are
 
 - DC-0022: the AI industry names are `text-h4` (24/32) at every width, open and closed; the width-based sizes are gone.
 - FAQ on phones (canvas styles): below 768px the question is `text-heading-md` (20/28) and the answer `text-body-base` (14/20); from 768px they stay `text-h4` and `text-body-lg`.
+
+### Designer change DC-0023 and the Instashowing card landed in the app (2026-12-28)
+
+- DC-0023: `text-h4`, `text-h5` and `text-h6` are one step smaller below 640px (H4 20/28, H5 18/26, H6 16/24). Every card and tile `<h3>` that had `font-display text-heading-lg` is now `text-h4`, so it follows the same rule. The FAQ trigger lost its `max-md:text-heading-md`.
+- Instashowing card (canvas styles, no changelog entry): the card uses a new wide light picture, the full-colour brand logo and the dark tone. Tablet rules: 768 to 1023px the card is at least 852px tall with a white fade at the bottom and a 5:3 picture fading out at its foot; 1024 to 1279px the picture is 5:3 and fades in from the top; from 1024px the text column stays clear of the device. `CaseStudy` gained optional `className` and `fadeClassName`. New phone cover copied.
+
+### Designer verification list and DC-0024/DC-0025 (2026-12-28)
+
+- New text step `--text-38` (38/46), approved by the user for the phone hero title (`max-md:text-38`); registered in `extendTailwindMerge`, documented in `design-tokens` rules.
+- `text-h2` has letter-spacing `--tracking-tighter` (-1px), matching the designers' -0.02em. Featured in and "Our Work" are plain H2 (the designers' later H2 rule overrides their 32px).
+- Phone client logos: two slots, drawn at 80%. Mobile accordion rows, Edtech solution cards, AI opportunity cards and the Healthtech photo cards use `text-h4` (20px phones, 24px from 640px).
+- DC-0024: Karpa's coverage map shows its full frame (`stats.fullFrame`). DC-0025: Karpa's hero text fills the left 50% from 640px. Case study hero text margin on phones is the 16px page gutter.
+- The designers' retrofit CSS adds `padding-inline: var(--page-gutter)` to containers that our app already pads; those differences are the CSS counting the margin twice, not app gaps.

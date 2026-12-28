@@ -40,8 +40,8 @@ export function CapabilityCard({ active, capability, index, total }: CapabilityC
         </p>
         <h3
           className={cn(
-            'mt-5 font-display font-medium text-neutral-1700 dark:text-white',
-            capability.compactTitle ? 'text-heading-lg tracking-tighter' : 'text-heading-lg',
+            'mt-5 text-h4 font-medium text-neutral-1700 dark:text-white',
+            capability.compactTitle && 'tracking-tighter',
           )}
         >
           {capability.title}

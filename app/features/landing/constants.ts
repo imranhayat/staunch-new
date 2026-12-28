@@ -75,8 +75,8 @@ function dealIntoSlots(slotCount: number): readonly LogoSlot[] {
 /** Logos dealt round-robin into the reel slots, so each slot cycles through its own share. */
 export const LOGO_WALL_SLOTS: readonly LogoSlot[] = dealIntoSlots(LOGO_SLOT_COUNT);
 
-/** Phones stack the slots one above the other, so they get three slots instead of five. */
-export const LOGO_WALL_SLOTS_PHONE: readonly LogoSlot[] = dealIntoSlots(3);
+/** Phones show two slots (side by side on the home page) instead of five. */
+export const LOGO_WALL_SLOTS_PHONE: readonly LogoSlot[] = dealIntoSlots(2);
 
 export const REEL = {
   durationSeconds: 0.64,

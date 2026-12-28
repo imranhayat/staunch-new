@@ -12,8 +12,12 @@ export interface CaseStudy {
   bgHeight: number;
   bgSrc: string;
   bgWidth: number;
+  /** Extra classes for the card itself (e.g. a taller tablet card). */
+  className?: string;
   /** Extra classes for the text column (e.g. a width that matches the design's text frame). */
   contentClassName?: string;
+  /** Overrides for the bottom fade that sits over the picture below 1024px. */
+  fadeClassName?: string;
   /** `glass` is a translucent pill with white text, `soft` a faint dark pill for light cards; the default is the white button. */
   description: string;
   href: string;

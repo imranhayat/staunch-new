@@ -64,7 +64,7 @@ export function ComplianceCard({
             light ? 'text-neutral-2200' : 'text-white',
           )}
         >
-          <h3 className="font-display text-heading-lg font-semibold">{title}</h3>
+          <h3 className="text-h4 font-semibold">{title}</h3>
           <p
             className={cn(
               'text-body-base font-medium transition-colors duration-300 ease-out group-data-[open=true]:text-white motion-reduce:transition-none',

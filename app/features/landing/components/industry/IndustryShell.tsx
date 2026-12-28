@@ -90,10 +90,13 @@ export function IndustryShell({
       <div className="relative z-10 mx-auto w-full max-w-[calc(var(--container-content)+var(--page-gutter)*2)] px-(--page-gutter)">
         {cards}
       </div>
+      <h2 className="relative z-10 px-(--page-gutter) pt-16 text-center text-h2 font-medium text-balance md:hidden">
+        Our Work
+      </h2>
       <CaseStudyStack
         cases={cases}
         className={cn(
-          'relative z-10 mx-auto mt-12 flex w-full max-w-[calc(var(--container-content)+var(--page-gutter)*2)] flex-col gap-4 px-(--page-gutter) md:mt-16 md:gap-10',
+          'relative z-10 mx-auto mt-8 flex w-full max-w-[calc(var(--container-content)+var(--page-gutter)*2)] flex-col gap-4 px-(--page-gutter) md:mt-16 md:gap-10',
           casesClassName ?? 'md:mt-53',
         )}
       />

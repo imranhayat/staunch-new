@@ -41,6 +41,7 @@ export function CaseStudyCard({ headingAs: Heading = 'h3', priority, study }: Ca
         dark ? 'bg-white dark:bg-neutral-2200' : 'bg-neutral-2200',
         'max-md:min-h-170 max-md:bg-(--case-tint)',
         study.tintClassName,
+        study.className,
       )}
     >
       {study.art === 'ribbons' ? <CaseRibbons /> : null}
@@ -85,6 +86,7 @@ export function CaseStudyCard({ headingAs: Heading = 'h3', priority, study }: Ca
           dark
             ? 'from-white/95 via-white/85 dark:from-neutral-2200/95 dark:via-neutral-2200/85'
             : 'from-neutral-2200/95 via-neutral-2200/85',
+          study.fadeClassName,
         )}
       />
       <span aria-hidden className={cn(PHONE_SCRIM, !dark && PHONE_LOGO_SHADE)} />

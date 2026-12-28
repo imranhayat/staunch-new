@@ -51,9 +51,9 @@ Inter for text, Inter Tight for display, labels, links and the `site-*` buttons.
 | H1 | 56/60 | 48/56 | 40/48 | 36/44 | `display-lg` on desktop, `display-md` below |
 | H2 | 48/56 | 40/48 | 36/42 | 32/38 | `display-md` on desktop, `display-sm` below |
 | H3 | 36/44 | 36/44 | 32/40 | 28/36 | `heading-xl` |
-| H4 | 24/32 | 24/32 | 24/32 | 24/32 | `heading-lg` |
-| H5 | 20/28 | 20/28 | 20/28 | 20/28 | `heading-md` |
-| H6 | 18/26 | 18/26 | 18/26 | 18/26 | `heading-sm` |
+| H4 | 24/32 | 24/32 | 20/28 | 20/28 | `heading-lg`, `heading-md` on mobile |
+| H5 | 20/28 | 20/28 | 18/26 | 18/26 | `heading-md`, `heading-sm` on mobile |
+| H6 | 18/26 | 18/26 | 16/24 | 16/24 | `heading-sm`, `body-lg` on mobile |
 
 Values are size / line height in px, in Inter Tight. Pick the style by the heading's role on the page. On website pages, page titles use H1, section headings H2, headings of list content in a section (cards, list rows, FAQ questions) H4. Exception: the case study "Overview" title is a label, not a heading (`body-sm`, 12/16, capitals), with 12px between it and its paragraph when they are stacked. Lead statement paragraphs and small labels are not headings for this purpose.
 

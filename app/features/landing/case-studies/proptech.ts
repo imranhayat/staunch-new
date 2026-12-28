@@ -5,20 +5,25 @@ import { CASE_STUDY_PAGE_PATHS, svgLogo } from './helpers';
 
 export const PROPTECH_CASE_STUDIES = [
   {
-    bgClassName: 'md:inset-auto md:-top-44 md:-left-73 md:h-251 md:w-445 md:max-w-none',
-    bgHeight: 941,
-    bgSrc: '/images/landing/case-instashowing-bg.webp',
-    bgWidth: 1672,
+    bgClassName:
+      'object-right-bottom md:max-lg:bottom-auto md:max-lg:h-auto md:max-lg:aspect-5/3 md:max-lg:[mask-image:linear-gradient(to_bottom,black_80%,transparent)] lg:max-xl:top-auto lg:max-xl:h-auto lg:max-xl:aspect-5/3 lg:max-xl:[mask-image:linear-gradient(to_bottom,transparent,black_22%)]',
+    bgHeight: 1440,
+    bgSrc: '/images/landing/case-instashowing-wide.webp',
+    bgWidth: 2400,
+    className: 'md:max-lg:min-h-213',
     description:
       'We built a centralized platform for booking property showings, coordinating appointments, and managing offers, all in one place.',
     href: CASE_STUDY_PAGE_PATHS.instashowing,
+    contentClassName: 'lg:max-w-[max(--spacing(83),calc(100%-(--spacing(152))))]',
+    fadeClassName:
+      'md:max-lg:from-white md:max-lg:from-45% md:max-lg:via-white md:max-lg:via-45% md:max-lg:to-transparent md:max-lg:to-60% dark:md:max-lg:from-neutral-2200 dark:md:max-lg:via-neutral-2200',
     id: 'instashowing',
     industry: 'Proptech',
-    logo: svgLogo('Instashowing', CLIENT_LOGOS.instashowingWhite, 180),
+    logo: svgLogo('Instashowing', CLIENT_LOGOS.instashowingBrand, 180),
     subtitle: 'From Showing Chaos to Seamless Scheduling',
     tags: ['Real-Time Market Visibility'],
     title: 'Instashowing',
-    tone: 'light',
+    tone: 'dark',
     tintClassName: '[--case-tint:var(--color-brand-instashowing-deep)]',
   },
   {

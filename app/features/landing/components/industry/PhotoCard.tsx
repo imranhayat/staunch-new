@@ -47,7 +47,7 @@ export function PhotoCard({ box, className, src, title, titleClassName }: PhotoC
       />
       <h3
         className={cn(
-          'absolute top-5 max-w-68 font-display text-[length:clamp(var(--text-heading-sm),7.57cqw,var(--text-heading-lg))] leading-tight font-semibold text-neutral-2200',
+          'absolute top-5 max-w-68 text-h4 font-semibold text-neutral-2200',
           titleClassName ?? 'left-6',
         )}
       >

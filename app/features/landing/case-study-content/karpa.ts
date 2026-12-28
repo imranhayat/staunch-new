@@ -92,6 +92,8 @@ export const KARPA: CaseStudyContent = {
     kind: 'banner',
     subtitle: 'White-label telehealth platform',
     subtitleClassName: 'text-info-1200 max-sm:text-body-lg',
+    textClassName:
+      'sm:w-[calc(50%-var(--page-gutter))] sm:max-w-[calc(50%-var(--page-gutter))] 900:max-w-[calc(50%-var(--page-gutter))] sm:[&_div]:max-w-none sm:[&_p]:max-w-none',
     title: 'Karpa Health',
     titleClassName: 'text-neutral-2200 max-sm:mt-6',
     video: caseVideo(
@@ -318,6 +320,7 @@ export const KARPA: CaseStudyContent = {
     ],
   },
   stats: {
+    fullFrame: true,
     image: img(
       'overview',
       1756,

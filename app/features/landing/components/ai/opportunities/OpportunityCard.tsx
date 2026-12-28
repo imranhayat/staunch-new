@@ -129,11 +129,7 @@ export function OpportunityCard({
             {visual ? <div className={cn('order-2', VISUAL_CLASS[shape])}>{visual}</div> : null}
             <OpenScrim className="z-10" />
             <h3
-              className={cn(
-                'relative z-20 order-1 font-display font-semibold text-white',
-                TITLE_CLASS[shape],
-                'leading-tight',
-              )}
+              className={cn('relative z-20 order-1 font-semibold text-white', TITLE_CLASS[shape])}
               id={`${id}-title`}
             >
               {title}

@@ -74,7 +74,7 @@ export function SolutionTile({ index, solution }: SolutionTileProps) {
           className="pointer-events-none invisible px-6 pt-4.5 pb-10 text-center select-none md:pb-6"
         >
           <div className="h-19" />
-          <div className="mt-3 font-display text-heading-lg font-medium">{solution.title}</div>
+          <div className="mt-3 text-h4 font-medium">{solution.title}</div>
           <div className="pt-3 font-sans text-body-lg">{solution.description}</div>
         </div>
         <div className="absolute inset-x-6 top-1/2 -translate-y-1/2 text-center transition-[top,translate] duration-300 ease-out motion-reduce:transition-none tile-open:top-4.5 tile-open:translate-y-0">
@@ -87,7 +87,7 @@ export function SolutionTile({ index, solution }: SolutionTileProps) {
             src={solution.icon.src}
             width={solution.icon.width}
           />
-          <h3 className="mt-3 font-display text-heading-lg font-medium text-neutral-2200 dark:text-white">
+          <h3 className="mt-3 text-h4 font-medium text-neutral-2200 dark:text-white">
             {solution.title}
           </h3>
           <div className="grid grid-rows-[0fr] opacity-0 transition-[grid-template-rows,opacity] duration-300 ease-out motion-reduce:transition-none tile-open:grid-rows-[1fr] tile-open:opacity-100">

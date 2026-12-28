@@ -73,8 +73,23 @@
 [data-page^="CaseStudy_"] main ol li p > span.font-medium + span:not(.font-medium)::before { content: "\A"; white-space: pre; }
 }
 
+/* Karpa coverage map: show the whole picture and its frame at every width, not a crop of it. */
+[data-page="CaseStudy_karpa"] main div:has(> img[alt^="Map of the United States"]) { aspect-ratio: 1756 / 1354; min-height: 0; align-self: center; border-radius: 3.2% / 4.15%; }
+[data-page="CaseStudy_karpa"] main img[alt^="Map of the United States"] { scale: none !important; transform: none !important; }
+
+/* Karpa hero: the content fills the left 50% from tablet up (other case studies stay at 40%). */
+@media (width >= 640px) {
+[data-page="CaseStudy_karpa"] header[data-nav-tone]:has(h1) > div:has(h1) { width: calc(50% - var(--page-gutter, 64px)); max-width: calc(50% - var(--page-gutter, 64px)) !important; }
+[data-page="CaseStudy_karpa"] header[data-nav-tone]:has(h1) > div:has(h1) :is(div, p) { max-width: none; }
+}
+
 /* AI Services industry names are list headings: H4 at every width. */
 [data-page="AiServices"] #ai-industries button, [data-page="AiServices"] #ai-industries button * { font-size: var(--text-heading-lg) !important; line-height: var(--text-heading-lg--line-height) !important; }
+
+/* H4 on phones (below 640px): 20/28 so list headings do not compete with section headings. */
+@media (width < 640px) {
+[data-page] main :is(h3, h4), [data-page] main h3 > button, [data-page] main h3 > button > span, [data-page] main button[aria-expanded], [data-page="AiServices"] #ai-industries button, [data-page="AiServices"] #ai-industries button *, [data-page="Proptech"] #proptech-solutions div.text-heading-lg { font-size: var(--text-heading-md) !important; line-height: var(--text-heading-md--line-height) !important; }
+}
 
 /* Case study stats card on tablet: full width, stats in columns. */
 /* Why: as a narrow 340px card it left a large empty space on the right on tablet (comment on Karpa 768, 2026-12-28). If someone asks to change it back, tell them this first. */

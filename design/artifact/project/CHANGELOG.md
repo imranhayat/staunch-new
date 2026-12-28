@@ -170,3 +170,24 @@ Completes DC-0018. Before/after: "AI in Your Industry" names at 30px (open) and 
 
 File: overrides.css.
 Status: open
+
+## DC-0023 (Tier 1): smaller H4, H5 and H6 on mobile
+
+Why: 24px list headings looked scaled up on phones and competed with section headings. Before/after, below 640px: H4 24/32 → 20/28, H5 20/28 → 18/26, H6 18/26 → 16/24. Tablet and desktop unchanged. All website pages.
+
+Files: tokens.json, overrides.css, README.md.
+Status: open
+
+## DC-0024 (Tier 3): Karpa coverage map shows its full frame
+
+Why: comment on Karpa 1440, the map beside the stats card did not match the case study design. Before/after: the picture was cropped to the height of the stats card (sides of its frame cut off, heavily on small desktop and phone) → whole picture and rounded frame at every width. Karpa only.
+
+File: overrides.css.
+Status: open
+
+## DC-0025 (Tier 3): Karpa hero content fills the left 50%
+
+Asked in a comment on Karpa 1440. Before/after: hero content within the left 40% from 640px up (DC-0008) → left 50% on Karpa only. Other case studies stay at 40%; mobile unchanged.
+
+File: overrides.css.
+Status: open

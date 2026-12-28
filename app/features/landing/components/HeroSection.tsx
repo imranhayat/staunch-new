@@ -16,7 +16,7 @@ export function HeroSection() {
       <HeroBackground media={HERO_MEDIA} />
       <div className="mx-auto w-full max-w-content">
         <div className="relative max-w-157 lg:min-h-103">
-          <h1 className="text-h1 font-medium text-white" id="hero-title">
+          <h1 className="text-h1 font-medium text-white max-md:text-38" id="hero-title">
             <LettersIn text={HERO_COPY.title} />
           </h1>
           <div className="mt-3 flex max-w-150 flex-col gap-6">

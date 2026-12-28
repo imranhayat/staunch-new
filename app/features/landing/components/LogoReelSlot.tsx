@@ -18,7 +18,7 @@ function LogoMark({ logo, row }: { logo: LogoItem; row: boolean }) {
         <img
           alt={logo.name}
           className={cn(
-            'h-auto max-h-full max-w-full object-contain',
+            'h-auto max-h-full max-w-full object-contain max-md:scale-80',
             // The logo's own pixel width is inline, so the row's fluid width needs `!` to beat it.
             row && 'max-md:h-10 max-md:w-full! max-md:min-w-0',
             DARK_LOGO_FILTER,

@@ -67,7 +67,7 @@ export function NetworkCard() {
           width={96}
         />
       </div>
-      <h3 className="absolute bottom-10 left-10 max-w-101 font-display text-heading-lg font-semibold text-white">
+      <h3 className="absolute bottom-10 left-10 max-w-101 text-h4 font-semibold text-white">
         {HEALTHTECH_CARDS.network}
       </h3>
     </RimCard>

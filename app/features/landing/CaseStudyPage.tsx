@@ -118,6 +118,7 @@ export function CaseStudyPage({ study }: { study: CaseStudyContent }) {
       <StatsPanel
         aboutHref={ABOUT_HREF}
         accentClassName={study.accentClassName}
+        fullFrame={stats.fullFrame}
         image={stats.image}
         imageHeight={stats.imageHeight}
         stats={stats.items}

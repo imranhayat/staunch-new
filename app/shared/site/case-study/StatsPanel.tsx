@@ -17,6 +17,8 @@ export type StatsPanelProps = {
   /** `list` is one white card of rows; `tiles` is a grey tray of white tiles. */
   variant?: 'list' | 'tiles';
   /** Fixed picture height in px; leave out to stretch the picture to the height of the stats. */
+  /** Show the whole picture in its rounded frame, not a crop of it. */
+  fullFrame?: boolean;
   imageHeight?: number;
 };
 
@@ -77,6 +79,7 @@ function lastRowStart(count: number) {
 export function StatsPanel({
   accentClassName,
   aboutHref,
+  fullFrame,
   image,
   imageHeight,
   stats,
@@ -152,6 +155,8 @@ export function StatsPanel({
           className={cn(
             'relative min-h-90 min-w-0 self-stretch',
             tiles ? 'grow shrink basis-130 rounded-2xl' : 'grow-3 shrink basis-120 rounded-3xl',
+            fullFrame &&
+              'min-h-0 self-center rounded-[3.2%/4.15%] hover:[&_img]:scale-100 focus-within:[&_img]:scale-100',
           )}
         >
           <CaseImg className="absolute inset-0 size-full object-cover" image={image} />
