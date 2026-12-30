@@ -98,7 +98,7 @@
     ]
   },
   "typography.css": {
-    "mapped": 27,
+    "mapped": 28,
     "dropped": [
       {
         "name": "19 responsive overrides",
