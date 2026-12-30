@@ -23,7 +23,7 @@ export function ShowcaseStage({ head }: { head: ReactNode }) {
       <div style={pinned ? { position: 'sticky', top: pin.top } : undefined}>
         <div className="relative flow-root">
           {head}
-          <div className="mt-10 md:mt-16">
+          <div className="mt-4 md:mt-16">
             <ShowcaseCard
               cardRef={cardRef}
               index={index}

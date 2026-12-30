@@ -1,5 +1,7 @@
+import { cn } from '@/shared/lib/utils';
 import { useMediaQuery } from '@/shared/motion/hooks';
 import { ScrollFolderDrop } from '@/shared/motion/scroll';
+import { useReducedMotion } from '@/shared/ui/motion';
 
 import { COMPLIANCE_BADGES, COMPLIANCE_COPY } from '../../../healthtech-compliance-content';
 import { ComplianceCards } from './ComplianceCards';
@@ -10,6 +12,7 @@ const PHONE_CAMERA = { end: 1400, start: 1200 } as const;
 
 export function ComplianceSection() {
   const phone = useMediaQuery('(max-width: 700px)');
+  const reduced = useReducedMotion();
 
   return (
     <section
@@ -29,8 +32,15 @@ export function ComplianceSection() {
           </div>
         </div>
       </ScrollFolderDrop>
-      {/* The title block takes the page margin instead of the stage's own padding. On phones the pinned stage is a full screen tall and its text ends a fixed distance below the middle of the screen (about 200px at 320 wide), so the cards are pulled up to sit just under it. */}
-      <div className="relative px-(--page-gutter) max-md:mt-[calc(--spacing(57)-50svh)] md:mt-22">
+      {/* The title block takes the page margin instead of the stage's own padding. The pinned stage is a full screen tall and its text ends a fixed distance below the middle of the screen (about 200px below it, plus the camera's own drop, which scales with the screen), so the cards are pulled up to sit just under it, with a section gap on wide screens. Without the pin the stage is plain content and the cards follow it. */}
+      <div
+        className={cn(
+          'relative px-(--page-gutter)',
+          reduced
+            ? 'mt-10 md:mt-22'
+            : 'max-md:mt-[calc(--spacing(57)-50svh)] md:mt-[calc(min(100vw/14.4,100svh/9)+--spacing(47)-50svh)]',
+        )}
+      >
         <ComplianceCards />
       </div>
     </section>

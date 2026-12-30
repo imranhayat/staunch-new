@@ -9,7 +9,7 @@ export function ProptechShowingsCard() {
       <img
         alt=""
         aria-hidden
-        className="absolute inset-x-0 bottom-0 -z-10 h-55 w-full md:h-75 object-cover object-bottom [mask-image:linear-gradient(to_bottom,transparent,black_20%)] lg:inset-x-auto lg:right-0 lg:h-auto lg:w-[90%] lg:object-contain 1200:inset-0 1200:h-full 1200:w-full 1200:object-cover 1200:object-right 1200:[mask-image:none]"
+        className="absolute inset-x-0 bottom-0 -z-10 h-55 w-full md:h-75 object-cover object-bottom [mask-image:linear-gradient(to_bottom,transparent,black_20%)] lg:inset-0 lg:h-full lg:object-right lg:[mask-image:none]"
         height={897}
         loading="lazy"
         src="/images/landing/prop-showings.webp"

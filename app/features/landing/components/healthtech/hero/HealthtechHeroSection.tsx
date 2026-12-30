@@ -12,7 +12,7 @@ const GLYPH_CLASS = 'mx-1 inline-block h-auto align-middle md:mx-3';
 function HeroTitle() {
   return (
     <h1
-      className="text-h1 font-semibold text-neutral-2200 max-md:text-28 max-sm:px-3 md:tracking-normal dark:text-white"
+      className="text-h1 font-semibold text-neutral-2200 max-md:text-28 max-360:text-display-sm! max-sm:px-3 md:tracking-normal dark:text-white"
       id="healthtech-hero-title"
     >
       Building{' '}

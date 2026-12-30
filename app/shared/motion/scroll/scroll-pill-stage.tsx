@@ -77,6 +77,9 @@ function PillChrome({ icon, label, own }: { icon: ReactNode; label: string; own:
 const PILL_CLASS =
   'flex items-center gap-3 rounded-2xl bg-white py-2.5 pr-4 pl-2.5 font-sans text-body-lg leading-snug text-neutral-1450 shadow-card dark:bg-neutral-1850 dark:text-white dark:shadow-none dark:ring-1 dark:ring-white-a10 700:gap-3.5 700:pr-5 700:pl-3.5 700:max-1100:text-body-base 1100:text-body-lg';
 
+/** The ribbons are a size smaller on phones when the stage is roomy. */
+const ROOMY_PILL_CLASS = 'max-700:text-body-base max-700:leading-4.75';
+
 function FlyingPill({
   count,
   icon,
@@ -105,7 +108,7 @@ function FlyingPill({
       className={cn(
         PILL_CLASS,
         'absolute top-0 left-0 z-3 w-[min(76vw,--spacing(80))] will-change-transform 700:w-[clamp(--spacing(57.5),26.4vw,--spacing(95))]',
-        slots > 0 && 'max-700:text-body-base max-700:leading-4.75',
+        slots > 0 && ROOMY_PILL_CLASS,
       )}
       style={style}
     >
@@ -146,7 +149,7 @@ export function ScrollPillStage({
           <div className="text-center">{heading}</div>
           <ul className="mt-4 flex w-full max-w-105 flex-col gap-3.5">
             {items.map((item) => (
-              <li className={PILL_CLASS} key={item.id}>
+              <li className={cn(PILL_CLASS, roomy && ROOMY_PILL_CLASS)} key={item.id}>
                 <PillChrome
                   icon={item.icon ?? icon}
                   label={item.label}

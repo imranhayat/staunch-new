@@ -3,7 +3,6 @@ import { type CSSProperties, type KeyboardEvent, type RefObject, useRef } from '
 import { cn } from '@/shared/lib/utils';
 
 import { HEALTHTECH_SHOWCASE_COPY, HEALTHTECH_SHOWCASE_TABS } from '../../../healthtech-content';
-import { ShowcaseArrow } from './ShowcaseArrow';
 import { ShowcasePanel } from './ShowcasePanel';
 import { ShowcaseTabButton } from './ShowcaseTabButton';
 
@@ -69,30 +68,26 @@ export function ShowcaseCard({ cardRef, index, onSelect, pinned, style }: Showca
         src="/images/healthtech/business-bg.webp"
         width={1800}
       />
-      <div className="flex items-center justify-center gap-0.5">
-        <ShowcaseArrow direction="previous" onClick={() => move((index + COUNT - 1) % COUNT)} />
-        <ul
-          aria-label={HEALTHTECH_SHOWCASE_COPY.listLabel}
-          className="flex gap-2 md:gap-4"
-          role="tablist"
-        >
-          {HEALTHTECH_SHOWCASE_TABS.map((tab, position) => (
-            <ShowcaseTabButton
-              active={position === index}
-              buttonRef={(node) => {
-                buttons.current[position] = node;
-              }}
-              key={tab.id}
-              onKeyDown={(event) => onKeyDown(event, position)}
-              onSelect={() => onSelect(position)}
-              panelId={panelId(tab.id)}
-              tab={tab}
-              tabId={tabId(tab.id)}
-            />
-          ))}
-        </ul>
-        <ShowcaseArrow direction="next" onClick={() => move((index + 1) % COUNT)} />
-      </div>
+      <ul
+        aria-label={HEALTHTECH_SHOWCASE_COPY.listLabel}
+        className="flex gap-2 md:gap-4"
+        role="tablist"
+      >
+        {HEALTHTECH_SHOWCASE_TABS.map((tab, position) => (
+          <ShowcaseTabButton
+            active={position === index}
+            buttonRef={(node) => {
+              buttons.current[position] = node;
+            }}
+            key={tab.id}
+            onKeyDown={(event) => onKeyDown(event, position)}
+            onSelect={() => onSelect(position)}
+            panelId={panelId(tab.id)}
+            tab={tab}
+            tabId={tabId(tab.id)}
+          />
+        ))}
+      </ul>
       <div
         className={cn(
           'relative mt-6 grid w-full max-w-250 rounded-[calc(--spacing(8))] bg-white p-6 text-neutral-2200 dark:bg-neutral-1850 dark:text-white md:rounded-[calc(--spacing(12))] md:p-12',
