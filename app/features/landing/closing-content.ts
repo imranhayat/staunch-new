@@ -40,6 +40,13 @@ const ALL_TESTIMONIALS: readonly Testimonial[] = [
   },
   {
     kind: 'video',
+    name: 'Matt Minkus',
+    poster: `${IMAGES}/video-momentum.webp`,
+    role: 'Momentum, Founder',
+    vimeo: 'https://vimeo.com/1257830486',
+  },
+  {
+    kind: 'video',
     name: 'Scott Applebee',
     poster: `${IMAGES}/video-learner-pass.webp`,
     role: 'Learner Pass, Founder & CEO',
@@ -54,13 +61,6 @@ const ALL_TESTIMONIALS: readonly Testimonial[] = [
     ],
     role: 'CEO - StellarGRE',
     tone: 'lilac',
-  },
-  {
-    kind: 'video',
-    name: 'Matt Minkus',
-    poster: `${IMAGES}/video-momentum.webp`,
-    role: 'Momentum, Founder',
-    vimeo: 'https://vimeo.com/1257830486',
   },
   {
     kind: 'video',

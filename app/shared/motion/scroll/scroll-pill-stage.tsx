@@ -35,11 +35,14 @@ export type ScrollPillStageProps = {
   items: readonly ScrollPillItem[];
   /** Where the cards settle on wide screens. */
   layout?: PillLayout;
+  /** For a device that sits low on phones: the heading rises, and two or three settled cards stay above the device. */
+  roomy?: boolean;
   /** How many screen heights of scrolling the stage stays pinned for. */
   scrollScreens?: number;
 };
 
 const NARROW_QUERY = '(max-width: 700px)';
+const TALL_QUERY = '(min-height: 780px)';
 
 function usePillStyle(progress: MotionValue<number>, pose: (p: number) => PillPose) {
   // Position is a transform, not left/top, so scrolling never triggers layout. The stage is a size container,
@@ -82,6 +85,7 @@ function FlyingPill({
   layout,
   narrow,
   progress,
+  slots,
 }: {
   count: number;
   icon: ReactNode;
@@ -90,9 +94,10 @@ function FlyingPill({
   layout: PillLayout;
   narrow: boolean;
   progress: MotionValue<number>;
+  slots: number;
 }) {
   const style = usePillStyle(progress, (p) =>
-    narrow ? narrowPose(p, index, count) : widePose(p, index, count, layout),
+    narrow ? narrowPose(p, index, count, slots) : widePose(p, index, count, layout),
   );
 
   return (
@@ -100,6 +105,7 @@ function FlyingPill({
       className={cn(
         PILL_CLASS,
         'absolute top-0 left-0 z-3 w-[min(76vw,--spacing(80))] will-change-transform 700:w-[clamp(--spacing(57.5),26.4vw,--spacing(95))]',
+        slots > 0 && 'max-700:text-body-base max-700:leading-4.75',
       )}
       style={style}
     >
@@ -122,10 +128,13 @@ export function ScrollPillStage({
   icon = <SparkleIcon aria-hidden className="size-1/2" weight="fill" />,
   items,
   layout = DEFAULT_PILL_LAYOUT,
+  roomy = false,
   scrollScreens = 4.2,
 }: ScrollPillStageProps) {
   const reduced = useReducedMotion();
   const narrow = useMediaQuery(NARROW_QUERY);
+  const tall = useMediaQuery(TALL_QUERY);
+  const slots = roomy ? (tall ? 3 : 2) : 0;
   const trackRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ offset: ['start start', 'end end'], target: trackRef });
 
@@ -160,7 +169,12 @@ export function ScrollPillStage({
     >
       <div className="sticky top-0 isolate h-svh overflow-hidden [container-type:size]">
         {background}
-        <div className="absolute inset-x-0 top-[clamp(--spacing(24),12svh,--spacing(32))] z-5 px-5 text-center">
+        <div
+          className={cn(
+            'absolute inset-x-0 z-5 px-5 text-center',
+            roomy && narrow ? 'top-10' : 'top-[clamp(--spacing(24),12svh,--spacing(32))]',
+          )}
+        >
           {heading}
         </div>
         {items.map((item, index) => (
@@ -173,6 +187,7 @@ export function ScrollPillStage({
             layout={layout}
             narrow={narrow}
             progress={scrollYProgress}
+            slots={slots}
           />
         ))}
         {device}

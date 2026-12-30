@@ -18,7 +18,7 @@ const img = (
 const LOGO = { alt: 'Safer Health', ...CLIENT_LOGOS.saferhealthReverse };
 
 const VIDEO_MASK =
-  'object-cover 900:object-contain 900:mask-[linear-gradient(to_right,transparent_11.3%,black_23.6%,black_76.4%,transparent_88.7%),linear-gradient(to_bottom,black_86%,transparent)] 900:mask-intersect';
+  'object-cover 900:object-contain 900:mask-[linear-gradient(to_right,transparent_11.3%,black_20.5%,black_79.8%,transparent_88.7%),linear-gradient(to_bottom,black_86%,transparent)] 900:mask-intersect';
 
 const solutionVideo = (n: number, label: string) =>
   caseVideo('saferhealth', `solution-${n}`, label, `saferhealth/solution-${n}-poster`);
@@ -78,7 +78,6 @@ export const SAFERHEALTH: CaseStudyContent = {
     blurb:
       'A multi-tenant pharmacy platform covering patient onboarding, prescriptions, treatment plans, and order fulfillment.',
     blurbClassName: 'max-w-121 text-white',
-    brandLogo: LOGO,
     chips: [{ active: true, label: 'Healthtech' }, { label: 'Increased pharmacy sales' }],
     className: cn('max-sm:bg-neutral-1850 900:aspect-[1318/825]', HERO_WASH_SAFERHEALTH),
     featureFrameClassName: 'aspect-[4/3] bg-black dark:bg-black 900:aspect-[1440/836]',

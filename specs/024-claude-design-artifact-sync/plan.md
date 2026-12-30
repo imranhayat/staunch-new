@@ -394,3 +394,15 @@ Ported the designer-written pieces the app lacked:
 - Phone industry card headings sit 24px from the left, 32px from the top.
 - Case study hero picture is anchored `80% 100%` on phones for every page; the "More about us" button is 40px tall on phones.
 - Not ported: BackOps and Safer Health at 768px keep `0% 100%` (the designers' own rule order makes it `0% 50%`), phone H1 to H6 tokens (the canvas CSS contradicts their tokens).
+
+## Designer changes applied (2026-12-30)
+
+Pulled DC-0044 to DC-0051 plus the designers' `overrides.css`, stand-in scripts and `bundle.js` edits, and ported them to the app:
+
+- Assets: BackOps hero (2520 by 1944) and cover, Bliv portal picture and poster, Bliv solution 6 videos, Safer Health hero poster and video.
+- Case study hero: BackOps picture anchored bottom with a left fade only, Safer Health side fade stops 20.5% / 79.8%, hero text and brand logo line up with the navbar logo (new `--nav-text-inset` in `spacing.css`, approved under "apply all"), Safer Health has no logo above its text.
+- Home: Learn more links to `/industries/<id>`, phone card stack pins near the top and later cards start 120px lower (`motion-case-stack.css`), Matt Minkus moved in the data between Anthony Cipperoni and Scott Applebee, one row of three logos under 1024px, 40px phone padding under the Healthtech and Proptech sections, Healthtech intro glow visible under 1024px.
+- Healthtech: showcase tabs on phones change on tap or arrow with a sideways slide and no pinning (the designers' `healthtech-tabs.js`; replaces our phone pinning, decided with the user); phone hero heading is `text-28` (28/34 as in the canvas; new gap-filling step in `typography.css`, approved by the user) and the subheading 14/22; the capabilities stage takes `roomy` (device lower on phones, two or three cards rest above it, 14/19 ribbons).
+- AI: phone hero heading fits one line per sentence, subtitle 16/24.
+- Company: "Our story" under 900px is a ring of six books with the chapter opening below on tap (`StoryChapterList`); the hero is 880px tall with a flatter sand circle and the flag planted at the circle start (shader `FOOT_OFF` is -40 under 768px); each engagement illustration is cropped to its own height on narrow screens.
+- Navbar: Expertise lists Health Tech first (the megamenu already did). Bliv tech fan label is white.

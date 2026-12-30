@@ -5,7 +5,9 @@
 const FADE =
   'sm:mask-[linear-gradient(90deg,transparent,black_22%),linear-gradient(transparent,black_22%)] sm:max-lg:mask-[linear-gradient(90deg,transparent,black_22%),linear-gradient(transparent,black_22%)] sm:mask-intersect sm:max-lg:mask-intersect sm:origin-bottom-right';
 
-export const HERO_PICTURE_BACKOPS = `${FADE} sm:scale-80`;
+/** BackOps: the whole picture, roof included, anchored to the bottom; it fades only on its left edge. */
+export const HERO_PICTURE_BACKOPS =
+  'lg:top-auto lg:h-auto max-sm:mask-none sm:mask-[linear-gradient(90deg,transparent,black_22%)] sm:max-lg:mask-[linear-gradient(90deg,transparent,black_22%)] sm:origin-bottom-right sm:scale-80 lg:scale-75';
 export const HERO_PICTURE_BLIV = `${FADE} sm:scale-78`;
 export const HERO_PICTURE_HOMEBLDR = `${FADE} sm:scale-84`;
 export const HERO_PICTURE_SAFERHEALTH = `${FADE} sm:scale-78`;

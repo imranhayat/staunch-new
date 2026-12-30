@@ -4,7 +4,8 @@ import { pickCaseStudies } from './case-studies';
 
 export const INDUSTRY_CTAS = {
   book: { href: BOOK_CALL_URL, label: 'Book a call' },
-  learn: { href: '#featured', label: 'Learn more' },
+  /** Each home section links to its own industry page, `/industries/<section id>`. */
+  learn: { label: 'Learn more' },
 } as const;
 
 export const CASE_STUDY_CTA_LABEL = 'View case study';

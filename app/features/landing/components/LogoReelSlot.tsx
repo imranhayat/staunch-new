@@ -6,13 +6,10 @@ import { useReducedMotion } from '@/shared/ui/motion';
 import { DARK_LOGO_FILTER, REEL } from '../constants';
 import type { LogoItem, LogoSlot } from '../types';
 
-function LogoMark({ logo, row }: { logo: LogoItem; row: boolean }) {
+function LogoMark({ logo }: { logo: LogoItem }) {
   return (
     <div
-      className={cn(
-        'flex h-18 w-52 items-center justify-center px-4',
-        row && 'max-md:w-full max-md:px-0',
-      )}
+      className={cn('flex h-18 w-52 items-center justify-center px-4 max-lg:w-full max-lg:px-0')}
     >
       {logo.src ? (
         <img
@@ -20,7 +17,7 @@ function LogoMark({ logo, row }: { logo: LogoItem; row: boolean }) {
           className={cn(
             'h-auto max-h-full max-w-full object-contain max-md:scale-80',
             // The logo's own pixel width is inline, so the row's fluid width needs `!` to beat it.
-            row && 'max-md:h-10 max-md:w-full! max-md:min-w-0',
+            'max-lg:h-10 max-lg:w-full! max-lg:min-w-0',
             DARK_LOGO_FILTER,
           )}
           decoding="async"
@@ -42,21 +39,13 @@ function LogoMark({ logo, row }: { logo: LogoItem; row: boolean }) {
 interface LogoReelSlotProps {
   /** Position of the slot in the wall: slots flip in turn from the first to the last, then start over. */
   index: number;
-  /** On phones the slots share one row and shrink to fit it, instead of standing in a column. */
-  phoneRow?: boolean;
   slot: LogoSlot;
   slotCount: number;
   /** Counts up once per flip anywhere in the wall. */
   tick: number;
 }
 
-export function LogoReelSlot({
-  index,
-  phoneRow = false,
-  slot,
-  slotCount,
-  tick,
-}: LogoReelSlotProps) {
+export function LogoReelSlot({ index, slot, slotCount, tick }: LogoReelSlotProps) {
   const reduced = useReducedMotion();
   const flips = Math.floor((tick - 1 - index) / slotCount) + 1;
   const position = flips % slot.length;
@@ -71,7 +60,8 @@ export function LogoReelSlot({
     <li
       className={cn(
         'relative h-18 w-52 shrink-0 overflow-hidden',
-        phoneRow && 'max-md:w-auto max-md:min-w-0 max-md:flex-1',
+        // Up to 1023px: three logos share one row, the rest wait for the wide wall.
+        'max-lg:w-auto max-lg:min-w-0 max-lg:flex-1 max-lg:nth-[n+4]:hidden',
       )}
     >
       <AnimatePresence initial={false} mode="popLayout">
@@ -83,7 +73,7 @@ export function LogoReelSlot({
             key={position}
             transition={transition}
           >
-            <LogoMark logo={logo} row={phoneRow} />
+            <LogoMark logo={logo} />
           </motion.div>
         ) : null}
       </AnimatePresence>

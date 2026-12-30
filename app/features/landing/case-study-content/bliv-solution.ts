@@ -51,7 +51,13 @@ export const BLIV_SOLUTION: CaseStudyContent['solution'] = {
       },
       id: 'portal',
       media: {
-        image: img('solution-3', 1199, 672, 'Patient portal (screen 1)', '35% 50%'),
+        image: img(
+          'solution-3-portal',
+          2400,
+          1500,
+          'Patient portal screens: review information, select dose, select medication',
+          '50% 50%',
+        ),
         kind: 'image',
       },
       title: 'Patient Self-Service Portal',

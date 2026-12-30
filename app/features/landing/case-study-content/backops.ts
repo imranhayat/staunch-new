@@ -64,7 +64,7 @@ export const BACKOPS: CaseStudyContent = {
     chips: [{ active: true, label: 'AI-powered supply chain' }, { label: 'Autonomous operations' }],
     className: HERO_WASH_BACKOPS,
     featureFrameClassName: 'aspect-[1440/836]',
-    image: img('hero', 2520, 1514, 'BackOps warehouse with floating AI operations status cards'),
+    image: img('hero', 2520, 1944, 'BackOps warehouse with floating AI operations status cards'),
     imageClassName: cn('sm:object-left-bottom', HERO_PICTURE_BACKOPS),
     kind: 'banner',
     subtitle: 'Intelligent Supply Chain Automation',

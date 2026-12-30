@@ -14,7 +14,7 @@ export function LandingPage() {
   return (
     <>
       <HeroSection />
-      <LogoWall className="py-(--section-gap)" phoneRow />
+      <LogoWall className="py-(--section-gap)" />
       <WhyStaunchSection />
       <FeaturedGrid />
       <HealthtechSection />

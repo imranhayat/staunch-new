@@ -6,6 +6,8 @@ import { TeamCubesArt } from './TeamCubesArt';
 
 const COLUMN_WIDTH = 1180 / 3;
 const HEIGHT = 330;
+/** Each illustration is cropped to its own height when it stands alone, so the gap under it is even. */
+const NARROW_HEIGHT = [250, 290, 265] as const;
 
 const COLUMNS: readonly {
   Art: ComponentType<{ idPrefix: string }>;
@@ -66,7 +68,7 @@ export function EngagementColumnDiagram({
       aria-label={label}
       className={className}
       role="img"
-      viewBox={`${x - COLUMN_WIDTH / 2} 0 ${COLUMN_WIDTH} ${HEIGHT}`}
+      viewBox={`${x - COLUMN_WIDTH / 2} 0 ${COLUMN_WIDTH} ${NARROW_HEIGHT[index] ?? HEIGHT}`}
     >
       <Caption label={label} x={x} />
       <Art idPrefix={`engagement-narrow-${x}-`} />

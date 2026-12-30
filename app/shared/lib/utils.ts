@@ -55,6 +55,7 @@ const twMerge = extendTailwindMerge({
             'h4',
             'h5',
             'h6',
+            '28',
             '38',
             '42',
             '120',

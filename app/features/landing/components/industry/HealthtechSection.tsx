@@ -8,7 +8,7 @@ import { SafeguardsCard } from './SafeguardsCard';
 export function HealthtechSection() {
   return (
     <IndustryShell
-      className="pb-0"
+      className="pb-0 max-md:pb-10"
       art={
         <img
           alt=""
@@ -54,7 +54,7 @@ export function HealthtechSection() {
       cases={HEALTHTECH_CASES}
       casesClassName="md:mt-53"
       description={HEALTHTECH_COPY.description}
-      glowClassName="[--radial-glow-ry:--spacing(150)] [--radial-glow-rx:--spacing(195)] [--radial-glow-y:--spacing(43)] [--radial-glow-color:var(--color-success-450)]"
+      glowClassName="max-lg:opacity-100! max-lg:transform-none! [--radial-glow-ry:--spacing(150)] [--radial-glow-rx:--spacing(195)] [--radial-glow-y:--spacing(43)] [--radial-glow-color:var(--color-success-450)]"
       id="healthtech"
       title={HEALTHTECH_COPY.title}
     />

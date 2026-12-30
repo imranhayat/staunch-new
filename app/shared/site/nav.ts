@@ -65,8 +65,8 @@ export const SITE_NAV: readonly SiteNavItem[] = [
     heading: 'Expertise',
     label: 'Expertise',
     links: [
-      { href: '/industries/proptech', icon: SERVICE_ICONS.enterpriseOutline, label: 'Prop Tech' },
       { href: '/industries/healthtech', icon: SERVICE_ICONS.clinicOutline, label: 'Health Tech' },
+      { href: '/industries/proptech', icon: SERVICE_ICONS.enterpriseOutline, label: 'Prop Tech' },
       { href: '/industries/edtech', icon: SERVICE_ICONS.bookOutline, label: 'Ed Tech' },
     ],
     viewAll: { href: '/industries', label: 'View all industries' },

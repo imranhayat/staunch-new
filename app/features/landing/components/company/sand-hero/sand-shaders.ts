@@ -7,7 +7,7 @@
 
 const GEOMETRY = `float K(){ return max(W/1440.0, 0.6); }
 const float APEX = 630.0;
-const vec2 FOOT_OFF = vec2(-80.0, 40.0);
+#define FOOT_OFF vec2(W < 768.0 ? -40.0 : -80.0, 40.0)
 float RP(){ return 1396.0*K(); }
 vec3 flagN(){ float Rp=RP(); vec2 n=vec2(FOOT_OFF.x/Rp, (Rp-FOOT_OFF.y)/Rp); return vec3(n, sqrt(1.0-dot(n,n))); }
 `;

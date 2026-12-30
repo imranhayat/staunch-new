@@ -19,7 +19,10 @@ export function AiHeroSection() {
       <div className="relative flex w-full flex-1 flex-col px-(--page-gutter)">
         <div className="mx-auto flex w-full max-w-content flex-1 flex-col lg:flex-row lg:items-start">
           <div className="relative z-10 pb-10 lg:pb-1">
-            <h1 className="text-h1 font-medium text-white" id="ai-hero-title">
+            <h1
+              className="text-h1 font-medium text-white max-md:text-[length:min(--spacing(6.5),calc((100vw-(--spacing(8)))/13.8))] max-md:leading-8.5 max-md:tracking-tight max-md:whitespace-nowrap"
+              id="ai-hero-title"
+            >
               <Entrance as="span" className="block" kind="rise">
                 {AI_HERO_COPY.titleLead}
               </Entrance>
@@ -34,7 +37,11 @@ export function AiHeroSection() {
               </Entrance>
             </h1>
             <div className="mt-6 flex max-w-140 flex-col gap-8">
-              <Entrance as="p" className="font-display text-lead text-white-a70" delayMs={900}>
+              <Entrance
+                as="p"
+                className="font-display text-lead text-white-a70 max-md:text-body-lg"
+                delayMs={900}
+              >
                 {AI_HERO_COPY.description}
               </Entrance>
               <Entrance className="flex flex-wrap items-stretch gap-2.5" delayMs={1050}>

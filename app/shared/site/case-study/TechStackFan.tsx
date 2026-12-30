@@ -20,7 +20,7 @@ export function TechStackFan({ items, label = 'Tech stack' }: TechStackSectionPr
   return (
     <CaseContainer className="bg-white pt-(--section-gap) pb-0 dark:bg-neutral-2200">
       <div className="fan" style={rootStyle}>
-        <h2 className="relative m-0 pt-14 text-center font-label text-body-sm font-normal tracking-[0.1em] text-success-150 uppercase">
+        <h2 className="relative m-0 pt-14 text-center font-label text-body-sm font-normal tracking-[0.1em] text-white uppercase">
           {label}
         </h2>
         <ul className="fan__names">

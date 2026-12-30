@@ -1,10 +1,12 @@
+import { cn } from '@/shared/lib/utils';
 import { RecedeStack } from '@/shared/motion/scroll';
 
 import type { CaseStudy } from '../../industry-types';
 import { CaseStudyCard } from './CaseStudyCard';
 
-/** Each case pins a little lower than the one before, centred in the viewport. */
-const caseStickyTop = (index: number) => `calc(max(24px, (100vh - 825px) / 2) + ${index * 20}px)`;
+/** Each case pins a little lower than the one before; the base and the cap come from `.case-stack`. */
+const caseStickyTop = (index: number) =>
+  `min(calc(var(--case-stack-top) + ${index * 20}px), var(--case-stack-cap))`;
 
 interface CaseStudyStackProps {
   cases: readonly CaseStudy[];
@@ -15,7 +17,7 @@ interface CaseStudyStackProps {
 export function CaseStudyStack({ cases, className }: CaseStudyStackProps) {
   return (
     <RecedeStack
-      className={className}
+      className={cn('case-stack', className)}
       items={cases.map((study) => ({
         content: <CaseStudyCard study={study} />,
         id: study.id,

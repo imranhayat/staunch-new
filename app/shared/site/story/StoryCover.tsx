@@ -51,14 +51,16 @@ export function CoverLabel({
     <div
       className={cn(
         'relative flex h-full flex-col justify-between',
-        compact ? 'p-3 pl-4' : 'py-4 pr-3.5 pl-5.5',
+        compact ? 'p-1.5 pl-2.5 sm:p-3 sm:pl-4' : 'py-4 pr-3.5 pl-5.5',
         coverInk(chapter.cover),
       )}
     >
       <span
         className={cn(
           'font-display font-semibold',
-          compact ? 'text-heading-md tracking-tight' : 'text-4xl leading-9 tracking-[-0.03em]',
+          compact
+            ? 'text-body-base tracking-tight sm:text-heading-md'
+            : 'text-4xl leading-9 tracking-[-0.03em]',
         )}
       >
         {chapter.year}
@@ -66,7 +68,9 @@ export function CoverLabel({
       <span
         className={cn(
           'font-display font-semibold uppercase',
-          compact ? 'text-xxs' : 'text-body-base leading-4.5',
+          compact
+            ? 'text-xxs max-sm:tracking-tighter sm:text-body-sm'
+            : 'text-body-base leading-4.5',
         )}
       >
         {chapter.title}

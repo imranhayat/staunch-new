@@ -8,17 +8,13 @@ const HEADER_ROOM = 88;
 const MIN_TOP = 80;
 const TOP_LIFT = 72;
 const STEP_RATIO = 0.6;
+/** Phones (below `md`) never pin: the tabs change on tap or arrow only. */
 const PHONE_MAX = 768;
-const MIN_VISUAL = 180;
-const VISUAL_RATIO = 498 / 519;
 
 export interface ShowcasePin {
-  /** Layout height of the pinned element (the card on desktop, the whole block on phones). */
+  /** Layout height of the pinned card. */
   height: number;
-  /** Height the phone illustration may take, published as `--hv`. */
-  hv: number;
   len: number;
-  phone: boolean;
   step: number;
   top: number;
   /** Scale that makes the pinned element fit the viewport. */
@@ -29,35 +25,23 @@ function samePin(a: ShowcasePin | null, b: ShowcasePin | null) {
   if (a === null || b === null) return a === b;
   return (
     a.height === b.height &&
-    a.hv === b.hv &&
     a.len === b.len &&
-    a.phone === b.phone &&
     a.step === b.step &&
     a.top === b.top &&
     a.zoom === b.zoom
   );
 }
 
-function measurePin(track: HTMLElement, block: HTMLElement, card: HTMLElement, count: number) {
+function measurePin(card: HTMLElement, count: number) {
   const vh = window.innerHeight;
-  if (vh > MAX_VIEWPORT || vh < MIN_VIEWPORT) return null;
-  const phone = window.innerWidth < PHONE_MAX;
-  const offset = phone ? 0 : card.offsetTop;
-  const height = phone ? block.offsetHeight : card.offsetHeight;
+  if (vh > MAX_VIEWPORT || vh < MIN_VIEWPORT || window.innerWidth < PHONE_MAX) return null;
+  const offset = card.offsetTop;
+  const height = card.offsetHeight;
   const zoom = Math.min(1, (vh - HEADER_ROOM) / height);
-  let hv = 0;
-  if (phone) {
-    const visual = card.querySelector<HTMLImageElement>('[role="tabpanel"] > img');
-    const room = (visual?.offsetHeight ?? 0) + vh - HEADER_ROOM - height;
-    const width = (visual?.parentElement?.clientWidth ?? 0) * VISUAL_RATIO;
-    hv = Math.round(Math.max(MIN_VISUAL, Math.min(width, room)));
-  }
   const step = Math.round(vh * STEP_RATIO);
   return {
     height,
-    hv,
     len: Math.round(offset + height * zoom + step * count),
-    phone,
     step,
     top: Math.round(Math.max(MIN_TOP, (vh - height * zoom + TOP_LIFT) / 2) - offset),
     zoom,
@@ -75,11 +59,10 @@ function scrollParent(node: HTMLElement | null): HTMLElement | null {
 
 /**
  * Pins the showcase card while the page scrolls and steps through its tabs.
- * `pin` is null when the viewport is too short or too tall; the tabs then behave as plain tabs.
+ * `pin` is null on phones and when the viewport is too short or too tall; the tabs then behave as plain tabs.
  */
 export function useStickyShowcase(count: number) {
   const trackRef = useRef<HTMLDivElement>(null);
-  const blockRef = useRef<HTMLDivElement>(null);
   const cardRef = useRef<HTMLDivElement>(null);
   const pinRef = useRef<ShowcasePin | null>(null);
   const [pin, setPin] = useState<ShowcasePin | null>(null);
@@ -90,10 +73,9 @@ export function useStickyShowcase(count: number) {
     const update = () => {
       frame = 0;
       const track = trackRef.current;
-      const block = blockRef.current;
       const card = cardRef.current;
-      if (!track || !block || !card) return;
-      const next = measurePin(track, block, card, count);
+      if (!track || !card) return;
+      const next = measurePin(card, count);
       if (!samePin(pinRef.current, next)) {
         pinRef.current = next;
         setPin(next);
@@ -112,7 +94,6 @@ export function useStickyShowcase(count: number) {
     window.addEventListener('resize', schedule);
     const observer = new ResizeObserver(schedule);
     if (cardRef.current) observer.observe(cardRef.current);
-    if (blockRef.current) observer.observe(blockRef.current);
     return () => {
       cancelAnimationFrame(frame);
       window.removeEventListener('scroll', schedule, true);
@@ -135,5 +116,5 @@ export function useStickyShowcase(count: number) {
     else window.scrollBy({ behavior, top: delta });
   }, []);
 
-  return { blockRef, cardRef, index, pin, select, trackRef };
+  return { cardRef, index, pin, select, trackRef };
 }

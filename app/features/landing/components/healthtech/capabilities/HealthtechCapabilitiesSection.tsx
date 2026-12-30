@@ -35,6 +35,7 @@ export function HealthtechCapabilitiesSection() {
       id="healthtech-capabilities"
     >
       <ScrollPillStage
+        roomy
         background={
           <img
             alt=""
@@ -50,7 +51,7 @@ export function HealthtechCapabilitiesSection() {
         device={
           <ScreenCycle
             alt={deviceAlt}
-            className="absolute bottom-[-2%] left-1/2 z-4 h-[min(68svh,calc(52vw/0.734))] -translate-x-1/2 max-700:h-auto max-700:w-[60vw]"
+            className="absolute bottom-[-2%] left-1/2 z-4 h-[min(68svh,calc(52vw/0.734))] -translate-x-1/2 max-700:top-[max(65%,calc(100%-81.7vw+2%))] max-700:bottom-auto max-700:h-auto max-700:w-[60vw]"
             frame={frame}
             screens={screens}
           />

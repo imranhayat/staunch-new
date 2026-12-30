@@ -12,7 +12,7 @@ export function HealthtechPage() {
     <>
       <HealthtechHeroSection />
       <HealthtechCapabilitiesSection />
-      <LogoWall className="pt-(--section-gap) pb-0" compact phoneRow />
+      <LogoWall className="pt-(--section-gap) pb-0" compact />
       <HealthtechCasesSection />
       <HealthtechShowcaseSection />
       <ComplianceSection />

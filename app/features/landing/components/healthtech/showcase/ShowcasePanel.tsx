@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react';
 import { Link } from 'react-router';
 
 import { cn } from '@/shared/lib/utils';
@@ -12,26 +13,27 @@ interface ShowcasePanelProps {
   active: boolean;
   labelledBy: string;
   panelId: string;
-  /** Pinned on a phone: every panel stays in the layout so the card height does not jump. */
-  pinned: boolean;
+  /** Places before (negative) or after (positive) the open panel; phones slide it sideways by this. */
+  position: number;
   tab: ShowcaseTab;
 }
 
-export function ShowcasePanel({ active, labelledBy, panelId, pinned, tab }: ShowcasePanelProps) {
+export function ShowcasePanel({ active, labelledBy, panelId, position, tab }: ShowcasePanelProps) {
   return (
     <div
       aria-hidden={!active}
       aria-labelledby={labelledBy}
       className={cn(
-        'col-start-1 row-start-1 grid transition-opacity duration-400 ease-out motion-reduce:transition-none md:grid-cols-[minmax(0,353fr)_minmax(0,519fr)] md:gap-8',
-        pinned ? 'gap-3' : 'gap-6',
-        active ? 'opacity-100' : cn('pointer-events-none opacity-0', !pinned && 'max-md:hidden'),
+        'col-start-1 row-start-1 grid gap-6 transition-opacity duration-400 ease-out motion-reduce:transition-none md:grid-cols-[minmax(0,353fr)_minmax(0,519fr)] md:gap-8',
+        'max-md:translate-x-[calc((100%+--spacing(12))*var(--place))] max-md:transition-transform max-md:duration-500 max-md:ease-out max-md:motion-reduce:transition-none',
+        active ? 'opacity-100' : 'pointer-events-none opacity-0 max-md:opacity-100',
       )}
       id={panelId}
       inert={!active}
       role="tabpanel"
+      style={{ '--place': position } as CSSProperties}
     >
-      <div className={cn('flex flex-col justify-between md:gap-6', pinned ? 'gap-2.5' : 'gap-6')}>
+      <div className="flex flex-col justify-between gap-6">
         <div>
           <img
             alt={tab.logo.alt}
@@ -42,15 +44,8 @@ export function ShowcasePanel({ active, labelledBy, panelId, pinned, tab }: Show
             src={tab.logo.src}
             width={Math.round(tab.logo.width * LOGO_SCALE)}
           />
-          <h3 className={cn('text-h4 font-normal md:mt-10', pinned ? 'mt-2.5' : 'mt-6')}>
-            {tab.title}
-          </h3>
-          <p
-            className={cn(
-              'max-w-96 text-body-lg text-neutral-850 md:mt-4.5 md:text-heading-sm dark:text-neutral-300',
-              pinned ? 'mt-1.5' : 'mt-4',
-            )}
-          >
+          <h3 className="mt-6 text-h4 font-normal md:mt-10">{tab.title}</h3>
+          <p className="mt-4 max-w-96 text-body-lg text-neutral-850 md:mt-4.5 md:text-heading-sm dark:text-neutral-300">
             {tab.description}
           </p>
         </div>
@@ -63,10 +58,7 @@ export function ShowcasePanel({ active, labelledBy, panelId, pinned, tab }: Show
       </div>
       <img
         alt={tab.visual.alt}
-        className={cn(
-          'aspect-[519/498] w-full rounded-2xl object-cover',
-          pinned && 'max-md:mx-auto max-md:w-[min(100%,calc(var(--hv)*519/498))]',
-        )}
+        className="aspect-[519/498] w-full rounded-2xl object-cover"
         height={tab.visual.height}
         loading="lazy"
         src={tab.visual.src}

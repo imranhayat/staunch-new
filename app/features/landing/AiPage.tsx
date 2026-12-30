@@ -14,7 +14,7 @@ export function AiPage() {
   return (
     <>
       <AiHeroSection />
-      <LogoWall className="py-(--section-gap)" compact phoneRow />
+      <LogoWall className="py-(--section-gap)" compact />
       <OutcomeStatsSection
         className="lg:pb-[calc(var(--section-gap)+(--spacing(12)))]"
         copy={AI_STATS_COPY}

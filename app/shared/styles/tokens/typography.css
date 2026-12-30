@@ -43,6 +43,8 @@
   --text-lead--letter-spacing: -0.25px;
   --text-heading-lg: 24px;
   --text-heading-lg--line-height: 32px;
+  --text-28: 28px;
+  --text-28--line-height: 34px;
   --text-3xl: 30px;
   --text-3xl--line-height: 36px;
   --text-display: 32px; /* responsive */

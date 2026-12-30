@@ -1,0 +1,16 @@
+/* Case study card stack (RecedeStack): each card pins a little lower than the one before.
+   On phones that are not tall, the cards pin near the top (never lower than the room their button needs)
+   and each later card starts one screen-gap further down, so a card shows its button before the next covers it. */
+.case-stack {
+  --case-stack-top: max(--spacing(6), (100vh - --spacing(206)) / 2);
+  --case-stack-cap: calc(100svh * 100);
+}
+@media (max-width: 767.98px) and (max-height: 1000px) {
+  .case-stack {
+    --case-stack-top: --spacing(6);
+    --case-stack-cap: calc(100svh - --spacing(174));
+  }
+  .case-stack > .sticky + .sticky {
+    margin-top: --spacing(30);
+  }
+}

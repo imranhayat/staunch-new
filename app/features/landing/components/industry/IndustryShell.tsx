@@ -82,7 +82,7 @@ export function IndustryShell({
           </CtaButton>
           <CtaButton
             className={ctaSizeClass}
-            href={INDUSTRY_CTAS.learn.href}
+            href={`/industries/${id}`}
             size="sm"
             variant="site-glass"
           >
