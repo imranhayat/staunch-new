@@ -7,11 +7,9 @@ import { CTA_COPY } from '../../closing-content';
 interface CtaBannerProps {
   /** Merged over the section's own classes, e.g. to set its outer spacing from the page. */
   className?: string;
-  /** Headline, line under it and button; the home page copy by default. */
-  copy?: { action: { href: string; label: string }; description: string; title: string };
 }
 
-export function CtaBanner({ className, copy = CTA_COPY }: CtaBannerProps) {
+export function CtaBanner({ className }: CtaBannerProps) {
   return (
     <section
       aria-labelledby="cta-title"
@@ -58,17 +56,17 @@ export function CtaBanner({ className, copy = CTA_COPY }: CtaBannerProps) {
         </ul>
         <div className="mt-8 flex min-h-16 flex-col lg:h-16 justify-center font-sans">
           <h2 className="text-h2 font-semibold" id="cta-title">
-            {copy.title}
+            {CTA_COPY.title}
           </h2>
-          <p className="mt-1 text-heading-sm leading-6">{copy.description}</p>
+          <p className="mt-1 text-heading-sm leading-6">{CTA_COPY.description}</p>
         </div>
         <CtaButton
           className="mt-8 [--_h:var(--size-control-lg)] [--_px:--spacing(6)]"
-          href={copy.action.href}
+          href={CTA_COPY.action.href}
           size="md"
           variant="site-white"
         >
-          {copy.action.label}
+          {CTA_COPY.action.label}
         </CtaButton>
       </div>
     </section>

@@ -2,7 +2,7 @@ import { EngagementSection } from '@/shared/site/engagement';
 import { OutcomeStatsSection } from '@/shared/site/outcome-stats';
 import { StorySection } from '@/shared/site/story';
 
-import { COMPANY_CTA, COMPANY_STATS, COMPANY_STATS_COPY, ENGAGEMENT_COPY } from './company-content';
+import { COMPANY_STATS, COMPANY_STATS_COPY, ENGAGEMENT_COPY } from './company-content';
 import { STORY_CHAPTERS, STORY_COPY } from './company-story-content';
 import { CompanyHero } from './components/company/CompanyHero';
 import { CompanyIntro } from './components/company/CompanyIntro';
@@ -28,7 +28,7 @@ export function CompanyPage() {
       <EngagementSection className="py-(--section-gap)" copy={ENGAGEMENT_COPY} />
       <TeamCarousel />
       <div className="bg-white py-(--section-gap) dark:bg-neutral-2200">
-        <CtaBanner copy={COMPANY_CTA} />
+        <CtaBanner />
       </div>
     </>
   );

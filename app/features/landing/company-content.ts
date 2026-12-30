@@ -1,4 +1,3 @@
-import { BOOK_CALL_URL } from '@/shared/site';
 import type { OutcomeStat } from '@/shared/site/outcome-stats';
 
 const IMAGES = '/images/about';
@@ -18,12 +17,6 @@ export const COMPANY_INTRO = {
   ],
   primaryCta: { href: '#cta', label: 'Book a discovery call' },
   secondaryCta: { href: '#story', label: 'Our story' },
-} as const;
-
-export const COMPANY_CTA = {
-  action: { href: BOOK_CALL_URL, label: 'Let’s talk' },
-  description: 'Or looking to build something?',
-  title: 'Have a project in mind?',
 } as const;
 
 export const COMPANY_STATS_COPY = {

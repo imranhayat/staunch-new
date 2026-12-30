@@ -178,7 +178,7 @@ export const TESTIMONIALS: readonly Testimonial[] = [
 ];
 
 export const CTA_COPY = {
-  action: { href: BOOK_CALL_URL, label: 'Book a call' },
+  action: { href: BOOK_CALL_URL, label: 'Let’s talk' },
   avatars: [
     { alt: 'Staunch client', src: `${IMAGES}/avatar-man.webp` },
     { alt: 'Staunch client', src: `${IMAGES}/avatar-young.webp` },
