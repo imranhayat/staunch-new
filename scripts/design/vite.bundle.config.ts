@@ -20,6 +20,12 @@ const assetBase: Plugin = {
         /(<\/?)(TreeContext|ListRowContext|LenisContext|DsStageContext)(?=[\s>])/g,
         '$1$2.Provider',
       )
+      // A srcSet lists several paths (`/images/a.webp 640w, /images/b.webp 1024w`): prefix every one of them.
+      .replace(
+        /([\w-]+)=(['"])(\/(?:images|logos|icons|videos)\/[^'"\n]*,\s*\/(?:images|logos|icons|videos)\/[^'"\n]*)\2/g,
+        (_match, attr: string, _quote: string, value: string) =>
+          `${attr}={\`${value.replace(/(^|,\s*)\/(images|logos|icons|videos)\//g, '$1${__sa}$2/')}\`}`,
+      )
       .replace(
         /([\w-]+)=(['"])\/(images|logos|icons|videos)\/([^'"\n]*)\2/g,
         (_match, attr: string, quote: string, dir: string, rest: string) =>

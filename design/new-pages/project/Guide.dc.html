@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Guide</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/staunch/tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="box-sizing: border-box; width: 1440px; padding: 64px; font-family: Inter, sans-serif; color: var(--color-neutral-2200); background: var(--color-white); display: flex; flex-direction: column; gap: 14px">
+<h1 style="margin: 0; font-size: 40px; line-height: 48px">How to build the new pages from existing sections</h1>
+<h2 style="margin: 24px 0 0; font-size: 24px; line-height: 32px">What this canvas is for</h2>
+<p style="margin: 0; font-size: 16px; line-height: 26px">You draw three new pages here from scratch: Web app development, Mobile app development and Custom software development. Each page has a 1440, a 768 and a 320 board. You can build a page from the sections the existing Staunch pages already use, and add your own where the design needs something new.</p>
+<h2 style="margin: 24px 0 0; font-size: 24px; line-height: 32px">1. Find the section you want</h2>
+<ul style="margin: 0; padding-left: 24px"><li style="margin: 0 0 6px; font-size: 16px; line-height: 24px">Open the board "Sections library" (to the right of the page boards). Every section is drawn there, one under the other, each under a purple bar that shows its name and the line to copy.</li><li style="margin: 0 0 6px; font-size: 16px; line-height: 24px">The same list, with a one-line description, is in README.md, and in the table at the end of this guide.</li><li style="margin: 0 0 6px; font-size: 16px; line-height: 24px">Scroll the library: some sections animate or pin while you scroll, as they do on the site.</li></ul>
+<h2 style="margin: 24px 0 0; font-size: 24px; line-height: 32px">2. Add it to a page</h2>
+<p style="margin: 0; font-size: 16px; line-height: 26px">Ask Claude in the canvas chat, and name the board, the section and the place. For example:</p>
+<ul style="margin: 0; padding-left: 24px"><li style="margin: 0 0 6px; font-size: 16px; line-height: 24px">"On Web app 1440, add LogoWall under the navbar, then WhyStaunchSection, then FaqSection."</li><li style="margin: 0 0 6px; font-size: 16px; line-height: 24px">"On Mobile app 320, put TestimonialsSection before CtaBanner."</li><li style="margin: 0 0 6px; font-size: 16px; line-height: 24px">"Remove the placeholder on Custom software 1440 and add ProptechCasesSection."</li></ul>
+<p style="margin: 0; font-size: 16px; line-height: 26px">Or edit the board yourself. A section is one line inside the page's main area. The sections run top to bottom in the order of the lines:</p>
+<pre style="margin: 0; padding: 16px 20px; border-radius: 8px; background: var(--color-neutral-2200); color: var(--color-white); font: 14px/22px "DM Mono", monospace; white-space: pre-wrap">&lt;main id="main"&gt;
+  &lt;x-import component-from-global-scope="Staunch.Sections.WhyStaunchSection"&gt;&lt;/x-import&gt;
+  &lt;x-import component-from-global-scope="Staunch.Sections.LogoWall"&gt;&lt;/x-import&gt;
+  &lt;div style="padding: 100px 24px"&gt; ...your own section, drawn with tokens... &lt;/div&gt;
+  &lt;x-import component-from-global-scope="Staunch.Sections.FaqSection" category="healthtech"&gt;&lt;/x-import&gt;
+  &lt;x-import component-from-global-scope="Staunch.Sections.CtaBanner"&gt;&lt;/x-import&gt;
+&lt;/main&gt;</pre>
+<ul style="margin: 0; padding-left: 24px"><li style="margin: 0 0 6px; font-size: 16px; line-height: 24px">Put sections inside &lt;main id="main"&gt;. Leave the navbar and footer lines as they are.</li><li style="margin: 0 0 6px; font-size: 16px; line-height: 24px">A starter board has one placeholder block in main (the page title). Delete it when you add the first section.</li><li style="margin: 0 0 6px; font-size: 16px; line-height: 24px">There are no hero sections in the library: draw each page's hero yourself (step 7) as the first block under the navbar, and leave room for the fixed navbar (about 100px at the top).</li></ul>
+<h2 style="margin: 24px 0 0; font-size: 24px; line-height: 32px">3. Repeat on the other two widths</h2>
+<p style="margin: 0; font-size: 16px; line-height: 26px">Add the same lines to the 768 and 320 boards of the same page. The sections adapt to the width by themselves, so the lines are identical. Then check each board by scrolling it top to bottom.</p>
+<h2 style="margin: 24px 0 0; font-size: 24px; line-height: 32px">4. Options</h2>
+<p style="margin: 0; font-size: 16px; line-height: 26px">A few sections take an option as an attribute on the line. FaqSection takes category="ai", "healthtech" or "proptech" to choose its questions. Ask Claude for the options of any other section before relying on one.</p>
+<h2 style="margin: 24px 0 0; font-size: 24px; line-height: 32px">5. Rules for sections</h2>
+<ul style="margin: 0; padding-left: 24px"><li style="margin: 0 0 6px; font-size: 16px; line-height: 24px">Do not put a section inside a box that has overflow, a fixed height or a transform: sections that pin while you scroll (HealthtechCapabilitiesSection, HealthtechShowcaseSection, ComplianceSection) stop working there.</li><li style="margin: 0 0 6px; font-size: 16px; line-height: 24px">Do not add margin or padding around a section to fix spacing. The sections keep the site spacing (40px, 64px or 100px between sections, by width). Stack them one after another.</li><li style="margin: 0 0 6px; font-size: 16px; line-height: 24px">The text and pictures of a section come from the page it was built for and cannot be retyped on the board. For other wording, see "When a section is almost right".</li><li style="margin: 0 0 6px; font-size: 16px; line-height: 24px">Videos are not in this canvas (file limit), so a section that has a background video shows its still picture.</li><li style="margin: 0 0 6px; font-size: 16px; line-height: 24px">Links to the existing pages do nothing here, because those pages are not in this canvas.</li></ul>
+<h2 style="margin: 24px 0 0; font-size: 24px; line-height: 32px">6. When a section is almost right</h2>
+<ul style="margin: 0; padding-left: 24px"><li style="margin: 0 0 6px; font-size: 16px; line-height: 24px">Different wording or pictures: write it in CHANGELOG.md as a change request ("WhyStaunchSection on Web app: heading X, figures Y") and use the section as it is for now. The developer applies it in the app.</li><li style="margin: 0 0 6px; font-size: 16px; line-height: 24px">Different layout: draw your own section instead (next step), copying the look of the section you started from.</li><li style="margin: 0 0 6px; font-size: 16px; line-height: 24px">A small look change to one component (a button, a card): add a rule to ds/staunch/overrides.css, as the design system README describes.</li></ul>
+<h2 style="margin: 24px 0 0; font-size: 24px; line-height: 32px">7. Draw your own section next to the existing ones</h2>
+<p style="margin: 0; font-size: 16px; line-height: 26px">Put your own markup between two section lines. Use tokens only: var(--color-primary), var(--color-white), the neutral colours, var(--radius-*), var(--spacing-*), var(--text-*). Never a raw hex value, a default Tailwind colour or a one-off shadow. Use the Staunch components for buttons, cards and tags (Staunch.Button, Staunch.Card and so on). Keep the content column at 1240px, with the page gutter of 16px (phone), 64px (tablet) and 100px (desktop). Type: Inter for text, Inter Tight for headings and buttons, DM Mono only for numbers.</p>
+<h2 style="margin: 24px 0 0; font-size: 24px; line-height: 32px">8. Log every change</h2>
+<p style="margin: 0; font-size: 16px; line-height: 26px">Add one entry to CHANGELOG.md (DC-0001, DC-0002 and so on) in the same save as the change: the board, the section names you used, and anything you drew or asked for by hand. The developer builds the page in the app from the boards and this log. Never edit or delete an earlier entry.</p>
+<h2 style="margin: 24px 0 0; font-size: 24px; line-height: 32px">All sections</h2>
+<table style="border-collapse: collapse; text-align: left"><tbody>
+<tr><td style="padding: 6px 16px 6px 0; font: 14px/20px 'DM Mono', monospace; white-space: nowrap">LogoWall</td><td style="padding: 6px 16px 6px 0; font-size: 14px; color: var(--color-neutral-1100)">Home</td><td style="padding: 6px 0; font-size: 14px; line-height: 20px">Reel of client logos.</td></tr>
+<tr><td style="padding: 6px 16px 6px 0; font: 14px/20px 'DM Mono', monospace; white-space: nowrap">WhyStaunchSection</td><td style="padding: 6px 16px 6px 0; font-size: 14px; color: var(--color-neutral-1100)">Home</td><td style="padding: 6px 0; font-size: 14px; line-height: 20px">Why Staunch: proof points in cards.</td></tr>
+<tr><td style="padding: 6px 16px 6px 0; font: 14px/20px 'DM Mono', monospace; white-space: nowrap">FeaturedGrid</td><td style="padding: 6px 16px 6px 0; font-size: 14px; color: var(--color-neutral-1100)">Home</td><td style="padding: 6px 0; font-size: 14px; line-height: 20px">Featured in: press and partner tiles.</td></tr>
+<tr><td style="padding: 6px 16px 6px 0; font: 14px/20px 'DM Mono', monospace; white-space: nowrap">TestimonialsSection</td><td style="padding: 6px 16px 6px 0; font-size: 14px; color: var(--color-neutral-1100)">Shared by several pages</td><td style="padding: 6px 0; font-size: 14px; line-height: 20px">Client video testimonials.</td></tr>
+<tr><td style="padding: 6px 16px 6px 0; font: 14px/20px 'DM Mono', monospace; white-space: nowrap">CtaBanner</td><td style="padding: 6px 16px 6px 0; font-size: 14px; color: var(--color-neutral-1100)">Shared by several pages</td><td style="padding: 6px 0; font-size: 14px; line-height: 20px">Closing call-to-action banner with the "Let’s talk" button. One banner, the same on every page.</td></tr>
+<tr><td style="padding: 6px 16px 6px 0; font: 14px/20px 'DM Mono', monospace; white-space: nowrap">TeamCarousel</td><td style="padding: 6px 16px 6px 0; font-size: 14px; color: var(--color-neutral-1100)">Shared by several pages</td><td style="padding: 6px 0; font-size: 14px; line-height: 20px">Carousel of team and event photos.</td></tr>
+<tr><td style="padding: 6px 16px 6px 0; font: 14px/20px 'DM Mono', monospace; white-space: nowrap">FaqSection</td><td style="padding: 6px 16px 6px 0; font-size: 14px; color: var(--color-neutral-1100)">Shared by several pages</td><td style="padding: 6px 0; font-size: 14px; line-height: 20px">FAQ accordion. Option: category="ai", "healthtech" or "proptech" picks the questions.</td></tr>
+<tr><td style="padding: 6px 16px 6px 0; font: 14px/20px 'DM Mono', monospace; white-space: nowrap">OutcomeStatsSection</td><td style="padding: 6px 16px 6px 0; font-size: 14px; color: var(--color-neutral-1100)">Shared by several pages</td><td style="padding: 6px 0; font-size: 14px; line-height: 20px">Heading and outcome figures (the AI services wording).</td></tr>
+<tr><td style="padding: 6px 16px 6px 0; font: 14px/20px 'DM Mono', monospace; white-space: nowrap">AiOpportunitiesSection</td><td style="padding: 6px 16px 6px 0; font-size: 14px; color: var(--color-neutral-1100)">AI services</td><td style="padding: 6px 0; font-size: 14px; line-height: 20px">Opportunity cards with counters.</td></tr>
+<tr><td style="padding: 6px 16px 6px 0; font: 14px/20px 'DM Mono', monospace; white-space: nowrap">AiCapabilitiesSection</td><td style="padding: 6px 16px 6px 0; font-size: 14px; color: var(--color-neutral-1100)">AI services</td><td style="padding: 6px 0; font-size: 14px; line-height: 20px">What we build with AI.</td></tr>
+<tr><td style="padding: 6px 16px 6px 0; font: 14px/20px 'DM Mono', monospace; white-space: nowrap">AiIndustrySection</td><td style="padding: 6px 16px 6px 0; font-size: 14px; color: var(--color-neutral-1100)">AI services</td><td style="padding: 6px 0; font-size: 14px; line-height: 20px">Industries served.</td></tr>
+<tr><td style="padding: 6px 16px 6px 0; font: 14px/20px 'DM Mono', monospace; white-space: nowrap">HealthtechCapabilitiesSection</td><td style="padding: 6px 16px 6px 0; font-size: 14px; color: var(--color-neutral-1100)">Healthtech</td><td style="padding: 6px 0; font-size: 14px; line-height: 20px">Capabilities stage with a phone and ribbons. Pins while you scroll.</td></tr>
+<tr><td style="padding: 6px 16px 6px 0; font: 14px/20px 'DM Mono', monospace; white-space: nowrap">HealthtechShowcaseSection</td><td style="padding: 6px 16px 6px 0; font-size: 14px; color: var(--color-neutral-1100)">Healthtech</td><td style="padding: 6px 0; font-size: 14px; line-height: 20px">Product showcase with tabs.</td></tr>
+<tr><td style="padding: 6px 16px 6px 0; font: 14px/20px 'DM Mono', monospace; white-space: nowrap">ComplianceSection</td><td style="padding: 6px 16px 6px 0; font-size: 14px; color: var(--color-neutral-1100)">Healthtech</td><td style="padding: 6px 0; font-size: 14px; line-height: 20px">Compliance cards and badges. Pins while you scroll.</td></tr>
+<tr><td style="padding: 6px 16px 6px 0; font: 14px/20px 'DM Mono', monospace; white-space: nowrap">EdtechSolutionsSection</td><td style="padding: 6px 16px 6px 0; font-size: 14px; color: var(--color-neutral-1100)">Edtech</td><td style="padding: 6px 0; font-size: 14px; line-height: 20px">Solutions grid.</td></tr>
+<tr><td style="padding: 6px 16px 6px 0; font: 14px/20px 'DM Mono', monospace; white-space: nowrap">EdtechServeSection</td><td style="padding: 6px 16px 6px 0; font-size: 14px; color: var(--color-neutral-1100)">Edtech</td><td style="padding: 6px 0; font-size: 14px; line-height: 20px">Who we serve.</td></tr>
+<tr><td style="padding: 6px 16px 6px 0; font: 14px/20px 'DM Mono', monospace; white-space: nowrap">ProptechCasesSection</td><td style="padding: 6px 16px 6px 0; font-size: 14px; color: var(--color-neutral-1100)">Proptech</td><td style="padding: 6px 0; font-size: 14px; line-height: 20px">Proptech case studies.</td></tr>
+<tr><td style="padding: 6px 16px 6px 0; font: 14px/20px 'DM Mono', monospace; white-space: nowrap">ProptechSolutionsSection</td><td style="padding: 6px 16px 6px 0; font-size: 14px; color: var(--color-neutral-1100)">Proptech</td><td style="padding: 6px 0; font-size: 14px; line-height: 20px">Solutions grid.</td></tr>
+<tr><td style="padding: 6px 16px 6px 0; font: 14px/20px 'DM Mono', monospace; white-space: nowrap">CompanyIntro</td><td style="padding: 6px 16px 6px 0; font-size: 14px; color: var(--color-neutral-1100)">About us</td><td style="padding: 6px 0; font-size: 14px; line-height: 20px">Intro statement.</td></tr>
+<tr><td style="padding: 6px 16px 6px 0; font: 14px/20px 'DM Mono', monospace; white-space: nowrap">ValuesSection</td><td style="padding: 6px 16px 6px 0; font-size: 14px; color: var(--color-neutral-1100)">About us</td><td style="padding: 6px 0; font-size: 14px; line-height: 20px">Company values.</td></tr>
+<tr><td style="padding: 6px 16px 6px 0; font: 14px/20px 'DM Mono', monospace; white-space: nowrap">StorySection</td><td style="padding: 6px 16px 6px 0; font-size: 14px; color: var(--color-neutral-1100)">About us</td><td style="padding: 6px 0; font-size: 14px; line-height: 20px">Our story: chapters.</td></tr>
+<tr><td style="padding: 6px 16px 6px 0; font: 14px/20px 'DM Mono', monospace; white-space: nowrap">EngagementSection</td><td style="padding: 6px 16px 6px 0; font-size: 14px; color: var(--color-neutral-1100)">About us</td><td style="padding: 6px 0; font-size: 14px; line-height: 20px">Engagement models diagram.</td></tr>
+</tbody></table>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3000}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

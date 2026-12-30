@@ -4,6 +4,7 @@
 //   node scripts/design/pull.mjs accept <list.json>   after a verified pull, record the artifact state as the new baseline
 //   node scripts/design/pull.mjs push-plan <list.json> mirror files that differ from the artifact (the files to publish)
 // Add --canvas to any command to use the page canvas (design/canvas) instead of the Design System (design/artifact).
+// Add --new-pages for the new-pages canvas (design/new-pages), the same shape as the page canvas.
 // The canvas mirror holds only the artboards and canvas.json; project/ds/** (a copy of the Design System) is ignored here.
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -12,12 +13,20 @@ import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const args = process.argv.slice(2);
-const isCanvas = args.includes('--canvas');
-const [command, listPath] = args.filter((a) => a !== '--canvas');
-const mirror = join(root, isCanvas ? 'design/canvas' : 'design/artifact');
+const isNewPages = args.includes('--new-pages');
+const isCanvas = args.includes('--canvas') || isNewPages;
+const [command, listPath] = args.filter((a) => a !== '--canvas' && a !== '--new-pages');
+const mirror = join(
+  root,
+  isNewPages ? 'design/new-pages' : isCanvas ? 'design/canvas' : 'design/artifact',
+);
 const manifestPath = join(
   root,
-  isCanvas ? 'design/.sync/canvas-manifest.json' : 'design/.sync/manifest.json',
+  isNewPages
+    ? 'design/.sync/new-pages-manifest.json'
+    : isCanvas
+      ? 'design/.sync/canvas-manifest.json'
+      : 'design/.sync/manifest.json',
 );
 
 const listing = JSON.parse(readFileSync(listPath, 'utf8'));

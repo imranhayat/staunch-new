@@ -2,6 +2,7 @@
 //   Staunch.<Component>   every export of app/shared/ui/*, each wrapped in a router so link components render
 //   Staunch.Showcase.<X>Section|Sections|Demo   every section of the app's design-system page (component previews)
 // Every component also gets a `ds-c-<Name>` class on its root (ds-hooks.ts) so overrides.css can restyle it everywhere.
+//   Staunch.Sections.<Name>   one section of the marketing pages, to lay out new pages (sections-entry.tsx)
 //   Staunch.Pages.<Name>  a whole marketing page inside the real layout (navbar, footer), as the app renders it
 import '../../app/shared/styles/app.css';
 
@@ -24,6 +25,7 @@ import { MarketingLayout } from '@/layouts/marketing/MarketingLayout';
 import type { NavTone } from '@/shared/layout';
 
 import { installHooks, registerHook } from './ds-hooks';
+import { SECTIONS } from './sections-entry';
 
 installHooks();
 
@@ -80,6 +82,11 @@ for (const namespace of Object.values(showcaseModules)) {
   }
 }
 
+const sections: Record<string, unknown> = {};
+for (const [name, value] of Object.entries(SECTIONS)) {
+  if (isComponent(name, value)) sections[name] = withRouter(value);
+}
+
 function pageApp(Page: ComponentType, navTone: NavTone = 'on-dark', path = '/') {
   function PageFrame() {
     const router = useMemo(
@@ -124,5 +131,11 @@ for (const slug of CASE_STUDY_SLUGS) {
 }
 
 Object.assign(window, {
-  Staunch: { ...flat, Showcase: showcase, Pages: pages, __conflicts: conflicts },
+  Staunch: {
+    ...flat,
+    Showcase: showcase,
+    Sections: sections,
+    Pages: pages,
+    __conflicts: conflicts,
+  },
 });

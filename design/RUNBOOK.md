@@ -39,6 +39,16 @@ Not carried: type sizes inside compiled components (type edits change previews o
 4. The canvas has a 512-file cap: it carries only the pictures its pages draw (`design/.sync/used-assets.json`), no videos. Publish `design/canvas/project/*` and `design/.cache/canvas-ds/**` as `project/ds/staunch/**`.
 5. List again, `design:verify`, then `accept`. Do the same for the canvas with `--canvas`.
 
+## New pages canvas
+
+A second canvas, "Staunch Website: New pages" (slug `535c6a48-6fd8-47d4-9538-4332b22d4f73`, link `BJ3FJMRMAo1kHwJseuWZ1C`), is where designers draw three pages from scratch: Web app development, Mobile app development and Custom software development, each at 1440, 768 and 320. It does not change the existing pages.
+
+- **Mirror:** `design/new-pages/project/` (boards, `canvas.json`, `README.md`, `CHANGELOG.md`). The design system copy under `project/ds/staunch/` is not mirrored; it is `design/.cache/canvas-ds/` published as is, with `canvas-nav.js` set to `{"routes":{},"keys":[]}` (no page links to other artboards).
+- **Reusable sections:** the bundle exposes `Staunch.Sections.<Name>` (`scripts/design/sections-entry.tsx`, wired in `bundle-entry.tsx`): the page sections of Home, AI, Healthtech, Edtech, Proptech and About us, plus `SiteNavbar` and `SiteFooter`. Add a section there when a new page needs another one. They carry the content of the page they come from. The `Sections-Library` board draws all of them under their names, and the `Guide` board and `README.md` explain to designers how to add one to a page; both are generated from `scripts/design/new-pages-content.mjs`.
+- **Boards:** `node scripts/design/build-new-pages.mjs` writes the starter boards and `canvas.json` (it never overwrites a file that exists; `--reset` rewrites the guide, library, README, boards and positions). Boards load the same `ds/staunch/*` files as the page canvas and wrap `Sections.SiteNavbar`, an empty `<main>` and `Sections.SiteFooter`.
+- **Pull:** list the artifact, then `node scripts/design/pull.mjs plan --new-pages <list.json>`; read the changed boards and `CHANGELOG.md` (DC-NNNN entries), build the page in the app, mark the entries `landed`, then `verify` and `accept` with `--new-pages`. Baseline: `design/.sync/new-pages-manifest.json`.
+- **Push:** after `npm run design:build`, publish the changed `ds/staunch/**` files and the mirror files with `publish_files` (patch). Cap: 512 files; the canvas holds 467.
+
 ## Guardrails
 
 - CI: `.github/workflows/design-tokens.yml` runs `npm run design:check-tokens` on pull requests that touch tokens or `scripts/design/`.

@@ -1,0 +1,140 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "at": "2026-12-30T08:58:15.203Z",
+    "v": 1
+  },
+  "title": "Staunch Website: New pages",
+  "boards": {
+    "Guide.dc.html": {
+      "expand": "fill",
+      "h": 3000,
+      "title": "Guide",
+      "w": 1440,
+      "x": 0,
+      "y": 0
+    },
+    "Page-WebApp-1440.dc.html": {
+      "expand": "fill",
+      "h": 6000,
+      "is_interactive": true,
+      "title": "Web app development · 1440",
+      "w": 1440,
+      "x": 0,
+      "y": 3120
+    },
+    "Page-WebApp-768.dc.html": {
+      "expand": "fill",
+      "h": 6000,
+      "is_interactive": true,
+      "title": "Web app development · 768",
+      "w": 768,
+      "x": 1520,
+      "y": 3120
+    },
+    "Page-WebApp-320.dc.html": {
+      "expand": "fill",
+      "h": 6000,
+      "is_interactive": true,
+      "title": "Web app development · 320",
+      "w": 320,
+      "x": 2368,
+      "y": 3120
+    },
+    "Page-MobileApp-1440.dc.html": {
+      "expand": "fill",
+      "h": 6000,
+      "is_interactive": true,
+      "title": "Mobile app development · 1440",
+      "w": 1440,
+      "x": 0,
+      "y": 9240
+    },
+    "Page-MobileApp-768.dc.html": {
+      "expand": "fill",
+      "h": 6000,
+      "is_interactive": true,
+      "title": "Mobile app development · 768",
+      "w": 768,
+      "x": 1520,
+      "y": 9240
+    },
+    "Page-MobileApp-320.dc.html": {
+      "expand": "fill",
+      "h": 6000,
+      "is_interactive": true,
+      "title": "Mobile app development · 320",
+      "w": 320,
+      "x": 2368,
+      "y": 9240
+    },
+    "Page-CustomSoftware-1440.dc.html": {
+      "expand": "fill",
+      "h": 6000,
+      "is_interactive": true,
+      "title": "Custom software development · 1440",
+      "w": 1440,
+      "x": 0,
+      "y": 15360
+    },
+    "Page-CustomSoftware-768.dc.html": {
+      "expand": "fill",
+      "h": 6000,
+      "is_interactive": true,
+      "title": "Custom software development · 768",
+      "w": 768,
+      "x": 1520,
+      "y": 15360
+    },
+    "Page-CustomSoftware-320.dc.html": {
+      "expand": "fill",
+      "h": 6000,
+      "is_interactive": true,
+      "title": "Custom software development · 320",
+      "w": 320,
+      "x": 2368,
+      "y": 15360
+    },
+    "Sections-Library.dc.html": {
+      "expand": "fill",
+      "h": 8000,
+      "is_interactive": true,
+      "title": "Sections library · 1440",
+      "w": 1440,
+      "x": 2808,
+      "y": 0
+    }
+  },
+  "order": [
+    "Guide.dc.html",
+    "Page-WebApp-1440.dc.html",
+    "Page-WebApp-768.dc.html",
+    "Page-WebApp-320.dc.html",
+    "Page-MobileApp-1440.dc.html",
+    "Page-MobileApp-768.dc.html",
+    "Page-MobileApp-320.dc.html",
+    "Page-CustomSoftware-1440.dc.html",
+    "Page-CustomSoftware-768.dc.html",
+    "Page-CustomSoftware-320.dc.html",
+    "Sections-Library.dc.html"
+  ],
+  "notes": {},
+  "pages": [
+    {
+      "id": "page-1",
+      "name": "Page 1"
+    }
+  ],
+  "launch": {
+    "view": "canvas"
+  },
+  "designSystems": [
+    {
+      "artifact": "https://claude.ai/artifact/SJuwmLF4kJeL8KUG4ga8fK",
+      "copiedAt": "2026-12-30T09:17:43.405Z",
+      "namespace": "staunch",
+      "title": "Staunch",
+      "version": null
+    }
+  ]
+}

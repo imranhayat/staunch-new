@@ -406,3 +406,20 @@ Pulled DC-0044 to DC-0051 plus the designers' `overrides.css`, stand-in scripts 
 - AI: phone hero heading fits one line per sentence, subtitle 16/24.
 - Company: "Our story" under 900px is a ring of six books with the chapter opening below on tap (`StoryChapterList`); the hero is 880px tall with a flatter sand circle and the flag planted at the circle start (shader `FOOT_OFF` is -40 under 768px); each engagement illustration is cropped to its own height on narrow screens.
 - Navbar: Expertise lists Health Tech first (the megamenu already did). Bliv tech fan label is white.
+
+## Reopened scope: new pages canvas (2026-12-30)
+
+A third artifact, "Staunch Website: New pages", for three pages the designers draw from scratch (Web app development, Mobile app development, Custom software development). It reuses the existing Staunch design system and the section components of the current pages.
+
+- `scripts/design/sections-entry.tsx` and `bundle-entry.tsx`: new `Staunch.Sections.<Name>` namespace (39 entries: every page section, `SiteNavbar`, `SiteFooter`, prop-driven sections bound to their page's content). All 39 render in the bundle without errors (harness: `design/.cache/sections-smoke.mjs`).
+- `scripts/design/build-new-pages.mjs`: starter boards (a guide board and three pages at 1440, 768 and 320), `canvas.json` and README for designers in `design/new-pages/project/`.
+- `scripts/design/pull.mjs --new-pages`: plan, verify, accept and push-plan for that canvas, baseline in `design/.sync/new-pages-manifest.json`.
+- Created and published private (slug `535c6a48-6fd8-47d4-9538-4332b22d4f73`, 467 files, baseline version `1798621450-ac5d`). Not opened in a browser by the developer; videos are not included (canvas file cap).
+- Added the `Sections-Library` board (all sections drawn under their names; 38 mounted together render at 62,325px with no console errors) and a detailed designer guide (`Guide` board and `README.md`), generated from `scripts/design/new-pages-content.mjs`. Baseline now `1798622308-9c24`.
+- Library trimmed on request: no hero sections, and only `ProptechCasesSection` as the one case study section (bundle `Sections` now 29 entries). Fixed a 404 in every artifact: a `srcSet` with several `/images/...` paths (Healthtech lungs picture) only had its first path prefixed; `vite.bundle.config.ts` now prefixes each. Home CTA button label is now "Let’s talk" like the About us banner. Baseline `1798623262-b59d`.
+
+### Reopened scope: new pages canvas, library trim (2026-12-30)
+
+- The reusable sections page no longer lists hero sections, the three home industry sections, `OutcomeStatsRowSection`, `ProptechServeSection`, `SiteNavbar` or `SiteFooter`. The navbar and footer stay in the bundle because every page board mounts them.
+- `CtaBanner` is one section with one copy (`CTA_COPY`, button "Let’s talk"). `CompanyCtaBanner` and `COMPANY_CTA` are removed; About us now shows the Home banner copy.
+- New canvas baseline: version `1798624099-46f3`.
