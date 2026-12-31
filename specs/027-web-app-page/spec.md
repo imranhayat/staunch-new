@@ -81,3 +81,8 @@ AC6 now reads: WHEN the visitor scrolls into "Our Approach" on a screen 480 to 1
 ### Reopened 2026-12-31 — case copy, StellarGRE card, glass button, stage colours (DC-0024, DC-0026, DC-0027, DC-0028)
 
 The hero's "View our work" is a glass button (`site-glass`), not white. The Wizard Bins & Auctions card carries its written heading, text, industry (RetailTech) and tags, so its placeholder is gone. A fifth card, StellarGRE, follows Instashowing and takes the home page card's copy. In "Our Approach" the Build card is `primary-100` and the Test card `primary-50`. AC: THE case order SHALL be Bliv, Wizard Bins & Auctions, BackOps, Instashowing, StellarGRE.
+
+### Reopened 2026-12-31 (version `1798720004-463d`, DC-0034 and DC-0035)
+
+- DC-0035: below 1024px the client logo row rotates through all 21 logos in three slots (shared with the Mobile App page).
+- DC-0034: the five case card logos sit in boxes sized by their visible artwork on one left edge; the BackOps logo stays white.

@@ -75,3 +75,9 @@ The page shows in both themes at 1440, 768 and 320, typecheck / eslint / prettie
 ### Reopened 2026-12-31 — dark glow hero, case copy, stage colours (DC-0024 to DC-0033)
 
 The hero is no longer white. A ribbed purple picture (`mobile-hero-glow.webp`) runs behind the copy and the first 250px of the phone panel, then fades to the page colour; the heading and text are white, the heading breaks after "Speed," and "View our work" is a white button. The Capabilities and Live controls panels are white tiles with a soft purple shadow and no strokes; the selected tab and the control rows are `primary-50` tiles. The Instashowing, StellarGRE and Wizard Bins & Auctions cards carry their written copy and tags (Function RX keeps the placeholder). Build and Test stage colours follow spec 027. The navbar reads the hero as dark (`on-dark`). The "all questions closed" rule (DC-0025) already holds.
+
+### Reopened 2026-12-31 (version `1798720004-463d`, DC-0034 and DC-0035)
+
+- DC-0035: below 1024px the client logo row is its own reel of three slots that rotates through all 21 logos in list order, so no lead client is hidden. From 1024px the five-slot wall is unchanged.
+- DC-0034: the case card logos sit in boxes sized by their visible artwork, on one left edge and one centre line (the Web App cards use the same sizes).
+- Function RX is removed from "Our Mobile Builds" because its copy is not written yet, so the page shows four apps (InstaShowing, StellarGRE, Wizard Bins & Auctions, Tour de Lights). Bring it back, with its picture and logo, once the copy exists. The designers' board still shows five.
