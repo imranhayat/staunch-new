@@ -37,6 +37,7 @@ const FAMILIES: Pick<PaletteFamily, 'id' | 'title' | 'description'>[] = [
   { id: 'danger', title: 'Danger', description: 'Reds for errors and destructive actions.' },
   { id: 'info', title: 'Info', description: 'Blues and indigos for informational states.' },
   { id: 'accent', title: 'Accent', description: 'Pinks and magentas.' },
+  { id: 'haze', title: 'Haze', description: 'Pale blue-greys for soft card washes.' },
   { id: 'neutral', title: 'Neutral', description: 'Greys and near-blacks.' },
   {
     id: 'brand',

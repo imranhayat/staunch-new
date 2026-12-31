@@ -147,3 +147,7 @@ The designers' button sheet (`btn.svg`: primary, glass, outline and light, each 
 ### Reopened scope: client deep tones (2026-12-28)
 
 Twelve `brand-<client>-deep` colours were added to `tokens/palette.css` under the client brands (the dark end of each case study cover). They set `--case-tint` on the case cards, which colours the phone backdrop and shade. Approved by the user; none reuses an existing step.
+
+### Reopened scope: EdTech card washes (2026-12-31)
+
+A new `haze` family (pale blue-greys) was added to `tokens/palette.css` for the designer's light-mode card gradients on phones and tablets: `haze-50` (`#d9ddeb`), `haze-100` (`#b8d4e2`), `haze-150` (`#c3d0d7`), `haze-200` (`#a3bbc7`) and `haze-250` (`#6a98af`). The nearest existing steps were 5 to 14 ΔE away, and no free numbered slot in `info` fits (its in-between numbers already carry opacity tints, and a tint must share its base colour). Approved by the user ("add"); the family name and placement are a recommendation for them to confirm.
