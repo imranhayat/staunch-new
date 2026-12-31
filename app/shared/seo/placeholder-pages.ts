@@ -48,12 +48,6 @@ export const PLACEHOLDER_PAGES: readonly PlaceholderPage[] = [
     'Empower your business with custom software development services, including web apps, mobile apps, and AI-driven platforms, highly tailored to your business needs.',
   ),
   placeholder(
-    '/services/mobile-app-development',
-    'Mobile app development',
-    'Mobile App Development Services | Staunch',
-    'Staunch is a leading mobile app development services company specializing in Android, iOS, and cross-platform mobile apps.',
-  ),
-  placeholder(
     '/services/user-experience-design',
     'User experience design',
     'UI/UX Design and Development Services | Staunch',

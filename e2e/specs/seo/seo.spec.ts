@@ -81,7 +81,7 @@ test.describe('pages kept from the old site', () => {
   for (const [path, title] of [
     ['/contact-us', /Get in Touch with our Technology Experts - Staunch/],
     ['/services', /Software Development Services Company - Staunch/],
-    ['/services/mobile-app-development', /Mobile App Development Services/],
+    ['/services/custom-software-development', /Custom Software Development Services/],
   ] as const) {
     test(`${path} keeps its old title and shows the coming soon page`, async ({ seoPage }) => {
       await seoPage.goto(path);
@@ -94,8 +94,8 @@ test.describe('pages kept from the old site', () => {
     seoPage,
   }) => {
     await seoPage.goto('/');
-    await seoPage.openServicesMenuLink('Mobile App Development');
-    await seoPage.expectPath('/services/mobile-app-development');
+    await seoPage.openServicesMenuLink('Custom Software Development');
+    await seoPage.expectPath('/services/custom-software-development');
     await seoPage.expectComingSoon();
   });
 
@@ -106,6 +106,17 @@ test.describe('pages kept from the old site', () => {
     await seoPage.expectIndexable(
       '/services/web-app-development',
       /Web App Development Services \| Staunch/,
+    );
+    await seoPage.expectJsonLdTypes(['BreadcrumbList', 'Organization', 'Service']);
+  });
+
+  test('/services/mobile-app-development shows the Mobile App page with its old title', async ({
+    seoPage,
+  }) => {
+    await seoPage.goto('/services/mobile-app-development');
+    await seoPage.expectIndexable(
+      '/services/mobile-app-development',
+      /Mobile App Development Services \| Staunch/,
     );
     await seoPage.expectJsonLdTypes(['BreadcrumbList', 'Organization', 'Service']);
   });

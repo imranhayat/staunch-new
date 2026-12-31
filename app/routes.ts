@@ -9,6 +9,7 @@ export default [
     index('routes/landing.tsx'),
     route('services/ai-development-services', 'routes/ai.tsx'),
     route('services/web-app-development', 'routes/web-app.tsx'),
+    route('services/mobile-app-development', 'routes/mobile-app.tsx'),
     route('industries/healthtech', 'routes/healthtech.tsx'),
     route('industries/edtech', 'routes/edtech.tsx'),
     route('industries/proptech', 'routes/proptech.tsx'),

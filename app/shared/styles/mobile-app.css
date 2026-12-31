@@ -1,0 +1,314 @@
+/* Mobile app page: the phone in the hero. The frame, buttons, status bar and camera are drawn here; the screen is a picture.
+   Sizes inside the glass use cqw so the status bar scales with the phone. */
+.mobile-panel {
+  position: relative;
+  height: --spacing(95);
+  overflow: hidden;
+  border-radius: var(--radius-3xl);
+  background: var(--color-neutral-100);
+}
+
+.dark .mobile-panel {
+  background: var(--color-neutral-1850);
+}
+
+@media (min-width: 768px) {
+  .mobile-panel {
+    height: --spacing(125);
+  }
+}
+
+@media (min-width: 1024px) {
+  .mobile-panel {
+    height: --spacing(130);
+  }
+}
+
+.mobile-device {
+  position: absolute;
+  top: --spacing(6);
+  left: 50%;
+  width: min(--spacing(67.5), 82%);
+  transform: translate(-50%, 0);
+  transition:
+    top 0.7s cubic-bezier(0.65, 0, 0.25, 1),
+    transform 0.7s cubic-bezier(0.65, 0, 0.25, 1);
+}
+
+.mobile-device.is-low {
+  top: calc(100% - --spacing(6));
+  transform: translate(-50%, -100%);
+}
+
+@media (min-width: 768px) {
+  .mobile-device {
+    top: --spacing(9);
+    width: min(--spacing(82.5), 82%);
+  }
+
+  .mobile-device.is-low {
+    top: calc(100% - --spacing(9));
+  }
+}
+
+.mobile-body {
+  position: relative;
+  z-index: 1;
+  padding: --spacing(0.75);
+  border-radius: --spacing(14.5);
+  background: linear-gradient(
+    145deg,
+    var(--color-neutral-300),
+    var(--color-neutral-750) 22%,
+    var(--color-neutral-350) 50%,
+    var(--color-neutral-950) 78%,
+    var(--color-neutral-300)
+  );
+  box-shadow:
+    0 --spacing(7.5) --spacing(15) --spacing(-6) var(--color-black-a45),
+    inset 0 0 0 --spacing(0.25) var(--color-white-a50);
+}
+
+.mobile-body::before {
+  content: '';
+  position: absolute;
+  inset: --spacing(0.75);
+  border-radius: calc(--spacing(14.5) - --spacing(0.75));
+  background: var(--color-neutral-2200);
+  box-shadow: inset 0 0 0 --spacing(0.25) var(--color-neutral-1600);
+}
+
+.mobile-glass {
+  container-type: inline-size;
+  position: relative;
+  margin: --spacing(2.25);
+  aspect-ratio: 390 / 844;
+  overflow: hidden;
+  border-radius: --spacing(11.5);
+  background: var(--color-white);
+}
+
+.mobile-glass img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  animation: mobile-screen-in 0.35s ease;
+}
+
+/* Android: a thinner champagne frame. */
+.mobile-and .mobile-body {
+  padding: --spacing(0.625);
+  border-radius: --spacing(7.5);
+  background: linear-gradient(
+    145deg,
+    var(--color-warning-50),
+    var(--color-warning-850) 24%,
+    var(--color-warning-100) 52%,
+    var(--color-warning-850) 78%,
+    var(--color-warning-50)
+  );
+}
+
+.mobile-and .mobile-body::before {
+  inset: --spacing(0.625);
+  border-radius: calc(--spacing(7.5) - --spacing(0.625));
+}
+
+.mobile-and .mobile-glass {
+  margin: --spacing(1.5);
+  border-radius: --spacing(6);
+}
+
+.mobile-btn {
+  position: absolute;
+  width: --spacing(1);
+  border-radius: --spacing(0.75);
+  background: linear-gradient(
+    90deg,
+    var(--color-neutral-950),
+    var(--color-neutral-350),
+    var(--color-neutral-750)
+  );
+}
+
+.mobile-and .mobile-btn {
+  background: linear-gradient(
+    90deg,
+    var(--color-warning-850),
+    var(--color-warning-100),
+    var(--color-warning-850)
+  );
+}
+
+.mobile-btn-act,
+.mobile-btn-vup,
+.mobile-btn-vdn {
+  left: calc(--spacing(-0.75));
+}
+
+.mobile-btn-act {
+  top: 15%;
+  height: 4.5%;
+}
+
+.mobile-btn-vup {
+  top: 22%;
+  height: 8%;
+}
+
+.mobile-btn-vdn {
+  top: 31.5%;
+  height: 8%;
+}
+
+.mobile-ios .mobile-btn-pwr {
+  top: 25%;
+  right: calc(--spacing(-0.75));
+  height: 12.5%;
+}
+
+.mobile-and .mobile-btn-pwr {
+  top: 22%;
+  right: calc(--spacing(-0.75));
+  height: 7%;
+}
+
+.mobile-and .mobile-btn-vol {
+  top: 32%;
+  right: calc(--spacing(-0.75));
+  height: 13%;
+}
+
+.mobile-island {
+  position: absolute;
+  top: 1.25%;
+  left: 50%;
+  width: 31%;
+  height: 3.9%;
+  translate: -50% 0;
+  border-radius: --spacing(5);
+  background: var(--color-black);
+}
+
+.mobile-island::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: 9%;
+  width: --spacing(2.75);
+  height: --spacing(2.75);
+  translate: 0 -50%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 35% 35%,
+    var(--color-info-1600),
+    var(--color-neutral-2200) 55%,
+    var(--color-black)
+  );
+}
+
+.mobile-punch {
+  position: absolute;
+  z-index: 3;
+  top: 4.9cqw;
+  left: 50%;
+  width: 5.2cqw;
+  height: 5.2cqw;
+  translate: -50% 0;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    var(--color-neutral-1600) 0 34%,
+    var(--color-neutral-950) 40% 62%,
+    var(--color-neutral-600) 70%,
+    var(--color-neutral-750) 100%
+  );
+}
+
+.mobile-status {
+  position: absolute;
+  right: 0;
+  left: 0;
+  z-index: 2;
+  font-weight: 600;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.mobile-status svg {
+  display: block;
+  height: auto;
+  fill: currentColor;
+}
+
+.mobile-status > span {
+  display: flex;
+  align-items: center;
+}
+
+.mobile-status-ios {
+  top: 1.25%;
+  display: grid;
+  grid-template-columns: 34.5% 31% 34.5%;
+  align-items: center;
+  justify-items: center;
+  height: 3.9%;
+  font-size: 4.4cqw;
+}
+
+.mobile-status-ios > span {
+  gap: 1.3cqw;
+}
+
+.mobile-status-and {
+  top: 3.5cqw;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 8cqw;
+  padding: 0 8cqw;
+  font-size: 4cqw;
+  font-weight: 400;
+  opacity: 0.85;
+}
+
+.mobile-status-and > span {
+  gap: 2cqw;
+}
+
+.mobile-home {
+  position: absolute;
+  bottom: --spacing(1.75);
+  left: 50%;
+  width: 36%;
+  height: --spacing(1);
+  translate: -50% 0;
+  border-radius: --spacing(1);
+  background: var(--color-neutral-2200);
+}
+
+.mobile-and .mobile-home {
+  width: 28%;
+}
+
+.mobile-home.is-dark {
+  background: var(--color-neutral-150);
+}
+
+@keyframes mobile-screen-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mobile-glass img {
+    animation: none;
+  }
+
+  .mobile-device {
+    transition: none;
+  }
+}

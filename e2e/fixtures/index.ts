@@ -7,6 +7,7 @@ import { DesignSystemPage } from '../page-object/DesignSystemPage';
 import { EdtechPage } from '../page-object/EdtechPage';
 import { HealthtechPage } from '../page-object/HealthtechPage';
 import { LandingPage } from '../page-object/LandingPage';
+import { MobileAppPage } from '../page-object/MobileAppPage';
 import { NavbarPage } from '../page-object/NavbarPage';
 import { OurWorkPage } from '../page-object/OurWorkPage';
 import { ProptechPage } from '../page-object/ProptechPage';
@@ -25,6 +26,7 @@ type Pages = {
   edtechPage: EdtechPage;
   proptechPage: ProptechPage;
   seoPage: SeoPage;
+  mobileAppPage: MobileAppPage;
   webAppPage: WebAppPage;
 };
 
@@ -70,6 +72,9 @@ export const test = base.extend<Pages>({
   },
   seoPage: async ({ page }, use) => {
     await use(new SeoPage(page));
+  },
+  mobileAppPage: async ({ page }, use) => {
+    await use(new MobileAppPage(page));
   },
   webAppPage: async ({ page }, use) => {
     await use(new WebAppPage(page));

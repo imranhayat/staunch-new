@@ -8,6 +8,7 @@ export { EdtechPage } from './EdtechPage';
 export { getFaqCategory } from './faq-content';
 export { HealthtechPage } from './HealthtechPage';
 export { LandingPage } from './LandingPage';
+export { MobileAppPage } from './MobileAppPage';
 export { OurWorkPage } from './OurWorkPage';
 export { ProptechPage } from './ProptechPage';
 export { WebAppPage } from './WebAppPage';

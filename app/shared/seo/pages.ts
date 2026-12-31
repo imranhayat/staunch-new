@@ -53,6 +53,14 @@ export const SEO_PAGES = {
     path: '/industries/proptech',
     title: 'PropTech Software Development Services | Staunch',
   },
+  mobileApp: {
+    description:
+      'Staunch is a leading mobile app development services company specializing in Android, iOS, and cross-platform mobile apps.',
+    image: '/images/og/home.jpg',
+    imageAlt: 'Staunch home page: Scaling businesses with AI and domain expertise',
+    path: '/services/mobile-app-development',
+    title: 'Mobile App Development Services | Staunch',
+  },
   webApp: {
     description:
       'Staunch delivers high-performing Web App Development services, empowering businesses with scalable and intuitive solutions.',

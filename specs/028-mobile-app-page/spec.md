@@ -1,0 +1,70 @@
+---
+spec_issue_number:
+spec_issue_url:
+status: in-progress # draft | ready | in-progress | blocked | human-review | done
+priority: P2
+approver: # TBD: to be named by the user; only the approver sets status: done
+branch:
+---
+
+# Mobile app development page on /services/mobile-app-development
+
+## Clarifications
+
+### Session 2026-12-31
+
+- Q1: Which route? → A: the existing `/services/mobile-app-development` (user, 2026-12-31: "pull ... mobile app development page from claude artifact and make it"). It stops being a coming-soon placeholder.
+- Q2: Design source? → A: the "Staunch Website: New pages" artifact (`535c6a48-6fd8-47d4-9538-4332b22d4f73`, live version `1798703577-3ac4`): `Page-MobileApp-1440`, `mobile-app.js`, `mobile-app.css`, `cta-bars.js`, `cta-bars.css`, CHANGELOG DC-0001 to DC-0012.
+- Q3: The designers' placeholders (the "X+" apps shipped figure, Function RX and Wizard Bins & Auctions copy)? → A: kept as the designers' stand-ins, reported to the user.
+- Q4: Re-pull of version `1798705615-9205` (DC-0013 to DC-0017): new artwork for all five cards, store badge images bottom right on all five, and the supplied Tour de Lights logo. The text store buttons and the dashed "App icon" box are gone from the design, so they are not built.
+
+## Blocking Questions
+
+None open.
+
+## Context
+
+The designers drew the Mobile App page from the shared sections library. It has a hero with five capability tabs beside a phone (iOS or Android, three accent colours, light or dark), the client logo row, a stats card beside a "Got a Mobile App Idea Ready to Build?" card, a pinned "Our Approach" section, "Our Mobile Builds" (five apps with store links), the engagement models, a seven-question FAQ and the footer. Both call-to-action cards (this page and Web App) get the candle-bar canvas background of CHANGELOG DC-0011.
+
+## Audience & Roles
+
+| Role                 | Where they meet this                                           | Can they use it? |
+| -------------------- | -------------------------------------------------------------- | ---------------- |
+| Visitor (signed out) | `/services/mobile-app-development`, from the navbar and footer | Yes              |
+
+## Expected Behaviour per Role
+
+- Happy: every section renders in light and dark theme at 1440, 768 and 320 wide.
+- Loading / empty / error: none (static content).
+- Permission denied: none.
+- Reduced motion: the candle bars are one still frame, the approach cards are all open and the section is not pinned, the phone does not slide.
+- Accent dots use the nearest palette colours (`info-1400`, `primary`, `success-strong`) instead of the designers' hex values, so no palette colour was added.
+
+## Source of Truth
+
+The artifact files above. Copy is the designers'; client logos, numbers and engagement models come from the app.
+
+## Acceptance Criteria
+
+1. WHEN a visitor opens `/services/mobile-app-development` THE SYSTEM SHALL render the Mobile App page (one H1 "Mobile Apps Built for Speed, Stability, and Scale") instead of the coming-soon notice, keep the title "Mobile App Development Services | Staunch", add canonical, breadcrumb and service data, and list the page in `sitemap.xml`.
+2. WHEN the page renders THE SYSTEM SHALL show, in order: hero, client logo row, stats and call-to-action cards, "Our Approach", "Our Mobile Builds", engagement models, FAQ and the footer.
+3. WHEN a capability tab is chosen (click or arrow keys) THE SYSTEM SHALL show its screen in the phone; WHEN the platform, accent colour or dark mode control changes THE SYSTEM SHALL swap to the matching screenshot, and only "Device permissions" has an Android screen.
+4. WHEN the tab is "Device permissions", "Backend integrations" or "Touch and navigation" THE SYSTEM SHALL slide the phone to the bottom of its panel.
+5. WHEN the call-to-action cards render THE SYSTEM SHALL draw the candle-bar canvas on the violet card, sweep a soft light across it every 9.5 seconds, pause it off screen, and show one still frame under reduced motion.
+6. WHEN the visitor scrolls into "Our Approach" on a screen 480 to 1400px tall THE SYSTEM SHALL pin the section and open one stage card per 260px of scroll (about 35% early), lifting the list to keep the newest card in view, then release it after the sixth; on other screens, under reduced motion, or without scripting it is a plain list with every card open.
+7. WHEN the visitor reaches "Our Mobile Builds" THE SYSTEM SHALL stack the five app cards (InstaShowing, StellarGRE, Function RX, Wizard Bins & Auctions, Tour de Lights) like the other pages and show Google Play and App Store badges bottom right of each card (under the text on a phone).
+8. WHEN the FAQ renders THE SYSTEM SHALL show seven questions, all closed by default.
+9. IF a visitor prefers reduced motion THEN THE SYSTEM SHALL render every animated item in its end state.
+
+## Must Not Change
+
+- Other pages, other coming-soon pages, the footer, the `CtaBanner` look and copy, the case stacking rule (below 1280px a plain column; DC-0001 says 768px and up, raised with the user).
+- Design tokens beyond what the existing rules allow: no new size, radius, blur, text, shadow or breakpoint token without asking.
+
+## Out of Scope
+
+- The custom software page, final copy for the placeholders, the real app icons, a dedicated social image (reuses the home image), changing the design artifacts.
+
+## Done When
+
+The page shows in both themes at 1440, 768 and 320, typecheck / eslint / prettier / token audit are clean, the SEO and mobile-app e2e specs pass, and the approver has reviewed.

@@ -190,6 +190,54 @@ export const FAQ_CATEGORIES = [
     ],
     sectionId: 'proptech-faq',
   },
+  {
+    id: 'mobile-app',
+    items: [
+      {
+        answer:
+          'Our development rates range from $35–40/hour. The total cost depends on the app’s features, integrations, and complexity. We provide a cost breakdown before development begins.',
+        question: 'How much does a mobile app usually cost?',
+        value: 'cost',
+      },
+      {
+        answer:
+          'A typical MVP takes 4–8 weeks. Larger applications may take longer depending on the features, integrations, and project scope.',
+        question: 'How long does it take to build a mobile app?',
+        value: 'timeline',
+      },
+      {
+        answer:
+          'Yes. You own the source code, designs, and project deliverables, as outlined in our agreement.',
+        question: 'Will we own the source code and everything built for the app?',
+        value: 'ownership',
+      },
+      {
+        answer:
+          'It depends on your features, performance requirements, and budget. Native development suits deeper platform-specific requirements, while cross-platform development can reduce duplication when building for both Android and iOS.',
+        question: 'Should we build a native app or use a cross-platform framework?',
+        value: 'native',
+      },
+      {
+        answer:
+          'We test across real devices and OS versions, then prepare store listings, privacy disclosures, and release builds. We also handle submissions and app store review feedback.',
+        question: 'How do you ensure the app works across devices and passes app store review?',
+        value: 'testing',
+      },
+      {
+        answer:
+          'Yes. We review the existing codebase, architecture, and integrations before identifying issues and planning the transition.',
+        question: 'Can you take over an app another development team started?',
+        value: 'takeover',
+      },
+      {
+        answer:
+          'We provide ongoing bug fixes, performance monitoring, OS compatibility updates, maintenance, and feature development.',
+        question: 'What happens after the app goes live?',
+        value: 'support',
+      },
+    ],
+    sectionId: 'mobile-app-faq',
+  },
 ] as const satisfies readonly FaqCategory[];
 
 export type FaqCategoryId = (typeof FAQ_CATEGORIES)[number]['id'];
