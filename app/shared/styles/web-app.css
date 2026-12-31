@@ -196,6 +196,17 @@
   transition: opacity 0.45s ease 0.55s;
 }
 
+/* Pinned: the cards open in proportion to the scroll, so the height is set from script and the rows never animate. */
+.web-process-pinned .web-process-open {
+  grid-template-rows: 1fr;
+  overflow: hidden;
+  transition: none;
+}
+
+.web-process-pinned .web-process-card[data-open='true'] .web-process-text {
+  transition-delay: 0.2s;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .web-process-open,
   .web-process-art path,

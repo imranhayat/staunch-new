@@ -1,12 +1,12 @@
 import { cn } from '@/shared/lib/utils';
 
-import type { ProcessStage, ProcessTone } from '../../../webapp-content';
+import type { ProcessStage, ProcessTone } from '../../webapp-content';
 
 const TONE_CLASS: Record<ProcessTone, string> = {
-  blue: 'bg-info-soft text-neutral-2200',
   lilac: 'bg-primary-300 text-neutral-2200',
+  pale: 'bg-primary-soft text-neutral-2200',
+  tint: 'bg-primary-100 text-neutral-2200',
   violet: 'bg-primary text-white',
-  white: 'bg-white text-neutral-2200',
 };
 
 interface ProcessCardProps {

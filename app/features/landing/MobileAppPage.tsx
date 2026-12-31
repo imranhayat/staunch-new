@@ -6,7 +6,7 @@ import { LogoWall } from './components/LogoWall';
 import { MobileCasesSection } from './components/mobile/cases/MobileCasesSection';
 import { MobileResults } from './components/mobile/cta/MobileResults';
 import { MobileHeroSection } from './components/mobile/hero/MobileHeroSection';
-import { MobileProcessSection } from './components/mobile/process/MobileProcessSection';
+import { PinnedProcessSection } from './components/process/PinnedProcessSection';
 import { MOBILE_ENGAGEMENT } from './mobile-content';
 
 const COPY = { ...ENGAGEMENT_COPY, ...MOBILE_ENGAGEMENT };
@@ -17,7 +17,7 @@ export function MobileAppPage() {
       <MobileHeroSection />
       <LogoWall className="pt-(--section-gap) pb-0" compact />
       <MobileResults />
-      <MobileProcessSection />
+      <PinnedProcessSection id="mobile-process" />
       <MobileCasesSection />
       <EngagementSection className="py-(--section-gap)" copy={COPY} />
       <FaqSection category="mobile-app" />

@@ -11,7 +11,7 @@ export const WEB_APP_HERO_COPY = {
   screens: [
     { alt: 'Bliv product screen', src: `${IMAGES}/screen-bliv.webp` },
     { alt: 'BackOps product screen', src: `${IMAGES}/screen-backops.webp` },
-    { alt: 'InstaShowing product screen', src: `${IMAGES}/screen-instashowing.webp` },
+    { alt: 'Instashowing product screen', src: `${IMAGES}/screen-instashowing.webp` },
     { alt: 'Wizard Bins & Auctions product screen', src: `${IMAGES}/screen-wizardbins.webp` },
   ],
   secondaryCta: { href: '#web-app-cases', label: 'View our work' },
@@ -37,7 +37,7 @@ export interface ProcessArtPath {
 
 const line = (d: string, transform?: string): ProcessArtPath => ({ d, transform });
 
-export type ProcessTone = 'violet' | 'lilac' | 'white' | 'blue';
+export type ProcessTone = 'violet' | 'lilac' | 'tint' | 'pale';
 
 export interface ProcessStage {
   /** SVG path data (viewBox 0 0 80 72) of the line drawing that draws itself in when the card opens. */
@@ -84,7 +84,7 @@ export const WEB_APP_PROCESS: readonly ProcessStage[] = [
       'Our engineers build with AI coding tools, keeping project rules and knowledge documented as they go.',
     id: 'build',
     title: 'Build',
-    tone: 'white',
+    tone: 'tint',
   },
   {
     art: [line('M10 6h60v60H10zM10 26h60M10 46h60M30 6v60M50 6v60'), line('M15 56l4 4 7-8')],
@@ -92,7 +92,7 @@ export const WEB_APP_PROCESS: readonly ProcessStage[] = [
       'Checks run throughout development, not only at the end, followed by QA and your acceptance review.',
     id: 'test',
     title: 'Test',
-    tone: 'blue',
+    tone: 'pale',
   },
   {
     art: [line('M4 34L76 6 52 66 36 48zM36 48L76 6M36 48l-4 18 11-10')],

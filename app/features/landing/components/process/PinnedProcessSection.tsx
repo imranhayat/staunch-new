@@ -2,44 +2,47 @@ import { useMemo, useRef } from 'react';
 
 import { cn } from '@/shared/lib/utils';
 import { Appear } from '@/shared/motion/reveal';
-import { useReducedMotion } from '@/shared/ui/motion';
 
-import { WEB_APP_PROCESS, WEB_APP_PROCESS_COPY } from '../../../webapp-content';
-import { ProcessCard } from '../../webapp/process/ProcessCard';
-import { usePinnedStages } from './use-pinned-stages';
+import { WEB_APP_PROCESS, WEB_APP_PROCESS_COPY } from '../../webapp-content';
+import { ProcessCard } from './ProcessCard';
+import { usePinnedProcess } from './use-pinned-process';
 
-const TITLE_ID = 'mobile-process-title';
+interface PinnedProcessSectionProps {
+  /** The section's id; the heading's id is `<id>-title`. */
+  id: string;
+}
 
 /**
- * "Our Approach": the page holds still while the six stage cards open one at a time, then moves on after the sixth.
- * Without scripting, under reduced motion, or on a screen too short or tall to pin, it is a plain list of open cards.
+ * "Our Approach": the page holds still while the six stage cards open as you scroll (the heading travels down beside
+ * them), then moves on after the sixth. Without scripting, under reduced motion, or on a screen too short or tall to
+ * pin, it is a plain list of open cards.
  */
-export function MobileProcessSection() {
-  const wrap = useRef<HTMLDivElement>(null);
+export function PinnedProcessSection({ id }: PinnedProcessSectionProps) {
+  const track = useRef<HTMLDivElement>(null);
+  const section = useRef<HTMLElement>(null);
+  const head = useRef<HTMLDivElement>(null);
   const frame = useRef<HTMLDivElement>(null);
   const list = useRef<HTMLOListElement>(null);
-  const refs = useMemo(() => ({ frame, list, wrap }), []);
-  const reduced = useReducedMotion();
-  const stages = usePinnedStages(refs, WEB_APP_PROCESS.length);
-  const { pinned } = stages;
+  const refs = useMemo(() => ({ frame, head, list, section, track }), []);
+  const pinned = usePinnedProcess(refs);
+  const titleId = `${id}-title`;
 
   return (
-    <div ref={wrap} style={pinned ? { height: stages.track } : undefined}>
+    <div ref={track}>
       <noscript>
         <style>
-          {
-            '#mobile-process .web-process-open{grid-template-rows:1fr!important}#mobile-process .web-process-text{opacity:1!important}'
-          }
+          {`#${id} .web-process-open{grid-template-rows:1fr!important}#${id} .web-process-text{opacity:1!important}`}
         </style>
       </noscript>
       <section
-        aria-labelledby={TITLE_ID}
+        aria-labelledby={titleId}
         className={cn(
           'bg-neutral-2250 px-(--page-gutter) py-(--section-gap) text-white',
-          pinned && 'sticky top-0 box-border overflow-hidden py-0',
+          pinned &&
+            'web-process-pinned sticky top-0 box-border scroll-mb-(--section-gap) overflow-hidden py-0',
         )}
-        id="mobile-process"
-        style={pinned ? { height: stages.frame } : undefined}
+        id={id}
+        ref={section}
       >
         <div
           className={cn(
@@ -51,14 +54,15 @@ export function MobileProcessSection() {
             className={cn(
               'flex flex-col gap-4',
               pinned
-                ? 'pt-(--section-gap) max-900:pt-24 max-sm:gap-3 max-sm:pt-20'
+                ? 'will-change-transform max-900:pt-24 max-sm:gap-3 max-sm:pt-20 900:self-start 900:pt-(--section-gap)'
                 : '900:sticky 900:top-(--section-gap)',
             )}
+            ref={head}
           >
             <Appear
               as="h2"
               className="text-h2 font-medium"
-              id={TITLE_ID}
+              id={titleId}
               preset="lift"
               trigger="in-view"
             >
@@ -81,19 +85,12 @@ export function MobileProcessSection() {
             <ol
               className={cn(
                 'flex flex-col gap-3',
-                pinned &&
-                  'pt-(--section-gap) transition-transform duration-700 ease-[cubic-bezier(0.65,0,0.35,1)] max-900:pt-0 motion-reduce:transition-none',
+                pinned && 'pt-(--section-gap) will-change-transform max-900:pt-0',
               )}
               ref={list}
-              style={pinned ? { transform: `translateY(${-stages.lift}px)` } : undefined}
             >
               {WEB_APP_PROCESS.map((stage, index) => (
-                <ProcessCard
-                  index={index}
-                  key={stage.id}
-                  open={reduced || !pinned || index <= stages.open}
-                  stage={stage}
-                />
+                <ProcessCard index={index} key={stage.id} open={!pinned} stage={stage} />
               ))}
             </ol>
           </div>
