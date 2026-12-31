@@ -34,3 +34,4 @@ Filled in at verify.
 - 2026-12-31: started; images extracted to `public/images/mobile-app/screens/` and `public/images/landing/case-mob-*`.
 - 2026-12-31: built all sections; render check at 1440, 768 and 320 through the design bundle has no horizontal overflow. Not run: Playwright specs, live scroll behaviour of the pinned approach and the candle-bar sweep.
 - 2026-12-31: re-pulled `1798705615-9205`: Web App board unchanged; Mobile App DC-0013 to DC-0017 applied (new card art, badge images, store links for all five apps, Tour de Lights logo, Function RX tint now `brand-bliv-deep`).
+- 2026-12-31: re-pulled `1798708818-0ec8`: applied DC-0018 (light logos, no chips), DC-0022 (Instashowing), DC-0023 (shared `PinnedProcessSection`, checked pin/open/release in the design bundle with motion on at 1440 and 390 for both pages). DC-0019 hero gap and DC-0020/0021 are already matched by `--hero-top` and palette tokens.

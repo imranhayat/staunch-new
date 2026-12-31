@@ -73,3 +73,11 @@ The page shows in both themes at 1440, 768 and 320, typecheck / eslint / prettie
 ### Reopened 2026-12-31 — call-to-action card background (DC-0011)
 
 The designers replaced the wave picture on the "Got a Web App Idea Ready to Build?" card with candle bars on plain violet. AC10: WHEN the stats and call-to-action cards render THE SYSTEM SHALL draw the candle-bar canvas, sweep a light across it every 9.5 seconds (still under reduced motion, paused off screen), and tighten the stat rows from 900px so the card is shorter. Built in spec 028 (`CtaCard` `bars`, `StatsPanel` `dense`).
+
+### Reopened 2026-12-31 — pinned "Our Approach" and name spelling (DC-0019, DC-0022, DC-0023)
+
+AC6 now reads: WHEN the visitor scrolls into "Our Approach" on a screen 480 to 1400px tall THE SYSTEM SHALL pin the section and open the cards in proportion to the scroll (eased), lifting the list to keep the newest card in view and moving the heading down beside it (it stays on top below 900px), then release it one section gap after the sixth; otherwise, under reduced motion, or without scripting it is a plain list with every card open. The hero screen is named "Instashowing". Shared with the Mobile page as `PinnedProcessSection`.
+
+### Reopened 2026-12-31 — case copy, StellarGRE card, glass button, stage colours (DC-0024, DC-0026, DC-0027, DC-0028)
+
+The hero's "View our work" is a glass button (`site-glass`), not white. The Wizard Bins & Auctions card carries its written heading, text, industry (RetailTech) and tags, so its placeholder is gone. A fifth card, StellarGRE, follows Instashowing and takes the home page card's copy. In "Our Approach" the Build card is `primary-100` and the Test card `primary-50`. AC: THE case order SHALL be Bliv, Wizard Bins & Auctions, BackOps, Instashowing, StellarGRE.

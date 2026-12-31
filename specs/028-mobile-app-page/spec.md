@@ -16,6 +16,7 @@ branch:
 - Q1: Which route? → A: the existing `/services/mobile-app-development` (user, 2026-12-31: "pull ... mobile app development page from claude artifact and make it"). It stops being a coming-soon placeholder.
 - Q2: Design source? → A: the "Staunch Website: New pages" artifact (`535c6a48-6fd8-47d4-9538-4332b22d4f73`, live version `1798703577-3ac4`): `Page-MobileApp-1440`, `mobile-app.js`, `mobile-app.css`, `cta-bars.js`, `cta-bars.css`, CHANGELOG DC-0001 to DC-0012.
 - Q3: The designers' placeholders (the "X+" apps shipped figure, Function RX and Wizard Bins & Auctions copy)? → A: kept as the designers' stand-ins, reported to the user.
+- Q5: Re-pull of `1798708818-0ec8` (DC-0018 to DC-0023): logos without white chips (light SVGs), "Instashowing" spelling, the smoother pinned Approach (shared with the Web App page), token colours (no visible change).
 - Q4: Re-pull of version `1798705615-9205` (DC-0013 to DC-0017): new artwork for all five cards, store badge images bottom right on all five, and the supplied Tour de Lights logo. The text store buttons and the dashed "App icon" box are gone from the design, so they are not built.
 
 ## Blocking Questions
@@ -51,7 +52,7 @@ The artifact files above. Copy is the designers'; client logos, numbers and enga
 3. WHEN a capability tab is chosen (click or arrow keys) THE SYSTEM SHALL show its screen in the phone; WHEN the platform, accent colour or dark mode control changes THE SYSTEM SHALL swap to the matching screenshot, and only "Device permissions" has an Android screen.
 4. WHEN the tab is "Device permissions", "Backend integrations" or "Touch and navigation" THE SYSTEM SHALL slide the phone to the bottom of its panel.
 5. WHEN the call-to-action cards render THE SYSTEM SHALL draw the candle-bar canvas on the violet card, sweep a soft light across it every 9.5 seconds, pause it off screen, and show one still frame under reduced motion.
-6. WHEN the visitor scrolls into "Our Approach" on a screen 480 to 1400px tall THE SYSTEM SHALL pin the section and open one stage card per 260px of scroll (about 35% early), lifting the list to keep the newest card in view, then release it after the sixth; on other screens, under reduced motion, or without scripting it is a plain list with every card open.
+6. WHEN the visitor scrolls into "Our Approach" on a screen 480 to 1400px tall THE SYSTEM SHALL pin the section and open the cards in proportion to the scroll (eased), lifting the list to keep the newest card in view and moving the heading down beside it (it stays on top below 900px), then release it one section gap after the sixth; otherwise, under reduced motion, or without scripting it is a plain list with every card open.
 7. WHEN the visitor reaches "Our Mobile Builds" THE SYSTEM SHALL stack the five app cards (InstaShowing, StellarGRE, Function RX, Wizard Bins & Auctions, Tour de Lights) like the other pages and show Google Play and App Store badges bottom right of each card (under the text on a phone).
 8. WHEN the FAQ renders THE SYSTEM SHALL show seven questions, all closed by default.
 9. IF a visitor prefers reduced motion THEN THE SYSTEM SHALL render every animated item in its end state.
@@ -68,3 +69,9 @@ The artifact files above. Copy is the designers'; client logos, numbers and enga
 ## Done When
 
 The page shows in both themes at 1440, 768 and 320, typecheck / eslint / prettier / token audit are clean, the SEO and mobile-app e2e specs pass, and the approver has reviewed.
+
+## Reopened scope
+
+### Reopened 2026-12-31 — dark glow hero, case copy, stage colours (DC-0024 to DC-0033)
+
+The hero is no longer white. A ribbed purple picture (`mobile-hero-glow.webp`) runs behind the copy and the first 250px of the phone panel, then fades to the page colour; the heading and text are white, the heading breaks after "Speed," and "View our work" is a white button. The Capabilities and Live controls panels are white tiles with a soft purple shadow and no strokes; the selected tab and the control rows are `primary-50` tiles. The Instashowing, StellarGRE and Wizard Bins & Auctions cards carry their written copy and tags (Function RX keeps the placeholder). Build and Test stage colours follow spec 027. The navbar reads the hero as dark (`on-dark`). The "all questions closed" rule (DC-0025) already holds.
