@@ -18,10 +18,11 @@ export function WebAppResults() {
         aboutHref={WEB_APP_CTA.action.href}
         actionLabel={WEB_APP_CTA.action.label}
         accentClassName="text-primary"
+        dense
         aside={
           <CtaCard
-            className="h-full max-w-none max-1440:pb-43 max-sm:pb-37 [&_h2]:max-w-[10.5em] [&_h2]:text-balance"
-            driftClassName="h-[calc(100%+--spacing(12))]"
+            bars
+            className="h-full max-w-none max-1440:pb-43 max-sm:pb-37 sm:max-900:pt-8 sm:max-900:pb-35 [&_h2]:max-w-[10.5em] [&_h2]:text-balance"
             headingClassName="lg:h-auto"
             title={WEB_APP_CTA.title}
             titleId={TITLE_ID}

@@ -67,3 +67,9 @@ The "Staunch Website: New pages" artifact (`535c6a48-6fd8-47d4-9538-4332b22d4f73
 ## Done When
 
 The page shows in both themes at 1440, 768 and 320, typecheck / eslint / prettier / token audit are clean, the SEO and web-app e2e specs pass, and the approver has reviewed.
+
+## Reopened scope
+
+### Reopened 2026-12-31 — call-to-action card background (DC-0011)
+
+The designers replaced the wave picture on the "Got a Web App Idea Ready to Build?" card with candle bars on plain violet. AC10: WHEN the stats and call-to-action cards render THE SYSTEM SHALL draw the candle-bar canvas, sweep a light across it every 9.5 seconds (still under reduced motion, paused off screen), and tighten the stat rows from 900px so the card is shorter. Built in spec 028 (`CtaCard` `bars`, `StatsPanel` `dense`).

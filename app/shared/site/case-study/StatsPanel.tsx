@@ -15,6 +15,8 @@ export type StatsPanelProps = {
   image?: CaseImage;
   /** A card in the picture's place (the call-to-action card on the web app page). It grows to the height of the stats. */
   aside?: ReactNode;
+  /** Tighter stat rows from 900px, for a shorter card beside `aside`. */
+  dense?: boolean;
   /** The button label; the default is "More about us". */
   actionLabel?: string;
   /** Where the button goes. */
@@ -88,6 +90,7 @@ export function StatsPanel({
   actionLabel = 'More about us',
   aboutHref,
   aside,
+  dense = false,
   fullFrame,
   image,
   imageHeight,
@@ -125,6 +128,7 @@ export function StatsPanel({
                   ? 'gap-3 rounded-2xl bg-white p-8 dark:bg-neutral-1850'
                   : cn(
                       'px-6 py-6 sm:max-900:px-4',
+                      dense && '900:justify-center 900:py-2',
                       index < stats.length - 1 && 'border-b border-black-a07 dark:border-white-a10',
                       index >= lastRow && 'sm:max-900:border-b-0',
                     ),

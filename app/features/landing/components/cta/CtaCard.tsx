@@ -4,8 +4,11 @@ import { cn } from '@/shared/lib/utils';
 import { Drift, Sheen } from '@/shared/motion/loop';
 
 import { CTA_COPY } from '../../closing-content';
+import { CandleBars } from './CandleBars';
 
 interface CtaCardProps {
+  /** Draws thin candle bars on a plain violet card instead of the wave picture. */
+  bars?: boolean;
   /** The call to action under the heading: a button, or nothing where the page draws its own. */
   children?: ReactNode;
   /** Merged over the card's own classes. */
@@ -22,6 +25,7 @@ interface CtaCardProps {
 
 /** The violet banner card: client avatars, a heading and an action over a drifting wave picture. */
 export function CtaCard({
+  bars = false,
   children,
   className,
   description,
@@ -33,24 +37,31 @@ export function CtaCard({
   return (
     <div
       className={cn(
-        'relative isolate mx-auto flex min-h-92 w-full max-w-content flex-col items-start justify-center overflow-hidden rounded-4xl bg-neutral-2250 p-8 text-white md:p-16',
+        'relative isolate mx-auto flex min-h-92 w-full max-w-content flex-col items-start justify-center overflow-hidden rounded-4xl p-8 text-white md:p-16',
+        bars ? 'bg-primary' : 'bg-neutral-2250',
         className,
       )}
     >
-      <Drift className={cn('absolute inset-x-0 -top-6 -z-10 w-full', driftClassName)}>
-        <img
-          alt=""
-          aria-hidden
-          className="size-full object-cover"
-          decoding="async"
-          height={748}
-          loading="lazy"
-          src="/images/landing/cta-bg.webp"
-          width={2103}
-        />
-      </Drift>
-      <Sheen className="absolute inset-0 -z-10" />
-      <div aria-hidden className="absolute inset-0 -z-10 bg-primary/75 lg:hidden" />
+      {bars ? (
+        <CandleBars />
+      ) : (
+        <>
+          <Drift className={cn('absolute inset-x-0 -top-6 -z-10 w-full', driftClassName)}>
+            <img
+              alt=""
+              aria-hidden
+              className="size-full object-cover"
+              decoding="async"
+              height={748}
+              loading="lazy"
+              src="/images/landing/cta-bg.webp"
+              width={2103}
+            />
+          </Drift>
+          <Sheen className="absolute inset-0 -z-10" />
+          <div aria-hidden className="absolute inset-0 -z-10 bg-primary/75 lg:hidden" />
+        </>
+      )}
       <ul aria-label="Clients" className="flex h-16 items-center">
         {CTA_COPY.avatars.map((avatar, index) => (
           <li
