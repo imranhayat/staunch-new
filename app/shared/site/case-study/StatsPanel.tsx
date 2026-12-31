@@ -1,3 +1,5 @@
+import type { ReactNode } from 'react';
+
 import { cn } from '@/shared/lib/utils';
 import { CtaButton } from '@/shared/motion/button';
 import { HoverZoom } from '@/shared/motion/reveal/hover-zoom';
@@ -9,8 +11,13 @@ import type { CaseImage, CaseStat } from './types';
 
 export type StatsPanelProps = {
   stats: readonly CaseStat[];
-  image: CaseImage;
-  /** Where "More about us" goes. */
+  /** The picture beside the stats. Leave it out when `aside` fills that space instead. */
+  image?: CaseImage;
+  /** A card in the picture's place (the call-to-action card on the web app page). It grows to the height of the stats. */
+  aside?: ReactNode;
+  /** The button label; the default is "More about us". */
+  actionLabel?: string;
+  /** Where the button goes. */
   aboutHref: string;
   /** Tint of the `+` and unit marks, as a text colour class. */
   accentClassName: string;
@@ -78,7 +85,9 @@ function lastRowStart(count: number) {
 /** Key numbers beside a wide product picture, both rising in with the scroll. */
 export function StatsPanel({
   accentClassName,
+  actionLabel = 'More about us',
   aboutHref,
+  aside,
   fullFrame,
   image,
   imageHeight,
@@ -141,26 +150,31 @@ export function StatsPanel({
             compact
             href={aboutHref}
           >
-            More about us
+            {actionLabel}
           </CtaButton>
         </div>
-        <HoverZoom
-          style={
-            imageHeight
-              ? { height: imageHeight }
-              : tiles
-                ? undefined
-                : { aspectRatio: `${image.width} / ${image.height}` }
-          }
-          className={cn(
-            'relative min-h-90 min-w-0 self-stretch',
-            tiles ? 'grow shrink basis-130 rounded-2xl' : 'grow-3 shrink basis-120 rounded-3xl',
-            fullFrame &&
-              'min-h-0 self-center rounded-[3.1%/4.3%] hover:[&_img]:scale-100 focus-within:[&_img]:scale-100',
-          )}
-        >
-          <CaseImg className="absolute inset-0 size-full object-cover" image={image} />
-        </HoverZoom>
+        {aside ? (
+          <div className="relative min-w-0 grow-3 shrink basis-120 self-stretch">{aside}</div>
+        ) : null}
+        {image ? (
+          <HoverZoom
+            style={
+              imageHeight
+                ? { height: imageHeight }
+                : tiles
+                  ? undefined
+                  : { aspectRatio: `${image.width} / ${image.height}` }
+            }
+            className={cn(
+              'relative min-h-90 min-w-0 self-stretch',
+              tiles ? 'grow shrink basis-130 rounded-2xl' : 'grow-3 shrink basis-120 rounded-3xl',
+              fullFrame &&
+                'min-h-0 self-center rounded-[3.1%/4.3%] hover:[&_img]:scale-100 focus-within:[&_img]:scale-100',
+            )}
+          >
+            <CaseImg className="absolute inset-0 size-full object-cover" image={image} />
+          </HoverZoom>
+        ) : null}
       </ScrollReveal>
     </CaseContainer>
   );

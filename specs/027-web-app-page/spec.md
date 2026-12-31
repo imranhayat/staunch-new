@@ -1,0 +1,69 @@
+---
+spec_issue_number:
+spec_issue_url:
+status: human-review # draft | ready | in-progress | blocked | human-review | done
+priority: P2
+approver: # TBD: to be named by the user; only the approver sets status: done
+branch:
+---
+
+# Web app development page on /services/web-app-development
+
+## Clarifications
+
+### Session 2026-12-31
+
+- Q1: Which route? → A: the existing `/services/web-app-development` (user, 2026-12-31: "we have a web app development page route. build that page"). It stops being a coming-soon placeholder.
+- Q2: Final copy for the Wizard Bins & Auctions case card? → A: not given. The card keeps the designers' placeholder lines (`WIZARD_BINS_PLACEHOLDER` in `webapp-content.ts`) until the user supplies copy.
+- Q3: Design source? → A: the "Staunch Website: New pages" artifact, board `Page-WebApp-1440` with the `WebApp-V2-Process` section (the 768 and 320 boards re-embed the 1440 page, so the page is built responsive).
+
+## Blocking Questions
+
+None open.
+
+## Context
+
+The designers drew the Web App page on the new-pages canvas from the shared sections library. It has a parallax hero with cycling product screens, the client logo row, a stats card beside a "Got a Web App Idea Ready to Build?" card with a pressable "Book a Call" keycap, a scroll-driven "Our Approach" section of six stacked stage cards, "Web Apps We Have Built" (four case cards) and the site footer.
+
+## Audience & Roles
+
+| Role                 | Where they meet this                                            | Can they use it? |
+| -------------------- | --------------------------------------------------------------- | ---------------- |
+| Visitor (signed out) | `/services/web-app-development`, from the navbar and the footer | Yes              |
+
+## Expected Behaviour per Role
+
+- Happy: every section renders in light and dark theme at 1440, 768 and 320 wide.
+- Loading / empty / error: none (static content).
+- Permission denied: none.
+- Reduced motion: the hero shows its first screen with no parallax, the keycap and stage cards show their final state, nothing moves on its own.
+
+## Source of Truth
+
+The "Staunch Website: New pages" artifact (`535c6a48-6fd8-47d4-9538-4332b22d4f73`): `Page-WebApp-1440.dc.html`, `WebApp-V2-Process.dc.html`, `webapp-v2.css`, `webapp-v2-sections.js`. Copy is the designers'; client logos, numbers and case cards come from the app.
+
+## Acceptance Criteria
+
+1. WHEN a visitor opens `/services/web-app-development` THE SYSTEM SHALL render the Web App page (one H1 "From idea to web app. Without the long wait") instead of the coming-soon notice, keep the title "Web App Development Services | Staunch", add canonical, breadcrumb and service data, and list the page in `sitemap.xml`.
+2. WHEN the page renders THE SYSTEM SHALL show, in order: hero, client logo row, stats card with the "Got a Web App Idea Ready to Build?" card, "Our Approach", "Web Apps We Have Built" and the footer.
+3. WHEN the hero is on screen THE SYSTEM SHALL cycle four product screens (Bliv, BackOps, InstaShowing, Wizard Bins & Auctions) every four seconds; WHEN the visitor scrolls THE SYSTEM SHALL move the sky, window and ridge at different speeds, fade the copy out and darken the hero toward night.
+4. WHEN "Discuss your Web App" is used THE SYSTEM SHALL go to the book-a-call target; WHEN "View our work" is used THE SYSTEM SHALL scroll to the case studies.
+5. WHEN the visitor presses the keycap THE SYSTEM SHALL push the key cap down and let it spring back, and follow the book-a-call link.
+6. WHEN each of the six "Our Approach" cards passes about 62% of the viewport height THE SYSTEM SHALL open it (art strokes draw in, then the text fades in); the first card is always open; the heading stays pinned while the cards scroll.
+7. WHEN the case cards scroll THE SYSTEM SHALL stack them as on the other pages, in the order Bliv, Wizard Bins & Auctions, BackOps, InstaShowing.
+8. IF a visitor prefers reduced motion THEN THE SYSTEM SHALL render every animated item in its end state with no timers.
+9. WHILE the screen is under 900px THE SYSTEM SHALL stack the stats card above the call-to-action card and the approach heading above its cards.
+
+## Must Not Change
+
+- Other pages, other coming-soon pages, the shared `CtaBanner` look and copy, the footer.
+- Design tokens beyond what the existing rules allow: no new size, radius, blur, text, shadow or breakpoint token without asking.
+
+## Out of Scope
+
+- The other two new pages (mobile app, custom software), real copy for the Wizard Bins card, a dedicated social image for this page (it reuses the home image until one is supplied).
+- Changing the design artifacts.
+
+## Done When
+
+The page shows in both themes at 1440, 768 and 320, typecheck / eslint / prettier / token audit are clean, the SEO and web-app e2e specs pass, and the approver has reviewed.

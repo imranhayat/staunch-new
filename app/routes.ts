@@ -8,6 +8,7 @@ export default [
   layout('layouts/marketing/MarketingLayout.tsx', { id: 'marketing' }, [
     index('routes/landing.tsx'),
     route('services/ai-development-services', 'routes/ai.tsx'),
+    route('services/web-app-development', 'routes/web-app.tsx'),
     route('industries/healthtech', 'routes/healthtech.tsx'),
     route('industries/edtech', 'routes/edtech.tsx'),
     route('industries/proptech', 'routes/proptech.tsx'),

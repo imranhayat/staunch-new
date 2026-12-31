@@ -11,6 +11,7 @@ import { NavbarPage } from '../page-object/NavbarPage';
 import { OurWorkPage } from '../page-object/OurWorkPage';
 import { ProptechPage } from '../page-object/ProptechPage';
 import { SeoPage } from '../page-object/SeoPage';
+import { WebAppPage } from '../page-object/WebAppPage';
 
 type Pages = {
   aiPage: AiPage;
@@ -24,6 +25,7 @@ type Pages = {
   edtechPage: EdtechPage;
   proptechPage: ProptechPage;
   seoPage: SeoPage;
+  webAppPage: WebAppPage;
 };
 
 export const test = base.extend<Pages>({
@@ -68,6 +70,9 @@ export const test = base.extend<Pages>({
   },
   seoPage: async ({ page }, use) => {
     await use(new SeoPage(page));
+  },
+  webAppPage: async ({ page }, use) => {
+    await use(new WebAppPage(page));
   },
 });
 

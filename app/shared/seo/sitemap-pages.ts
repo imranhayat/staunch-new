@@ -5,6 +5,7 @@ import { CASE_STUDY_SEO, SEO_PAGES } from './pages';
 export const SITEMAP_PAGES: readonly SeoPage[] = [
   SEO_PAGES.home,
   SEO_PAGES.ai,
+  SEO_PAGES.webApp,
   SEO_PAGES.healthtech,
   SEO_PAGES.edtech,
   SEO_PAGES.proptech,

@@ -53,6 +53,14 @@ export const SEO_PAGES = {
     path: '/industries/proptech',
     title: 'PropTech Software Development Services | Staunch',
   },
+  webApp: {
+    description:
+      'Staunch delivers high-performing Web App Development services, empowering businesses with scalable and intuitive solutions.',
+    image: '/images/og/home.jpg',
+    imageAlt: 'Staunch home page: Scaling businesses with AI and domain expertise',
+    path: '/services/web-app-development',
+    title: 'Web App Development Services | Staunch',
+  },
   caseStudyBackops: {
     description:
       'How Staunch built Relay for BackOps, an AI automation platform with general, voice and SMS agents that scaled claims processing from about 800 per week to 2,000 per day.',

@@ -1,3 +1,5 @@
+import type { ReactNode } from 'react';
+
 import { cn } from '@/shared/lib/utils';
 import { Appear } from '@/shared/motion/reveal';
 
@@ -5,6 +7,8 @@ import type { CaseStudy } from '../../industry-types';
 import { CaseStudyStack } from './CaseStudyStack';
 
 interface PageCasesSectionProps {
+  /** Buttons under the heading. */
+  actions?: ReactNode;
   cases: readonly CaseStudy[];
   /** Merged over the section's own classes, e.g. to set its outer spacing from the page. */
   className?: string;
@@ -16,7 +20,14 @@ interface PageCasesSectionProps {
 }
 
 /** The case study cards of an industry page: a heading over a stack that recedes as the next card arrives. */
-export function PageCasesSection({ cases, className, eyebrow, id, title }: PageCasesSectionProps) {
+export function PageCasesSection({
+  actions,
+  cases,
+  className,
+  eyebrow,
+  id,
+  title,
+}: PageCasesSectionProps) {
   const titleId = `${id}-title`;
 
   return (
@@ -50,6 +61,16 @@ export function PageCasesSection({ cases, className, eyebrow, id, title }: PageC
         >
           {title}
         </Appear>
+        {actions ? (
+          <Appear
+            className="flex flex-wrap justify-center gap-3"
+            delay={0.16}
+            preset="lift"
+            trigger="in-view"
+          >
+            {actions}
+          </Appear>
+        ) : null}
       </div>
       <CaseStudyStack
         cases={cases}

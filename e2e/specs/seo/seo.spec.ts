@@ -49,7 +49,7 @@ test.describe('crawler files', () => {
     expect(body).not.toContain('/faqs');
     expect(body).toContain('<loc>https://staunch.co/company</loc>');
     expect(body).not.toContain('/contact-us');
-    expect(body).not.toContain('/services/web-app-development');
+    expect(body).toContain('<loc>https://staunch.co/services/web-app-development</loc>');
   });
 });
 
@@ -81,7 +81,7 @@ test.describe('pages kept from the old site', () => {
   for (const [path, title] of [
     ['/contact-us', /Get in Touch with our Technology Experts - Staunch/],
     ['/services', /Software Development Services Company - Staunch/],
-    ['/services/web-app-development', /Web App Development Services \| Staunch/],
+    ['/services/mobile-app-development', /Mobile App Development Services/],
   ] as const) {
     test(`${path} keeps its old title and shows the coming soon page`, async ({ seoPage }) => {
       await seoPage.goto(path);
@@ -94,9 +94,20 @@ test.describe('pages kept from the old site', () => {
     seoPage,
   }) => {
     await seoPage.goto('/');
-    await seoPage.openServicesMenuLink('Web App Development');
-    await seoPage.expectPath('/services/web-app-development');
+    await seoPage.openServicesMenuLink('Mobile App Development');
+    await seoPage.expectPath('/services/mobile-app-development');
     await seoPage.expectComingSoon();
+  });
+
+  test('/services/web-app-development shows the Web App page with its old title', async ({
+    seoPage,
+  }) => {
+    await seoPage.goto('/services/web-app-development');
+    await seoPage.expectIndexable(
+      '/services/web-app-development',
+      /Web App Development Services \| Staunch/,
+    );
+    await seoPage.expectJsonLdTypes(['BreadcrumbList', 'Organization', 'Service']);
   });
 
   test('/company shows the About page with its own title', async ({ seoPage }) => {
