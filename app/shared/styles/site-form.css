@@ -108,6 +108,23 @@
     color 150ms ease;
 }
 
+/* Phones: a long question under a select wraps in full; while the select is empty and closed it rests a little smaller. */
+@media (max-width: 767.98px) {
+  [data-surface='site-form'] .site-field:has([data-slot='dropdown-trigger']) .site-field-label {
+    max-width: calc(100% - 56px);
+    white-space: normal;
+  }
+
+  [data-surface='site-form']
+    .site-field:has([data-slot='dropdown-trigger'][data-placeholder]:not([data-open]))
+    .site-field-label {
+    top: 50%;
+    translate: 0 calc(-50% + 4px);
+    font-size: 14px;
+    line-height: 18px;
+  }
+}
+
 /* The control draws no frame of its own: the outline above is the frame. */
 [data-surface='site-form'] .site-field [data-slot='input-container'],
 [data-surface='site-form'] .site-field [data-slot='textarea-container'] {

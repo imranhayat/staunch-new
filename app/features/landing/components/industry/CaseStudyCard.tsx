@@ -39,7 +39,7 @@ export function CaseStudyCard({ headingAs: Heading = 'h3', priority, study }: Ca
       className={cn(
         'group relative isolate flex h-full min-h-150 flex-col justify-between overflow-hidden rounded-5xl px-5 pt-6 pb-6 md:min-h-170 lg:min-h-206 md:px-10 md:pt-12 md:pb-14 lg:px-16 lg:pt-16 lg:pb-20 transition-shadow duration-300 focus-within:shadow-focus motion-reduce:transition-none',
         dark ? 'bg-white dark:bg-neutral-2200' : 'bg-neutral-2200',
-        'max-md:min-h-170 max-md:bg-(--case-tint)',
+        'max-md:min-h-150 max-md:bg-(--case-tint)',
         study.tintClassName,
         study.className,
       )}
