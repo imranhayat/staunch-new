@@ -6,6 +6,11 @@ export interface CaseStudyLogo {
   width: number;
 }
 
+export interface CaseStudyStore {
+  href: string;
+  kind: 'app-store' | 'google-play';
+}
+
 export interface CaseStudy {
   art?: 'ribbons';
   bgClassName?: string;
@@ -24,6 +29,8 @@ export interface CaseStudy {
   id: string;
   industry: string;
   logo: CaseStudyLogo;
+  /** App store buttons under the description, for a mobile app. */
+  stores?: readonly CaseStudyStore[];
   subtitle: string;
   tags: readonly string[];
   title: string;
@@ -40,5 +47,7 @@ export interface ServePanel {
   /** Closed-strip label. */
   label: string;
   photo: { height: number; src: string; width: number };
+  /** Extra classes for the picture (where the crop sits). */
+  photoClassName?: string;
   title: string;
 }

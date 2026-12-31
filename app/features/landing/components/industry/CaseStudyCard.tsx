@@ -8,6 +8,7 @@ import { DARK_LOGO_FILTER } from '../../constants';
 import { CASE_STUDY_CTA_LABEL } from '../../industry-content';
 import type { CaseStudy } from '../../industry-types';
 import { CaseRibbons } from './CaseRibbons';
+import { StoreBadges } from './StoreBadges';
 
 interface CaseStudyCardProps {
   /** Heading tag for the title: `h2` on a page whose only heading above is the `h1`. */
@@ -119,6 +120,7 @@ export function CaseStudyCard({ headingAs: Heading = 'h3', priority, study }: Ca
           'pointer-events-none relative flex max-w-126 flex-col [&_a]:pointer-events-auto',
           dark ? 'text-neutral-2200 dark:text-white' : 'text-white',
           'max-md:text-white',
+          study.stores && 'md:static',
           study.contentClassName,
         )}
       >
@@ -154,6 +156,7 @@ export function CaseStudyCard({ headingAs: Heading = 'h3', priority, study }: Ca
         >
           {study.description}
         </p>
+        {study.stores?.length ? <StoreBadges stores={study.stores} title={study.title} /> : null}
         <div className="mt-6 md:mt-10">
           <CtaButton
             aria-label={`${CASE_STUDY_CTA_LABEL}: ${study.title}`}
