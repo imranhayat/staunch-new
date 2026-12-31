@@ -40,9 +40,9 @@ test.describe('Proptech page', () => {
     await proptechPage.openServePanel('Developers');
   });
 
-  test('the first question is open on load', async ({ proptechPage }) => {
+  test('every question is closed on load', async ({ proptechPage }) => {
     await proptechPage.goto();
-    await proptechPage.expectFaqOpenOnLoad(
+    await proptechPage.expectFaqClosedOnLoad(
       'What types of real estate software does Staunch develop?',
     );
   });

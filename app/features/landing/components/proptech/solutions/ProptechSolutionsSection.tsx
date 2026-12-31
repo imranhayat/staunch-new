@@ -10,7 +10,7 @@ export function ProptechSolutionsSection() {
   return (
     <section
       aria-labelledby={TITLE_ID}
-      className="bg-black px-(--page-gutter) pt-(--section-gap) text-white"
+      className="bg-black px-(--page-gutter) pt-(--section-gap) text-white max-md:pb-12"
       id="proptech-solutions"
     >
       <div className="mx-auto flex w-full max-w-content flex-col items-center gap-14 md:gap-18">
@@ -27,7 +27,7 @@ export function ProptechSolutionsSection() {
             description={PROPTECH_SOLUTIONS_COPY.description}
             descriptionClassName="font-sans text-body-lg text-white-a70 md:text-heading-md"
             title={PROPTECH_SOLUTIONS_COPY.title}
-            titleClassName="text-h2 font-medium"
+            titleClassName="text-h2 font-medium max-md:text-[length:min(--spacing(7),calc((100vw-(--spacing(8)))/13))] max-md:whitespace-nowrap"
             titleId={TITLE_ID}
           />
         </div>

@@ -32,6 +32,8 @@ export type PanelAccordionProps = {
   stripClassName?: string;
   /** Replaces the closed strip's vertical label type (size and weight). */
   labelClassName?: string;
+  /** Closed strips stay sharp and are only dimmed (instead of blurred and zoomed), so the photo still reads. */
+  sharpClosed?: boolean;
   /** Slower open and close (1.5s instead of 0.9s) for panels that open on hover. */
   slow?: boolean;
   /** Index of the panel that is open on load. */
@@ -70,6 +72,7 @@ function Panel({
   panel,
   labelClassName,
   shadeClassName,
+  sharpClosed,
   slow,
   stripClassName,
   textClassName,
@@ -81,6 +84,7 @@ function Panel({
   panel: AccordionPanel;
   labelClassName: string;
   shadeClassName: string;
+  sharpClosed?: boolean;
   slow: boolean;
   stripClassName: string;
   textClassName?: string;
@@ -109,7 +113,9 @@ function Panel({
           EASE,
           open
             ? 'scale-100 filter-none'
-            : 'scale-[1.12] blur-sm brightness-[0.55] saturate-[0.9] group-hover/panel:blur-xs group-hover/panel:brightness-[0.7]',
+            : sharpClosed
+              ? 'scale-100 brightness-[0.6] saturate-[0.9] group-hover/panel:brightness-[0.75]'
+              : 'scale-[1.12] blur-sm brightness-[0.55] saturate-[0.9] group-hover/panel:blur-xs group-hover/panel:brightness-[0.7]',
         )}
       >
         {panel.image}
@@ -206,6 +212,7 @@ export function PanelAccordion({
   panels,
   labelClassName = 'text-heading-sm',
   shadeClassName = DEFAULT_SHADE,
+  sharpClosed = false,
   slow = false,
   stripClassName = 'basis-24',
   textClassName,
@@ -244,6 +251,7 @@ export function PanelAccordion({
               panel={panel}
               labelClassName={labelClassName}
               shadeClassName={shadeClassName}
+              sharpClosed={sharpClosed}
               slow={slow}
               stripClassName={stripClassName}
               textClassName={textClassName}

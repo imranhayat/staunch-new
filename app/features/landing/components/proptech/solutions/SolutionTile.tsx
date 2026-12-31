@@ -1,3 +1,5 @@
+import { useState } from 'react';
+
 import { cn } from '@/shared/lib/utils';
 import { Appear } from '@/shared/motion/reveal';
 
@@ -28,12 +30,15 @@ interface SolutionTileProps {
 
 /**
  * One solution: a soft tile with two blurred glows, an icon and the title. Every tile
- * slides its icon and title to the top and reveals the copy when hovered or focused (always open on touch screens).
+ * slides its icon and title to the top and reveals the copy when hovered, focused or tapped (always open on touch
+ * screens from 768px; a phone shows the title alone until the tile is tapped).
  * An invisible copy of the open layout sizes the tile, so the copy never clips at any width.
  */
 export function SolutionTile({ index, solution }: SolutionTileProps) {
   const [top, bottom] = solution.glows;
   const wide = solution.span !== 'third';
+  const [open, setOpen] = useState(false);
+  const toggle = () => setOpen((current) => !current);
 
   return (
     <Appear
@@ -43,15 +48,24 @@ export function SolutionTile({ index, solution }: SolutionTileProps) {
       preset="lift"
       trigger="in-view"
     >
+      {/* A tap or Enter / Space opens the copy on a phone; the tile stays a plain group so its heading keeps its role. */}
+      {/* eslint-disable-next-line jsx-a11y/no-static-element-interactions */}
       <div
         className={cn(
-          'group/tile relative isolate min-h-72 w-full overflow-hidden rounded-4xl border border-black-a07 text-center dark:border-white-a10 transition-[box-shadow,background-color] duration-300 ease-out outline-none focus-visible:shadow-focus motion-reduce:transition-none',
+          'group/tile relative isolate min-h-72 max-md:min-h-40 w-full max-md:cursor-pointer overflow-hidden rounded-4xl border border-black-a07 text-center dark:border-white-a10 transition-[box-shadow,background-color] duration-300 ease-out outline-none focus-visible:shadow-focus motion-reduce:transition-none',
           index < 3 ? 'bg-white dark:bg-neutral-1850' : 'bg-neutral-150 dark:bg-neutral-1950',
           RAISED_TILES.has(index) && 'shadow-card',
         )}
+        data-open={open || undefined}
         // Keyboard users reach the revealed copy by focusing the tile, as hover does for a pointer.
         // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex
         tabIndex={0}
+        onClick={toggle}
+        onKeyDown={(event) => {
+          if (event.key !== 'Enter' && event.key !== ' ') return;
+          event.preventDefault();
+          toggle();
+        }}
       >
         <span
           aria-hidden
@@ -71,11 +85,13 @@ export function SolutionTile({ index, solution }: SolutionTileProps) {
         />
         <div
           aria-hidden
-          className="pointer-events-none invisible px-6 pt-4.5 pb-10 text-center select-none md:pb-6"
+          className="pointer-events-none invisible px-6 pt-4.5 pb-10 text-center select-none max-md:pb-5 md:pb-6"
         >
           <div className="h-19" />
           <div className="mt-3 text-h4 font-medium">{solution.title}</div>
-          <div className="pt-3 font-sans text-body-lg">{solution.description}</div>
+          <div className={cn('pt-3 font-sans text-body-lg', !open && 'max-md:hidden')}>
+            {solution.description}
+          </div>
         </div>
         <div className="absolute inset-x-6 top-1/2 -translate-y-1/2 text-center transition-[top,translate] duration-300 ease-out motion-reduce:transition-none tile-open:top-4.5 tile-open:translate-y-0">
           <img

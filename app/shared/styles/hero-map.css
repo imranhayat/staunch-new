@@ -1,0 +1,297 @@
+/* Hero over a dark property map: pins sit on the map and the picked one opens a card beside it.
+   Below 1024px the map is a band under the text; from 1024px it fills the hero and the pins keep to its right half. */
+.hero-map-copy {
+  position: relative;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.hero-map-text {
+  max-width: --spacing(160);
+  pointer-events: auto;
+}
+
+.hero-map-stage {
+  position: relative;
+  height: --spacing(168);
+  margin-top: --spacing(8);
+}
+
+.hero-map-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-map-scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    var(--color-black) 0,
+    transparent 18%,
+    transparent 88%,
+    var(--color-black)
+  );
+}
+
+.hero-map-layer {
+  position: absolute;
+  inset: 0;
+}
+
+.hero-map-pin {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: --spacing(11);
+  height: --spacing(11);
+  margin: calc(--spacing(5.5) * -1) 0 0 calc(--spacing(5.5) * -1);
+  border: --spacing(0.5) solid var(--color-white-a70);
+  border-radius: var(--radius-full);
+  background: var(--color-neutral-1850);
+  color: var(--color-white);
+  cursor: pointer;
+  transition:
+    background-color 200ms,
+    scale 200ms;
+}
+
+.hero-map-pin::after {
+  content: '';
+  position: absolute;
+  inset: calc(--spacing(0.5) * -1);
+  border: --spacing(0.5) solid var(--color-primary-350);
+  border-radius: inherit;
+  opacity: 0;
+  animation: hero-map-pulse 2.8s ease-out var(--d) infinite;
+}
+
+.hero-map-pin:hover {
+  scale: 1.1;
+}
+
+.hero-map-pin[aria-pressed='true'] {
+  border-color: var(--color-white);
+  background: var(--color-primary-600);
+  scale: 1.15;
+}
+
+.hero-map-pin:focus-visible {
+  outline: --spacing(0.5) solid var(--color-white);
+  outline-offset: --spacing(0.75);
+}
+
+.hero-map-card {
+  position: absolute;
+  top: calc(var(--y) + --spacing(9));
+  left: clamp(--spacing(3), calc(var(--x) - --spacing(34)), calc(100% - --spacing(71)));
+  z-index: 2;
+  width: --spacing(68);
+  padding: --spacing(4) --spacing(4.5);
+  border: 1px solid var(--color-white-a14);
+  border-radius: var(--radius-lg);
+  background: color-mix(in srgb, var(--color-neutral-1850) 90%, transparent);
+  box-shadow: var(--shadow-popup);
+  -webkit-backdrop-filter: blur(var(--blur-md));
+  backdrop-filter: blur(var(--blur-md));
+  text-align: left;
+  animation: hero-map-in 350ms ease both;
+}
+
+.hero-map-card p {
+  margin: 0;
+}
+
+.hero-map-name {
+  padding-right: --spacing(7);
+  font-size: var(--text-body-lg);
+  font-weight: 600;
+}
+
+.hero-map-line {
+  margin-top: --spacing(2) !important;
+  color: var(--color-white-a70);
+  font-size: var(--text-body-base);
+  line-height: 1.5;
+}
+
+.hero-map-close {
+  position: absolute;
+  top: --spacing(1.5);
+  right: --spacing(1.5);
+  width: --spacing(8);
+  height: --spacing(8);
+  border: 0;
+  background: transparent;
+  color: var(--color-white-a70);
+  font-size: var(--text-heading-sm);
+  cursor: pointer;
+}
+
+/* Phones: the card opens under its pin, and above it for the low pins. */
+@media (max-width: 767.98px) {
+  .hero-map-card[data-v='up'] {
+    top: auto;
+    bottom: calc(100% - var(--y) + --spacing(9));
+  }
+}
+
+/* From 768px the card opens beside its pin. */
+@media (min-width: 768px) {
+  .hero-map-card {
+    top: var(--y);
+    left: var(--x);
+  }
+
+  .hero-map-card[data-side='right'] {
+    translate: --spacing(8) 0;
+  }
+
+  .hero-map-card[data-side='left'] {
+    translate: calc(-100% - --spacing(8)) 0;
+  }
+
+  .hero-map-card[data-v='down'] {
+    margin-top: calc(--spacing(6) * -1);
+  }
+
+  .hero-map-card[data-v='up'] {
+    margin-top: calc(--spacing(44) * -1);
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero-map-text {
+    max-width: min(--spacing(144), 46%);
+  }
+
+  .hero-map-stage {
+    position: absolute;
+    inset: 0;
+    height: auto;
+    margin: 0;
+  }
+
+  .hero-map-scrim {
+    background:
+      linear-gradient(
+        to right,
+        var(--color-black) 0,
+        color-mix(in srgb, var(--color-black) 88%, transparent) 34%,
+        transparent 56%
+      ),
+      linear-gradient(
+        to bottom,
+        var(--color-black) 0,
+        transparent 16%,
+        transparent 84%,
+        var(--color-black)
+      );
+  }
+
+  .hero-map-layer {
+    inset: --spacing(36) --spacing(12) --spacing(20) 52%;
+  }
+}
+
+@media (min-width: 1024px) and (max-width: 1279.98px) {
+  .hero-map-card {
+    width: --spacing(60);
+  }
+
+  .hero-map-card[data-side='right'] {
+    translate: --spacing(6) 0;
+  }
+
+  .hero-map-card[data-side='left'] {
+    translate: calc(-100% - --spacing(6)) 0;
+  }
+}
+
+/* A midnight sky behind the text (the left side from 1024px); the moon stays over the map. */
+.hero-map-night {
+  position: absolute;
+  inset: 0 0 --spacing(168);
+  z-index: 0;
+  overflow: hidden;
+  background: url('/images/proptech/hero-night.svg') 0 0 / 100% 100% no-repeat;
+  pointer-events: none;
+}
+
+.hero-map-star {
+  position: absolute;
+  border-radius: var(--radius-full);
+  background: var(--color-white);
+  opacity: 0.6;
+  animation: hero-map-twinkle 4s ease-in-out infinite;
+}
+
+.hero-map-moon {
+  position: absolute;
+  top: --spacing(10);
+  right: --spacing(6);
+  width: --spacing(11);
+  height: --spacing(11);
+  filter: drop-shadow(
+    0 0 var(--blur-md) color-mix(in srgb, var(--color-warning-50) 55%, transparent)
+  );
+  pointer-events: none;
+}
+
+@media (min-width: 1024px) {
+  .hero-map-night {
+    right: 42%;
+    bottom: 0;
+    background-image: url('/images/proptech/hero-night-wide.svg');
+    -webkit-mask-image: linear-gradient(to right, var(--color-black) 65%, transparent);
+    mask-image: linear-gradient(to right, var(--color-black) 65%, transparent);
+  }
+
+  .hero-map-moon {
+    top: --spacing(32);
+    right: 5%;
+    width: --spacing(14);
+    height: --spacing(14);
+  }
+}
+
+@keyframes hero-map-twinkle {
+  50% {
+    opacity: 0.15;
+  }
+}
+
+@keyframes hero-map-in {
+  from {
+    opacity: 0;
+    transform: translateY(--spacing(2));
+  }
+}
+
+@keyframes hero-map-pulse {
+  0% {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+
+  60%,
+  100% {
+    opacity: 0;
+    transform: scale(1.9);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-map-star,
+  .hero-map-card,
+  .hero-map-pin::after {
+    animation: none;
+  }
+}

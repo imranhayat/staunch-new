@@ -6,13 +6,26 @@ import type { CaseStudy, ServePanel } from './industry-types';
 const IMAGES = '/images/proptech';
 
 export const PROPTECH_HERO_COPY = {
-  art: { height: 936, src: `${IMAGES}/hero.webp`, width: 1440 },
+  map: {
+    art: `${IMAGES}/hero-map.svg`,
+    moon: `${IMAGES}/hero-moon.svg`,
+  },
   description:
     'Showing platforms, brokerage tools, investment analysis engines, we design and ship the products proptech companies bet their growth on.',
   primaryCta: { href: BOOK_CALL_URL, label: 'Book a Discovery call' },
   secondaryCta: { href: '#proptech-case-studies', label: 'View our work' },
   title: 'We build the software behind modern real estate',
 } as const;
+
+/** Solution pins on the hero map: the id of a solution below, and where the pin sits (percent of the map layer). */
+export const PROPTECH_MAP_PINS = [
+  { id: 'showing', x: 16, y: 20 },
+  { id: 'mls', x: 66, y: 10 },
+  { id: 'crm', x: 48, y: 38 },
+  { id: 'investment', x: 86, y: 42 },
+  { id: 'appraisals', x: 28, y: 70 },
+  { id: 'property', x: 70, y: 74 },
+] as const;
 
 /** The Proptech page tells the same three stories with its own copy. */
 const PAGE_CASE_OVERRIDES: Record<string, Partial<CaseStudy>> = {
@@ -207,7 +220,9 @@ export const PROPTECH_SERVE_PANELS: readonly ServePanel[] = [
     title: 'Property Managers & Operators',
   },
   {
-    ...serve('investment', 'Investor reviewing a property', 832, 448),
+    ...serve('investment', 'Investor reviewing a property', 488, 752),
+    // Cropped from the right so both heads stay whole; on a narrow desktop the man facing the camera is centred.
+    photoClassName: 'object-left 900:max-xl:object-[72%_center]',
     description:
       'Investment analysis, deal evaluation, renovation estimates, and financing workflows.',
     id: 'investment',

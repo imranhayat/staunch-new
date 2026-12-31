@@ -42,10 +42,10 @@ export class ProptechPage extends BasePage {
     ).toHaveAttribute('href', href);
   }
 
-  async expectFaqOpenOnLoad(question: string) {
+  async expectFaqClosedOnLoad(question: string) {
     await expect(this.faq.getByRole('button', { name: question })).toHaveAttribute(
       'aria-expanded',
-      'true',
+      'false',
     );
   }
 

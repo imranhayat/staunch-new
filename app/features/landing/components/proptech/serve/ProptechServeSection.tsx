@@ -7,6 +7,7 @@ export function ProptechServeSection() {
       description={PROPTECH_SERVE_COPY.description}
       id="proptech-serve"
       panels={PROPTECH_SERVE_PANELS}
+      sharpClosed
       title={PROPTECH_SERVE_COPY.title}
     />
   );

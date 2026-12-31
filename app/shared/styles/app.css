@@ -26,12 +26,14 @@
 @import './motion-fx-diagram.css';
 @import './motion-fan.css';
 @import './motion-case-stack.css';
+@import './hero-map.css';
 @import './motion-entrance.css';
 @import './base.css';
 
 @custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
 
-/* Inside a `group/tile`: open while the tile is hovered or focused, and always open on screens with no hover. */
+/* Inside a `group/tile`: open while the tile is hovered, focused or tapped (`data-open`), and always open on
+   screens with no hover that are at least 768px wide. A phone shows the title only until the tile is tapped. */
 @custom-variant tile-open {
   @media (hover: hover) {
     :where(.group\/tile:hover, .group\/tile:focus-within) & {
@@ -39,7 +41,11 @@
     }
   }
 
-  @media (hover: none) {
+  :where(.group\/tile[data-open]) & {
+    @slot;
+  }
+
+  @media (hover: none) and (min-width: 768px) {
     @slot;
   }
 }

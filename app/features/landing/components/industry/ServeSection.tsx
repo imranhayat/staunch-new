@@ -1,3 +1,4 @@
+import { cn } from '@/shared/lib/utils';
 import { PanelAccordion } from '@/shared/motion/reveal';
 
 import type { ServePanel } from '../../industry-types';
@@ -10,6 +11,8 @@ interface ServeSectionProps {
   /** Type of the closed strips' vertical labels. */
   labelClassName?: string;
   panels: readonly ServePanel[];
+  /** Closed strips stay sharp and are only dimmed, so their labels read. */
+  sharpClosed?: boolean;
   /** Width of a closed strip (a `basis-*` class). */
   stripClassName?: string;
   title: string;
@@ -21,6 +24,7 @@ export function ServeSection({
   id,
   labelClassName,
   panels,
+  sharpClosed,
   stripClassName,
   title,
 }: ServeSectionProps) {
@@ -30,7 +34,7 @@ export function ServeSection({
     image: (
       <img
         alt={panel.alt}
-        className="size-full object-cover"
+        className={cn('size-full object-cover', panel.photoClassName)}
         height={panel.photo.height}
         loading="lazy"
         src={panel.photo.src}
@@ -63,6 +67,7 @@ export function ServeSection({
           labelClassName={labelClassName}
           panels={accordionPanels}
           scrollLength={0}
+          sharpClosed={sharpClosed}
           slow
           stripClassName={stripClassName}
           shadeClassName="from-neutral-2200/90 via-transparent to-transparent"
