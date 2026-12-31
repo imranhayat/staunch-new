@@ -28,3 +28,17 @@ export function svgLogo(
     width,
   };
 }
+
+/**
+ * A card logo drawn in a fixed box sized by its visible artwork, pinned to the card's left edge.
+ * The offset classes nudge it onto the shared left edge and centre line.
+ */
+export function boxedLogo(
+  alt: string,
+  src: string,
+  width: number,
+  height: number,
+  offsetClassName = '',
+) {
+  return { alt, className: `max-w-none self-start ${offsetClassName}`.trim(), height, src, width };
+}

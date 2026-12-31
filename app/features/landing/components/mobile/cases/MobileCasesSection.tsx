@@ -4,7 +4,7 @@ import { ALL_CASES_HREF } from '../../../case-study-content/related';
 import { MOBILE_CASES, MOBILE_CASES_COPY } from '../../../mobile-cases-content';
 import { PageCasesSection } from '../../industry/PageCasesSection';
 
-/** "Our Mobile Builds": two buttons under the heading, then the five app cards, with store buttons where the app has them. */
+/** "Our Mobile Builds": two buttons under the heading, then the four app cards, with store buttons where the app has them. */
 export function MobileCasesSection() {
   return (
     <PageCasesSection

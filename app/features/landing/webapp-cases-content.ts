@@ -2,7 +2,7 @@ import { BOOK_CALL_URL } from '@/shared/site';
 import { CLIENT_LOGOS } from '@/shared/site/logos';
 
 import { pickCaseStudies } from './case-studies';
-import { svgLogo } from './case-studies/helpers';
+import { boxedLogo } from './case-studies/helpers';
 import { ALL_CASES_HREF } from './case-study-content/related';
 import type { CaseStudy } from './industry-types';
 
@@ -13,12 +13,30 @@ export const WEB_APP_CASES_COPY = {
   title: 'Web Apps We Have Built',
 } as const;
 
-const [bliv, backops, instashowing, stellargre] = pickCaseStudies([
+const [blivCase, backopsCase, instashowingCase, stellargreCase] = pickCaseStudies([
   'bliv',
   'backops',
   'instashowing',
   'stellargre',
 ]);
+
+// Each logo gets a box sized by its visible artwork, so the five read as the same weight on one left edge.
+const bliv: CaseStudy = {
+  ...blivCase,
+  logo: boxedLogo('Bliv', blivCase.logo.src, 131, 71, '-ml-0.5'),
+};
+const backops: CaseStudy = {
+  ...backopsCase,
+  logo: boxedLogo(backopsCase.logo.alt, backopsCase.logo.src, 180, 42, 'mt-3 brightness-0 invert'),
+};
+const instashowing: CaseStudy = {
+  ...instashowingCase,
+  logo: boxedLogo('Instashowing', instashowingCase.logo.src, 204, 54, 'mt-2'),
+};
+const stellargre: CaseStudy = {
+  ...stellargreCase,
+  logo: boxedLogo('StellarGRE', stellargreCase.logo.src, 243, 57, 'mt-1.5 -ml-1'),
+};
 
 // It takes the InstaShowing card's layout (picture placement, tablet fade) and swaps in its own picture and logo.
 const wizardBins: CaseStudy = {
@@ -32,7 +50,7 @@ const wizardBins: CaseStudy = {
   href: ALL_CASES_HREF,
   id: 'wizardbins',
   industry: 'RetailTech',
-  logo: svgLogo('Wizard Bins & Auctions', CLIENT_LOGOS.wizardbid, 220),
+  logo: boxedLogo('Wizard Bins & Auctions', CLIENT_LOGOS.wizardbid.src, 226, 53, 'mt-2'),
   subtitle: 'More Ways to Discover Deals and Save on Everyday Finds',
   tags: ['Online Auctions', 'Real-Time Bidding'],
   tintClassName: '[--case-tint:var(--color-brand-scholarden-deep)]',
