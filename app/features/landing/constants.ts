@@ -27,6 +27,7 @@ const LOGO_HEIGHT = 48;
 const LOGO_TALL_HEIGHT = 56;
 const LOGO_MAX_WIDTH = 190;
 const LOGO_SLOT_COUNT = 5;
+const LOGO_NARROW_SLOT_COUNT = 3;
 
 /** Fits a logo into the 208x72 reel cell: 48px tall, 190px at most, a little taller for near-square marks. */
 function wallLogo(name: string, asset: SiteAsset): LogoItem {
@@ -74,6 +75,9 @@ function dealIntoSlots(slotCount: number): readonly LogoSlot[] {
 
 /** Logos dealt round-robin into the reel slots, so each slot cycles through its own share. */
 export const LOGO_WALL_SLOTS: readonly LogoSlot[] = dealIntoSlots(LOGO_SLOT_COUNT);
+
+/** Up to 1023px the wall is one row of three slots, so every client takes a turn in list order. */
+export const LOGO_WALL_NARROW_SLOTS: readonly LogoSlot[] = dealIntoSlots(LOGO_NARROW_SLOT_COUNT);
 
 export const REEL = {
   durationSeconds: 0.64,

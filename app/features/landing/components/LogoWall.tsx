@@ -4,7 +4,7 @@ import { useRef } from 'react';
 import { cn } from '@/shared/lib/utils';
 import { useReducedMotion } from '@/shared/ui/motion';
 
-import { LOGO_WALL_SLOTS, REEL } from '../constants';
+import { LOGO_WALL_NARROW_SLOTS, LOGO_WALL_SLOTS, REEL } from '../constants';
 import { useReelTick } from '../hooks/useReelTick';
 import type { LogoSlot } from '../types';
 import { LogoReelSlot } from './LogoReelSlot';
@@ -37,7 +37,7 @@ function LogoReel({ className, slots }: { className: string; slots: readonly Log
   );
 }
 
-/** One row of three logos up to 1023px; from 1024px the full wall (wrapping, then one row from 1440px). */
+/** One row of three slots up to 1023px, showing every client in turn; from 1024px the full wall (wrapping, then one row from 1440px). */
 export function LogoWall({ className, compact = false }: LogoWallProps) {
   return (
     <section
@@ -49,7 +49,11 @@ export function LogoWall({ className, compact = false }: LogoWallProps) {
       )}
     >
       <LogoReel
-        className="mx-auto flex max-w-content flex-nowrap items-center justify-center gap-2 lg:flex-wrap lg:gap-x-12 lg:gap-y-8 1440:flex-nowrap 1440:justify-between"
+        className="mx-auto flex max-w-content flex-nowrap items-center justify-center gap-2 lg:hidden"
+        slots={LOGO_WALL_NARROW_SLOTS}
+      />
+      <LogoReel
+        className="mx-auto hidden max-w-content flex-wrap items-center justify-center gap-x-12 gap-y-8 lg:flex 1440:flex-nowrap 1440:justify-between"
         slots={LOGO_WALL_SLOTS}
       />
     </section>

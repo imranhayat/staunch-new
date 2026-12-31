@@ -60,8 +60,8 @@ export function LogoReelSlot({ index, slot, slotCount, tick }: LogoReelSlotProps
     <li
       className={cn(
         'relative h-18 w-52 shrink-0 overflow-hidden',
-        // Up to 1023px: three logos share one row, the rest wait for the wide wall.
-        'max-lg:w-auto max-lg:min-w-0 max-lg:flex-1 max-lg:nth-[n+4]:hidden',
+        // Up to 1023px the three slots of the narrow wall share one row.
+        'max-lg:w-auto max-lg:min-w-0 max-lg:flex-1',
       )}
     >
       <AnimatePresence initial={false} mode="popLayout">
