@@ -38,9 +38,9 @@ export function CapabilityTabs({ onSelect, selected }: CapabilityTabsProps) {
   };
 
   return (
-    <div className="min-w-0">
+    <div className="mobile-hero-card">
       <p
-        className="mb-3 text-body-sm tracking-wider text-neutral-850 uppercase dark:text-neutral-400"
+        className="px-3 pt-3 pb-2 text-body-sm tracking-wider text-neutral-850 uppercase dark:text-neutral-400"
         id="mobile-caps"
       >
         Capabilities
@@ -48,7 +48,7 @@ export function CapabilityTabs({ onSelect, selected }: CapabilityTabsProps) {
       <div
         aria-labelledby="mobile-caps"
         aria-orientation="vertical"
-        className="flex gap-1 overflow-x-auto pb-1 md:flex-col md:overflow-visible md:pb-0"
+        className="flex gap-1 overflow-x-auto md:flex-col md:overflow-visible"
         onKeyDown={move}
         role="tablist"
         tabIndex={-1}
@@ -61,10 +61,10 @@ export function CapabilityTabs({ onSelect, selected }: CapabilityTabsProps) {
               aria-controls="mobile-screen"
               aria-selected={on}
               className={cn(
-                'flex w-55 flex-none gap-3 rounded-xl border border-transparent p-3 text-left focus-visible:shadow-focus focus-visible:outline-none md:w-auto',
+                'flex w-55 flex-none gap-3 rounded-xl p-3 text-left focus-visible:shadow-focus focus-visible:outline-none md:w-auto',
                 on
-                  ? 'border-neutral-2200-a10 bg-neutral-2200-a04 dark:border-white-a10 dark:bg-white-a05'
-                  : 'hover:bg-neutral-2200-a04 dark:hover:bg-white-a05',
+                  ? 'bg-primary-soft dark:bg-white-a10'
+                  : 'hover:bg-primary-soft/60 dark:hover:bg-white-a05',
               )}
               id={`mobile-tab-${tab.key}`}
               key={tab.key}

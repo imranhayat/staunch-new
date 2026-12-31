@@ -1,0 +1,59 @@
+/* Hero glow: a ribbed purple picture runs behind the copy and the first 250px of the visual, then fades to the page. */
+.mobile-hero-glow {
+  position: relative;
+  --mobile-hero-mist: var(--color-primary-100);
+  --mobile-hero-end: var(--color-white);
+}
+
+.dark .mobile-hero-glow {
+  --mobile-hero-mist: var(--color-primary-950);
+  --mobile-hero-end: var(--color-neutral-2200);
+}
+
+.mobile-hero-glow::before,
+.mobile-hero-glow::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  bottom: calc(-1 * var(--section-gap) - --spacing(62.5));
+  pointer-events: none;
+}
+
+.mobile-hero-glow::before {
+  z-index: -2;
+  background: linear-gradient(
+    to bottom,
+    var(--color-primary-950) 0,
+    var(--color-primary-950) 55%,
+    var(--color-primary-650) 80%,
+    var(--mobile-hero-mist) 93%,
+    var(--mobile-hero-end) 100%
+  );
+}
+
+.mobile-hero-glow::after {
+  z-index: -1;
+  background: url('/images/mobile-app/mobile-hero-glow.webp') center top / cover no-repeat;
+  mix-blend-mode: screen;
+  mask-image: linear-gradient(to bottom, var(--color-black) 55%, transparent 90%);
+}
+
+/* The two side panels: white tiles with a soft purple shadow and no strokes. */
+.mobile-hero-card {
+  min-width: 0;
+  align-self: start;
+  padding: --spacing(2);
+  border-radius: var(--radius-2xl);
+  background: var(--color-white);
+  box-shadow: 0 --spacing(4) --spacing(10) --spacing(-3)
+    color-mix(in srgb, var(--color-primary-950) 22%, transparent);
+}
+
+.dark .mobile-hero-card {
+  background: var(--color-neutral-1850);
+}
+
+.mobile-hero-row [data-slot='switch-control'][data-check='off'] {
+  --bg-c: var(--color-primary-300);
+}

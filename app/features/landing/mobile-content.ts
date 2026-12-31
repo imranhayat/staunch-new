@@ -11,7 +11,8 @@ export const MOBILE_HERO_COPY = {
     'We develop Android and iOS applications engineered for real-world use. From intuitive interfaces to reliable backend systems, we build products that perform as your business grows.',
   primaryCta: { href: BOOK_CALL_URL, label: 'Discuss your Mobile App' },
   secondaryCta: { href: '#work', label: 'View our work' },
-  title: 'Mobile Apps Built for Speed, Stability, and Scale',
+  /** The heading breaks after "Speed," so the second line reads "Stability, and Scale". */
+  titleLines: ['Mobile Apps Built for Speed,', 'Stability, and Scale'],
 } as const;
 
 export interface MobileTab {

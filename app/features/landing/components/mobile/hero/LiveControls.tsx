@@ -13,7 +13,7 @@ interface LiveControlsProps {
   platform: MobilePlatform;
 }
 
-const ROW = 'p-4 [&+&]:border-t [&+&]:border-neutral-2200-a10 dark:[&+&]:border-white-a10';
+const ROW = 'mobile-hero-row rounded-xl bg-primary-soft p-3 dark:bg-white-a05';
 const ROW_LABEL = 'text-body-base font-medium';
 
 /** Platform, accent colour and dark mode for the phone, so a visitor can see the same app in each. */
@@ -26,11 +26,11 @@ export function LiveControls({
   platform,
 }: LiveControlsProps) {
   return (
-    <div>
-      <p className="mb-3 text-body-sm tracking-wider text-neutral-850 uppercase dark:text-neutral-400">
+    <div className="mobile-hero-card">
+      <p className="px-3 pt-3 pb-2 text-body-sm tracking-wider text-neutral-850 uppercase dark:text-neutral-400">
         Live controls
       </p>
-      <div className="rounded-2xl border border-neutral-2200-a10 dark:border-white-a10">
+      <div className="flex flex-col gap-2">
         <div className={ROW}>
           <p className={cn(ROW_LABEL, 'mb-2.5')}>Platform</p>
           <Segmented
