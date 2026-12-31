@@ -105,7 +105,7 @@ export function CaseHeroBanner({
       ) : null}
       <div
         className={cn(
-          'relative z-2 mx-5 mt-(--hero-top) sm:mr-(--page-gutter) sm:ml-(--nav-text-inset) mb-8 flex max-w-140 flex-col items-start max-sm:order-1 max-sm:mb-0 sm:w-[calc(50%-var(--page-gutter)-(--spacing(8)))] sm:max-w-[calc(50%-var(--page-gutter)-(--spacing(8)))] sm:[&_div]:max-w-none sm:[&_p]:max-w-none 900:absolute 900:left-(--nav-text-inset) 900:m-0 900:mt-8 1200:mt-16',
+          'relative z-2 mx-5 mt-(--hero-top) sm:max-900:mr-(--page-gutter) sm:max-900:ml-(--nav-text-inset) mb-8 flex max-w-140 flex-col items-start max-sm:order-1 max-sm:mb-0 sm:w-[calc(50%-var(--page-gutter)-(--spacing(8)))] sm:max-w-[calc(50%-var(--page-gutter)-(--spacing(8)))] sm:[&_div]:max-w-none sm:[&_p]:max-w-none 900:absolute 900:left-(--nav-text-inset) 900:m-0 900:mt-8 1200:mt-16',
           brandLogo ? '900:top-[calc(var(--hero-top)+--spacing(18))]' : '900:top-(--hero-top)',
           textClassName,
         )}
