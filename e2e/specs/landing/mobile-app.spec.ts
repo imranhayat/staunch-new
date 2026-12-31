@@ -66,7 +66,7 @@ test.describe('Mobile app development page', () => {
   test('the five app cards come in the designed order', async ({ mobileAppPage }) => {
     await mobileAppPage.goto();
     await mobileAppPage.expectCaseOrder([
-      'InstaShowing',
+      'Instashowing',
       'StellarGRE',
       'Function RX',
       'Wizard Bins & Auctions',

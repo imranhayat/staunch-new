@@ -12,15 +12,11 @@ export const MOBILE_CASES_COPY = {
   title: 'Our Mobile Builds',
 } as const;
 
-/** A white chip so a dark logo reads on the card's picture. */
-const LOGO_CHIP = 'box-content rounded-lg bg-white px-3 py-2';
-
-/** The designers' stand-in lines for the two apps whose copy is not written yet. Replace them once it is. */
-const placeholder = (app: string) =>
-  ({
-    description: `[Short description of the ${app} app]`,
-    subtitle: '[One-line description needed]',
-  }) as const;
+/** The designers' stand-in lines for the app whose copy is not written yet. Replace them once it is. */
+const FUNCTION_RX_PLACEHOLDER = {
+  description: '[Short description of the Function RX app]',
+  subtitle: '[One-line description needed]',
+} as const;
 
 /** The card layout shared by all five: the picture sits behind, the text column stays narrow. */
 const base = {
@@ -37,12 +33,15 @@ export const MOBILE_CASES: readonly CaseStudy[] = [
     ...base,
     bgHeight: 1319,
     bgSrc: '/images/landing/case-mob-instashowing-bg.webp',
-    description: 'Property showings scheduled and managed from the phone.',
+    description:
+      'We built a centralized platform for booking property showings, coordinating appointments, and managing offers, all in one place.',
     id: 'mob-instashowing',
     industry: 'Proptech',
     logo: {
-      ...svgLogo('InstaShowing', CLIENT_LOGOS.instashowingBrand, 180),
-      className: LOGO_CHIP,
+      alt: 'Instashowing',
+      height: 47.4,
+      src: '/images/mobile-app/logo-instashowing-light.svg',
+      width: 180,
     },
     stores: [
       {
@@ -52,15 +51,16 @@ export const MOBILE_CASES: readonly CaseStudy[] = [
       { href: 'https://apps.apple.com/us/app/instashowing/id1580970872', kind: 'app-store' },
     ],
     subtitle: 'From Showing Chaos to Seamless Scheduling',
-    tags: ['Showing scheduling'],
+    tags: ['Real-Time Market Visibility'],
     tintClassName: '[--case-tint:var(--color-brand-instashowing-deep)]',
-    title: 'InstaShowing',
+    title: 'Instashowing',
   },
   {
     ...base,
     bgHeight: 1377,
     bgSrc: '/images/landing/case-mob-stellargre-bg.webp',
-    description: 'Flashcards and quizzes that help students build GRE vocabulary.',
+    description:
+      'Engineered a digital learning experience that brings structured preparation, realistic practice, and performance insights together to help students prepare more effectively.',
     id: 'mob-stellargre',
     industry: 'Edtech',
     logo: svgLogo('StellarGRE', CLIENT_LOGOS.stellargreWhite, 280),
@@ -74,14 +74,14 @@ export const MOBILE_CASES: readonly CaseStudy[] = [
         kind: 'app-store',
       },
     ],
-    subtitle: 'GRE vocabulary, one deck at a time',
-    tags: ['GRE Preparation'],
+    subtitle: 'Rethinking How Students Prepare for the GRE',
+    tags: ['GRE Preparation', 'Personalized Learning'],
     tintClassName: '[--case-tint:var(--color-brand-stellargre-deep)]',
     title: 'StellarGRE',
   },
   {
     ...base,
-    ...placeholder('Function RX'),
+    ...FUNCTION_RX_PLACEHOLDER,
     bgSrc: '/images/landing/case-mob-functionrx-bg.webp',
     id: 'mob-functionrx',
     stores: [
@@ -92,15 +92,21 @@ export const MOBILE_CASES: readonly CaseStudy[] = [
       { href: 'https://apps.apple.com/us/app/functionrx/id6757368981', kind: 'app-store' },
     ],
     industry: 'Mobile app',
-    logo: { ...svgLogo('Function RX', CLIENT_LOGOS.functionrx, 140), className: LOGO_CHIP },
+    logo: {
+      alt: 'Function RX',
+      height: 48,
+      src: '/images/mobile-app/logo-functionrx-light.svg',
+      width: 140,
+    },
     tags: [],
     tintClassName: '[--case-tint:var(--color-brand-bliv-deep)]',
     title: 'Function RX',
   },
   {
     ...base,
-    ...placeholder('Wizard Bins & Auctions'),
     bgSrc: '/images/landing/case-mob-wizardbins-bg.webp',
+    description:
+      'We brought daily in-store deals and online auctions together through real-time bidding, inventory management, and seamless order fulfillment, powering 230,000+ listed items across 8 store locations and 9,000+ active buyers.',
     id: 'mob-wizardbins',
     stores: [
       {
@@ -109,9 +115,10 @@ export const MOBILE_CASES: readonly CaseStudy[] = [
       },
       { href: 'https://apps.apple.com/us/app/wizard-auctions/id6769445193', kind: 'app-store' },
     ],
-    industry: 'Mobile app',
+    industry: 'RetailTech',
     logo: svgLogo('Wizard Bins & Auctions', CLIENT_LOGOS.wizardbid, 220),
-    tags: [],
+    subtitle: 'More Ways to Discover Deals and Save on Everyday Finds',
+    tags: ['Online Auctions', 'Real-Time Bidding'],
     tintClassName: '[--case-tint:var(--color-brand-scholarden-deep)]',
     title: 'Wizard Bins & Auctions',
   },
