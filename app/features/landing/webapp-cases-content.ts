@@ -13,29 +13,36 @@ export const WEB_APP_CASES_COPY = {
   title: 'Web Apps We Have Built',
 } as const;
 
-/** The designers' stand-in lines for the Wizard Bins & Auctions card. Replace them once the final copy is written. */
-const WIZARD_BINS_PLACEHOLDER = {
-  description: '[Short description of the Wizard Bins and Auctions web app]',
-  subtitle: '[One-line description needed]',
-} as const;
-
-const [bliv, backops, instashowing] = pickCaseStudies(['bliv', 'backops', 'instashowing']);
+const [bliv, backops, instashowing, stellargre] = pickCaseStudies([
+  'bliv',
+  'backops',
+  'instashowing',
+  'stellargre',
+]);
 
 // It takes the InstaShowing card's layout (picture placement, tablet fade) and swaps in its own picture and logo.
 const wizardBins: CaseStudy = {
   ...instashowing,
-  ...WIZARD_BINS_PLACEHOLDER,
   bgHeight: 1320,
   bgSrc: '/images/landing/case-wizardbins-bg.webp',
   bgWidth: 2200,
   contentClassName: 'md:max-w-100',
+  description:
+    'We brought daily in-store deals and online auctions together through real-time bidding, inventory management, and seamless order fulfillment, powering 230,000+ listed items across 8 store locations and 9,000+ active buyers.',
   href: ALL_CASES_HREF,
   id: 'wizardbins',
-  industry: 'Web app',
+  industry: 'RetailTech',
   logo: svgLogo('Wizard Bins & Auctions', CLIENT_LOGOS.wizardbid, 220),
-  tags: [],
+  subtitle: 'More Ways to Discover Deals and Save on Everyday Finds',
+  tags: ['Online Auctions', 'Real-Time Bidding'],
   tintClassName: '[--case-tint:var(--color-brand-scholarden-deep)]',
   title: 'Wizard Bins & Auctions',
 };
 
-export const WEB_APP_CASES: readonly CaseStudy[] = [bliv, wizardBins, backops, instashowing];
+export const WEB_APP_CASES: readonly CaseStudy[] = [
+  bliv,
+  wizardBins,
+  backops,
+  instashowing,
+  stellargre,
+];

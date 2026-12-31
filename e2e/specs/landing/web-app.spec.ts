@@ -23,7 +23,7 @@ test.describe('Web app development page', () => {
     await webAppPage.expectHeroScreens([
       'Bliv product screen',
       'BackOps product screen',
-      'InstaShowing product screen',
+      'Instashowing product screen',
       'Wizard Bins & Auctions product screen',
     ]);
   });
@@ -38,7 +38,13 @@ test.describe('Web app development page', () => {
 
   test('the case cards come in the designed order', async ({ webAppPage }) => {
     await webAppPage.goto();
-    await webAppPage.expectCaseOrder(['Bliv', 'Wizard Bins & Auctions', 'BackOps', 'Instashowing']);
+    await webAppPage.expectCaseOrder([
+      'Bliv',
+      'Wizard Bins & Auctions',
+      'BackOps',
+      'Instashowing',
+      'StellarGRE',
+    ]);
   });
 
   test('the keycap links to the book-a-call target', async ({ webAppPage }) => {

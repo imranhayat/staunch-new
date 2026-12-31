@@ -47,7 +47,7 @@ export function WebAppHeroSection() {
           <CtaButton compact href={primaryCta.href} size="lg" variant="site-primary">
             {primaryCta.label}
           </CtaButton>
-          <CtaButton compact href={secondaryCta.href} size="lg" variant="site-white">
+          <CtaButton compact href={secondaryCta.href} size="lg" variant="site-glass">
             {secondaryCta.label}
           </CtaButton>
         </Entrance>
