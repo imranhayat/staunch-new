@@ -423,3 +423,24 @@ A third artifact, "Staunch Website: New pages", for three pages the designers dr
 - The reusable sections page no longer lists hero sections, the three home industry sections, `OutcomeStatsRowSection`, `ProptechServeSection`, `SiteNavbar` or `SiteFooter`. The navbar and footer stay in the bundle because every page board mounts them.
 - `CtaBanner` is one section with one copy (`CTA_COPY`, button "Let’s talk"). `CompanyCtaBanner` and `COMPANY_CTA` are removed; About us now shows the Home banner copy.
 - New canvas baseline: version `1798624099-46f3`.
+
+### Reopened scope: designer pull (2026-12-30)
+
+The page canvas `1cdeddcf-…` (live `1798640046-2fa2`) changed only in its Design System copy (`overrides.css`, `bundle.js`, the Investment photo), so the boards still match the baseline. The new pages canvas (live `1798653800-3ffc`) added the Web App page.
+
+Ported to the app (the designers' override blocks and bundle edits become component code):
+
+- EdTech "Solutions We Build": heading on one line on phones; shorter cards, 240px/300px pictures with edge fades, CRM screen from the right, bigger Mentorship and Test Prep pictures, tablet cards hug their content (`edtech-content.ts`, `EdtechSolutionCard.tsx`).
+- PropTech: hero is a dark map with six solution pins, an 8-second auto-pick, midnight sky and moon (`hero-map.css`, `HeroMap.tsx`, `HeroNight.tsx`); solution tiles show the title only on phones and open on tap (`SolutionTile.tsx`, `tile-open` variant); more room before "Who We Serve"; closed serve panels are dimmed, not blurred (`sharpClosed`); new Investment photo and crop.
+- Case study cards: 600px on phones with 8px side margin; below 1280px the cards lie one under another (`motion-case-stack.css`).
+- FAQ: no question open on load. Footer form: the industry question wraps on phones; "What are you looking for?" ends with a question mark.
+- Not ported yet: Test Preparation and Virtual Learning card colours below 1280px (no palette token within ΔE 3, waiting for a token decision); the Web App page (waiting for route and placeholder-copy decisions).
+
+### Reopened scope: Web App page and card washes (2026-12-31)
+
+- The Web App page from the New pages canvas (version `1798699925-d07e`) is built in the app at `/services/web-app-development` (spec 027). The page files in `design/new-pages/` are not mirrored or accepted yet.
+- The Test Preparation and Virtual Learning gradients are in as the new `haze` palette family (spec 019).
+
+## Reopened scope: Mobile App page (2026-12-31)
+
+Re-pulled "Staunch Website: New pages" (`1798703577-3ac4`): the Web App board changed only in its call-to-action background (DC-0011); the Mobile App page was built as spec 028. The old-pages canvas (`1798701681-f5ab`) has no changes to port.
