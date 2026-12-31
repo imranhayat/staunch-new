@@ -45,7 +45,6 @@ export function FaqSection({ category = 'home', className, flushTop = false }: F
           aria-label="Frequently asked questions"
           className="w-full"
           collapsible
-          defaultValue={items[0]?.value}
           type="single"
           variant="site-faq"
         >

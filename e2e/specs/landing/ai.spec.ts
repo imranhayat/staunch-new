@@ -69,9 +69,9 @@ test.describe('AI services page', () => {
     });
   }
 
-  test('the first FAQ question is open on load and another opens on click', async ({ aiPage }) => {
+  test('every FAQ question is closed on load and one opens on click', async ({ aiPage }) => {
     await aiPage.goto();
-    await aiPage.expectFaqOpenOnLoad(
+    await aiPage.expectFaqClosedOnLoad(
       'How do you identify the right AI opportunities for our business?',
     );
     await aiPage.expectFaqAnswerOpens(

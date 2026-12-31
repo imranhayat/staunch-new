@@ -92,9 +92,9 @@ test.describe('Healthtech page', () => {
     );
   });
 
-  test('the first FAQ question is open on load', async ({ healthtechPage }) => {
+  test('every FAQ question is closed on load', async ({ healthtechPage }) => {
     await healthtechPage.goto();
-    await healthtechPage.expectFaqOpenOnLoad('Is Staunch HIPAA compliant?');
+    await healthtechPage.expectFaqClosedOnLoad('Is Staunch HIPAA compliant?');
   });
 
   for (const width of WIDTHS) {

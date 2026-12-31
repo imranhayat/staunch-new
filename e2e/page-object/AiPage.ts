@@ -36,10 +36,10 @@ export class AiPage extends BasePage {
     }
   }
 
-  async expectFaqOpenOnLoad(question: string) {
+  async expectFaqClosedOnLoad(question: string) {
     await expect(this.faq.getByRole('button', { name: question })).toHaveAttribute(
       'aria-expanded',
-      'true',
+      'false',
     );
   }
 
