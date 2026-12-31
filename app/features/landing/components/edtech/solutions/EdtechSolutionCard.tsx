@@ -26,7 +26,12 @@ export function EdtechSolutionCard({ className, delay = 0, solution }: EdtechSol
   const { handlers, open } = useCardReveal();
 
   return (
-    <Appear className={cn('flex', className)} delay={delay} preset="lift" trigger="in-view">
+    <Appear
+      className={cn('flex md:max-xl:self-start', className)}
+      delay={delay}
+      preset="lift"
+      trigger="in-view"
+    >
       <div
         className={cn(
           'group relative flex w-full rounded-3xl border border-solid p-1 transition-colors duration-300 ease-out outline-none focus-visible:shadow-focus motion-reduce:transition-none',
@@ -47,7 +52,7 @@ export function EdtechSolutionCard({ className, delay = 0, solution }: EdtechSol
         >
           <div
             className={cn(
-              'relative z-10 p-6 transition-colors duration-300 ease-out group-data-[open=true]:text-white motion-reduce:transition-none xl:absolute xl:p-0',
+              'relative z-10 p-6 max-md:p-5 transition-colors duration-300 ease-out group-data-[open=true]:text-white motion-reduce:transition-none xl:absolute xl:p-0',
               dark ? 'text-white' : 'text-neutral-2200 dark:text-white',
               solution.textClassName,
             )}
@@ -60,7 +65,7 @@ export function EdtechSolutionCard({ className, delay = 0, solution }: EdtechSol
             {solution.description ? (
               <p
                 className={cn(
-                  'mt-3 font-display text-body-lg font-medium transition-colors duration-300 ease-out group-data-[open=true]:text-white motion-reduce:transition-none',
+                  'mt-3 max-md:mt-2 font-display text-body-lg max-md:text-body-base font-medium transition-colors duration-300 ease-out group-data-[open=true]:text-white motion-reduce:transition-none',
                   dark ? 'text-white' : 'text-neutral-850 dark:text-neutral-300',
                 )}
               >
@@ -68,12 +73,12 @@ export function EdtechSolutionCard({ className, delay = 0, solution }: EdtechSol
               </p>
             ) : null}
           </div>
-          <div className="flex-1 overflow-hidden xl:absolute xl:inset-0">
+          <div className="flex-1 overflow-hidden max-xl:flex max-xl:flex-col max-xl:justify-end xl:absolute xl:inset-0">
             <img
               alt=""
               aria-hidden
               className={cn(
-                'block size-full object-cover xl:absolute xl:aspect-auto xl:h-auto xl:max-w-none',
+                'block size-full object-cover max-xl:flex-none xl:absolute xl:aspect-auto xl:h-auto xl:max-w-none',
                 solution.stackedArtClassName,
                 solution.artClassName,
               )}

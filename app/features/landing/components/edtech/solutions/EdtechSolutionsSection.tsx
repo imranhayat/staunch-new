@@ -20,7 +20,7 @@ export function EdtechSolutionsSection() {
             description={EDTECH_SOLUTIONS_COPY.description}
             descriptionClassName="max-w-162 font-sans text-body-lg font-medium text-neutral-300"
             title={EDTECH_SOLUTIONS_COPY.title}
-            titleClassName="max-w-204 text-h2 font-medium"
+            titleClassName="max-w-204 text-h2 font-medium max-md:text-[length:min(--spacing(7),calc((100vw-(--spacing(8)))/13))] max-md:whitespace-nowrap"
             titleId={TITLE_ID}
           />
         </div>

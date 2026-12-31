@@ -50,9 +50,9 @@ test.describe('Edtech page', () => {
     await edtechPage.openServePanel('Test prep and tutoring institutes');
   });
 
-  test('the first question is open on load', async ({ edtechPage }) => {
+  test('every question is closed on load', async ({ edtechPage }) => {
     await edtechPage.goto();
-    await edtechPage.expectFaqOpenOnLoad('What does a project cost?');
+    await edtechPage.expectFaqClosedOnLoad('What does a project cost?');
   });
 
   for (const width of WIDTHS) {
