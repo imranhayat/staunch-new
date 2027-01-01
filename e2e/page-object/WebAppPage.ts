@@ -16,7 +16,7 @@ export class WebAppPage extends BasePage {
   }
 
   async expectLoaded() {
-    await expect(this.heading).toHaveText('From idea to web app. Without the long wait');
+    await expect(this.heading).toHaveText('From idea to web app. Without the long wait.');
   }
 
   async expectNoHorizontalOverflow() {

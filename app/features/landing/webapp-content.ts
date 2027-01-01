@@ -16,7 +16,7 @@ export const WEB_APP_HERO_COPY = {
   ],
   secondaryCta: { href: '#web-app-cases', label: 'View our work' },
   sky: { height: 1238, src: `${IMAGES}/hero-sky.webp`, width: 2200 },
-  title: 'From idea to web app. Without the long wait',
+  title: ['From idea to web app.', 'Without the long wait.'],
 } as const;
 
 export const WEB_APP_STATS: readonly CaseStat[] = [

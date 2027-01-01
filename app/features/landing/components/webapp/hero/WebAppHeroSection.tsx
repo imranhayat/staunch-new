@@ -32,9 +32,12 @@ export function WebAppHeroSection() {
       />
       <div className="web-hero-copy relative z-2 mx-auto flex w-full max-w-240 flex-col items-center gap-4 px-(--page-gutter) pt-(--hero-top) text-center">
         <h1 className="text-h1 font-medium" id="web-app-hero-title">
-          <Entrance as="span" className="block">
-            {title}
-          </Entrance>
+          {title.map((line, index) => (
+            <Entrance as="span" className="block" delayMs={index * 100} key={line}>
+              {index > 0 ? ' ' : null}
+              {line}
+            </Entrance>
+          ))}
         </h1>
         <Entrance
           as="p"
