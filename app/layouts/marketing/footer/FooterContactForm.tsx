@@ -81,7 +81,10 @@ export function FooterContactForm() {
                 validate={emailSchema}
               />
             </SiteField>
-            <SiteField label="Which industry does your business operate in?">
+            <SiteField
+              label="Which industry does your business operate in?"
+              phoneLabel="Your industry"
+            >
               <FooterSelectField
                 form={form}
                 label="Which industry does your business operate in?"

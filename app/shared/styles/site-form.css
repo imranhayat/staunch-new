@@ -246,6 +246,17 @@
   color: var(--color-danger-150);
 }
 
+/* One error outline, the field's own: the control adds no second ring or shake, and its message reads clearly. */
+[data-surface='site-form'] .site-field [data-slot='dropdown-trigger'][data-invalid],
+[data-surface='site-form'] .site-field [data-slot='input-container'][data-invalid] {
+  animation: none;
+  box-shadow: none;
+}
+
+[data-surface='site-form'] p.text-fg-danger {
+  color: var(--color-danger-soft);
+}
+
 /* Dropdown: trigger text, caret and the light option panel. */
 [data-surface='site-form'] .site-field [data-slot='dropdown-trigger'] {
   height: 56px;
