@@ -57,8 +57,8 @@ test.describe('navbar on desktop', () => {
     await navbarPage.focusTriggerAndPressArrowDown('What we do');
     await expect(navbarPage.panelLink('Web App Development')).toBeFocused();
     await navbarPage.pressKey('ArrowDown');
-    await expect(navbarPage.panelLink('Custom Software Development')).toBeFocused();
-    await navbarPage.expectPreview('One system that connects the tools you already run');
+    await expect(navbarPage.panelLink('Mobile App Development')).toBeFocused();
+    await navbarPage.expectPreview('One codebase, smooth on every device');
   });
 
   test('hovering Expertise lists every industry and closes the other group', async ({

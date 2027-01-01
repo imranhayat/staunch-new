@@ -49,6 +49,20 @@ export const NAV_PANELS: Readonly<Record<string, NavPanelContent>> = {
         tags: ['React', 'Next.js', 'Node'],
       },
       {
+        blurb: 'One codebase, smooth on every device.',
+        description: 'iOS and Android, built to feel native',
+        href: '/services/mobile-app-development',
+        icon: SERVICE_ICONS.terminalOutline,
+        image: {
+          alt: 'A property viewing app on two phones',
+          height: 1252,
+          src: '/images/nav/nav-mobile.webp',
+          width: 1440,
+        },
+        label: 'Mobile App Development',
+        tags: ['iOS', 'Android', 'React Native'],
+      },
+      {
         blurb: 'One system that connects the tools you already run.',
         description: 'Systems that fit your workflow',
         href: '/services/custom-software-development',
@@ -75,20 +89,6 @@ export const NAV_PANELS: Readonly<Record<string, NavPanelContent>> = {
         },
         label: 'AI Development',
         tags: ['LLM apps', 'Agents', 'RAG'],
-      },
-      {
-        blurb: 'One codebase, smooth on every device.',
-        description: 'iOS and Android, built to feel native',
-        href: '/services/mobile-app-development',
-        icon: SERVICE_ICONS.terminalOutline,
-        image: {
-          alt: 'A property viewing app on two phones',
-          height: 1252,
-          src: '/images/nav/nav-mobile.webp',
-          width: 1440,
-        },
-        label: 'Mobile App Development',
-        tags: ['iOS', 'Android', 'React Native'],
       },
       {
         blurb: 'Clickable prototypes before a line of production code.',

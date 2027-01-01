@@ -38,6 +38,11 @@ export const SITE_NAV: readonly SiteNavItem[] = [
         label: 'Web App Development',
       },
       {
+        href: '/services/mobile-app-development',
+        icon: SERVICE_ICONS.terminalOutline,
+        label: 'Mobile App Development',
+      },
+      {
         href: '/services/custom-software-development',
         icon: SERVICE_ICONS.desktopComputerOutline,
         label: 'Custom Software Development',
@@ -46,11 +51,6 @@ export const SITE_NAV: readonly SiteNavItem[] = [
         href: '/services/ai-development-services',
         icon: SERVICE_ICONS.sparklesOutline,
         label: 'AI Development',
-      },
-      {
-        href: '/services/mobile-app-development',
-        icon: SERVICE_ICONS.terminalOutline,
-        label: 'Mobile App Development',
       },
       {
         external: true,
