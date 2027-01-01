@@ -35,4 +35,9 @@
   .case-stack div:has(> article) {
     margin-inline: --spacing(2);
   }
+
+  /* The service pages run their cards the full width of the page, as the designers' boards do. */
+  .case-stack-flush div:has(> article) {
+    margin-inline: 0;
+  }
 }

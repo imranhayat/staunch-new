@@ -19,7 +19,7 @@ interface CaseStudyStackProps {
 export function CaseStudyStack({ cases, className, shortPhoneArt }: CaseStudyStackProps) {
   return (
     <RecedeStack
-      className={cn('case-stack', className)}
+      className={cn('case-stack', shortPhoneArt && 'case-stack-flush', className)}
       items={cases.map((study) => ({
         content: <CaseStudyCard shortPhoneArt={shortPhoneArt} study={study} />,
         id: study.id,
