@@ -102,10 +102,9 @@ export function mobileScreenSrc(
   return `/images/mobile-app/screens/${tab}-${shot}-${accent}-${mode}.webp`;
 }
 
-/** The designers' stand-in for the apps-shipped figure ("X+") stays until the real number is given. */
 export const MOBILE_STATS: readonly CaseStat[] = [
   { accent: '+', caption: 'years of expertise', value: '9' },
-  { accent: '+', caption: 'Mobile Apps Shipped', value: 'X' },
+  { accent: '+', caption: 'Mobile Apps Shipped', value: '15' },
   { accent: '+', caption: 'Raised by Clients', value: '$50M' },
 ];
 

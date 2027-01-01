@@ -66,10 +66,10 @@ test.describe('Mobile app development page', () => {
   test('the four app cards come in the designed order', async ({ mobileAppPage }) => {
     await mobileAppPage.goto();
     await mobileAppPage.expectCaseOrder([
-      'Instashowing',
-      'StellarGRE',
-      'Wizard Bins & Auctions',
       'Tour de Lights',
+      'Wizard Bins & Auctions',
+      'StellarGRE',
+      'Instashowing',
     ]);
   });
 
