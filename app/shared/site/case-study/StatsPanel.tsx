@@ -7,6 +7,7 @@ import { ScrollReveal } from '@/shared/motion/scroll/scroll-reveal';
 
 import { CaseContainer } from './CaseContainer';
 import { CaseImg } from './CaseImg';
+import { StatRoll } from './StatRoll';
 import type { CaseImage, CaseStat } from './types';
 
 export type StatsPanelProps = {
@@ -51,7 +52,7 @@ function StatValue({
             'text-42 leading-11 font-medium tracking-normal text-neutral-1950 dark:text-white',
         )}
       >
-        {stat.value}
+        <StatRoll value={stat.value} />
       </span>
       {stat.accent ? (
         <span
