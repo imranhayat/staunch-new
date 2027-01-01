@@ -33,8 +33,8 @@ export const MOBILE_CASES: readonly CaseStudy[] = [
     logo: boxedLogo(
       'Tour de Lights',
       '/images/mobile-app/logo-tourdelights-white.png',
-      166,
-      74,
+      137,
+      61,
       'mt-1',
     ),
     stores: [
@@ -82,7 +82,7 @@ export const MOBILE_CASES: readonly CaseStudy[] = [
       '/images/mobile-app/logo-instashowing-light.svg',
       210,
       60,
-      'mt-1 -ml-1',
+      'mt-1 -ml-0.75',
     ),
     stores: [
       {
@@ -104,7 +104,7 @@ export const MOBILE_CASES: readonly CaseStudy[] = [
       'Engineered a digital learning experience that brings structured preparation, realistic practice, and performance insights together to help students prepare more effectively.',
     id: 'mob-stellargre',
     industry: 'Edtech',
-    logo: boxedLogo('StellarGRE', CLIENT_LOGOS.stellargreWhite.src, 243, 57, 'mt-1.5 -ml-1'),
+    logo: boxedLogo('StellarGRE', CLIENT_LOGOS.stellargreWhite.src, 243, 57, 'mt-1.5 -ml-0.75'),
     stores: [
       {
         href: 'https://play.google.com/store/apps/details?id=co.systemplus.stellargre',
