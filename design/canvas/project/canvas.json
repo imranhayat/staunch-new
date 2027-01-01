@@ -2,24 +2,6 @@
   "v": 3,
   "attachments": {},
   "boards": {
-    "Assets.dc.html": {
-      "expand": "fill",
-      "h": 1000,
-      "is_interactive": true,
-      "title": "Assets browser",
-      "w": 1440,
-      "x": 0,
-      "y": 1100
-    },
-    "Page-Landing-1440.dc.html": {
-      "expand": "fill",
-      "h": 8000,
-      "is_interactive": true,
-      "title": "Home · 1440",
-      "w": 1440,
-      "x": 0,
-      "y": 2300
-    },
     "Page-Landing-768.dc.html": {
       "expand": "fill",
       "h": 8000,
@@ -37,15 +19,6 @@
       "w": 320,
       "x": 2368,
       "y": 2300
-    },
-    "Page-AiServices-1440.dc.html": {
-      "expand": "fill",
-      "h": 8000,
-      "is_interactive": true,
-      "title": "AI services · 1440",
-      "w": 1440,
-      "x": 0,
-      "y": 21794
     },
     "Page-AiServices-768.dc.html": {
       "expand": "fill",
@@ -65,15 +38,6 @@
       "x": 2368,
       "y": 21794
     },
-    "Page-Healthtech-1440.dc.html": {
-      "expand": "fill",
-      "h": 8000,
-      "is_interactive": true,
-      "title": "Healthtech · 1440",
-      "w": 1440,
-      "x": 0,
-      "y": 34106
-    },
     "Page-Healthtech-768.dc.html": {
       "expand": "fill",
       "h": 8000,
@@ -91,15 +55,6 @@
       "w": 320,
       "x": 2368,
       "y": 34106
-    },
-    "Page-Edtech-1440.dc.html": {
-      "expand": "fill",
-      "h": 8000,
-      "is_interactive": true,
-      "title": "Edtech · 1440",
-      "w": 1440,
-      "x": 0,
-      "y": 51313
     },
     "Page-Edtech-768.dc.html": {
       "expand": "fill",
@@ -119,15 +74,6 @@
       "x": 2368,
       "y": 51313
     },
-    "Page-Proptech-1440.dc.html": {
-      "expand": "fill",
-      "h": 8000,
-      "is_interactive": true,
-      "title": "Proptech · 1440",
-      "w": 1440,
-      "x": 0,
-      "y": 60510
-    },
     "Page-Proptech-768.dc.html": {
       "expand": "fill",
       "h": 8000,
@@ -145,15 +91,6 @@
       "w": 320,
       "x": 2368,
       "y": 60510
-    },
-    "Page-Company-1440.dc.html": {
-      "expand": "fill",
-      "h": 7885,
-      "is_interactive": true,
-      "title": "About us · 1440",
-      "w": 1440,
-      "x": 0,
-      "y": 69863
     },
     "Page-Company-768.dc.html": {
       "expand": "fill",
@@ -173,15 +110,6 @@
       "x": 2368,
       "y": 69863
     },
-    "Page-CaseStudy_backops-1440.dc.html": {
-      "expand": "fill",
-      "h": 8000,
-      "is_interactive": true,
-      "title": "Case study: backops · 1440",
-      "w": 1440,
-      "x": 0,
-      "y": 77908
-    },
     "Page-CaseStudy_backops-768.dc.html": {
       "expand": "fill",
       "h": 8000,
@@ -199,15 +127,6 @@
       "w": 320,
       "x": 2368,
       "y": 77908
-    },
-    "Page-CaseStudy_bliv-1440.dc.html": {
-      "expand": "fill",
-      "h": 8000,
-      "is_interactive": true,
-      "title": "Case study: bliv · 1440",
-      "w": 1440,
-      "x": 0,
-      "y": 91927
     },
     "Page-CaseStudy_bliv-768.dc.html": {
       "expand": "fill",
@@ -227,15 +146,6 @@
       "x": 2368,
       "y": 91927
     },
-    "Page-CaseStudy_homebldr-1440.dc.html": {
-      "expand": "fill",
-      "h": 8000,
-      "is_interactive": true,
-      "title": "Case study: homebldr · 1440",
-      "w": 1440,
-      "x": 0,
-      "y": 109020
-    },
     "Page-CaseStudy_homebldr-768.dc.html": {
       "expand": "fill",
       "h": 8000,
@@ -253,15 +163,6 @@
       "w": 320,
       "x": 2368,
       "y": 109020
-    },
-    "Page-CaseStudy_instashowing-1440.dc.html": {
-      "expand": "fill",
-      "h": 8000,
-      "is_interactive": true,
-      "title": "Case study: instashowing · 1440",
-      "w": 1440,
-      "x": 0,
-      "y": 121634
     },
     "Page-CaseStudy_instashowing-768.dc.html": {
       "expand": "fill",
@@ -281,15 +182,6 @@
       "x": 2368,
       "y": 121634
     },
-    "Page-CaseStudy_karpa-1440.dc.html": {
-      "expand": "fill",
-      "h": 8000,
-      "is_interactive": true,
-      "title": "Case study: karpa · 1440",
-      "w": 1046,
-      "x": 0,
-      "y": 134014
-    },
     "Page-CaseStudy_karpa-768.dc.html": {
       "expand": "fill",
       "h": 8000,
@@ -308,15 +200,6 @@
       "x": 2368,
       "y": 134014
     },
-    "Page-CaseStudy_saferhealth-1440.dc.html": {
-      "expand": "fill",
-      "h": 8000,
-      "is_interactive": true,
-      "title": "Case study: saferhealth · 1440",
-      "w": 1440,
-      "x": 0,
-      "y": 150100
-    },
     "Page-CaseStudy_saferhealth-768.dc.html": {
       "expand": "fill",
       "h": 8000,
@@ -334,6 +217,123 @@
       "w": 320,
       "x": 2368,
       "y": 150100
+    },
+    "Page-Landing-1440.dc.html": {
+      "x": 0,
+      "y": 2300,
+      "w": 1440,
+      "h": 8000,
+      "title": "Home · 1440",
+      "is_interactive": true,
+      "expand": "fill"
+    },
+    "Page-AiServices-1440.dc.html": {
+      "x": 0,
+      "y": 21551,
+      "w": 1440,
+      "h": 8000,
+      "title": "AI services · 1440",
+      "is_interactive": true,
+      "expand": "fill"
+    },
+    "Page-Healthtech-1440.dc.html": {
+      "x": 0,
+      "y": 33672,
+      "w": 1440,
+      "h": 8000,
+      "title": "Healthtech · 1440",
+      "is_interactive": true,
+      "expand": "fill"
+    },
+    "Page-Edtech-1440.dc.html": {
+      "x": 0,
+      "y": 52509,
+      "w": 1440,
+      "h": 8000,
+      "title": "Edtech · 1440",
+      "is_interactive": true,
+      "expand": "fill"
+    },
+    "Page-Proptech-1440.dc.html": {
+      "x": 0,
+      "y": 61573,
+      "w": 1440,
+      "h": 8000,
+      "title": "Proptech · 1440",
+      "is_interactive": true,
+      "expand": "fill"
+    },
+    "Page-Company-1440.dc.html": {
+      "x": 0,
+      "y": 70794,
+      "w": 1440,
+      "h": 7687,
+      "title": "About us · 1440",
+      "is_interactive": true,
+      "expand": "fill"
+    },
+    "Page-CaseStudy_backops-1440.dc.html": {
+      "x": 0,
+      "y": 78641,
+      "w": 1440,
+      "h": 8000,
+      "title": "Case study: backops · 1440",
+      "is_interactive": true,
+      "expand": "fill"
+    },
+    "Page-CaseStudy_bliv-1440.dc.html": {
+      "x": 0,
+      "y": 92280,
+      "w": 1440,
+      "h": 8000,
+      "title": "Case study: bliv · 1440",
+      "is_interactive": true,
+      "expand": "fill"
+    },
+    "Page-CaseStudy_homebldr-1440.dc.html": {
+      "x": 0,
+      "y": 109237,
+      "w": 1440,
+      "h": 8000,
+      "title": "Case study: homebldr · 1440",
+      "is_interactive": true,
+      "expand": "fill"
+    },
+    "Page-CaseStudy_instashowing-1440.dc.html": {
+      "x": 0,
+      "y": 121506,
+      "w": 1440,
+      "h": 8000,
+      "title": "Case study: instashowing · 1440",
+      "is_interactive": true,
+      "expand": "fill"
+    },
+    "Page-CaseStudy_karpa-1440.dc.html": {
+      "x": 0,
+      "y": 133582,
+      "w": 1440,
+      "h": 8000,
+      "title": "Case study: karpa · 1440",
+      "is_interactive": true,
+      "expand": "fill"
+    },
+    "Page-CaseStudy_saferhealth-1440.dc.html": {
+      "x": 0,
+      "y": 149162,
+      "w": 1440,
+      "h": 8000,
+      "title": "Case study: saferhealth · 1440",
+      "is_interactive": true,
+      "expand": "fill"
+    },
+    "Assets.dc.html": {
+      "x": 0,
+      "y": 1100,
+      "w": 1440,
+      "h": 1000,
+      "title": "Assets browser",
+      "is_interactive": true,
+      "expand": "fill"
     }
   },
   "createdOnFiles": {
@@ -342,52 +342,52 @@
   },
   "designSystems": [
     {
-      "artifact": "https://claude.ai/artifact/SJuwmLF4kJeL8KUG4ga8fK",
-      "copiedAt": "2026-12-28T07:09:37.855Z",
-      "namespace": "staunch",
       "title": "Staunch",
-      "version": "1798441716-db69"
+      "namespace": "staunch",
+      "artifact": "https://claude.ai/artifact/SJuwmLF4kJeL8KUG4ga8fK",
+      "version": "1798441716-db69",
+      "copiedAt": "2027-01-01T07:56:02.591Z"
     }
   ],
   "launch": {},
   "notes": {},
   "order": [
-    "Page-Landing-1440.dc.html",
     "Page-Landing-768.dc.html",
     "Page-Landing-320.dc.html",
-    "Page-AiServices-1440.dc.html",
     "Page-AiServices-768.dc.html",
     "Page-AiServices-320.dc.html",
-    "Page-Healthtech-1440.dc.html",
     "Page-Healthtech-768.dc.html",
     "Page-Healthtech-320.dc.html",
-    "Page-Edtech-1440.dc.html",
     "Page-Edtech-768.dc.html",
     "Page-Edtech-320.dc.html",
-    "Page-Proptech-1440.dc.html",
     "Page-Proptech-768.dc.html",
     "Page-Proptech-320.dc.html",
-    "Page-Company-1440.dc.html",
     "Page-Company-768.dc.html",
     "Page-Company-320.dc.html",
-    "Page-CaseStudy_backops-1440.dc.html",
     "Page-CaseStudy_backops-768.dc.html",
     "Page-CaseStudy_backops-320.dc.html",
-    "Page-CaseStudy_bliv-1440.dc.html",
     "Page-CaseStudy_bliv-768.dc.html",
     "Page-CaseStudy_bliv-320.dc.html",
-    "Page-CaseStudy_homebldr-1440.dc.html",
     "Page-CaseStudy_homebldr-768.dc.html",
     "Page-CaseStudy_homebldr-320.dc.html",
-    "Page-CaseStudy_instashowing-1440.dc.html",
     "Page-CaseStudy_instashowing-768.dc.html",
     "Page-CaseStudy_instashowing-320.dc.html",
-    "Page-CaseStudy_karpa-1440.dc.html",
     "Page-CaseStudy_karpa-768.dc.html",
     "Page-CaseStudy_karpa-320.dc.html",
-    "Page-CaseStudy_saferhealth-1440.dc.html",
     "Page-CaseStudy_saferhealth-768.dc.html",
     "Page-CaseStudy_saferhealth-320.dc.html",
+    "Page-Landing-1440.dc.html",
+    "Page-AiServices-1440.dc.html",
+    "Page-Healthtech-1440.dc.html",
+    "Page-Edtech-1440.dc.html",
+    "Page-Proptech-1440.dc.html",
+    "Page-Company-1440.dc.html",
+    "Page-CaseStudy_backops-1440.dc.html",
+    "Page-CaseStudy_bliv-1440.dc.html",
+    "Page-CaseStudy_homebldr-1440.dc.html",
+    "Page-CaseStudy_instashowing-1440.dc.html",
+    "Page-CaseStudy_karpa-1440.dc.html",
+    "Page-CaseStudy_saferhealth-1440.dc.html",
     "Assets.dc.html"
   ],
   "pages": [],
