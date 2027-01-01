@@ -85,3 +85,10 @@ The hero is no longer white. A ribbed purple picture (`mobile-hero-glow.webp`) r
 ### Reopened 2026-12-31 (version `1798731338-f990`, DC-0044, DC-0045)
 
 The Maintain stage reads "the live mobile app" here. DC-0045 (Function RX off the page) matches the removal already made; the designers keep its content hidden behind a flag for later.
+
+### Reopened 2027-01-01 (version `1798786059-6839`, DC-0047)
+
+- The apps-shipped stat is "15+" (the "X+" stand-in is gone).
+- AC: THE case order SHALL be Tour de Lights, Wizard Bins & Auctions, StellarGRE, Instashowing. The Tour de Lights card uses the one-colour white logo (`logo-tourdelights-white.png`, 166 by 74).
+- Stat figures roll in (shared `StatRoll`) and the Services menu order changed, as on the Web App page.
+- Open: the designers say the Instashowing Google Play link is not working. The page still links it until they give a working one.

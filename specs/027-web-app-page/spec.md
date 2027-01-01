@@ -90,3 +90,7 @@ The hero's "View our work" is a glass button (`site-glass`), not white. The Wiza
 ### Reopened 2026-12-31 (version `1798731338-f990`, DC-0044)
 
 The Maintain stage reads "the live web app" here (shared `PinnedProcessSection` takes a `subject`). The stats card is now full width from 640 to 899px (it was capped at 340px from 768px, so "$50M+" spilled out).
+
+### Reopened 2027-01-01 (version `1798786059-6839`, DC-0047)
+
+The hero headline is two lines, "From idea to web app." then "Without the long wait.". The stat figures roll in digit by digit (`StatRoll`, shared by every stats card). The Services menu now lists Web App, Mobile App, Custom Software, AI, UI UX. The designers' "View case study" note (no destination until detail pages exist) does not apply here: cards keep linking to Our work.
