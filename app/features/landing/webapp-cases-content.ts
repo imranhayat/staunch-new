@@ -23,19 +23,25 @@ const [blivCase, backopsCase, instashowingCase, stellargreCase] = pickCaseStudie
 // Each logo gets a box sized by its visible artwork, so the five read as the same weight on one left edge.
 const bliv: CaseStudy = {
   ...blivCase,
-  logo: boxedLogo('Bliv', blivCase.logo.src, 131, 71, '-ml-0.5'),
+  logo: boxedLogo('Bliv', blivCase.logo.src, 131, 71, '-mt-px -ml-0.5'),
 };
 const backops: CaseStudy = {
   ...backopsCase,
-  logo: boxedLogo(backopsCase.logo.alt, backopsCase.logo.src, 180, 42, 'mt-3 brightness-0 invert'),
+  logo: boxedLogo(
+    backopsCase.logo.alt,
+    backopsCase.logo.src,
+    180,
+    42,
+    'mt-3.25 brightness-0 invert',
+  ),
 };
 const instashowing: CaseStudy = {
   ...instashowingCase,
-  logo: boxedLogo('Instashowing', instashowingCase.logo.src, 204, 54, 'mt-2'),
+  logo: boxedLogo('Instashowing', instashowingCase.logo.src, 204, 54, 'mt-1.75'),
 };
 const stellargre: CaseStudy = {
   ...stellargreCase,
-  logo: boxedLogo('StellarGRE', stellargreCase.logo.src, 243, 57, 'mt-1.5 -ml-1'),
+  logo: boxedLogo('StellarGRE', stellargreCase.logo.src, 243, 57, 'mt-1.5 -ml-0.75'),
 };
 
 // It takes the InstaShowing card's layout (picture placement, tablet fade) and swaps in its own picture and logo.
