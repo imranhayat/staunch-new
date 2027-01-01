@@ -21,7 +21,7 @@
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  padding-top: --spacing(38);
+  padding-top: calc(--spacing(17) + var(--section-gap));
   border-radius: var(--radius-5xl);
   background: linear-gradient(
     to bottom,
@@ -278,7 +278,7 @@
 
 @media (max-width: 767.98px) {
   .csd-panel {
-    padding-top: --spacing(28);
+    padding-top: calc(--spacing(20) + var(--section-gap));
   }
 }
 
