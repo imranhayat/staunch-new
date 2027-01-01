@@ -10,7 +10,7 @@ export function WebAppPage() {
       <WebAppHeroSection />
       <LogoWall className="pt-(--section-gap) pb-0" compact />
       <WebAppResults />
-      <PinnedProcessSection id="web-app-process" />
+      <PinnedProcessSection id="web-app-process" subject="web app" />
       <WebAppCasesSection />
     </>
   );

@@ -86,3 +86,7 @@ The hero's "View our work" is a glass button (`site-glass`), not white. The Wiza
 
 - DC-0035: below 1024px the client logo row rotates through all 21 logos in three slots (shared with the Mobile App page).
 - DC-0034: the five case card logos sit in boxes sized by their visible artwork on one left edge; the BackOps logo stays white.
+
+### Reopened 2026-12-31 (version `1798731338-f990`, DC-0044)
+
+The Maintain stage reads "the live web app" here (shared `PinnedProcessSection` takes a `subject`). The stats card is now full width from 640 to 899px (it was capped at 340px from 768px, so "$50M+" spilled out).

@@ -3,13 +3,15 @@ import { useMemo, useRef } from 'react';
 import { cn } from '@/shared/lib/utils';
 import { Appear } from '@/shared/motion/reveal';
 
-import { WEB_APP_PROCESS, WEB_APP_PROCESS_COPY } from '../../webapp-content';
+import { processStages, type ProcessSubject, WEB_APP_PROCESS_COPY } from '../../webapp-content';
 import { ProcessCard } from './ProcessCard';
 import { usePinnedProcess } from './use-pinned-process';
 
 interface PinnedProcessSectionProps {
   /** The section's id; the heading's id is `<id>-title`. */
   id: string;
+  /** What the Maintain stage says it watches over: "the live web app", "the live software". */
+  subject: ProcessSubject;
 }
 
 /**
@@ -17,7 +19,7 @@ interface PinnedProcessSectionProps {
  * them), then moves on after the sixth. Without scripting, under reduced motion, or on a screen too short or tall to
  * pin, it is a plain list of open cards.
  */
-export function PinnedProcessSection({ id }: PinnedProcessSectionProps) {
+export function PinnedProcessSection({ id, subject }: PinnedProcessSectionProps) {
   const track = useRef<HTMLDivElement>(null);
   const section = useRef<HTMLElement>(null);
   const head = useRef<HTMLDivElement>(null);
@@ -26,6 +28,7 @@ export function PinnedProcessSection({ id }: PinnedProcessSectionProps) {
   const refs = useMemo(() => ({ frame, head, list, section, track }), []);
   const pinned = usePinnedProcess(refs);
   const titleId = `${id}-title`;
+  const stages = useMemo(() => processStages(subject), [subject]);
 
   return (
     <div ref={track}>
@@ -89,7 +92,7 @@ export function PinnedProcessSection({ id }: PinnedProcessSectionProps) {
               )}
               ref={list}
             >
-              {WEB_APP_PROCESS.map((stage, index) => (
+              {stages.map((stage, index) => (
                 <ProcessCard index={index} key={stage.id} open={!pinned} stage={stage} />
               ))}
             </ol>

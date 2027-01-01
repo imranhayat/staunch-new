@@ -17,7 +17,7 @@ export function MobileAppPage() {
       <MobileHeroSection />
       <LogoWall className="pt-(--section-gap) pb-0" compact />
       <MobileResults />
-      <PinnedProcessSection id="mobile-process" />
+      <PinnedProcessSection id="mobile-process" subject="mobile app" />
       <MobileCasesSection />
       <EngagementSection className="py-(--section-gap)" copy={COPY} />
       <FaqSection category="mobile-app" />

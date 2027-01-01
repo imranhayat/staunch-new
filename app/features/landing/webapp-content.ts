@@ -53,6 +53,13 @@ export const WEB_APP_PROCESS_COPY = {
   title: 'Our Approach',
 } as const;
 
+/** What the Maintain stage says it watches over; each page names its own product. */
+export type ProcessSubject = 'mobile app' | 'software' | 'web app';
+
+function maintainText(subject: ProcessSubject) {
+  return `We monitor the live ${subject}, diagnose issues, and feed each fix back into the next round of planning.`;
+}
+
 export const WEB_APP_PROCESS: readonly ProcessStage[] = [
   {
     art: [
@@ -109,10 +116,16 @@ export const WEB_APP_PROCESS: readonly ProcessStage[] = [
       line('M76 36a36 16 0 1 1-72 0a36 16 0 1 1 72 0z', 'rotate(60 40 36)'),
       line('M76 36a36 16 0 1 1-72 0a36 16 0 1 1 72 0z', 'rotate(120 40 36)'),
     ],
-    description:
-      'We monitor the live app, diagnose issues, and feed each fix back into the next round of planning.',
+    description: maintainText('web app'),
     id: 'maintain',
     title: 'Maintain',
     tone: 'lilac',
   },
 ];
+
+/** The six stages with the Maintain text naming the page's product. */
+export function processStages(subject: ProcessSubject): readonly ProcessStage[] {
+  return WEB_APP_PROCESS.map((stage) =>
+    stage.id === 'maintain' ? { ...stage, description: maintainText(subject) } : stage,
+  );
+}

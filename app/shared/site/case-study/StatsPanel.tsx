@@ -114,7 +114,7 @@ export function StatsPanel({
             'flex min-w-0 flex-col sm:max-900:grid sm:max-900:max-w-none sm:max-900:basis-full sm:max-900:grid-cols-6',
             tiles
               ? 'min-w-70 grow-0 shrink basis-105 gap-1.5'
-              : 'max-md:max-w-none md:max-w-85 grow shrink basis-65 rounded-3xl bg-white p-2.5 shadow-ring-soft dark:bg-neutral-1850 dark:shadow-none',
+              : 'max-md:max-w-none 900:max-w-85 grow shrink basis-65 rounded-3xl bg-white p-2.5 shadow-ring-soft dark:bg-neutral-1850 dark:shadow-none',
           )}
         >
           {stats.map((stat, index) => (

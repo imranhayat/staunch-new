@@ -81,3 +81,7 @@ The hero is no longer white. A ribbed purple picture (`mobile-hero-glow.webp`) r
 - DC-0035: below 1024px the client logo row is its own reel of three slots that rotates through all 21 logos in list order, so no lead client is hidden. From 1024px the five-slot wall is unchanged.
 - DC-0034: the case card logos sit in boxes sized by their visible artwork, on one left edge and one centre line (the Web App cards use the same sizes).
 - Function RX is removed from "Our Mobile Builds" because its copy is not written yet, so the page shows four apps (InstaShowing, StellarGRE, Wizard Bins & Auctions, Tour de Lights). Bring it back, with its picture and logo, once the copy exists. The designers' board still shows five.
+
+### Reopened 2026-12-31 (version `1798731338-f990`, DC-0044, DC-0045)
+
+The Maintain stage reads "the live mobile app" here. DC-0045 (Function RX off the page) matches the removal already made; the designers keep its content hidden behind a flag for later.

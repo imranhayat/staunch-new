@@ -59,7 +59,7 @@ test.describe('Mobile app development page', () => {
       'Maintain',
     ]);
     await mobileAppPage.expectStageTextVisible(
-      'We monitor the live app, diagnose issues, and feed each fix back into the next round of planning.',
+      'We monitor the live mobile app, diagnose issues, and feed each fix back into the next round of planning.',
     );
   });
 
