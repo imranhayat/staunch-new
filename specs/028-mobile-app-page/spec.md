@@ -89,6 +89,11 @@ The Maintain stage reads "the live mobile app" here. DC-0045 (Function RX off th
 ### Reopened 2027-01-01 (version `1798786059-6839`, DC-0047)
 
 - The apps-shipped stat is "15+" (the "X+" stand-in is gone).
-- AC: THE case order SHALL be Tour de Lights, Wizard Bins & Auctions, StellarGRE, Instashowing. The Tour de Lights card uses the one-colour white logo (`logo-tourdelights-white.png`, 166 by 74).
+- AC: THE case order SHALL be Tour de Lights, Wizard Bins & Auctions, Instashowing, StellarGRE (DC-0048 moved Instashowing third; the last card has live store links). The Tour de Lights card uses the one-colour white logo (`logo-tourdelights-white.png`, 166 by 74).
 - Stat figures roll in (shared `StatRoll`) and the Services menu order changed, as on the Web App page.
 - Open: the designers say the Instashowing Google Play link is not working. The page still links it until they give a working one.
+
+### Reopened 2027-01-01 (version `1798809517-d7f5`, DC-0050 to DC-0053)
+
+- The Wizard Bins & Auctions card pictures now show the Wizard logo on the phone (`case-mob-wizardbins-bg` and `-cover`).
+- The phone cards, the heading gap, the store badge size, the Services menu and the contact form follow spec 027. The designers' icon-only store button (DC-0052, DC-0054) is a proposal for approval and is not applied.

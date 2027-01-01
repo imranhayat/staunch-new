@@ -94,3 +94,11 @@ The Maintain stage reads "the live web app" here (shared `PinnedProcessSection` 
 ### Reopened 2027-01-01 (version `1798786059-6839`, DC-0047)
 
 The hero headline is two lines, "From idea to web app." then "Without the long wait.". The stat figures roll in digit by digit (`StatRoll`, shared by every stats card). The Services menu now lists Web App, Mobile App, Custom Software, AI, UI UX. The designers' "View case study" note (no destination until detail pages exist) does not apply here: cards keep linking to Our work.
+
+### Reopened 2027-01-01 (version `1798809517-d7f5`, DC-0049, DC-0050, DC-0051, DC-0053)
+
+- Hero: the stage is taller and the grass shorter, sized so about 70% of the product screen sits above the grass from 320 to 1920px; there is more room above the hero buttons (40px); the frame and screen corners are concentric, with a slimmer frame below 768px.
+- The heading block above "Web Apps We Have Built" has a 32px gap to its buttons, and on a phone each case card's cover is a short band with the text below it (`shortPhoneArt`, service pages only).
+- Store badges are 40px tall (32px below 380px).
+- The Services menu opens on, and marks, the page you are on.
+- Contact form: one error outline on the dropdowns and readable error text (`danger-soft`); the industry label reads "Your industry" on phones.

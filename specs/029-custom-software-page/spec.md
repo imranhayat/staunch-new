@@ -75,3 +75,7 @@ The page shows in both themes at 1440, 768 and 320, typecheck / eslint / prettie
 ### Reopened 2027-01-01 (version `1798786059-6839`, DC-0047)
 
 The stats card figures ("9+", "35+", "$50M+") roll in digit by digit through the shared `StatRoll`, and the Services menu lists Custom Software third (Web App, Mobile App, Custom Software, AI, UI UX).
+
+### Reopened 2027-01-01 (version `1798809517-d7f5`, DC-0050, DC-0053)
+
+The hero headline now starts 192px from the top at 1440, 156px on tablet and 132px on phones (92px plus the section gap), and the phone cards, heading gap, Services menu and contact form follow spec 027.
