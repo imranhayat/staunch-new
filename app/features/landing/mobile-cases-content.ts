@@ -71,30 +71,6 @@ export const MOBILE_CASES: readonly CaseStudy[] = [
   },
   {
     ...base,
-    bgHeight: 1377,
-    bgSrc: '/images/landing/case-mob-stellargre-bg.webp',
-    description:
-      'Engineered a digital learning experience that brings structured preparation, realistic practice, and performance insights together to help students prepare more effectively.',
-    id: 'mob-stellargre',
-    industry: 'Edtech',
-    logo: boxedLogo('StellarGRE', CLIENT_LOGOS.stellargreWhite.src, 243, 57, 'mt-1.5 -ml-1'),
-    stores: [
-      {
-        href: 'https://play.google.com/store/apps/details?id=co.systemplus.stellargre',
-        kind: 'google-play',
-      },
-      {
-        href: 'https://apps.apple.com/in/app/stellargre-vocab-flashcards/id1668110596',
-        kind: 'app-store',
-      },
-    ],
-    subtitle: 'Rethinking How Students Prepare for the GRE',
-    tags: ['GRE Preparation', 'Personalized Learning'],
-    tintClassName: '[--case-tint:var(--color-brand-stellargre-deep)]',
-    title: 'StellarGRE',
-  },
-  {
-    ...base,
     bgHeight: 1319,
     bgSrc: '/images/landing/case-mob-instashowing-bg.webp',
     description:
@@ -119,5 +95,29 @@ export const MOBILE_CASES: readonly CaseStudy[] = [
     tags: ['Real-Time Market Visibility'],
     tintClassName: '[--case-tint:var(--color-brand-instashowing-deep)]',
     title: 'Instashowing',
+  },
+  {
+    ...base,
+    bgHeight: 1377,
+    bgSrc: '/images/landing/case-mob-stellargre-bg.webp',
+    description:
+      'Engineered a digital learning experience that brings structured preparation, realistic practice, and performance insights together to help students prepare more effectively.',
+    id: 'mob-stellargre',
+    industry: 'Edtech',
+    logo: boxedLogo('StellarGRE', CLIENT_LOGOS.stellargreWhite.src, 243, 57, 'mt-1.5 -ml-1'),
+    stores: [
+      {
+        href: 'https://play.google.com/store/apps/details?id=co.systemplus.stellargre',
+        kind: 'google-play',
+      },
+      {
+        href: 'https://apps.apple.com/in/app/stellargre-vocab-flashcards/id1668110596',
+        kind: 'app-store',
+      },
+    ],
+    subtitle: 'Rethinking How Students Prepare for the GRE',
+    tags: ['GRE Preparation', 'Personalized Learning'],
+    tintClassName: '[--case-tint:var(--color-brand-stellargre-deep)]',
+    title: 'StellarGRE',
   },
 ];

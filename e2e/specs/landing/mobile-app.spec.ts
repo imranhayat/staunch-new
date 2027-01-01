@@ -68,8 +68,8 @@ test.describe('Mobile app development page', () => {
     await mobileAppPage.expectCaseOrder([
       'Tour de Lights',
       'Wizard Bins & Auctions',
-      'StellarGRE',
       'Instashowing',
+      'StellarGRE',
     ]);
   });
 
