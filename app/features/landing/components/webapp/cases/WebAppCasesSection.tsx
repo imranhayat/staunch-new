@@ -8,6 +8,7 @@ import { PageCasesSection } from '../../industry/PageCasesSection';
 export function WebAppCasesSection() {
   return (
     <PageCasesSection
+      serviceLayout
       actions={
         <>
           <CtaButton

@@ -15,6 +15,8 @@ interface CaseStudyCardProps {
   headingAs?: 'h2' | 'h3';
   /** The card is the first thing a visitor sees: load its picture right away. */
   priority?: boolean;
+  /** On a phone the cover is a short band at the top and the text starts below it, so the text never covers the screens. */
+  shortPhoneArt?: boolean;
   study: CaseStudy;
 }
 
@@ -29,7 +31,12 @@ const PHONE_SCRIM =
 const PHONE_LOGO_SHADE =
   'bg-[linear-gradient(to_bottom,color-mix(in_srgb,var(--case-tint)_72%,transparent),transparent_20%,transparent_34%,color-mix(in_srgb,var(--case-tint)_60%,transparent)_46%,color-mix(in_srgb,var(--case-tint)_82%,transparent)_64%,color-mix(in_srgb,var(--case-tint)_92%,transparent))]';
 
-export function CaseStudyCard({ headingAs: Heading = 'h3', priority, study }: CaseStudyCardProps) {
+export function CaseStudyCard({
+  headingAs: Heading = 'h3',
+  priority,
+  shortPhoneArt,
+  study,
+}: CaseStudyCardProps) {
   const dark = study.tone === 'dark';
   const external = /^https?:\/\//.test(study.href);
 
@@ -63,7 +70,10 @@ export function CaseStudyCard({ headingAs: Heading = 'h3', priority, study }: Ca
       <img
         alt=""
         aria-hidden
-        className="absolute inset-0 -z-20 size-full object-cover object-top md:hidden"
+        className={cn(
+          'absolute -z-20 object-cover object-top md:hidden',
+          shortPhoneArt ? 'inset-x-0 top-0 h-170 w-full' : 'inset-0 size-full',
+        )}
         height={PHONE_COVER.height}
         loading="lazy"
         src={`/images/landing/case-${study.id}-cover.webp`}
@@ -120,6 +130,7 @@ export function CaseStudyCard({ headingAs: Heading = 'h3', priority, study }: Ca
           'pointer-events-none relative flex max-w-126 flex-col [&_a]:pointer-events-auto',
           dark ? 'text-neutral-2200 dark:text-white' : 'text-white',
           'max-md:text-white',
+          shortPhoneArt && 'max-md:mt-76',
           study.stores && 'md:static',
           study.contentClassName,
         )}

@@ -11,15 +11,17 @@ const caseStickyTop = (index: number) =>
 interface CaseStudyStackProps {
   cases: readonly CaseStudy[];
   className: string;
+  /** Phone covers as a short band with the text below it (the service pages). */
+  shortPhoneArt?: boolean;
 }
 
 /** The case study cards of an industry or service page: a stack that recedes as the next card arrives. */
-export function CaseStudyStack({ cases, className }: CaseStudyStackProps) {
+export function CaseStudyStack({ cases, className, shortPhoneArt }: CaseStudyStackProps) {
   return (
     <RecedeStack
       className={cn('case-stack', className)}
       items={cases.map((study) => ({
-        content: <CaseStudyCard study={study} />,
+        content: <CaseStudyCard shortPhoneArt={shortPhoneArt} study={study} />,
         id: study.id,
       }))}
       stickyTop={caseStickyTop}

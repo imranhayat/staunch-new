@@ -11,6 +11,7 @@ const CASES = WEB_APP_CASES.slice(0, 4);
 export function CustomSoftwareCasesSection() {
   return (
     <PageCasesSection
+      serviceLayout
       actions={
         <>
           <CtaButton

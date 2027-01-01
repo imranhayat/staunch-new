@@ -16,6 +16,8 @@ interface PageCasesSectionProps {
   eyebrow?: string;
   /** Prefix of the section id and its heading id: `<id>-title`. */
   id: string;
+  /** The service pages: more room under the heading, and phone covers that leave the text clear of the screens. */
+  serviceLayout?: boolean;
   title: string;
 }
 
@@ -26,6 +28,7 @@ export function PageCasesSection({
   className,
   eyebrow,
   id,
+  serviceLayout,
   title,
 }: PageCasesSectionProps) {
   const titleId = `${id}-title`;
@@ -40,7 +43,12 @@ export function PageCasesSection({
       data-nav-tone="on-light"
       id={id}
     >
-      <div className="mx-auto mb-10 flex max-w-200 flex-col items-center gap-4 text-center md:mb-16">
+      <div
+        className={cn(
+          'mx-auto mb-10 flex max-w-200 flex-col items-center gap-4 text-center md:mb-16',
+          serviceLayout && 'gap-8',
+        )}
+      >
         {eyebrow ? (
           <Appear
             as="p"
@@ -75,6 +83,7 @@ export function PageCasesSection({
       <CaseStudyStack
         cases={cases}
         className="relative z-10 mx-auto flex w-full max-w-content flex-col gap-10"
+        shortPhoneArt={serviceLayout}
       />
     </section>
   );

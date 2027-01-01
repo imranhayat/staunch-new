@@ -26,7 +26,7 @@ export function StoreBadges({
   return (
     <ul
       aria-label={`${title} on the app stores`}
-      className="pointer-events-auto mt-5 flex items-center gap-3 max-sm:gap-2 md:absolute md:right-8 md:bottom-8 md:z-2 md:mt-0"
+      className="pointer-events-auto mt-5 flex items-center gap-3 max-380:gap-2 md:absolute md:right-8 md:bottom-8 md:z-2 md:mt-0"
     >
       {stores.map((store) => {
         const badge = BADGES[store.kind];
@@ -40,7 +40,7 @@ export function StoreBadges({
             >
               <img
                 alt={badge.alt(title)}
-                className="block h-11 w-auto max-sm:h-9"
+                className="block h-control-md w-auto max-380:h-control-sm"
                 height={badge.height}
                 loading="lazy"
                 src={badge.src}
