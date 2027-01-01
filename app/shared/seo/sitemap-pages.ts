@@ -7,6 +7,7 @@ export const SITEMAP_PAGES: readonly SeoPage[] = [
   SEO_PAGES.ai,
   SEO_PAGES.webApp,
   SEO_PAGES.mobileApp,
+  SEO_PAGES.customSoftware,
   SEO_PAGES.healthtech,
   SEO_PAGES.edtech,
   SEO_PAGES.proptech,

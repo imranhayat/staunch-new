@@ -4,6 +4,7 @@ export { CASE_STUDY_SLUGS, getCaseStudy } from './case-study-content';
 export { COMING_SOON_CASE_STUDIES, getComingSoonCaseStudy } from './case-study-content/coming-soon';
 export { CaseStudyPage } from './CaseStudyPage';
 export { CompanyPage } from './CompanyPage';
+export { CustomSoftwarePage } from './CustomSoftwarePage';
 export { EdtechPage } from './EdtechPage';
 export { getFaqCategory } from './faq-content';
 export { HealthtechPage } from './HealthtechPage';

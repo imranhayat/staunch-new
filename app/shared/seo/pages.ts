@@ -61,6 +61,14 @@ export const SEO_PAGES = {
     path: '/services/mobile-app-development',
     title: 'Mobile App Development Services | Staunch',
   },
+  customSoftware: {
+    description:
+      'Empower your business with custom software development services, including web apps, mobile apps, and AI-driven platforms, highly tailored to your business needs.',
+    image: '/images/og/home.jpg',
+    imageAlt: 'Staunch home page: Scaling businesses with AI and domain expertise',
+    path: '/services/custom-software-development',
+    title: 'Custom Software Development Services - Staunch',
+  },
   webApp: {
     description:
       'Staunch delivers high-performing Web App Development services, empowering businesses with scalable and intuitive solutions.',

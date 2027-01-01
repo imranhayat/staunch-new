@@ -1,0 +1,329 @@
+/* Custom software hero: a light panel, two hairline orbits turning around the Staunch mark, ten function tiles
+   on them (kept upright) and two figure cards. One registered angle turns the whole wheel.
+   Over 300 lines on purpose: the orbit radius, the tiles and the cards share one set of responsive overrides. */
+@property --csd-turn {
+  syntax: '<angle>';
+  inherits: true;
+  initial-value: 0deg;
+}
+
+@keyframes csd-turn {
+  to {
+    --csd-turn: 360deg;
+  }
+}
+
+.csd-panel {
+  --r: --spacing(85);
+  --csd-line: var(--color-primary-100);
+  --csd-surface: var(--color-neutral-50);
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding-top: --spacing(38);
+  border-radius: var(--radius-5xl);
+  background: linear-gradient(
+    to bottom,
+    var(--color-primary-100),
+    var(--color-primary-50) 45%,
+    var(--color-neutral-50) 85%
+  );
+  color: var(--color-neutral-1950);
+}
+
+.dark .csd-panel {
+  --csd-line: var(--color-white-a10);
+  --csd-surface: var(--color-neutral-1850);
+
+  background: linear-gradient(to bottom, var(--color-primary-950), var(--color-neutral-2200) 85%);
+  color: var(--color-white);
+}
+
+.csd-grid {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0.5;
+  background-image:
+    repeating-linear-gradient(
+      30deg,
+      transparent 0 calc(--spacing(20) - 1px),
+      var(--color-neutral-250) calc(--spacing(20) - 1px) --spacing(20)
+    ),
+    repeating-linear-gradient(
+      -30deg,
+      transparent 0 calc(--spacing(20) - 1px),
+      var(--color-neutral-250) calc(--spacing(20) - 1px) --spacing(20)
+    );
+  mask-image: radial-gradient(ellipse 60% 70% at 50% 45%, transparent 45%, black);
+}
+
+.dark .csd-grid {
+  opacity: 0.12;
+}
+
+.csd-stage {
+  position: relative;
+  margin-top: --spacing(10);
+}
+
+.csd-arc {
+  position: relative;
+  height: calc(var(--r) + --spacing(18));
+  overflow: hidden;
+}
+
+.csd-arc::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 34%;
+  background: linear-gradient(transparent, var(--color-neutral-50));
+  pointer-events: none;
+}
+
+.dark .csd-arc::after {
+  background: linear-gradient(transparent, var(--color-neutral-2200));
+}
+
+.csd-ring,
+.csd-ring-inner,
+.csd-hub {
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+  border-radius: 50%;
+}
+
+.csd-ring {
+  top: --spacing(6);
+  width: calc(var(--r) * 2 - --spacing(12));
+  aspect-ratio: 1;
+  box-sizing: border-box;
+  border: 1px solid var(--csd-line);
+}
+
+.csd-ring-inner {
+  top: calc(var(--r) * 0.38 + --spacing(6));
+  width: calc(var(--r) * 1.24 - --spacing(12));
+}
+
+.csd-hub {
+  top: calc(var(--r) * 0.56);
+  width: calc(var(--r) * 0.9);
+  aspect-ratio: 1;
+  background: radial-gradient(closest-side, var(--color-primary-100), transparent);
+}
+
+.dark .csd-hub {
+  background: radial-gradient(closest-side, var(--color-primary-a20), transparent);
+}
+
+.csd-core {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--r) - --spacing(12));
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: --spacing(24);
+  aspect-ratio: 1;
+  translate: -50% 0;
+  border-radius: 50%;
+  background: var(--csd-surface);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.csd-mark {
+  width: --spacing(13);
+  aspect-ratio: 62 / 49.8;
+  color: var(--color-primary);
+}
+
+/* The wheel's centre is the orbits' centre; each tile rides its line and stays upright. */
+.csd-wheel {
+  position: absolute;
+  left: 50%;
+  top: var(--r);
+  width: 0;
+  height: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  animation: csd-turn 30s linear infinite;
+}
+
+.csd-fn {
+  --csd-angle: calc(var(--csd-start) + var(--csd-turn));
+
+  position: absolute;
+  transform: rotate(var(--csd-angle)) translateY(calc(var(--r) * -1 + --spacing(6)))
+    rotate(calc(var(--csd-angle) * -1));
+}
+
+.csd-fn[data-orbit='inner'] {
+  --csd-angle: calc(var(--csd-start) - var(--csd-turn));
+
+  transform: rotate(var(--csd-angle)) translateY(calc(var(--r) * -0.62 + --spacing(6)))
+    rotate(calc(var(--csd-angle) * -1));
+}
+
+.csd-tile,
+.csd-mini {
+  display: grid;
+  place-items: center;
+  background: var(--csd-surface);
+  box-shadow: var(--shadow-ring-soft), var(--shadow-card);
+  color: var(--color-primary);
+}
+
+.csd-tile {
+  position: absolute;
+  left: --spacing(-8);
+  top: --spacing(-8);
+  width: --spacing(16);
+  height: --spacing(16);
+  border-radius: 50%;
+}
+
+.csd-tile svg {
+  width: --spacing(8);
+  height: --spacing(8);
+}
+
+.csd-mini {
+  position: absolute;
+  z-index: 2;
+  width: --spacing(14);
+  height: --spacing(14);
+  border-radius: var(--radius-lg);
+}
+
+.csd-mini-left {
+  left: 8%;
+  bottom: --spacing(22);
+}
+
+.csd-mini-right {
+  right: 8%;
+  bottom: --spacing(22);
+}
+
+.csd-cards {
+  display: contents;
+}
+
+.csd-card {
+  position: absolute;
+  z-index: 2;
+  width: --spacing(60);
+  padding: --spacing(4) --spacing(5);
+  border-radius: var(--radius-lg);
+  background: var(--csd-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.csd-card-left {
+  left: 4%;
+  top: --spacing(12);
+}
+
+.csd-card-right {
+  right: 4%;
+  top: --spacing(24);
+}
+
+.csd-avatars {
+  display: flex;
+  margin: 0 0 --spacing(3);
+  padding: 0;
+  list-style: none;
+}
+
+.csd-avatars li + li {
+  margin-left: --spacing(-2);
+}
+
+.csd-avatars img {
+  width: --spacing(10);
+  height: --spacing(10);
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 0 0 --spacing(0.5) var(--csd-surface);
+}
+
+@media (max-width: 1199.98px) {
+  .csd-panel {
+    --r: --spacing(70);
+  }
+
+  .csd-mini {
+    display: none;
+  }
+
+  .csd-cards {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    gap: --spacing(4);
+    padding: 0 --spacing(4) --spacing(6);
+  }
+
+  .csd-card {
+    position: static;
+    width: --spacing(65);
+  }
+}
+
+@media (max-width: 767.98px) {
+  .csd-panel {
+    padding-top: --spacing(28);
+  }
+}
+
+@media (max-width: 599.98px) {
+  .csd-panel {
+    --r: --spacing(37.5);
+  }
+
+  .csd-fn[data-orbit='inner'],
+  .csd-ring-inner {
+    display: none;
+  }
+
+  .csd-tile {
+    left: --spacing(-5.5);
+    top: --spacing(-5.5);
+    width: --spacing(11);
+    height: --spacing(11);
+  }
+
+  .csd-tile svg {
+    width: --spacing(6);
+    height: --spacing(6);
+  }
+
+  .csd-core {
+    top: calc(var(--r) - --spacing(7));
+    width: --spacing(14);
+  }
+
+  .csd-mark {
+    width: --spacing(7.5);
+  }
+
+  .csd-cards {
+    flex-direction: column;
+  }
+
+  .csd-card {
+    width: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .csd-wheel {
+    animation: none;
+  }
+}

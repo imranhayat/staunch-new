@@ -114,4 +114,16 @@ export class SeoPage extends BasePage {
     await expect(this.page.getByRole('contentinfo')).toBeVisible();
     await expect(this.page.getByRole('link', { name: 'Back to home' })).toBeVisible();
   }
+
+  /** The phone menu is the one place that links to the "View all" pages that are still coming soon. */
+  async openPhoneMenuLink(group: string, name: string) {
+    await this.page.setViewportSize({ width: 390, height: 844 });
+    const dialog = this.page.getByRole('dialog');
+    await expect(async () => {
+      await this.page.getByRole('button', { name: /menu/i }).click();
+      await expect(dialog).toBeVisible({ timeout: 1000 });
+    }).toPass();
+    await dialog.getByRole('button', { name: group }).click();
+    await dialog.getByRole('link', { name }).click();
+  }
 }

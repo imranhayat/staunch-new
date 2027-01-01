@@ -1,4 +1,5 @@
 import type { FaqCategory } from './closing-types';
+import { CUSTOM_SOFTWARE_FAQ_ITEMS } from './faq-custom-software-content';
 
 /** Heading and description shared by every FAQ section: the same on every page. */
 export const FAQ_COPY = {
@@ -237,6 +238,11 @@ export const FAQ_CATEGORIES = [
       },
     ],
     sectionId: 'mobile-app-faq',
+  },
+  {
+    id: 'custom-software',
+    items: CUSTOM_SOFTWARE_FAQ_ITEMS,
+    sectionId: 'custom-software-faq',
   },
 ] as const satisfies readonly FaqCategory[];
 

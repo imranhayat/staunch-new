@@ -42,12 +42,6 @@ export const PLACEHOLDER_PAGES: readonly PlaceholderPage[] = [
     'Looking for a software development services company in USA? Our team of AI-vetted software developers can help you meet your business needs.',
   ),
   placeholder(
-    '/services/custom-software-development',
-    'Custom software development',
-    'Custom Software Development Services - Staunch',
-    'Empower your business with custom software development services, including web apps, mobile apps, and AI-driven platforms, highly tailored to your business needs.',
-  ),
-  placeholder(
     '/services/user-experience-design',
     'User experience design',
     'UI/UX Design and Development Services | Staunch',

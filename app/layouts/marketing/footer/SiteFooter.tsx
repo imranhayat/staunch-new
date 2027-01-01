@@ -1,3 +1,4 @@
+import { useFooterAccent } from '@/shared/layout';
 import { VideoLoop } from '@/shared/motion/media';
 import { RotatingWord } from '@/shared/motion/text';
 
@@ -7,6 +8,8 @@ import { FooterInfo } from './FooterInfo';
 import { FooterNavLinks } from './FooterNavLinks';
 
 export function SiteFooter() {
+  const accent = useFooterAccent();
+
   return (
     <footer
       aria-labelledby="contact-title"
@@ -24,7 +27,7 @@ export function SiteFooter() {
       <div className="mx-auto grid w-full max-w-content grid-cols-[minmax(0,1fr)] gap-12 lg:grid-cols-[minmax(--spacing(80),1fr)_minmax(0,--spacing(138))] lg:grid-rows-[auto_1fr_auto] lg:gap-x-8 lg:gap-y-10">
         <h2 className="text-h2 font-medium lg:col-start-1 lg:row-start-1" id="contact-title">
           {FOOTER_COPY.titleLead} <br />
-          <RotatingWord words={FOOTER_COPY.titleAccent} /> <br />
+          {accent ?? <RotatingWord words={FOOTER_COPY.titleAccent} />} <br />
           {FOOTER_COPY.titleTail}
         </h2>
         <div className="max-lg:order-3 lg:col-start-1 lg:row-start-2 lg:self-end">
