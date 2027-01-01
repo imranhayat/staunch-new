@@ -51,7 +51,10 @@ export class MobileAppPage extends BasePage {
   }
 
   async choosePlatform(name: 'Android' | 'iOS') {
-    await this.page.getByRole('group', { name: 'Platform' }).getByRole('radio', { name }).click();
+    await this.page
+      .getByRole('radiogroup', { name: 'Platform' })
+      .getByRole('radio', { name })
+      .click();
   }
 
   async chooseAccent(name: 'Blue' | 'Green' | 'Violet') {
@@ -59,7 +62,7 @@ export class MobileAppPage extends BasePage {
   }
 
   async turnOnDarkMode() {
-    await this.page.getByRole('switch', { name: 'Dark mode' }).check();
+    await this.page.locator('#mobile-hero').getByRole('switch', { name: 'Dark mode' }).check();
   }
 
   async expectStageTitles(titles: string[]) {

@@ -116,9 +116,9 @@ test.describe('Healthtech press strip', () => {
     await healthtechPage.useFakeClock();
     await healthtechPage.goto();
     await healthtechPage.expectPressMoves();
-    await healthtechPage.pressPause.click();
+    await healthtechPage.pausePress();
     await healthtechPage.expectPressStill();
-    await healthtechPage.pressPlay.click();
+    await healthtechPage.playPress();
     await healthtechPage.expectPressMoves();
   });
 });

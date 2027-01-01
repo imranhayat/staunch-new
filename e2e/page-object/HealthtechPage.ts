@@ -15,6 +15,17 @@ export class HealthtechPage extends BasePage {
     super(page);
   }
 
+  /** The pause chip is only visible to keyboard users (it shows on focus), so it is used from the keyboard. */
+  async pausePress() {
+    await this.pressPause.focus();
+    await this.pressPause.press('Enter');
+  }
+
+  async playPress() {
+    await this.pressPlay.focus();
+    await this.pressPlay.press('Enter');
+  }
+
   goto() {
     return super.goto('/industries/healthtech');
   }

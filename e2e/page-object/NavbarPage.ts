@@ -6,7 +6,9 @@ export class NavbarPage extends BasePage {
   readonly desktopNav = this.page.getByRole('navigation', { name: 'Primary' });
   readonly menuButton = this.page.getByRole('button', { name: /menu/i });
   readonly menuDialog = this.page.getByRole('dialog');
-  readonly themeToggle = this.page.getByRole('button', { name: /switch to (dark|light) mode/i });
+  readonly themeToggle = this.page
+    .getByRole('switch', { name: 'Dark mode' })
+    .filter({ visible: true });
   readonly footerNav = this.page.getByRole('navigation', { name: 'Footer' });
   readonly bar = this.page.getByRole('banner').locator('> div').first();
   readonly ourWork = this.desktopNav.getByRole('link', { name: 'Our work' });
