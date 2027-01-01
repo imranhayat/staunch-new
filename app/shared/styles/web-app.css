@@ -23,8 +23,21 @@
   position: relative;
   z-index: 1;
   width: 100%;
-  height: clamp(--spacing(75), 41vw, --spacing(147.5));
+  height: max(--spacing(135), min(calc(11vw + --spacing(118)), calc(--spacing(190) - 10vw)));
   margin-top: --spacing(14);
+}
+
+/* Below 1024px the stage follows the width, so about 70% of the product screen sits above the grass. */
+@media (max-width: 1023.98px) {
+  .web-hero-stage {
+    height: calc(56vw + --spacing(2.75));
+  }
+}
+
+@media (max-width: 767.98px) {
+  .web-hero-stage {
+    height: calc(49vw + --spacing(18.75));
+  }
 }
 
 .web-hero-window {
@@ -68,7 +81,7 @@
   bottom: 0;
   left: 0;
   z-index: 2;
-  height: clamp(--spacing(42.5), 26vw, --spacing(97.5));
+  height: clamp(--spacing(27.5), 17vw, --spacing(62.5));
   pointer-events: none;
   translate: 0 calc(var(--y) * -0.05px);
 }

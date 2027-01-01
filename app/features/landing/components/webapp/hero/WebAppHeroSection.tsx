@@ -46,7 +46,7 @@ export function WebAppHeroSection() {
         >
           {description}
         </Entrance>
-        <Entrance className="mt-6 flex flex-wrap items-stretch justify-center gap-3" delayMs={400}>
+        <Entrance className="mt-10 flex flex-wrap items-stretch justify-center gap-3" delayMs={400}>
           <CtaButton compact href={primaryCta.href} size="lg" variant="site-primary">
             {primaryCta.label}
           </CtaButton>
@@ -56,8 +56,8 @@ export function WebAppHeroSection() {
         </Entrance>
       </div>
       <div className="web-hero-stage">
-        <div className="web-hero-window rounded-30 border-15 border-black-a14">
-          <div className="relative aspect-1482/1062 overflow-hidden rounded-2xl bg-neutral-2250">
+        <div className="web-hero-window rounded-30 border-15 border-black-a14 max-md:rounded-2xl max-md:border-8">
+          <div className="relative aspect-1482/1062 overflow-hidden rounded-lg bg-neutral-2250">
             {screens.map((screen, index) => (
               <img
                 alt={screen.alt}
