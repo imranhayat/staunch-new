@@ -2,7 +2,7 @@ import { ArrowRightIcon } from '@phosphor-icons/react/ArrowRight';
 import { ArrowUpRightIcon } from '@phosphor-icons/react/ArrowUpRight';
 import { motion } from 'motion/react';
 import { useState } from 'react';
-import { Link } from 'react-router';
+import { Link, useLocation } from 'react-router';
 
 import { cn } from '@/shared/lib/utils';
 import type { NavServiceItem } from '@/shared/site';
@@ -22,7 +22,9 @@ const FOCUS_CLASS = 'outline-none focus-visible:[box-shadow:var(--shadow-focus)]
 /** Dark mega panel: the service list on the left, a preview of the active service on the right. */
 export function SiteNavServicesPanel({ heading, items, onNavigate }: SiteNavServicesPanelProps) {
   const reduced = useReducedMotion();
-  const [active, setActive] = useState(0);
+  const { pathname } = useLocation();
+  const currentIndex = items.findIndex((item) => item.href === pathname);
+  const [active, setActive] = useState(Math.max(currentIndex, 0));
   const current = items[active] ?? items[0];
   if (!current) return null;
 
@@ -47,6 +49,7 @@ export function SiteNavServicesPanel({ heading, items, onNavigate }: SiteNavServ
                 FOCUS_CLASS,
                 index === active && 'border-white-a10 bg-white-a05',
               )}
+              aria-current={index === currentIndex ? 'page' : undefined}
               to={item.href}
               onClick={onNavigate}
               onFocus={() => setActive(index)}
@@ -57,7 +60,8 @@ export function SiteNavServicesPanel({ heading, items, onNavigate }: SiteNavServ
               <span
                 className={cn(
                   'flex size-11 shrink-0 items-center justify-center rounded-xl border border-white-a10 bg-white-a05 text-white-a70 transition-colors duration-base ease-standard',
-                  index === active && 'bg-primary-a20 text-primary-light',
+                  (index === active || index === currentIndex) &&
+                    'bg-primary-a20 text-primary-light',
                 )}
               >
                 {item.icon ? <SiteIcon icon={item.icon} /> : null}
